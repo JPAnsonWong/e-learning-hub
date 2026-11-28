@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動詞三態練習（Simple Past 與 Past Participle）</title>
+<style>
+html,body,#app{height:100%;margin:0;padding:0;overflow:hidden;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#f5f7fa;color:#1a1a2e;touch-action:manipulation;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+.cols{display:flex;height:100%;width:100%}
+.col{display:flex;flex-direction:column;overflow:hidden}
+.col-left{flex:0 0 58%}
+.col-right{flex:0 0 42%;border-left:1px solid #e0e4eb}
+.panel{padding:clamp(0.8rem,2vmin,1.5rem);overflow-y:auto;height:100%}
+h1{font-size:clamp(1.4rem,4vmin,2.8rem);margin:0 0 0.5rem;color:#1a1a2e;font-weight:700;line-height:1.2}
+h2{font-size:clamp(1.1rem,3.2vmin,2rem);margin:0.8rem 0 0.4rem;color:#2d3748;font-weight:600}
+h3{font-size:clamp(1rem,2.8vmin,1.6rem);margin:0.6rem 0 0.3rem;color:#4a5568}
+p,li,td,th,label,span,div{font-size:clamp(0.9rem,2.6vmin,1.5rem);line-height:1.6}
+.small{font-size:clamp(0.75rem,2.2vmin,1.2rem);color:#718096}
+.muted{color:#718096}
+.progress{font-size:clamp(0.85rem,2.4vmin,1.3rem);color:#4a5568;margin-bottom:0.8rem;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:clamp(0.6rem,2vmin,1rem) clamp(1rem,3vmin,1.8rem);font-size:clamp(0.9rem,2.8vmin,1.6rem);font-weight:600;border:none;border-radius:10px;cursor:pointer;min-height:max(3rem,7vmin);min-width:max(5rem,12vmin);transition:transform .08s,box-shadow .15s,background .15s;touch-action:manipulation}
+.btn:active{transform:scale(0.97)}
+.btn-primary{background:#2b6cb0;color:#fff;box-shadow:0 2px 6px rgba(43,108,176,.3)}
+.btn-primary:hover{background:#2c5282}
+.btn-secondary{background:#edf2f7;color:#2d3748;border:1px solid #e2e8f0}
+.btn-secondary:hover{background:#e2e8f0}
+.btn-success{background:#38a169;color:#fff;box-shadow:0 2px 6px rgba(56,161,105,.3)}
+.btn-success:hover{background:#2f855a}
+.btn-danger{background:#e53e3e;color:#fff;box-shadow:0 2px 6px rgba(229,62,62,.3)}
+.btn-danger:hover{background:#c53030}
+.btn-ghost{background:transparent;color:#2b6cb0;border:1px solid #2b6cb0}
+.btn-ghost:hover{background:#ebf8ff}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.option-btn{width:100%;text-align:left;padding:clamp(0.7rem,2.2vmin,1.2rem) clamp(1rem,2.5vmin,1.5rem);font-size:clamp(1rem,3.2vmin,1.8rem);border:2px solid #e2e8f0;border-radius:12px;background:#fff;color:#1a1a2e;cursor:pointer;min-height:max(3rem,7vmin);transition:border .15s,background .15s,box-shadow .15s}
+.option-btn:hover{border-color:#2b6cb0;background:#ebf8ff}
+.option-btn.is-correct{border-color:#38a169;background:#f0fff4;color:#276749;box-shadow:0 0 0 3px rgba(56,161,105,.2)}
+.option-btn.is-wrong{border-color:#e53e3e;background:#fff5f5;color:#c53030;box-shadow:0 0 0 3px rgba(229,62,62,.2)}
+.option-btn:disabled{cursor:default}
+.box-btn{display:flex;align-items:center;justify-content:center;flex:1 1 calc(50% - 0.5rem);min-height:max(4rem,9vmin);font-size:clamp(1rem,3vmin,1.7rem);font-weight:600;border:2px solid #cbd5e0;border-radius:10px;background:#fff;color:#2d3748;cursor:pointer;transition:all .15s}
+.box-btn:hover{border-color:#2b6cb0;background:#ebf8ff}
+.box-btn.filled{border-color:#2b6cb0;background:#ebf8ff;color:#2b6cb0}
+.box-btn.correct{border-color:#38a169;background:#f0fff4;color:#276749}
+.box-btn.wrong{border-color:#e53e3e;background:#fff5f5;color:#c53030}
+.item-btn{width:100%;padding:clamp(0.6rem,2vmin,1rem) clamp(0.8rem,2vmin,1.2rem);font-size:clamp(0.95rem,2.8vmin,1.6rem);text-align:left;border:2px solid #e2e8f0;border-radius:10px;background:#fff;color:#1a1a2e;cursor:pointer;min-height:max(3rem,7vmin);transition:all .15s}
+.item-btn:hover{border-color:#2b6cb0;background:#ebf8ff}
+.item-btn.selected{border-color:#2b6cb0;background:#ebf8ff;box-shadow:0 0 0 3px rgba(43,108,176,.15)}
+.item-btn.placed{background:#f7fafc;color:#718096}
+.card{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;min-height:max(4rem,10vmin);font-size:clamp(0.95rem,2.8vmin,1.6rem);font-weight:500;border:2px solid #cbd5e0;border-radius:12px;background:#fff;color:#2d3748;cursor:pointer;transition:all .15s;user-select:none}
+.card:hover{border-color:#2b6cb0;box-shadow:0 4px 12px rgba(43,108,176,.15)}
+.card.flipped{border-color:#2b6cb0;background:#ebf8ff;color:#2b6cb0}
+.card.matched{border-color:#38a169;background:#f0fff4;color:#276749;cursor:default}
+.card.wrong{animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.timer-display{font-size:clamp(1.2rem,4vmin,2.5rem);font-weight:700;font-variant-numeric:tabular-nums;color:#2b6cb0;background:#ebf8ff;padding:clamp(0.5rem,1.5vmin,1rem) clamp(1rem,2.5vmin,1.5rem);border-radius:10px;border:2px solid #2b6cb0;display:inline-block;min-width:max(8rem,20vmin);text-align:center}
+.timer-display.warning{color:#e53e3e;border-color:#e53e3e;background:#fff5f5;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.explain{background:#f7fafc;border-left:4px solid #2b6cb0;padding:clamp(0.8rem,2vmin,1.2rem) clamp(1rem,2.5vmin,1.5rem);margin-top:1rem;border-radius:0 10px 10px 0;font-size:clamp(0.9rem,2.6vmin,1.5rem);line-height:1.7;color:#2d3748;white-space:pre-wrap}
+.explain-title{font-weight:700;color:#1a1a2e;margin-bottom:0.4rem}
+.tag{display:inline-block;padding:0.15rem 0.5rem;font-size:clamp(0.7rem,2vmin,1rem);border-radius:999px;font-weight:600;margin-left:0.3rem;vertical-align:middle}
+.tag-err3{background:#fed7d7;color:#c53030}
+.tag-err2{background:#fefcbf;color:#b7791f}
+.tag-err1{background:#bee3f8;color:#2b6cb0}
+.tag-both{background:#e9d8fd;color:#6b46c1}
+.tag-special{background:#faf089;color:#b7791f}
+.tag-regular{background:#c6f6d5;color:#276749}
+.tag-irregular{background:#fc8181;color:#c53030}
+.filter-bar{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.8rem}
+.filter-btn{padding:0.4rem 0.8rem;font-size:clamp(0.75rem,2.2vmin,1.1rem);border:1px solid #cbd5e0;border-radius:999px;background:#fff;color:#4a5568;cursor:pointer;transition:all .15s;white-space:nowrap}
+.filter-btn:hover{border-color:#2b6cb0;color:#2b6cb0}
+.filter-btn.active{background:#2b6cb0;border-color:#2b6cb0;color:#fff}
+.search-box{width:100%;padding:clamp(0.5rem,1.5vmin,0.8rem) clamp(0.8rem,2vmin,1rem);font-size:clamp(0.9rem,2.6vmin,1.4rem);border:2px solid #e2e8f0;border-radius:10px;background:#fff;color:#1a1a2e;margin-bottom:0.8rem;transition:border .15s}
+.search-box:focus{outline:none;border-color:#2b6cb0;box-shadow:0 0 0 3px rgba(43,108,176,.15)}
+.table-wrap{overflow-x:auto;width:100%}
+table{width:100%;border-collapse:collapse;font-size:clamp(0.75rem,2.2vmin,1.2rem);min-width:800px}
+th,td{padding:0.5rem 0.7rem;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top;white-space:nowrap}
+th{background:#edf2f7;position:sticky;top:0;z-index:1;font-weight:600;color:#2d3748}
+tr:hover td{background:#f7fafc}
+tr.clickable{cursor:pointer}
+tr.clickable:hover td{background:#ebf8ff}
+.note-row td{padding:0.8rem 1rem;background:#fffbe6;border-top:1px dashed #ecc94b;color:#744210;font-size:clamp(0.8rem,2.3vmin,1.3rem);line-height:1.7}
+.type-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:clamp(1rem,2.5vmin,1.5rem);margin-bottom:1rem}
+.type-header{display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem}
+.type-code{font-size:clamp(1.2rem,3.5vmin,2rem);font-weight:700;color:#2b6cb0;background:#ebf8ff;padding:0.3rem 0.8rem;border-radius:8px}
+.type-name{font-size:clamp(1.1rem,3.2vmin,1.8rem);font-weight:600;color:#1a1a2e}
+.type-rule{background:#f7fafc;border-radius:8px;padding:clamp(0.8rem,2vmin,1.2rem);margin-bottom:0.8rem;font-size:clamp(0.9rem,2.6vmin,1.4rem);line-height:1.7;color:#2d3748}
+.example-row{display:flex;gap:1rem;padding:0.5rem 0;border-bottom:1px solid #edf2f7;align-items:center;flex-wrap:wrap}
+.example-forms{flex:1 1 60%;font-family:monospace;font-size:clamp(0.85rem,2.4vmin,1.3rem);color:#2d3748;background:#f7fafc;padding:0.4rem 0.8rem;border-radius:6px}
+.example-base{font-size:clamp(0.85rem,2.4vmin,1.3rem);color:#4a5568;min-width:max(6rem,15vmin);text-align:right}
+.special-card{background:#fffbe6;border:1px solid #f6e05e;border-radius:12px;padding:clamp(1rem,2.5vmin,1.5rem);margin-bottom:1rem}
+.special-title{font-size:clamp(1.1rem,3.2vmin,1.8rem);font-weight:700;color:#744210;margin-bottom:0.5rem}
+.special-text{font-size:clamp(0.9rem,2.6vmin,1.4rem);line-height:1.7;color:#5a4a00;white-space:pre-wrap}
+.result-item{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:clamp(0.8rem,2vmin,1.2rem);margin-bottom:0.8rem}
+.result-header{display:flex;align-items:center;gap:0.8rem;margin-bottom:0.5rem;font-size:clamp(0.9rem,2.6vmin,1.4rem)}
+.result-q{font-weight:700;color:#1a1a2e}
+.result-status{padding:0.2rem 0.6rem;border-radius:999px;font-size:clamp(0.75rem,2.2vmin,1.1rem);font-weight:600}
+.result-status.correct{background:#f0fff4;color:#276749}
+.result-status.wrong{background:#fff5f5;color:#c53030}
+.result-status.unanswered{background:#edf2f7;color:#718096}
+.result-detail{font-size:clamp(0.85rem,2.4vmin,1.3rem);color:#4a5568;line-height:1.7}
+.result-picked{color:#e53e3e}
+.result-answer{color:#38a169}
+.result-explain{margin-top:0.5rem;padding-top:0.5rem;border-top:1px solid #edf2f7;color:#2d3748;background:#f7fafc;border-radius:6px;padding:0.6rem 0.8rem;font-size:clamp(0.85rem,2.4vmin,1.3rem)}
+.num-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;margin-top:1rem}
+.num-btn{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(1.2rem,3.5vmin,2rem);font-weight:600;border:2px solid #e2e8f0;border-radius:10px;background:#fff;color:#2d3748;cursor:pointer;min-height:max(4rem,8vmin);transition:all .15s}
+.num-btn:hover{border-color:#2b6cb0;background:#ebf8ff}
+.num-btn.wide{grid-column:span 2}
+.input-display{width:100%;padding:clamp(0.7rem,2vmin,1rem) clamp(1rem,2.5vmin,1.5rem);font-size:clamp(1.2rem,3.5vmin,2rem);font-weight:600;text-align:center;border:2px solid #e2e8f0;border-radius:10px;background:#f7fafc;color:#1a1a2e;min-height:max(4rem,8vmin);margin-bottom:1rem;letter-spacing:0.2em}
+@media (max-width:900px){
+  .cols{flex-direction:column}
+  .col-left,.col-right{flex:1 1 50%;min-height:50%}
+  .col-right{border-left:none;border-top:1px solid #e0e4eb}
+  table{font-size:clamp(0.7rem,2.5vw,1rem);min-width:600px}
+  .panel{padding:clamp(0.6rem,2vw,1rem)}
+}
+.scroll-area::after{content:"";display:block;height:50vh}
+html{scroll-padding-top:12vh}
+input,textarea,select{scroll-margin-top:12vh}
+:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+.nav-row{display:flex;gap:0.6rem;margin-top:0.5rem;margin-bottom:0.6rem;flex-wrap:wrap}
+.nav-row .btn{flex:1 1 auto}
+.panel > .nav-row:first-child{margin-top:0}
+.item-btn.ok{border-color:#38a169;background:#f0fff4;color:#276749}
+.item-btn.bad{border-color:#e53e3e;background:#fff5f5;color:#c53030}
+.card.face-down{background:#2b6cb0;color:#fff;border-color:#2c5282;font-size:clamp(1.4rem,4vmin,2.4rem)}
+.note-box{background:#fffbe6;border:1px solid #ecc94b;border-radius:12px;padding:clamp(0.8rem,2vmin,1.2rem);margin-top:1rem;font-size:clamp(0.9rem,2.4vmin,1.4rem);line-height:1.7;color:#744210}
+.filter-btn{min-height:max(2.6rem,5.5vmin)}
+h2{font-size:clamp(1.2rem,3.8vmin,2.6rem)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+var DATA={"meta":{"title":"動詞三態練習（Simple Past 與 Past Participle）","page_title":"動詞三態練習","subject":"英文","stage":"中一","audience":"兒子","type":"練習","minutes":32,"total_questions":64,"q_order":["c1","c2","c3","c4","s01","s02","s03","s04","s05","s06","s07","s08","s09","s10","s11","s12","s13","s14","s15","s16","m1","m2","m3","m4","q01","q02","q03","q04","q05","q06","q07","q08","q09","q10","q11","q12","q13","q14","q15","q16","q17","q18","q19","q20","q21","q22","q23","q24","t01","t02","t03","t04","t05","t06","t07","t08","t09","t10","t11","t12","t13","t14","t15","t16"],"verb_count":136},"verbs":[{"no":1,"present":"be (is/am/are)","base":"be","past":"was/were","pp":"been","zh":"是/存在","tip":"Be-was-been: 像 'be' 在過去是 'was'，已經 'been' 過。","err":0,"type":"irregular","same3":false,"past_accept":["was","were"],"pp_accept":["been"],"pattern":"特殊","pattern_note":"現在式有 am / is / are，過去式有 was / were，要按人稱變化，單獨記。","pattern_display":"特殊"},{"no":2,"present":"become","base":"become","past":"became","pp":"become","zh":"成為","tip":"Become-became-become: 回歸原形，像循環。","err":0,"type":"irregular","same3":false,"past_accept":["became"],"pp_accept":["become"],"pattern":"ABA","pattern_note":"","pattern_display":"ABA","pattern_combos":["ABA"]},{"no":3,"present":"begin","base":"begin","past":"began","pp":"begun","zh":"開始","tip":"Begin-began-begun: 'gun' 像開始的槍聲。","err":1,"type":"irregular","same3":false,"past_accept":["began"],"pp_accept":["begun"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":4,"present":"bite","base":"bite","past":"bit","pp":"bitten","zh":"咬","tip":"Bite-bit-bitten: 'bit' 短咬，'bitten' 被咬。","err":2,"type":"irregular","same3":false,"past_accept":["bit"],"pp_accept":["bitten"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":5,"present":"blow","base":"blow","past":"blew","pp":"blown","zh":"吹","tip":"Blow-blew-blown: 'ew' 音像風吹。","err":1,"type":"irregular","same3":false,"past_accept":["blew"],"pp_accept":["blown"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":6,"present":"break","base":"break","past":"broke","pp":"broken","zh":"打破","tip":"Break-broke-broken: 打破後 'broken' 碎片。","err":1,"type":"irregular","same3":false,"past_accept":["broke"],"pp_accept":["broken"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":7,"present":"bring","base":"bring","past":"brought","pp":"brought","zh":"帶來","tip":"Bring-brought-brought: 'brought' 像帶來東西。","err":1,"type":"irregular","same3":false,"past_accept":["brought"],"pp_accept":["brought"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":8,"present":"build","base":"build","past":"built","pp":"built","zh":"建造","tip":"Build-built-built: 'built' 建造完成。","err":1,"type":"irregular","same3":false,"past_accept":["built"],"pp_accept":["built"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":9,"present":"burn","base":"burn","past":"burnt/burned","pp":"burnt/burned","zh":"燃燒","tip":"Burn-burnt/burned: 規則或 't' 像燒焦。","err":1,"type":"both","same3":false,"past_accept":["burnt","burned"],"pp_accept":["burnt","burned"],"pattern":"ABB","pattern_note":"burnt 或 burned 兩式皆可；選一套用到底，都是 ABB。","pattern_display":"ABB（兩式皆可）","pattern_combos":["ABB","ABC"]},{"no":10,"present":"buy","base":"buy","past":"bought","pp":"bought","zh":"買","tip":"Buy-bought-bought: 'bought' 像買的東西。","err":1,"type":"irregular","same3":false,"past_accept":["bought"],"pp_accept":["bought"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":11,"present":"catch","base":"catch","past":"caught","pp":"caught","zh":"抓住","tip":"Catch-caught-caught: 'caught' 抓住。","err":1,"type":"irregular","same3":false,"past_accept":["caught"],"pp_accept":["caught"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":12,"present":"choose","base":"choose","past":"chose","pp":"chosen","zh":"選擇","tip":"Choose-chose-chosen: 'chosen' 選擇的。","err":0,"type":"irregular","same3":false,"past_accept":["chose"],"pp_accept":["chosen"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":13,"present":"climb","base":"climb","past":"climbed","pp":"climbed","zh":"爬","tip":"Climb-climbed-climbed: 規則加 'ed'。","err":3,"type":"regular","same3":false,"past_accept":["climbed"],"pp_accept":["climbed"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":14,"present":"come","base":"come","past":"came","pp":"come","zh":"來","tip":"Come-came-come: 來回原形。","err":0,"type":"irregular","same3":false,"past_accept":["came"],"pp_accept":["come"],"pattern":"ABA","pattern_note":"","pattern_display":"ABA","pattern_combos":["ABA"]},{"no":15,"present":"comment","base":"comment","past":"commented","pp":"commented","zh":"評論","tip":"Comment-commented-commented: 規則加 'ed'。","err":1,"type":"regular","same3":false,"past_accept":["commented"],"pp_accept":["commented"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":16,"present":"cost","base":"cost","past":"cost","pp":"cost","zh":"花費","tip":"Cost-cost-cost: 不變形。","err":1,"type":"irregular","same3":true,"past_accept":["cost"],"pp_accept":["cost"],"pattern":"AAA","pattern_note":"","pattern_display":"AAA","pattern_combos":["AAA"]},{"no":17,"present":"cough","base":"cough","past":"coughed","pp":"coughed","zh":"咳嗽","tip":"Cough-coughed-coughed: 規則加 'ed'。","err":1,"type":"regular","same3":false,"past_accept":["coughed"],"pp_accept":["coughed"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":18,"present":"crash","base":"crash","past":"crashed","pp":"crashed","zh":"撞毀","tip":"Crash-crashed-crashed: 規則加 'ed'。","err":1,"type":"regular","same3":false,"past_accept":["crashed"],"pp_accept":["crashed"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":19,"present":"cross","base":"cross","past":"crossed","pp":"crossed","zh":"穿越","tip":"Cross-crossed-crossed: 規則加 'ed'。","err":1,"type":"regular","same3":false,"past_accept":["crossed"],"pp_accept":["crossed"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":20,"present":"cut","base":"cut","past":"cut","pp":"cut","zh":"切割","tip":"Cut-cut-cut: 不變形。","err":0,"type":"irregular","same3":true,"past_accept":["cut"],"pp_accept":["cut"],"pattern":"AAA","pattern_note":"","pattern_display":"AAA","pattern_combos":["AAA"]},{"no":21,"present":"cycle","base":"cycle","past":"cycled","pp":"cycled","zh":"騎自行車","tip":"Cycle-cycled-cycled: 規則加 'd'。","err":0,"type":"regular","same3":false,"past_accept":["cycled"],"pp_accept":["cycled"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":22,"present":"dig","base":"dig","past":"dug","pp":"dug","zh":"挖","tip":"Dig-dug-dug: 'dug' 挖洞聲。","err":3,"type":"irregular","same3":false,"past_accept":["dug"],"pp_accept":["dug"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":23,"present":"do","base":"do","past":"did","pp":"done","zh":"做","tip":"Do-did-done: 'done' 完成。","err":1,"type":"irregular","same3":false,"past_accept":["did"],"pp_accept":["done"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":24,"present":"draw","base":"draw","past":"drew","pp":"drawn","zh":"畫","tip":"Draw-drew-drawn: 'drawn' 畫完。","err":3,"type":"irregular","same3":false,"past_accept":["drew"],"pp_accept":["drawn"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":25,"present":"drill","base":"drill","past":"drilled","pp":"drilled","zh":"鑽孔","tip":"Drill-drilled-drilled: 規則加 'ed'。","err":1,"type":"regular","same3":false,"past_accept":["drilled"],"pp_accept":["drilled"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":26,"present":"drink","base":"drink","past":"drank","pp":"drunk","zh":"喝","tip":"Drink-drank-drunk: 'drunk' 喝醉。","err":3,"type":"irregular","same3":false,"past_accept":["drank"],"pp_accept":["drunk"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":27,"present":"drive","base":"drive","past":"drove","pp":"driven","zh":"駕駛","tip":"Drive-drove-driven: 'driven' 被駕駛。","err":0,"type":"irregular","same3":false,"past_accept":["drove"],"pp_accept":["driven"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":28,"present":"eat","base":"eat","past":"ate","pp":"eaten","zh":"吃","tip":"Eat-ate-eaten: 'ate' 吃過。","err":0,"type":"irregular","same3":false,"past_accept":["ate"],"pp_accept":["eaten"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":29,"present":"exercise","base":"exercise","past":"exercised","pp":"exercised","zh":"鍛煉","tip":"Exercise-exercised-exercised: 規則加 'd'。","err":0,"type":"regular","same3":false,"past_accept":["exercised"],"pp_accept":["exercised"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":30,"present":"explore","base":"explore","past":"explored","pp":"explored","zh":"探索","tip":"Explore-explored-explored: 規則加 'd'。","err":0,"type":"regular","same3":false,"past_accept":["explored"],"pp_accept":["explored"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":31,"present":"express","base":"express","past":"expressed","pp":"expressed","zh":"表達","tip":"Express-expressed-expressed: 規則加 'ed'。","err":0,"type":"regular","same3":false,"past_accept":["expressed"],"pp_accept":["expressed"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":32,"present":"fall","base":"fall","past":"fell","pp":"fallen","zh":"掉落","tip":"Fall-fell-fallen: 'fallen' 掉下。","err":2,"type":"irregular","same3":false,"past_accept":["fell"],"pp_accept":["fallen"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":33,"present":"feed","base":"feed","past":"fed","pp":"fed","zh":"餵食","tip":"Feed-fed-fed: 'fed' 餵飽。","err":0,"type":"irregular","same3":false,"past_accept":["fed"],"pp_accept":["fed"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":34,"present":"feel","base":"feel","past":"felt","pp":"felt","zh":"感覺","tip":"Feel-felt-felt: 'felt' 感覺到。","err":0,"type":"irregular","same3":false,"past_accept":["felt"],"pp_accept":["felt"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":35,"present":"fight","base":"fight","past":"fought","pp":"fought","zh":"戰鬥","tip":"Fight-fought-fought: 'fought' 戰鬥過。","err":1,"type":"irregular","same3":false,"past_accept":["fought"],"pp_accept":["fought"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":36,"present":"find","base":"find","past":"found","pp":"found","zh":"找到","tip":"Find-found-found: 'found' 找到。","err":1,"type":"irregular","same3":false,"past_accept":["found"],"pp_accept":["found"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":37,"present":"fly","base":"fly","past":"flew","pp":"flown","zh":"飛","tip":"Fly-flew-flown: 'flown' 飛走。","err":3,"type":"irregular","same3":false,"past_accept":["flew"],"pp_accept":["flown"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":38,"present":"follow","base":"follow","past":"followed","pp":"followed","zh":"跟隨","tip":"Follow-followed-followed: 規則加 'ed'。","err":1,"type":"regular","same3":false,"past_accept":["followed"],"pp_accept":["followed"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":39,"present":"forget","base":"forget","past":"forgot","pp":"forgotten","zh":"忘記","tip":"Forget-forgot-forgotten: 'forgotten' 被忘。","err":1,"type":"irregular","same3":false,"past_accept":["forgot"],"pp_accept":["forgotten"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":40,"present":"get","base":"get","past":"got","pp":"got","zh":"得到","tip":"Get-got-got: 'got' 得到。","err":1,"type":"irregular","same3":false,"past_accept":["got"],"pp_accept":["got"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":41,"present":"go","base":"go","past":"went","pp":"gone","zh":"去","tip":"Go-went-gone: 'gone' 走了。","err":1,"type":"irregular","same3":false,"past_accept":["went"],"pp_accept":["gone"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":42,"present":"give","base":"give","past":"gave","pp":"given","zh":"給","tip":"Give-gave-given: 'given' 給予。","err":2,"type":"irregular","same3":false,"past_accept":["gave"],"pp_accept":["given"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":43,"present":"graduate","base":"graduate","past":"graduated","pp":"graduated","zh":"畢業","tip":"Graduate-graduated-graduated: 規則加 'd'。","err":1,"type":"regular","same3":false,"past_accept":["graduated"],"pp_accept":["graduated"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":44,"present":"grow","base":"grow","past":"grew","pp":"grown","zh":"成長","tip":"Grow-grew-grown: 'grown' 長大。","err":2,"type":"irregular","same3":false,"past_accept":["grew"],"pp_accept":["grown"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":45,"present":"have","base":"have","past":"had","pp":"had","zh":"有","tip":"Have-had-had: 'had' 有過。","err":1,"type":"irregular","same3":false,"past_accept":["had"],"pp_accept":["had"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":46,"present":"hear","base":"hear","past":"heard","pp":"heard","zh":"聽到","tip":"Hear-heard-heard: 'heard' 聽見。","err":3,"type":"irregular","same3":false,"past_accept":["heard"],"pp_accept":["heard"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":47,"present":"hide","base":"hide","past":"hid","pp":"hidden","zh":"隱藏","tip":"Hide-hid-hidden: 'hidden' 隱藏。","err":2,"type":"irregular","same3":false,"past_accept":["hid"],"pp_accept":["hidden"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":48,"present":"hit","base":"hit","past":"hit","pp":"hit","zh":"擊打","tip":"Hit-hit-hit: 不變形。","err":0,"type":"irregular","same3":true,"past_accept":["hit"],"pp_accept":["hit"],"pattern":"AAA","pattern_note":"","pattern_display":"AAA","pattern_combos":["AAA"]},{"no":49,"present":"hold","base":"hold","past":"held","pp":"held","zh":"握住","tip":"Hold-held-held: 'held' 握住。","err":3,"type":"irregular","same3":false,"past_accept":["held"],"pp_accept":["held"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":50,"present":"hurt","base":"hurt","past":"hurt","pp":"hurt","zh":"傷害","tip":"Hurt-hurt-hurt: 不變形。","err":1,"type":"irregular","same3":true,"past_accept":["hurt"],"pp_accept":["hurt"],"pattern":"AAA","pattern_note":"","pattern_display":"AAA","pattern_combos":["AAA"]},{"no":51,"present":"hunt","base":"hunt","past":"hunted","pp":"hunted","zh":"狩獵","tip":"Hunt-hunted-hunted: 規則加 'ed'。","err":1,"type":"regular","same3":false,"past_accept":["hunted"],"pp_accept":["hunted"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":52,"present":"infect","base":"infect","past":"infected","pp":"infected","zh":"感染","tip":"Infect-infected-infected: 規則加 'ed'。","err":0,"type":"regular","same3":false,"past_accept":["infected"],"pp_accept":["infected"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":53,"present":"invent","base":"invent","past":"invented","pp":"invented","zh":"發明","tip":"Invent-invented-invented: 規則加 'ed'。","err":0,"type":"regular","same3":false,"past_accept":["invented"],"pp_accept":["invented"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":54,"present":"keep","base":"keep","past":"kept","pp":"kept","zh":"保持","tip":"Keep-kept-kept: 'kept' 保持。","err":0,"type":"irregular","same3":false,"past_accept":["kept"],"pp_accept":["kept"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":55,"present":"know","base":"know","past":"knew","pp":"known","zh":"知道","tip":"Know-knew-known: 'known' 知道。","err":2,"type":"irregular","same3":false,"past_accept":["knew"],"pp_accept":["known"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":56,"present":"lead","base":"lead","past":"led","pp":"led","zh":"領導","tip":"Lead-led-led: 'led' 領導。","err":3,"type":"irregular","same3":false,"past_accept":["led"],"pp_accept":["led"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":57,"present":"learn","base":"learn","past":"learned/learnt","pp":"learned/learnt","zh":"學習","tip":"Learn-learned/learnt: 規則或 't'。","err":0,"type":"both","same3":false,"past_accept":["learned","learnt"],"pp_accept":["learned","learnt"],"pattern":"ABB","pattern_note":"learned 或 learnt 兩式皆可；選一套用到底，都是 ABB。","pattern_display":"ABB（兩式皆可）","pattern_combos":["ABB","ABC"]},{"no":58,"present":"leave","base":"leave","past":"left","pp":"left","zh":"離開","tip":"Leave-left-left: 'left' 離開。","err":0,"type":"irregular","same3":false,"past_accept":["left"],"pp_accept":["left"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":59,"present":"let","base":"let","past":"let","pp":"let","zh":"讓","tip":"Let-let-let: 不變形。","err":0,"type":"irregular","same3":true,"past_accept":["let"],"pp_accept":["let"],"pattern":"AAA","pattern_note":"","pattern_display":"AAA","pattern_combos":["AAA"]},{"no":60,"present":"lose","base":"lose","past":"lost","pp":"lost","zh":"失去","tip":"Lose-lost-lost: 'lost' 失去。","err":0,"type":"irregular","same3":false,"past_accept":["lost"],"pp_accept":["lost"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":61,"present":"make","base":"make","past":"made","pp":"made","zh":"製作","tip":"Make-made-made: 'made' 製作。","err":0,"type":"irregular","same3":false,"past_accept":["made"],"pp_accept":["made"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":62,"present":"mean","base":"mean","past":"meant","pp":"meant","zh":"意味","tip":"Mean-meant-meant: 'meant' 意味。","err":2,"type":"irregular","same3":false,"past_accept":["meant"],"pp_accept":["meant"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":63,"present":"meet","base":"meet","past":"met","pp":"met","zh":"遇見","tip":"Meet-met-met: 'met' 遇見。","err":0,"type":"irregular","same3":false,"past_accept":["met"],"pp_accept":["met"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":64,"present":"pay","base":"pay","past":"paid","pp":"paid","zh":"支付","tip":"Pay-paid-paid: 'paid' 支付。","err":3,"type":"irregular","same3":false,"past_accept":["paid"],"pp_accept":["paid"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":65,"present":"plan","base":"plan","past":"planned","pp":"planned","zh":"計劃","tip":"Plan-planned-planned: 雙寫 'n' 加 'ed'。","err":0,"type":"regular","same3":false,"past_accept":["planned"],"pp_accept":["planned"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":66,"present":"pull","base":"pull","past":"pulled","pp":"pulled","zh":"拉","tip":"Pull-pulled-pulled: 規則加 'ed'。","err":1,"type":"regular","same3":false,"past_accept":["pulled"],"pp_accept":["pulled"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":67,"present":"put","base":"put","past":"put","pp":"put","zh":"放置","tip":"Put-put-put: 不變形。","err":0,"type":"irregular","same3":true,"past_accept":["put"],"pp_accept":["put"],"pattern":"AAA","pattern_note":"","pattern_display":"AAA","pattern_combos":["AAA"]},{"no":68,"present":"read","base":"read","past":"read","pp":"read","zh":"閱讀","tip":"Read-read-read: 發音變，拼寫不變。","err":0,"type":"irregular","same3":true,"past_accept":["read"],"pp_accept":["read"],"pattern":"AAA","pattern_note":"拼寫是 AAA，但發音會變：現在式 /riːd/，過去式和過去分詞 /red/。","pattern_display":"AAA（發音有變）","pattern_combos":["AAA"]},{"no":69,"present":"report","base":"report","past":"reported","pp":"reported","zh":"報告","tip":"Report-reported-reported: 規則加 'ed'。","err":0,"type":"regular","same3":false,"past_accept":["reported"],"pp_accept":["reported"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":70,"present":"rescue","base":"rescue","past":"rescued","pp":"rescued","zh":"救援","tip":"Rescue-rescued-rescued: 規則加 'd'。","err":0,"type":"regular","same3":false,"past_accept":["rescued"],"pp_accept":["rescued"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":71,"present":"ride","base":"ride","past":"rode","pp":"ridden","zh":"騎","tip":"Ride-rode-ridden: 'ridden' 騎過。","err":3,"type":"irregular","same3":false,"past_accept":["rode"],"pp_accept":["ridden"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":72,"present":"rise","base":"rise","past":"rose","pp":"risen","zh":"上升","tip":"Rise-rose-risen: 'risen' 上升。","err":3,"type":"irregular","same3":false,"past_accept":["rose"],"pp_accept":["risen"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":73,"present":"run","base":"run","past":"ran","pp":"run","zh":"跑","tip":"Run-ran-run: 回歸 'run'。","err":0,"type":"irregular","same3":false,"past_accept":["ran"],"pp_accept":["run"],"pattern":"ABA","pattern_note":"","pattern_display":"ABA","pattern_combos":["ABA"]},{"no":74,"present":"see","base":"see","past":"saw","pp":"seen","zh":"看見","tip":"See-saw-seen: 'seen' 看見。","err":0,"type":"irregular","same3":false,"past_accept":["saw"],"pp_accept":["seen"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":75,"present":"sell","base":"sell","past":"sold","pp":"sold","zh":"賣","tip":"Sell-sold-sold: 'sold' 賣出。","err":0,"type":"irregular","same3":false,"past_accept":["sold"],"pp_accept":["sold"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":76,"present":"send","base":"send","past":"sent","pp":"sent","zh":"發送","tip":"Send-sent-sent: 'sent' 發送。","err":1,"type":"irregular","same3":false,"past_accept":["sent"],"pp_accept":["sent"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":77,"present":"set","base":"set","past":"set","pp":"set","zh":"設置","tip":"Set-set-set: 不變形。","err":1,"type":"irregular","same3":true,"past_accept":["set"],"pp_accept":["set"],"pattern":"AAA","pattern_note":"","pattern_display":"AAA","pattern_combos":["AAA"]},{"no":78,"present":"sing","base":"sing","past":"sang","pp":"sung","zh":"唱歌","tip":"Sing-sang-sung: 'sung' 唱過。","err":1,"type":"irregular","same3":false,"past_accept":["sang"],"pp_accept":["sung"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":79,"present":"shake","base":"shake","past":"shook","pp":"shaken","zh":"搖動","tip":"Shake-shook-shaken: 'shaken' 搖動。","err":3,"type":"irregular","same3":false,"past_accept":["shook"],"pp_accept":["shaken"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":80,"present":"shine","base":"shine","past":"shone/shined","pp":"shone/shined","zh":"發光","tip":"Shine-shone/shined: 'shone' 發光。","err":1,"type":"both","same3":false,"past_accept":["shone","shined"],"pp_accept":["shone","shined"],"pattern":"ABB","pattern_note":"shone 或 shined 兩式皆可；選一套用到底，都是 ABB。","pattern_display":"ABB（兩式皆可）","pattern_combos":["ABB","ABC"]},{"no":81,"present":"shoot","base":"shoot","past":"shot","pp":"shot","zh":"射擊","tip":"Shoot-shot-shot: 'shot' 射擊。","err":0,"type":"irregular","same3":false,"past_accept":["shot"],"pp_accept":["shot"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":82,"present":"show","base":"show","past":"showed","pp":"shown","zh":"顯示","tip":"Show-showed-shown: 'shown' 顯示。","err":2,"type":"irregular","same3":false,"past_accept":["showed"],"pp_accept":["shown"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":83,"present":"shut","base":"shut","past":"shut","pp":"shut","zh":"關閉","tip":"Shut-shut-shut: 不變形。","err":3,"type":"irregular","same3":true,"past_accept":["shut"],"pp_accept":["shut"],"pattern":"AAA","pattern_note":"","pattern_display":"AAA","pattern_combos":["AAA"]},{"no":84,"present":"sink","base":"sink","past":"sank/sunk","pp":"sunk","zh":"沉沒","tip":"Sink-sank/sunk-sunk: 'sunk' 沉沒。","err":2,"type":"both","same3":false,"past_accept":["sank","sunk"],"pp_accept":["sunk"],"pattern":"ABC","pattern_note":"常用 sink — sank — sunk（ABC）。若過去式用 sunk，則是 sink — sunk — sunk（ABB）。","pattern_display":"ABC（類型會變）","pattern_combos":["ABB","ABC"]},{"no":85,"present":"sit","base":"sit","past":"sat","pp":"sat","zh":"坐","tip":"Sit-sat-sat: 'sat' 坐。","err":0,"type":"irregular","same3":false,"past_accept":["sat"],"pp_accept":["sat"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":86,"present":"sleep","base":"sleep","past":"slept","pp":"slept","zh":"睡覺","tip":"Sleep-slept-slept: 'slept' 睡。","err":0,"type":"irregular","same3":false,"past_accept":["slept"],"pp_accept":["slept"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":87,"present":"slide","base":"slide","past":"slid","pp":"slid","zh":"滑動","tip":"Slide-slid-slid: 'slid' 滑。","err":2,"type":"irregular","same3":false,"past_accept":["slid"],"pp_accept":["slid"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":88,"present":"smell","base":"smell","past":"smelled/smelt","pp":"smelled/smelt","zh":"聞","tip":"Smell-smelled/smelt: 規則或 't'。","err":2,"type":"both","same3":false,"past_accept":["smelled","smelt"],"pp_accept":["smelled","smelt"],"pattern":"ABB","pattern_note":"smelled 或 smelt 兩式皆可；選一套用到底，都是 ABB。","pattern_display":"ABB（兩式皆可）","pattern_combos":["ABB","ABC"]},{"no":89,"present":"sneeze","base":"sneeze","past":"sneezed","pp":"sneezed","zh":"打噴嚏","tip":"Sneeze-sneezed-sneezed: 規則加 'd'。","err":2,"type":"regular","same3":false,"past_accept":["sneezed"],"pp_accept":["sneezed"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":90,"present":"speak","base":"speak","past":"spoke","pp":"spoken","zh":"說話","tip":"Speak-spoke-spoken: 'spoken' 說。","err":3,"type":"irregular","same3":false,"past_accept":["spoke"],"pp_accept":["spoken"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":91,"present":"spell","base":"spell","past":"spelled/spelt","pp":"spelled/spelt","zh":"拼寫","tip":"Spell-spelled/spelt: 規則或 't'。","err":1,"type":"both","same3":false,"past_accept":["spelled","spelt"],"pp_accept":["spelled","spelt"],"pattern":"ABB","pattern_note":"spelled 或 spelt 兩式皆可；選一套用到底，都是 ABB。","pattern_display":"ABB（兩式皆可）","pattern_combos":["ABB","ABC"]},{"no":92,"present":"spend","base":"spend","past":"spent","pp":"spent","zh":"花費","tip":"Spend-spent-spent: 'spent' 花。","err":1,"type":"irregular","same3":false,"past_accept":["spent"],"pp_accept":["spent"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":93,"present":"spread","base":"spread","past":"spread","pp":"spread","zh":"傳播","tip":"Spread-spread-spread: 不變形。","err":1,"type":"irregular","same3":true,"past_accept":["spread"],"pp_accept":["spread"],"pattern":"AAA","pattern_note":"","pattern_display":"AAA","pattern_combos":["AAA"]},{"no":94,"present":"spring","base":"spring","past":"sprang/sprung","pp":"sprung","zh":"彈跳","tip":"Spring-sprang/sprung-sprung: 'sprung' 彈。","err":0,"type":"both","same3":false,"past_accept":["sprang","sprung"],"pp_accept":["sprung"],"pattern":"ABC","pattern_note":"常用 spring — sprang — sprung（ABC）。若過去式用 sprung，則是 ABB。","pattern_display":"ABC（類型會變）","pattern_combos":["ABB","ABC"]},{"no":95,"present":"stand","base":"stand","past":"stood","pp":"stood","zh":"站立","tip":"Stand-stood-stood: 'stood' 站。","err":3,"type":"irregular","same3":false,"past_accept":["stood"],"pp_accept":["stood"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":96,"present":"study","base":"study","past":"studied","pp":"studied","zh":"學習","tip":"Study-studied-studied: 規則加 'ed'。","err":1,"type":"regular","same3":false,"past_accept":["studied"],"pp_accept":["studied"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":97,"present":"steal","base":"steal","past":"stole","pp":"stolen","zh":"偷","tip":"Steal-stole-stolen: 'stolen' 偷。","err":3,"type":"irregular","same3":false,"past_accept":["stole"],"pp_accept":["stolen"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":98,"present":"stick","base":"stick","past":"stuck","pp":"stuck","zh":"黏","tip":"Stick-stuck-stuck: 'stuck' 黏。","err":3,"type":"irregular","same3":false,"past_accept":["stuck"],"pp_accept":["stuck"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":99,"present":"strike","base":"strike","past":"struck/stricken","pp":"struck/stricken","zh":"打擊","tip":"Strike-struck/stricken-struck/stricken: 'struck' 打。","err":3,"type":"both","same3":false,"past_accept":["struck","stricken"],"pp_accept":["struck","stricken"],"pattern":"ABB","pattern_note":"常用 strike — struck — struck（ABB）。stricken 多用作形容詞，例如 stricken with fear。","pattern_display":"ABB（兩式皆可）","pattern_combos":["ABB","ABC"]},{"no":100,"present":"suggest","base":"suggest","past":"suggested","pp":"suggested","zh":"建議","tip":"Suggest-suggested-suggested: 規則加 'ed'。","err":0,"type":"regular","same3":false,"past_accept":["suggested"],"pp_accept":["suggested"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":101,"present":"survive","base":"survive","past":"survived","pp":"survived","zh":"生存","tip":"Survive-survived-survived: 規則加 'd'。","err":0,"type":"regular","same3":false,"past_accept":["survived"],"pp_accept":["survived"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":102,"present":"sweep","base":"sweep","past":"swept","pp":"swept","zh":"掃","tip":"Sweep-swept-swept: 'swept' 掃。","err":0,"type":"irregular","same3":false,"past_accept":["swept"],"pp_accept":["swept"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":103,"present":"swim","base":"swim","past":"swam","pp":"swum","zh":"游泳","tip":"Swim-swam-swum: 'swum' 游。","err":0,"type":"irregular","same3":false,"past_accept":["swam"],"pp_accept":["swum"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":104,"present":"swing","base":"swing","past":"swung","pp":"swung","zh":"擺動","tip":"Swing-swung-swung: 'swung' 擺。","err":3,"type":"irregular","same3":false,"past_accept":["swung"],"pp_accept":["swung"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":105,"present":"take","base":"take","past":"took","pp":"taken","zh":"拿","tip":"Take-took-taken: 'taken' 拿。","err":1,"type":"irregular","same3":false,"past_accept":["took"],"pp_accept":["taken"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":106,"present":"teach","base":"teach","past":"taught","pp":"taught","zh":"教","tip":"Teach-taught-taught: 'taught' 教。","err":1,"type":"irregular","same3":false,"past_accept":["taught"],"pp_accept":["taught"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":107,"present":"tell","base":"tell","past":"told","pp":"told","zh":"告訴","tip":"Tell-told-told: 'told' 告訴。","err":0,"type":"irregular","same3":false,"past_accept":["told"],"pp_accept":["told"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":108,"present":"think","base":"think","past":"thought","pp":"thought","zh":"思考","tip":"Think-thought-thought: 'thought' 想。","err":0,"type":"irregular","same3":false,"past_accept":["thought"],"pp_accept":["thought"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":109,"present":"trap","base":"trap","past":"trapped","pp":"trapped","zh":"陷阱","tip":"Trap-trapped-trapped: 雙寫 'p' 加 'ed'。","err":0,"type":"regular","same3":false,"past_accept":["trapped"],"pp_accept":["trapped"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":110,"present":"travel","base":"travel","past":"travelled/traveled","pp":"travelled/traveled","zh":"旅行","tip":"Travel-travelled/traveled: 雙寫 'l' 或規則。","err":1,"type":"both","same3":false,"past_accept":["travelled","traveled"],"pp_accept":["travelled","traveled"],"pattern":"ABB","pattern_note":"travelled 或 traveled 兩式皆可；選一套用到底，都是 ABB。","pattern_display":"ABB（兩式皆可）","pattern_combos":["ABB","ABC"]},{"no":111,"present":"throw","base":"throw","past":"threw","pp":"thrown","zh":"扔","tip":"Throw-threw-thrown: 'thrown' 扔。","err":0,"type":"irregular","same3":false,"past_accept":["threw"],"pp_accept":["thrown"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":112,"present":"understand","base":"understand","past":"understood","pp":"understood","zh":"理解","tip":"Understand-understood-understood: 'understood' 懂。","err":0,"type":"irregular","same3":false,"past_accept":["understood"],"pp_accept":["understood"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":113,"present":"undo","base":"undo","past":"undid","pp":"undone","zh":"撤消","tip":"Undo-undid-undone: 'undone' 撤。","err":0,"type":"irregular","same3":false,"past_accept":["undid"],"pp_accept":["undone"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":114,"present":"wake","base":"wake","past":"woke/waked","pp":"woken/waked/woke","zh":"醒來","tip":"Wake-woke/waked-woken/waked/woke: 'woken' 醒。","err":1,"type":"both","same3":false,"past_accept":["woke","waked"],"pp_accept":["woken","waked","woke"],"pattern":"ABC","pattern_note":"常用 wake — woke — woken（ABC）。表中也列 waked、以及過去分詞 woke，類型可能變成 ABB 或 ABA，先記常用的一套。","pattern_display":"ABC（類型會變）","pattern_combos":["ABB","ABC"]},{"no":115,"present":"wear","base":"wear","past":"wore","pp":"worn","zh":"穿","tip":"Wear-wore-worn: 'worn' 穿。","err":3,"type":"irregular","same3":false,"past_accept":["wore"],"pp_accept":["worn"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":116,"present":"weep","base":"weep","past":"wept","pp":"wept","zh":"哭泣","tip":"Weep-wept-wept: 'wept' 哭。","err":0,"type":"irregular","same3":false,"past_accept":["wept"],"pp_accept":["wept"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":117,"present":"win","base":"win","past":"won","pp":"won","zh":"贏","tip":"Win-won-won: 'won' 贏。","err":1,"type":"irregular","same3":false,"past_accept":["won"],"pp_accept":["won"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":118,"present":"write","base":"write","past":"wrote","pp":"written","zh":"寫","tip":"Write-wrote-written: 'written' 寫。","err":1,"type":"irregular","same3":false,"past_accept":["wrote"],"pp_accept":["written"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":119,"present":"yawn","base":"yawn","past":"yawned","pp":"yawned","zh":"打哈欠","tip":"Yawn-yawned-yawned: 規則加 'ed'。","err":0,"type":"regular","same3":false,"past_accept":["yawned"],"pp_accept":["yawned"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":120,"present":"yell","base":"yell","past":"yelled","pp":"yelled","zh":"叫喊","tip":"Yell-yelled-yelled: 規則加 'ed'。","err":0,"type":"regular","same3":false,"past_accept":["yelled"],"pp_accept":["yelled"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":121,"present":"beat","base":"beat","past":"beat","pp":"beaten","zh":"打","tip":"Beat-beat-beaten: 過去式仍是 beat，過去分詞是 beaten。","err":0,"type":"irregular","same3":false,"past_accept":["beat"],"pp_accept":["beaten"],"pattern":"AAB","pattern_note":"","pattern_display":"AAB","pattern_combos":["AAB"]},{"no":122,"present":"bend","base":"bend","past":"bent","pp":"bent","zh":"彎曲","tip":"Bend-bent-bent: 'bent' 彎曲。","err":0,"type":"irregular","same3":false,"past_accept":["bent"],"pp_accept":["bent"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":123,"present":"bleed","base":"bleed","past":"bled","pp":"bled","zh":"流血","tip":"Bleed-bled-bled: 'bled' 流血。","err":0,"type":"irregular","same3":false,"past_accept":["bled"],"pp_accept":["bled"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":124,"present":"burst","base":"burst","past":"burst","pp":"burst","zh":"爆裂","tip":"Burst-burst-burst: 不變形。","err":0,"type":"irregular","same3":true,"past_accept":["burst"],"pp_accept":["burst"],"pattern":"AAA","pattern_note":"","pattern_display":"AAA","pattern_combos":["AAA"]},{"no":125,"present":"deal","base":"deal","past":"dealt","pp":"dealt","zh":"處理","tip":"Deal-dealt-dealt: 'dealt' 處理。","err":0,"type":"irregular","same3":false,"past_accept":["dealt"],"pp_accept":["dealt"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":126,"present":"dream","base":"dream","past":"dreamed/dreamt","pp":"dreamed/dreamt","zh":"做夢","tip":"Dream-dreamed/dreamt: 規則或 't'。","err":0,"type":"both","same3":false,"past_accept":["dreamed","dreamt"],"pp_accept":["dreamed","dreamt"],"pattern":"ABB","pattern_note":"dreamed 或 dreamt 兩式皆可；選一套用到底，都是 ABB。","pattern_display":"ABB（兩式皆可）","pattern_combos":["ABB","ABC"]},{"no":127,"present":"forgive","base":"forgive","past":"forgave","pp":"forgiven","zh":"原諒","tip":"Forgive-forgave-forgiven: 'forgiven' 原諒。","err":0,"type":"irregular","same3":false,"past_accept":["forgave"],"pp_accept":["forgiven"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":128,"present":"freeze","base":"freeze","past":"froze","pp":"frozen","zh":"結冰","tip":"Freeze-froze-frozen: 'frozen' 結冰。","err":0,"type":"irregular","same3":false,"past_accept":["froze"],"pp_accept":["frozen"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":129,"present":"hang","base":"hang","past":"hung","pp":"hung","zh":"掛","tip":"Hang-hung-hung: 'hung' 掛起。","err":0,"type":"irregular","same3":false,"past_accept":["hung"],"pp_accept":["hung"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":130,"present":"lay","base":"lay","past":"laid","pp":"laid","zh":"放置","tip":"Lay-laid-laid: 'laid' 放下。不要和 lie（躺）混淆。","err":0,"type":"irregular","same3":false,"past_accept":["laid"],"pp_accept":["laid"],"pattern":"ABB","pattern_note":"lay（放置）是 lay — laid — laid。不要和 lie（躺）的過去式 lay 混淆。","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":131,"present":"lend","base":"lend","past":"lent","pp":"lent","zh":"借出","tip":"Lend-lent-lent: 'lent' 借出。","err":0,"type":"irregular","same3":false,"past_accept":["lent"],"pp_accept":["lent"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":132,"present":"lie","base":"lie","past":"lay","pp":"lain","zh":"躺","tip":"Lie-lay-lain: 躺下。說謊則是規則動詞 lie-lied-lied。","err":0,"type":"irregular","same3":false,"past_accept":["lay"],"pp_accept":["lain"],"pattern":"ABC","pattern_note":"lie（躺）是 lie — lay — lain。lay（放置）是 lay — laid — laid。lie（說謊）是規則動詞 lied。","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":133,"present":"light","base":"light","past":"lit/lighted","pp":"lit/lighted","zh":"點亮","tip":"Light-lit/lighted: 兩式皆可。","err":0,"type":"both","same3":false,"past_accept":["lit","lighted"],"pp_accept":["lit","lighted"],"pattern":"ABB","pattern_note":"lit 或 lighted 兩式皆可；選一套用到底，都是 ABB。","pattern_display":"ABB（兩式皆可）","pattern_combos":["ABB","ABC"]},{"no":134,"present":"ring","base":"ring","past":"rang","pp":"rung","zh":"響起","tip":"Ring-rang-rung: 'rung' 響過。","err":0,"type":"irregular","same3":false,"past_accept":["rang"],"pp_accept":["rung"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]},{"no":135,"present":"say","base":"say","past":"said","pp":"said","zh":"說","tip":"Say-said-said: 'said' 說。","err":0,"type":"irregular","same3":false,"past_accept":["said"],"pp_accept":["said"],"pattern":"ABB","pattern_note":"","pattern_display":"ABB","pattern_combos":["ABB"]},{"no":136,"present":"tear","base":"tear","past":"tore","pp":"torn","zh":"撕","tip":"Tear-tore-torn: 'torn' 撕破。","err":0,"type":"irregular","same3":false,"past_accept":["tore"],"pp_accept":["torn"],"pattern":"ABC","pattern_note":"","pattern_display":"ABC","pattern_combos":["ABC"]}],"pattern_lesson":{"title":"動詞三態分類：AAA、ABA、AAB、ABB、ABC","intro":"把 Present、Simple past、Past participle 三個形式看成 A、B、C。相同的形式用同一個字母，就能分成五種類型。先看例子，再做分類練習。","types":[{"code":"AAA","name":"三態同形","rule":"三個形式拼寫都相同：A — A — A。","examples":[{"forms":"cut — cut — cut","base":"cut"},{"forms":"cost — cost — cost","base":"cost"},{"forms":"shut — shut — shut","base":"shut"},{"forms":"burst — burst — burst","base":"burst"}],"extra":"還有：hit, hurt, let, put, read, set, spread。read 的拼寫是 AAA，但發音會變。"},{"code":"ABA","name":"現在式與過去分詞相同","rule":"Present 和 Past participle 相同，Simple past 不同：A — B — A。","examples":[{"forms":"come — came — come","base":"come"},{"forms":"become — became — become","base":"become"},{"forms":"run — ran — run","base":"run"}],"extra":"這一型常見的就是 come、become、run，要特別記住。"},{"code":"AAB","name":"現在式與過去式相同","rule":"Present 和 Simple past 相同，Past participle 不同：A — A — B。","examples":[{"forms":"beat — beat — beaten","base":"beat"}],"extra":"中一最需要先掌握的 AAB 型是 beat — beat — beaten。"},{"code":"ABB","name":"過去式與過去分詞相同","rule":"Simple past 和 Past participle 相同，和 Present 不同：A — B — B。規則動詞多屬這一型，不少不規則動詞也是。","examples":[{"forms":"buy — bought — bought","base":"buy"},{"forms":"say — said — said","base":"say"},{"forms":"lend — lent — lent","base":"lend"},{"forms":"pay — paid — paid","base":"pay"}],"extra":"兩式皆可但類型不變的詞（例如 travel、burn、smell、dream、light）選一套用到底，也是 ABB。"},{"code":"ABC","name":"三態都不同","rule":"三個形式拼寫都不一樣：A — B — C。","examples":[{"forms":"go — went — gone","base":"go"},{"forms":"write — wrote — written","base":"write"},{"forms":"ring — rang — rung","base":"ring"},{"forms":"freeze — froze — frozen","base":"freeze"}],"extra":"這一型最容易把 Simple past 和 Past participle 對調，例如 wrote / written、rang / rung、froze / frozen。"}],"special":[{"title":"特殊：be","text":"be 的現在式是 am / is / are，過去式是 was / were，過去分詞是 been。它外形有點像 ABC，但有人稱變化，要單獨記，不要硬套進五型。"},{"title":"特殊：read","text":"read — read — read 拼寫是 AAA，但發音不同：現在式讀 /riːd/，Simple past 和 Past participle 讀 /red/。不要寫成 readed。"},{"title":"特殊：lie 與 lay","text":"lie（躺）是 lie — lay — lain。lay（放置）是 lay — laid — laid。lie 若解作「說謊」，則是規則動詞 lie — lied — lied。這三組不要混用。"},{"title":"兩式皆可，類型不變（ABB）","text":"burn、learn、shine、smell、spell、travel、dream、light：兩種拼寫都對，但都是 A — B — B。記住選一套用到底，例如 travelled 就配 travelled，不要一個用 travelled、另一個用 traveled。"},{"title":"兩式皆可，類型會變","text":"sink 常用 sink — sank — sunk（ABC）；若過去式用 sunk，就變成 ABB。spring 同樣可以是 sprang — sprung（ABC）或 sprung — sprung（ABB）。wake 常用 wake — woke — woken（ABC），也有 waked 和過去分詞 woke。strike 常用 strike — struck — struck（ABB）；stricken 多用作形容詞。"}]},"classify":[{"id":"c1","title":"分類練習 1：AAA 與 ABB","prompt":"看看每個動詞的三態，把它放進正確的類型箱。","boxes":["AAA","ABA","AAB","ABB","ABC"],"items":[{"label":"cut","forms":"cut — cut — cut","answer":"AAA"},{"label":"cost","forms":"cost — cost — cost","answer":"AAA"},{"label":"shut","forms":"shut — shut — shut","answer":"AAA"},{"label":"put","forms":"put — put — put","answer":"AAA"},{"label":"pay","forms":"pay — paid — paid","answer":"ABB"},{"label":"dig","forms":"dig — dug — dug","answer":"ABB"},{"label":"hold","forms":"hold — held — held","answer":"ABB"},{"label":"stand","forms":"stand — stood — stood","answer":"ABB"}],"explain":"三態拼寫全相同是 AAA；過去式和過去分詞相同、但和現在式不同，是 ABB。"},{"id":"c2","title":"分類練習 2：ABA、AAB 與 ABC","prompt":"看看每個動詞的三態，把它放進正確的類型箱。","boxes":["AAA","ABA","AAB","ABB","ABC"],"items":[{"label":"come","forms":"come — came — come","answer":"ABA"},{"label":"become","forms":"become — became — become","answer":"ABA"},{"label":"run","forms":"run — ran — run","answer":"ABA"},{"label":"beat","forms":"beat — beat — beaten","answer":"AAB"},{"label":"go","forms":"go — went — gone","answer":"ABC"},{"label":"write","forms":"write — wrote — written","answer":"ABC"},{"label":"drink","forms":"drink — drank — drunk","answer":"ABC"},{"label":"fly","forms":"fly — flew — flown","answer":"ABC"}],"explain":"come / become / run 是 ABA（現在式和過去分詞相同）。beat — beat — beaten 是 AAB。go / write / drink / fly 三態都不同，是 ABC。"},{"id":"c3","title":"分類練習 3：混合複習","prompt":"看看每個動詞的三態，把它放進正確的類型箱。","boxes":["AAA","ABA","AAB","ABB","ABC"],"items":[{"label":"spread","forms":"spread — spread — spread","answer":"AAA"},{"label":"hurt","forms":"hurt — hurt — hurt","answer":"AAA"},{"label":"lead","forms":"lead — led — led","answer":"ABB"},{"label":"stick","forms":"stick — stuck — stuck","answer":"ABB"},{"label":"swing","forms":"swing — swung — swung","answer":"ABB"},{"label":"steal","forms":"steal — stole — stolen","answer":"ABC"},{"label":"wear","forms":"wear — wore — worn","answer":"ABC"},{"label":"speak","forms":"speak — spoke — spoken","answer":"ABC"}],"explain":"spread、hurt 是 AAA。lead、stick、swing 是 ABB。steal、wear、speak 是 ABC。"},{"id":"c4","title":"分類練習 4：特殊形態","prompt":"這些是特殊形態。先看說明再分類：be 要單獨記；read 拼寫是 AAA 但發音有變；有些詞兩式皆可。","boxes":["特殊：be","AAA（發音有變）","ABB（兩式皆可，類型不變）","兩式皆可，類型會變"],"items":[{"label":"be","forms":"am/is/are — was/were — been","answer":"特殊：be"},{"label":"read","forms":"read — read — read","answer":"AAA（發音有變）"},{"label":"travel","forms":"travelled/traveled — travelled/traveled","answer":"ABB（兩式皆可，類型不變）"},{"label":"burn","forms":"burnt/burned — burnt/burned","answer":"ABB（兩式皆可，類型不變）"},{"label":"smell","forms":"smelled/smelt — smelled/smelt","answer":"ABB（兩式皆可，類型不變）"},{"label":"spell","forms":"spelled/spelt — spelled/spelt","answer":"ABB（兩式皆可，類型不變）"},{"label":"sink","forms":"sank/sunk — sunk","answer":"兩式皆可，類型會變"},{"label":"wake","forms":"woke/waked — woken/waked/woke","answer":"兩式皆可，類型會變"}],"explain":"be 單獨記。read 拼寫 AAA、發音有變。travel / burn / smell / spell 兩式都是 ABB。sink、wake 會因選用的形式而改變類型；sink 常用 sank — sunk（ABC），wake 常用 woke — woken（ABC）。"}],"pattern_mcq":[{"id":"s01","q":"cut — cut — cut belongs to which pattern?","choices":["ABA","AAA","ABB","ABC"],"answer":"B","correct_text":"AAA","accepted":["AAA"],"explain":"三個形式拼寫相同，是 AAA（三態同形）。","focus":"type/AAA"},{"id":"s02","q":"come — came — come belongs to which pattern?","choices":["AAA","ABB","ABC","ABA"],"answer":"D","correct_text":"ABA","accepted":["ABA"],"explain":"Present 和 Past participle 都是 come，Simple past 是 came，所以是 ABA。","focus":"type/ABA"},{"id":"s03","q":"beat — beat — beaten belongs to which pattern?","choices":["AAB","AAA","ABA","ABB"],"answer":"A","correct_text":"AAB","accepted":["AAB"],"explain":"Present 和 Simple past 都是 beat，Past participle 是 beaten，所以是 AAB。","focus":"type/AAB"},{"id":"s04","q":"buy — bought — bought belongs to which pattern?","choices":["ABB","AAA","ABA","ABC"],"answer":"A","correct_text":"ABB","accepted":["ABB"],"explain":"Simple past 和 Past participle 都是 bought，和 Present（buy）不同，所以是 ABB。","focus":"type/ABB"},{"id":"s05","q":"go — went — gone belongs to which pattern?","choices":["AAA","ABC","ABA","ABB"],"answer":"B","correct_text":"ABC","accepted":["ABC"],"explain":"三個形式都不一樣，是 ABC。","focus":"type/ABC"},{"id":"s06","q":"Yesterday I ___ at home.","choices":["were","was","been","am"],"answer":"B","correct_text":"was","accepted":["was"],"explain":"主語是 I，Simple past 用 was。were 用於 you / we / they；been 是過去分詞，要配 have / has。","focus":"special/be"},{"id":"s07","q":"They ___ in the library yesterday.","choices":["was","been","were","is"],"answer":"C","correct_text":"were","accepted":["were"],"explain":"主語是 they，Simple past 用 were，不是 was。","focus":"special/be"},{"id":"s08","q":"She has already ___ to the museum.","choices":["was","were","be","been"],"answer":"D","correct_text":"been","accepted":["been"],"explain":"has 後面用過去分詞 been。","focus":"special/be"},{"id":"s09","q":"Which is the correct simple past form of 'read'?","choices":["readed","red","read","rod"],"answer":"C","correct_text":"read","accepted":["read"],"explain":"read 的 Simple past 拼寫仍是 read，不要寫 readed。發音是 /red/，不是 /riːd/。red 是「紅色」，拼寫不同。","focus":"special/read"},{"id":"s10","q":"Which statement is true about the simple past of 'travel' in this word list?","choices":["Both travelled and traveled are accepted","Only travelled is accepted","Only traveled is accepted","The simple past is travel"],"answer":"A","correct_text":"Both travelled and traveled are accepted","accepted":["Both travelled and traveled are accepted"],"explain":"本表兩式皆可：travelled（英式）和 traveled（美式）。選一套用到底，類型都是 ABB。","focus":"special/travel"},{"id":"s11","q":"Which statement is true about the simple past of 'burn' in this word list?","choices":["Only burnt is accepted","Only burned is accepted","burnted is also accepted","Both burnt and burned are accepted"],"answer":"D","correct_text":"Both burnt and burned are accepted","accepted":["Both burnt and burned are accepted"],"explain":"本表接受 burnt 或 burned，沒有 burnted。選一套用到底，類型都是 ABB。","focus":"special/burn"},{"id":"s12","q":"In this word list, what is the past participle of 'get'?","choices":["gotten","got","getted","getten"],"answer":"B","correct_text":"got","accepted":["got"],"explain":"本表是 get — got — got。過去分詞用 got，不是美式的 gotten。","focus":"special/get"},{"id":"s13","q":"What is the simple past of 'say'?","choices":["sayed","sed","sayd","said"],"answer":"D","correct_text":"said","accepted":["said"],"explain":"say — said — said。不要寫 sayed。","focus":"say/ABB"},{"id":"s14","q":"The phone ___ three times yesterday.","choices":["rung","rang","ringed","runged"],"answer":"B","correct_text":"rang","accepted":["rang"],"explain":"yesterday 要用 Simple past：ring — rang — rung。rung 是過去分詞。","focus":"ring/ABC"},{"id":"s15","q":"What is the simple past of 'lie' (to rest / to be in a horizontal position)?","choices":["laid","lied","lain","lay"],"answer":"D","correct_text":"lay","accepted":["lay"],"explain":"lie（躺）是 lie — lay — lain。laid 是 lay（放置）的過去式；lied 是「說謊」的過去式；lain 是過去分詞。","focus":"special/lie"},{"id":"s16","q":"What is the simple past of 'lay' (to put something down)?","choices":["lay","lain","laid","lied"],"answer":"C","correct_text":"laid","accepted":["laid"],"explain":"lay（放置）是 lay — laid — laid。不要和 lie（躺）的過去式 lay 混淆。","focus":"special/lay"}],"matching":[{"id":"m1","title":"配對：現在式 → Simple past（重點詞 1）","prompt":"把現在式和正確的 Simple past 配成一對。","sideA_label":"Present","sideB_label":"Simple past","pairs":[{"left":"draw","right":"drew"},{"left":"drink","right":"drank"},{"left":"fly","right":"flew"},{"left":"ride","right":"rode"},{"left":"speak","right":"spoke"},{"left":"wear","right":"wore"}]},{"id":"m2","title":"配對：現在式 → Past participle（重點詞 1）","prompt":"把現在式和正確的 Past participle 配成一對。","sideA_label":"Present","sideB_label":"Past participle","pairs":[{"left":"draw","right":"drawn"},{"left":"drink","right":"drunk"},{"left":"fly","right":"flown"},{"left":"ride","right":"ridden"},{"left":"speak","right":"spoken"},{"left":"wear","right":"worn"}]},{"id":"m3","title":"配對：現在式 → Simple past（重點詞 2）","prompt":"把現在式和正確的 Simple past 配成一對。","sideA_label":"Present","sideB_label":"Simple past","pairs":[{"left":"bite","right":"bit"},{"left":"fall","right":"fell"},{"left":"give","right":"gave"},{"left":"grow","right":"grew"},{"left":"hide","right":"hid"},{"left":"know","right":"knew"}]},{"id":"m4","title":"配對：現在式 → Past participle（重點詞 2）","prompt":"把現在式和正確的 Past participle 配成一對。","sideA_label":"Present","sideB_label":"Past participle","pairs":[{"left":"bite","right":"bitten"},{"left":"fall","right":"fallen"},{"left":"give","right":"given"},{"left":"grow","right":"grown"},{"left":"hide","right":"hidden"},{"left":"know","right":"known"}]}],"mcq":[{"id":"q01","q":"What is the simple past of 'draw'?","choices":["drawed","drawn","drawned","drew"],"answer":"D","correct_text":"drew","accepted":["drew"],"explain":"draw — drew — drawn。drawn 是過去分詞，不是 Simple past。","focus":"draw/3"},{"id":"q02","q":"What is the past participle of 'draw'?","choices":["drew","drawed","drawned","drawn"],"answer":"D","correct_text":"drawn","accepted":["drawn"],"explain":"draw — drew — drawn。完成式要用 drawn，例如 has drawn。","focus":"draw/3"},{"id":"q03","q":"What is the simple past of 'drink'?","choices":["drank","drunk","drinked","drinks"],"answer":"A","correct_text":"drank","accepted":["drank"],"explain":"drink — drank — drunk。昨天發生的事用 drank。","focus":"drink/3"},{"id":"q04","q":"What is the past participle of 'drink'?","choices":["drank","drunk","drinked","drinken"],"answer":"B","correct_text":"drunk","accepted":["drunk"],"explain":"drink — drank — drunk。has / have 後面用 drunk。","focus":"drink/3"},{"id":"q05","q":"What is the simple past of 'fly'?","choices":["flown","flew","flied","flyed"],"answer":"B","correct_text":"flew","accepted":["flew"],"explain":"fly — flew — flown。不要寫 flied 或 flyed。","focus":"fly/3"},{"id":"q06","q":"Yesterday, Tom ___ his bike to school.","choices":["ridden","rided","rides","rode"],"answer":"D","correct_text":"rode","accepted":["rode"],"explain":"yesterday 要用 Simple past：ride — rode — ridden。","focus":"ride/3"},{"id":"q07","q":"Amy has ___ her bike to school many times.","choices":["rode","rided","ridden","ride"],"answer":"C","correct_text":"ridden","accepted":["ridden"],"explain":"has 後面用 Past participle：ridden。","focus":"ride/3"},{"id":"q08","q":"The sun ___ at six o'clock this morning.","choices":["rose","risen","rised","raised"],"answer":"A","correct_text":"rose","accepted":["rose"],"explain":"rise（自己上升）的 Simple past 是 rose。raised 是 raise（把東西舉起）的過去式，不要混。","focus":"rise/3"},{"id":"q09","q":"The sun has already ___.","choices":["rose","rised","raised","risen"],"answer":"D","correct_text":"risen","accepted":["risen"],"explain":"has 後面用 risen。","focus":"rise/3"},{"id":"q10","q":"Tom ___ the bottle before he opened it.","choices":["shaken","shaked","shakes","shook"],"answer":"D","correct_text":"shook","accepted":["shook"],"explain":"shake — shook — shaken。不要寫 shaked。","focus":"shake/3"},{"id":"q11","q":"What is the past participle of 'speak'?","choices":["spoke","spoken","speaked","spokken"],"answer":"B","correct_text":"spoken","accepted":["spoken"],"explain":"speak — spoke — spoken。","focus":"speak/3"},{"id":"q12","q":"Someone ___ her bag on the bus yesterday.","choices":["stolen","stealed","stole","steals"],"answer":"C","correct_text":"stole","accepted":["stole"],"explain":"yesterday 要用 Simple past：stole。stolen 是過去分詞。","focus":"steal/3"},{"id":"q13","q":"She ___ a red dress to the party last night.","choices":["worn","weared","wears","wore"],"answer":"D","correct_text":"wore","accepted":["wore"],"explain":"wear — wore — worn。不要寫 weared。","focus":"wear/3"},{"id":"q14","q":"What is the simple past of 'pay'?","choices":["payed","paid","paied","payd"],"answer":"B","correct_text":"paid","accepted":["paid"],"explain":"pay — paid — paid。不是 payed。","focus":"pay/3"},{"id":"q15","q":"What is the simple past of 'lead' (to guide / to go in front)?","choices":["leaded","led","lead","leded"],"answer":"B","correct_text":"led","accepted":["led"],"explain":"lead（領導／走在前面）— led — led。注意拼寫是 led，不是 lead。","focus":"lead/3"},{"id":"q16","q":"I ___ a strange noise last night.","choices":["heard","heared","hear","heards"],"answer":"A","correct_text":"heard","accepted":["heard"],"explain":"hear — heard — heard。不要寫 heared。","focus":"hear/3"},{"id":"q17","q":"What is the simple past of 'hold'?","choices":["held","holded","holt","hold"],"answer":"A","correct_text":"held","accepted":["held"],"explain":"hold — held — held。不要寫 holded。","focus":"hold/3"},{"id":"q18","q":"They ___ in a line for ten minutes yesterday.","choices":["stood","standed","stand","stooded"],"answer":"A","correct_text":"stood","accepted":["stood"],"explain":"stand — stood — stood。不要寫 standed。","focus":"stand/3"},{"id":"q19","q":"Yesterday, Amy ___ the door quietly.","choices":["shutted","shuted","shut","shot"],"answer":"C","correct_text":"shut","accepted":["shut"],"explain":"shut — shut — shut，三態同形。shot 是 shoot 的過去式，不要混淆。","focus":"shut/3"},{"id":"q20","q":"The clock ___ twelve last night.","choices":["striked","strike","strucked","struck"],"answer":"D","correct_text":"struck","accepted":["struck"],"explain":"這個語境只用 struck（鐘敲了十二下）。不要寫 striked。","focus":"strike/3"},{"id":"q21","q":"Last Sunday, Tom ___ a hill with his classmates.","choices":["climed","climbed","clomb","climb"],"answer":"B","correct_text":"climbed","accepted":["climbed"],"explain":"climb 是規則動詞：climbed。","focus":"climb/3"},{"id":"q22","q":"Yesterday, the workers ___ a hole in the garden.","choices":["digged","dig","dug","diged"],"answer":"C","correct_text":"dug","accepted":["dug"],"explain":"dig — dug — dug。不要寫 digged。","focus":"dig/3"},{"id":"q23","q":"The paper ___ to my fingers yesterday.","choices":["sticked","stick","stuck","stucked"],"answer":"C","correct_text":"stuck","accepted":["stuck"],"explain":"stick — stuck — stuck。不要寫 sticked。","focus":"stick/3"},{"id":"q24","q":"The children ___ on the playground yesterday.","choices":["swinged","swung","swing","swunged"],"answer":"B","correct_text":"swung","accepted":["swung"],"explain":"swing — swung — swung。不要寫 swinged。","focus":"swing/3"}],"timed_test":[{"id":"t01","q":"What is the simple past of 'bite'?","choices":["bited","bitten","bitted","bit"],"answer":"D","correct_text":"bit","accepted":["bit"],"explain":"bite — bit — bitten。bitten 是過去分詞。","focus":"bite/2"},{"id":"t02","q":"What is the simple past of 'fall'?","choices":["falled","fell","fallen","falls"],"answer":"B","correct_text":"fell","accepted":["fell"],"explain":"fall — fell — fallen。不要寫 falled。","focus":"fall/2"},{"id":"t03","q":"What is the past participle of 'give'?","choices":["given","gave","gived","gaven"],"answer":"A","correct_text":"given","accepted":["given"],"explain":"give — gave — given。has / have 後面用 given。","focus":"give/2"},{"id":"t04","q":"What is the simple past of 'grow'?","choices":["growed","grew","grown","growned"],"answer":"B","correct_text":"grew","accepted":["grew"],"explain":"grow — grew — grown。不要寫 growed。","focus":"grow/2"},{"id":"t05","q":"The boy has ___ behind the door.","choices":["hid","hided","hiden","hidden"],"answer":"D","correct_text":"hidden","accepted":["hidden"],"explain":"has 後面用 hidden：hide — hid — hidden。","focus":"hide/2"},{"id":"t06","q":"What is the simple past of 'know'?","choices":["knowed","known","knew","knowen"],"answer":"C","correct_text":"knew","accepted":["knew"],"explain":"know — knew — known。不要寫 knowed。","focus":"know/2"},{"id":"t07","q":"What is the past participle of 'show'?","choices":["showd","shown","showen","showned"],"answer":"B","correct_text":"shown","accepted":["shown"],"explain":"show — showed — shown。完成式用 shown。","focus":"show/2"},{"id":"t08","q":"The ship has ___ in the storm.","choices":["sank","sunk","sinked","sinken"],"answer":"B","correct_text":"sunk","accepted":["sunk"],"explain":"過去分詞是 sunk。時態表中 Simple past 可以是 sank 或 sunk，但 has 後面要用 sunk。","focus":"sink/2"},{"id":"t09","q":"What is the simple past of 'slide'?","choices":["slided","slide","slidded","slid"],"answer":"D","correct_text":"slid","accepted":["slid"],"explain":"slide — slid — slid。不要寫 slided。","focus":"slide/2"},{"id":"t10","q":"Which is a correct simple past form of 'smell'?","choices":["smelld","smolled","smelt","smelted"],"answer":"C","correct_text":"smelt","accepted":["smelt"],"explain":"時態表接受 smelt 或 smelled。本題選項中只有 smelt 正確（沒有把 smelled 放進選項，避免兩式都對）。","focus":"smell/2"},{"id":"t11","q":"What is the simple past of 'sneeze'?","choices":["sneeze","snoze","sneezed","sneezd"],"answer":"C","correct_text":"sneezed","accepted":["sneezed"],"explain":"sneeze 是規則動詞：sneezed。","focus":"sneeze/2"},{"id":"t12","q":"What is the simple past of 'mean'?","choices":["meaned","meant","ment","mean"],"answer":"B","correct_text":"meant","accepted":["meant"],"explain":"mean — meant — meant。不要寫 meaned。","focus":"mean/2"},{"id":"t13","q":"What is the past participle of 'write'?","choices":["wrote","writed","writen","written"],"answer":"D","correct_text":"written","accepted":["written"],"explain":"write — wrote — written。注意兩個 t。","focus":"write/1"},{"id":"t14","q":"They have already ___ home.","choices":["went","goed","wented","gone"],"answer":"D","correct_text":"gone","accepted":["gone"],"explain":"have 後面用 gone：go — went — gone。","focus":"go/1"},{"id":"t15","q":"What is the simple past of 'see'?","choices":["seen","seed","saw","sawed"],"answer":"C","correct_text":"saw","accepted":["saw"],"explain":"see — saw — seen。不要把 seen 當成 Simple past。","focus":"see/0"},{"id":"t16","q":"I have already ___ lunch.","choices":["eaten","ate","eated","eatten"],"answer":"A","correct_text":"eaten","accepted":["eaten"],"explain":"have 後面用 eaten：eat — ate — eaten。","focus":"eat/0"}]};
+
+(function(){
+  var DATA = window.DATA;
+  if(!DATA) return;
+
+  var view = "table";
+  var i = -1;
+  var store = {
+    c: {},
+    s: {},
+    m: {},
+    q: {},
+    t: { ans: new Array(16).fill(null), remain: 480000, elapsed: 0, submitted: false, reported: false }
+  };
+  var tLast = 0;
+  var tTimer = null;
+  var inited = false;
+  var matchBusy = false;
+
+  function elhReport(m){
+    try{
+      if(location.search.indexOf("elhdebug")>=0) console.log("ELH", JSON.stringify(m));
+      if(window.parent!==window) window.parent.postMessage(Object.assign({elh:1}, m), location.origin);
+    }catch(e){}
+  }
+  function elhText(h){ return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200); }
+
+  function currentId(){
+    return (i>=0 && i<64) ? DATA.meta.q_order[i] : null;
+  }
+
+  function findQ(id){
+    if(!id) return null;
+    var lists = [DATA.classify, DATA.pattern_mcq, DATA.matching, DATA.mcq, DATA.timed_test];
+    for(var a=0; a<lists.length; a++){
+      var arr = lists[a] || [];
+      for(var j=0; j<arr.length; j++) if(arr[j] && arr[j].id === id) return arr[j];
+    }
+    return null;
+  }
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var k=a.length-1; k>0; k--){
+      var r = Math.floor(Math.random()*(k+1));
+      var tmp = a[k]; a[k]=a[r]; a[r]=tmp;
+    }
+    return a;
+  }
+
+  function initReport(){
+    if(inited) return;
+    inited = true;
+    elhReport({type:"init", total: 64});
+  }
+
+  function elhState(){
+    if(i < 0) return;
+    var snap = {
+      i: i,
+      view: view,
+      c: store.c,
+      s: store.s,
+      m: store.m,
+      q: store.q,
+      t: {
+        ans: store.t.ans.slice(),
+        remain: store.t.remain,
+        elapsed: store.t.elapsed,
+        submitted: store.t.submitted,
+        reported: store.t.reported
+      }
+    };
+    elhReport({type:"state", data: snap});
+  }
+
+  window.addEventListener("message", function(e){
+    var m = e.data;
+    if(!m || m.elh !== 1 || m.type !== "restore" || e.source !== window.parent) return;
+    var d = m.data || {};
+    if(typeof d.i !== "number" || d.i < 0 || d.i >= 64) return;
+    i = d.i;
+    view = d.view || "quiz";
+    if(d.c) store.c = d.c;
+    if(d.s) store.s = d.s;
+    if(d.m) store.m = d.m;
+    if(d.q) store.q = d.q;
+    if(d.t){
+      store.t.ans = d.t.ans || new Array(16).fill(null);
+      store.t.remain = typeof d.t.remain === "number" ? d.t.remain : 480000;
+      store.t.elapsed = typeof d.t.elapsed === "number" ? d.t.elapsed : 0;
+      store.t.submitted = !!d.t.submitted;
+      store.t.reported = !!d.t.reported;
+    }
+    if(store.t.submitted){ view = "treview"; store.t.reported = true; }
+    tLast = 0;
+    render();
+  });
+
+  function fmtTime(ms){
+    if(ms < 0) ms = 0;
+    var s = Math.ceil(ms/1000);
+    var m = Math.floor(s/60);
+    var sec = s%60;
+    return (m<10?"0":"")+m+":"+(sec<10?"0":"")+sec;
+  }
+
+  function startTimer(){
+    if(tTimer) return;
+    tLast = Date.now();
+    tTimer = setInterval(function(){
+      var now = Date.now();
+      var dt = now - tLast;
+      tLast = now;
+      store.t.remain = Math.max(0, store.t.remain - dt);
+      store.t.elapsed += dt;
+      var el = document.getElementById("timer");
+      if(el) el.textContent = fmtTime(store.t.remain);
+      if(store.t.remain <= 0){
+        stopTimer();
+        submitTimed();
+      }
+    }, 200);
+  }
+
+  function stopTimer(){
+    if(tTimer){
+      clearInterval(tTimer);
+      tTimer = null;
+      tLast = 0;
+    }
+  }
+
+  function submitTimed(){
+    if(store.t.submitted) return;
+    store.t.submitted = true;
+    reportAllTimed();
+    view = "treview";
+    render();
+  }
+
+  function reportAllTimed(){
+    if(store.t.reported) return;
+    var base = 48;
+    for(var k=0; k<16; k++){
+      var qid = "t"+String(k+1).padStart(2,"0");
+      var item = findQ(qid);
+      if(!item) continue;
+      var choice = store.t.ans[k];
+      var picked = (choice !== null && item.choices[choice]) ? item.choices[choice] : null;
+      var correct = (choice === ("ABCD".indexOf(item.answer)));
+      elhReport({
+        type: "answer",
+        q: qid,
+        choice: choice,
+        correct: correct,
+        text: elhText(item.q),
+        picked: picked,
+        answer: elhText(item.correct_text)
+      });
+    }
+    store.t.reported = true;
+  }
+
+  function reportClassify(qid, st){
+    var item = findQ(qid);
+    if(!item) return;
+    var parts = [];
+    var allPlaced = true;
+    for(var idx=0; idx<item.items.length; idx++){
+      var it = item.items[idx];
+      var box = st.place[idx];
+      if(box === undefined || box === null || box === ""){
+        parts.push(it.label + ":未放");
+        allPlaced = false;
+      }else{
+        parts.push(it.label + ":" + box);
+      }
+    }
+    var anyPlaced = false;
+    for(var ap=0; ap<parts.length; ap++){ if(parts[ap].indexOf(":未放")<0){ anyPlaced=true; break; } }
+    var choiceStr = anyPlaced ? parts.join("|") : null;
+    var pickedStr = choiceStr;
+    var correct = false;
+    if(allPlaced){
+      correct = true;
+      for(var idx2=0; idx2<item.items.length; idx2++){
+        if(st.place[idx2] !== item.items[idx2].answer){
+          correct = false; break;
+        }
+      }
+    }
+    var ansParts = [];
+    for(var idx3=0; idx3<item.items.length; idx3++){
+      ansParts.push(item.items[idx3].label + ":" + item.items[idx3].answer);
+    }
+    elhReport({
+      type: "answer",
+      q: qid,
+      choice: choiceStr,
+      correct: correct,
+      text: elhText(item.prompt),
+      picked: pickedStr,
+      answer: elhText(ansParts.join("|"))
+    });
+    st.revealed = true;
+  }
+
+  function reportPattern(qid, st){
+    var item = findQ(qid);
+    if(!item) return;
+    var choice = st.choice;
+    var picked = (choice !== null && item.choices[choice]) ? item.choices[choice] : null;
+    var correct = (choice === ("ABCD".indexOf(item.answer)));
+    elhReport({
+      type: "answer",
+      q: qid,
+      choice: choice,
+      correct: correct,
+      text: elhText(item.q),
+      picked: picked,
+      answer: elhText(item.correct_text)
+    });
+    st.revealed = true;
+  }
+
+  function reportMatching(qid, st){
+    var item = findQ(qid);
+    if(!item) return;
+    var pairsMade = st.pairsMade || [];
+    var allMatched = ((st.matched||[]).length === 6);
+    var correct = allMatched;
+    var choiceStr = null, pickedStr = null;
+    if(pairsMade.length > 0){
+      var desc = [];
+      for(var pm=0; pm<pairsMade.length; pm++){
+        var pmk = pairsMade[pm];
+        desc.push(pmk.a + "↔" + pmk.b + (pmk.ok?"✓":"✗"));
+      }
+      choiceStr = desc.join("; ");
+      pickedStr = choiceStr;
+    }
+    var ansDesc = [];
+    for(var ai=0; ai<6; ai++){
+      ansDesc.push(item.pairs[ai].left + "↔" + item.pairs[ai].right);
+    }
+    elhReport({
+      type: "answer",
+      q: qid,
+      choice: choiceStr,
+      correct: correct,
+      text: elhText(item.prompt),
+      picked: pickedStr,
+      answer: elhText(ansDesc.join("; "))
+    });
+    st.revealed = true;
+  }
+
+  function reportMCQ(qid, st){
+    var item = findQ(qid);
+    if(!item) return;
+    var choice = st.choice;
+    var picked = (choice !== null && item.choices[choice]) ? item.choices[choice] : null;
+    var correct = (choice === ("ABCD".indexOf(item.answer)));
+    elhReport({
+      type: "answer",
+      q: qid,
+      choice: choice,
+      correct: correct,
+      text: elhText(item.q),
+      picked: picked,
+      answer: elhText(item.correct_text)
+    });
+    st.revealed = true;
+  }
+
+  function prevQ(){
+    if(i > 0){
+      matchBusy=false;
+      stopTimer();
+      i--;
+      if(currentId() && currentId().startsWith("t")) startTimer();
+      render();
+    }
+  }
+
+  function nextQ(){
+    if(i < 63){
+      matchBusy=false;
+      stopTimer();
+      i++;
+      if(currentId() && currentId().startsWith("t")) startTimer();
+      render();
+    }
+  }
+
+  function goLesson(){
+    view = "lesson";
+    i = -1;
+    render();
+  }
+
+  function goClassify(){
+    view = "quiz";
+    i = 0;
+    render();
+  }
+
+  function goTable(){
+    view = "table";
+    i = -1;
+    stopTimer();
+    render();
+  }
+
+
+  function backTableHtml(){
+    return '<div class="nav-row back-table-row"><button class="btn btn-ghost" type="button" onclick="window.__goTable()">返回時態表</button></div>';
+  }
+
+  function navHtml(){
+    return backTableHtml()+
+      '<div class="nav-row">'+
+      '<button class="btn btn-secondary" type="button" onclick="window.__prevQ()"'+ (i<=0?" disabled":"") +'>上一題</button>'+
+      '<button class="btn btn-primary" type="button" onclick="window.__nextQ()"'+ (i>=63?" disabled":"") +'>下一題</button>'+
+    '</div>';
+  }
+
+  function escHtml(s){
+    return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+
+  function renderTable(){
+    var filter = window.__tableFilter || "all";
+    var search = (window.__tableSearch || "").toLowerCase();
+    var verbs = DATA.verbs || [];
+    var rows = [];
+    for(var v=0; v<verbs.length; v++){
+      var vb = verbs[v];
+      var pass = true;
+      if(filter !== "all"){
+        if(filter === "review") pass = vb.err >= 1;
+        else if(filter === "err3") pass = vb.err === 3;
+        else if(filter === "err2") pass = vb.err === 2;
+        else if(filter === "regular") pass = vb.type === "regular";
+        else if(filter === "irregular") pass = vb.type === "irregular";
+        else if(filter === "both") pass = vb.type === "both";
+        else if(filter === "AAA") pass = vb.pattern === "AAA";
+        else if(filter === "AAB") pass = vb.pattern === "AAB";
+        else if(filter === "ABA") pass = vb.pattern === "ABA";
+        else if(filter === "ABB") pass = vb.pattern === "ABB";
+        else if(filter === "ABC") pass = vb.pattern === "ABC";
+        else if(filter === "special") pass = vb.pattern === "特殊" || (vb.pattern_display && vb.pattern_display.indexOf("特殊") >= 0);
+      }
+      if(pass && search){
+        var hay = (vb.present||"")+(vb.base||"")+(vb.past||"")+(vb.pp||"")+(vb.zh||"")+(vb.tip||"")+(vb.pattern_display||"");
+        pass = hay.toLowerCase().indexOf(search) >= 0;
+      }
+      if(!pass) continue;
+      var tags = [];
+      if(vb.err === 3) tags.push('<span class="tag tag-err3">重點</span>');
+      else if(vb.err === 2) tags.push('<span class="tag tag-err2">宜再練</span>');
+      else if(vb.err === 1) tags.push('<span class="tag tag-err1">宜溫習</span>');
+      if(vb.type === "both" || (vb.pattern_display && vb.pattern_display.indexOf("兩式") >= 0)) tags.push('<span class="tag tag-both">兩式皆可</span>');
+      if(vb.pattern === "特殊" || (vb.pattern_display && vb.pattern_display.indexOf("特殊") >= 0)) tags.push('<span class="tag tag-special">特殊</span>');
+      else if(vb.pattern_display) tags.push('<span class="tag">'+escHtml(vb.pattern_display)+'</span>');
+      var noteBtn = vb.pattern_note ? '<button class="btn btn-ghost small" onclick="window.__showNote('+v+')">備註</button>' : "";
+      rows.push('<tr class="clickable"'+(vb.pattern_note?' onclick="window.__showNote('+v+')"':"")+'>'+
+        '<td>'+escHtml(vb.no)+'</td>'+
+        '<td>'+escHtml(vb.present)+'</td>'+
+        '<td>'+escHtml(vb.past)+'</td>'+
+        '<td>'+escHtml(vb.pp)+'</td>'+
+        '<td>'+escHtml(vb.zh)+'</td>'+
+        '<td>'+escHtml(vb.tip)+'</td>'+
+        '<td>'+escHtml(vb.pattern_display||vb.pattern)+'</td>'+
+        '<td>'+tags.join(" ")+' '+noteBtn+'</td>'+
+      '</tr>');
+    }
+    var filterBtns = ["all","review","err3","err2","regular","irregular","both","AAA","AAB","ABA","ABB","ABC","special"].map(function(f){
+      var label = {"all":"全部","review":"重點複習","err3":"重點","err2":"宜再練","regular":"規則","irregular":"不規則","both":"兩式皆可","AAA":"三態同形","AAB":"AAB","ABA":"ABA","ABB":"ABB","ABC":"ABC","special":"特殊"}[f];
+      return '<button class="filter-btn '+(filter===f?"active":"")+'" onclick="window.__setFilter(\''+f+'\')">'+label+'</button>';
+    }).join("");
+    var noteHtml = "";
+    if(typeof window.__noteIdx === "number" && verbs[window.__noteIdx] && verbs[window.__noteIdx].pattern_note){
+      var nv = verbs[window.__noteIdx];
+      noteHtml = '<div class="note-box"><div class="explain-title">'+escHtml(nv.present)+'</div>'+escHtml(nv.pattern_note)+'</div>';
+    }
+    return '<div class="cols"><div class="col col-left"><div class="panel">'+
+      '<h1>'+escHtml(DATA.meta.title)+'</h1>'+
+      '<p class="muted">給中一兒子練習動詞三態（Simple past 與 Past participle），並學會分成 AAA、ABA、AAB、ABB、ABC 五種類型。</p>'+
+      '<p class="muted">本表共 <strong>'+verbs.length+'</strong> 個動詞。可篩選、搜尋；有說明的詞可點該列在旁查看。</p>'+
+      noteHtml+
+      '<div style="margin-top:1rem"><button class="btn btn-primary" style="width:100%" onclick="window.__goLesson()">開始學習分類</button></div>'+
+    '</div></div><div class="col col-right"><div class="panel">'+
+      '<div class="filter-bar">'+filterBtns+'</div>'+
+      '<input class="search-box" type="search" placeholder="搜尋：字形、中文、提示、類型…" value="'+escHtml(window.__tableSearch||"")+'" oninput="window.__setSearch(this.value)">'+
+      '<div class="table-wrap"><table><thead><tr>'+
+        '<th>編號</th><th>Present</th><th>Simple past</th><th>Past participle</th><th>中文</th><th>記憶提示</th><th>類型</th><th>標記</th>'+
+      '</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>'+
+    '</div></div></div>';
+  }
+
+  function renderLesson(){
+    var lesson = DATA.pattern_lesson || {};
+    var html = '<div class="cols"><div class="col col-left"><div class="panel">'+
+      backTableHtml()+
+      '<h1>'+escHtml(lesson.title || DATA.meta.title)+'</h1>'+
+      '<div class="type-rule">'+escHtml(lesson.intro||"").replace(/\n/g,"<br>")+'</div>';
+    var types = lesson.types || [];
+    for(var t=0; t<types.length; t++){
+      var tp = types[t];
+      html += '<div class="type-card">'+
+        '<div class="type-header">'+
+          '<span class="type-code">'+escHtml(tp.code)+'</span>'+
+          '<span class="type-name">'+escHtml(tp.name)+'</span>'+
+        '</div>'+
+        '<div class="type-rule">'+escHtml(tp.rule).replace(/\n/g,"<br>")+'</div>';
+      var exs = tp.examples || [];
+      for(var e=0; e<exs.length; e++){
+        var ex = exs[e];
+        html += '<div class="example-row">'+
+          '<span class="example-forms">'+escHtml(ex.forms)+'</span>'+
+          '<span class="example-base">基本形：'+escHtml(ex.base)+'</span>'+
+        '</div>';
+      }
+      if(tp.extra && tp.extra.length){
+        html += '<div class="small muted" style="margin-top:0.5rem">'+escHtml(tp.extra)+'</div>';
+      }
+      html += '</div>';
+    }
+    html += '<button class="btn btn-primary" style="width:100%;margin-top:1rem" onclick="window.__goClassify()">開始分類練習</button>';
+    html += '</div></div><div class="col col-right"><div class="panel">';
+    var specials = lesson.special || [];
+    for(var s=0; s<specials.length; s++){
+      var sp = specials[s];
+      html += '<div class="special-card">'+
+        '<div class="special-title">'+escHtml(sp.title)+'</div>'+
+        '<div class="special-text">'+escHtml(sp.text)+'</div>'+
+      '</div>';
+    }
+    html += '</div></div></div>';
+    return html;
+  }
+
+  function renderClassify(qid, st){
+    var item = findQ(qid);
+    if(!item) return "";
+    var leftHtml = '<div class="panel">'+
+      '<div class="progress">作答第 '+(i+1)+' / 64 題</div>'+navHtml()+
+      '<h2>'+escHtml(item.title)+'</h2>'+
+      '<p class="muted">'+escHtml(item.prompt)+'</p>';
+    for(var idx=0; idx<item.items.length; idx++){
+      var it = item.items[idx];
+      var placed = st.place[idx];
+      var cls = "item-btn";
+      if(st.selectedIdx === idx) cls += " selected";
+      else if(placed) cls += " placed";
+      if(st.revealed){
+        if(placed === it.answer) cls += " ok";
+        else cls += " bad";
+      }
+      leftHtml += '<button class="'+cls+'" onclick="window.__selItem('+idx+')">'+
+        '<strong>'+escHtml(it.label)+'</strong><br><span class="small">'+escHtml(it.forms)+'</span>'+
+      '</button>';
+    }
+    leftHtml += '</div>';
+    var rightHtml = '<div class="panel">'+
+      '<h3>分類箱</h3>';
+    var boxes = item.boxes || [];
+    for(var b=0; b<boxes.length; b++){
+      var boxName = boxes[b];
+      var count = 0;
+      for(var ci=0; ci<item.items.length; ci++) if(st.place[ci] === boxName) count++;
+      rightHtml += '<button class="box-btn '+(count>0?"filled":"")+'" onclick="window.__placeItem(\''+escHtml(boxName).replace(/'/g,"&#39;")+'\')">'+escHtml(boxName)+' <span class="small">('+count+')</span></button>';
+    }
+    if(!st.revealed){
+      rightHtml += '<button class="btn btn-ghost" style="width:100%;margin-top:0.6rem" onclick="window.__returnPool()">放回詞項池</button>';
+      rightHtml += '<button class="btn btn-success" style="width:100%;margin-top:0.6rem" onclick="window.__checkClassify()">核對本局</button>';
+    }else{
+      rightHtml += '<div class="explain"><div class="explain-title">解說</div>'+escHtml(item.explain)+'</div>';
+    }
+    rightHtml += '</div>';
+    return '<div class="cols"><div class="col col-left">'+leftHtml+'</div><div class="col col-right">'+rightHtml+'</div></div>';
+  }
+
+  function renderPattern(qid, st){
+    var item = findQ(qid);
+    if(!item) return "";
+    var leftHtml = '<div class="panel">'+
+      '<div class="progress">作答第 '+(i+1)+' / 64 題</div>'+navHtml()+
+      '<h2>'+escHtml(item.q)+'</h2>';
+    if(st.revealed){
+      leftHtml += '<div class="explain"><div class="explain-title">解說</div>'+escHtml(item.explain)+'</div>';
+    }
+    leftHtml += '</div>';
+    var rightHtml = '<div class="panel">';
+    var opts = item.choices || [];
+    for(var o=0; o<opts.length; o++){
+      var cls = "option-btn";
+      if(st.revealed){
+        if(o === ("ABCD".indexOf(item.answer))) cls += " is-correct";
+        else if(st.choice === o) cls += " is-wrong";
+      }
+      rightHtml += '<button class="'+cls+'" '+(st.revealed?'disabled':('onclick="window.__pickPattern('+o+')"'))+'>'+
+        '<strong>'+String.fromCharCode(65+o)+'.</strong> '+escHtml(opts[o])+
+      '</button>';
+    }
+    if(!st.revealed){
+      rightHtml += '<button class="btn btn-primary" style="width:100%;margin-top:1rem" onclick="window.__revealPattern()">顯示答案</button>';
+    }else{
+      rightHtml += '<div class="explain"><div class="explain-title">解說</div>'+escHtml(item.explain)+'</div>';
+    }
+    rightHtml += '</div>';
+    return '<div class="cols"><div class="col col-left">'+leftHtml+'</div><div class="col col-right">'+rightHtml+'</div></div>';
+  }
+
+  function renderMatching(qid, st){
+    var item = findQ(qid);
+    if(!item) return "";
+    if(!st.order){
+      var cards = [];
+      for(var p=0; p<6; p++){
+        cards.push({side:"left", pair:p, text:item.pairs[p].left});
+        cards.push({side:"right", pair:p, text:item.pairs[p].right});
+      }
+      st.order = shuffle(cards);
+      st.open = [];
+      st.matched = [];
+      st.pairsMade = [];
+    }
+    var leftHtml = '<div class="panel">'+
+      '<div class="progress">作答第 '+(i+1)+' / 64 題</div>'+navHtml()+
+      '<h2>'+escHtml(item.title||item.prompt)+'</h2>'+'<p class="muted">'+escHtml(item.prompt)+'</p>'+'<p class="muted">'+escHtml((item.sideA_label||'')+' → '+(item.sideB_label||''))+'</p>';
+    if(st.revealed){
+      leftHtml += '<div class="explain"><div class="explain-title">解說</div>'+escHtml(item.explain)+'</div>';
+    }
+    leftHtml += '</div>';
+    var rightHtml = '<div class="panel">';
+    rightHtml += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.6rem">';
+    for(var c=0; c<st.order.length; c++){
+      var cd = st.order[c];
+      var cls = "card";
+      if(st.matched.indexOf(cd.pair) >= 0) cls += " matched";
+      else if(st.open.indexOf(c) >= 0) cls += " flipped";
+      var shown = (st.matched.indexOf(cd.pair) >= 0) || (st.open.indexOf(c) >= 0);
+      if(!shown) cls += " face-down";
+      rightHtml += '<div class="'+cls+'" data-idx="'+c+'" onclick="window.__flipCard('+c+')">'+(shown?escHtml(cd.text):"？")+'</div>';
+    }
+    rightHtml += '</div>';
+    if(!st.revealed){
+      rightHtml += '<button class="btn btn-success" style="width:100%;margin-top:1rem" onclick="window.__checkMatching()">核對本局</button>';
+    }else{
+      rightHtml += '<div class="explain"><div class="explain-title">解說</div>'+escHtml(item.explain)+'</div>';
+    }
+    rightHtml += '</div>';
+    return '<div class="cols"><div class="col col-left">'+leftHtml+'</div><div class="col col-right">'+rightHtml+'</div></div>';
+  }
+
+  function renderMCQ(qid, st){
+    var item = findQ(qid);
+    if(!item) return "";
+    var leftHtml = '<div class="panel">'+
+      '<div class="progress">作答第 '+(i+1)+' / 64 題</div>'+navHtml()+
+      '<h2>'+escHtml(item.q)+'</h2>';
+    if(st.revealed){
+      leftHtml += '<div class="explain"><div class="explain-title">解說</div>'+escHtml(item.explain)+'</div>';
+    }
+    leftHtml += '</div>';
+    var rightHtml = '<div class="panel">';
+    var opts = item.choices || [];
+    for(var o=0; o<opts.length; o++){
+      var cls = "option-btn";
+      if(st.revealed){
+        if(o === ("ABCD".indexOf(item.answer))) cls += " is-correct";
+        else if(st.choice === o) cls += " is-wrong";
+      }
+      rightHtml += '<button class="'+cls+'" '+(st.revealed?'disabled':('onclick="window.__pickMCQ('+o+')"'))+'>'+
+        '<strong>'+String.fromCharCode(65+o)+'.</strong> '+escHtml(opts[o])+
+      '</button>';
+    }
+    if(!st.revealed){
+      rightHtml += '<button class="btn btn-primary" style="width:100%;margin-top:1rem" onclick="window.__revealMCQ()">顯示答案</button>';
+    }else{
+      rightHtml += '<div class="explain"><div class="explain-title">解說</div>'+escHtml(item.explain)+'</div>';
+    }
+    rightHtml += '</div>';
+    return '<div class="cols"><div class="col col-left">'+leftHtml+'</div><div class="col col-right">'+rightHtml+'</div></div>';
+  }
+
+  function renderTimed(qid, st){
+    var item = findQ(qid);
+    if(!item) return "";
+    var idx = parseInt(qid.slice(1),10)-1;
+    var leftHtml = '<div class="panel">'+
+      '<div class="progress">計時測驗 '+(idx+1)+' / 16 &nbsp;|&nbsp; 剩餘時間：<span id="timer" class="timer-display '+(store.t.remain<=60000?"warning":"")+'">'+fmtTime(store.t.remain)+'</span></div>'+navHtml()+
+      '<h2>'+escHtml(item.q)+'</h2>';
+    leftHtml += '</div>';
+    var rightHtml = '<div class="panel">';
+    var opts = item.choices || [];
+    for(var o=0; o<opts.length; o++){
+      var cls = "option-btn";
+      if(store.t.submitted){
+        if(o === ("ABCD".indexOf(item.answer))) cls += " is-correct";
+        else if(st.ans[idx] === o) cls += " is-wrong";
+      }
+      rightHtml += '<button class="'+cls+'" '+(store.t.submitted?'disabled':('onclick="window.__pickTimed('+idx+','+o+')"'))+'>'+
+        '<strong>'+String.fromCharCode(65+o)+'.</strong> '+escHtml(opts[o])+
+      '</button>';
+    }
+    if(!store.t.submitted){
+      rightHtml += '<button class="btn btn-danger" style="width:100%;margin-top:1rem" onclick="window.__submitTimed()">交卷</button>';
+    }else{
+      rightHtml += '<div class="explain"><div class="explain-title">解說</div>'+escHtml(item.explain)+'</div>';
+    }
+    rightHtml += '</div>';
+    return '<div class="cols"><div class="col col-left">'+leftHtml+'</div><div class="col col-right">'+rightHtml+'</div></div>';
+  }
+
+  function renderReview(){
+    var html = '<div class="panel">'+backTableHtml()+'<h1>計時測驗結果</h1>';
+    var correctCount = 0;
+    for(var k=0; k<16; k++){
+      var qid = "t"+String(k+1).padStart(2,"0");
+      var item = findQ(qid);
+      if(!item) continue;
+      var choice = store.t.ans[k];
+      var isCorrect = (choice === ("ABCD".indexOf(item.answer)));
+      if(isCorrect) correctCount++;
+      var picked = (choice !== null && item.choices[choice]) ? item.choices[choice] : "未作答";
+      var ansText = item.correct_text || (item.choices["ABCD".indexOf(item.answer)] || "");
+      html += '<div class="result-item">'+
+        '<div class="result-header">'+
+          '<span class="result-q">'+escHtml(qid)+'</span>'+
+          '<span class="result-status '+(isCorrect?"correct":(choice===null?"unanswered":"wrong"))+'">'+(isCorrect?"正確":(choice===null?"未作答":"錯誤"))+'</span>'+
+        '</div>'+
+        '<div class="result-detail">題目：'+escHtml(item.q)+'</div>'+
+        '<div class="result-detail">你的答案：<span class="result-picked">'+escHtml(picked)+'</span></div>'+
+        '<div class="result-detail">正確答案：<span class="result-answer">'+escHtml(ansText)+'</span></div>'+
+        '<div class="result-explain">'+escHtml(item.explain)+'</div>'+
+      '</div>';
+    }
+    html += '<div style="margin-top:1rem;padding:1rem;background:#ebf8ff;border-radius:10px;text-align:center;font-size:clamp(1rem,3vmin,1.6rem)">共 16 題，答對 <strong>'+correctCount+'</strong> 題</div>';
+    html += '</div>';
+    return html;
+  }
+
+  function render(){
+    initReport();
+    var root = document.getElementById("app");
+    if(!root) return;
+    var html = "";
+    var qid = currentId();
+    if(view === "table"){
+      html = renderTable();
+    }else if(view === "lesson"){
+      html = renderLesson();
+    }else if(view === "quiz"){
+      if(!qid){ html = renderTable(); }
+      else if(qid.startsWith("c")){ html = renderClassify(qid, store.c[qid] = store.c[qid] || {place:{}, selectedIdx:null, revealed:false}); }
+      else if(qid.startsWith("s")){ html = renderPattern(qid, store.s[qid] = store.s[qid] || {choice:null, revealed:false}); }
+      else if(qid.startsWith("m")){ html = renderMatching(qid, store.m[qid] = store.m[qid] || {}); }
+      else if(qid.startsWith("q")){ html = renderMCQ(qid, store.q[qid] = store.q[qid] || {choice:null, revealed:false}); }
+      else if(qid.startsWith("t")){
+        if(!store.t.submitted) startTimer();
+        else stopTimer();
+        html = renderTimed(qid, store.t);
+      }
+    }else if(view === "treview"){
+      stopTimer();
+      html = renderReview();
+    }
+    root.innerHTML = html;
+    elhState();
+  }
+
+  window.__setFilter = function(f){ window.__tableFilter = f; if(view==="table") render(); };
+  window.__setSearch = function(s){ window.__tableSearch = s; if(view==="table") render(); };
+  window.__showNote = function(idx){
+    window.__noteIdx = (window.__noteIdx === idx) ? null : idx;
+    if(view==="table") render();
+  };
+  window.__returnPool = function(){
+    var qid = currentId(); if(!qid || !qid.startsWith("c")) return;
+    var st = store.c[qid];
+    if(st.selectedIdx !== null){
+      st.place[st.selectedIdx] = null;
+      st.selectedIdx = null;
+      render();
+    }
+  };
+  window.__goLesson = goLesson;
+  window.__goClassify = goClassify;
+  window.__goTable = goTable;
+  window.__prevQ = prevQ;
+  window.__nextQ = nextQ;
+
+  window.__selItem = function(idx){
+    var qid = currentId(); if(!qid || !qid.startsWith("c")) return;
+    var st = store.c[qid];
+    st.selectedIdx = (st.selectedIdx === idx) ? null : idx;
+    render();
+  };
+  window.__placeItem = function(box){
+    var qid = currentId(); if(!qid || !qid.startsWith("c")) return;
+    var st = store.c[qid];
+    var item = findQ(qid);
+    if(!item) return;
+    if(st.selectedIdx !== null){
+      if(st.place[st.selectedIdx] === box){
+        st.place[st.selectedIdx] = null;
+      }else{
+        st.place[st.selectedIdx] = box;
+      }
+      st.selectedIdx = null;
+      render();
+    }
+  };
+  window.__checkClassify = function(){
+    var qid = currentId(); if(!qid || !qid.startsWith("c")) return;
+    var st = store.c[qid];
+    reportClassify(qid, st);
+    render();
+  };
+
+  window.__pickPattern = function(o){
+    var qid = currentId(); if(!qid || !qid.startsWith("s")) return;
+    var st = store.s[qid];
+    if(st.revealed) return;
+    st.choice = o;
+    reportPattern(qid, st);
+    render();
+  };
+  window.__revealPattern = function(){
+    var qid = currentId(); if(!qid || !qid.startsWith("s")) return;
+    var st = store.s[qid];
+    if(st.revealed) return;
+    st.choice = null;
+    reportPattern(qid, st);
+    render();
+  };
+
+  window.__flipCard = function(idx){
+    var qid = currentId(); if(!qid || !qid.startsWith("m")) return;
+    var st = store.m[qid];
+    if(st.revealed || matchBusy) return;
+    if(st.matched.indexOf(st.order[idx].pair) >= 0) return;
+    var openIdx = st.open.indexOf(idx);
+    if(openIdx >= 0){
+      st.open.splice(openIdx,1);
+    }else if(st.open.length < 2){
+      st.open.push(idx);
+      if(st.open.length === 2){
+        var a = st.open[0], b = st.open[1];
+        var pairA = st.order[a].pair, pairB = st.order[b].pair;
+        if(pairA === pairB){
+          st.matched.push(pairA);
+          st.pairsMade.push({a:st.order[a].text, b:st.order[b].text, ok:true});
+          st.open = [];
+        }else{
+          matchBusy = true;
+          setTimeout(function(){
+            st.open = (st.open||[]).filter(function(x){ return x!==a && x!==b; });
+            matchBusy = false;
+            render();
+          }, 700);
+        }
+      }
+    }
+    render();
+  };
+  window.__checkMatching = function(){
+    var qid = currentId(); if(!qid || !qid.startsWith("m")) return;
+    var st = store.m[qid];
+    reportMatching(qid, st);
+    render();
+  };
+
+  window.__pickMCQ = function(o){
+    var qid = currentId(); if(!qid || !qid.startsWith("q")) return;
+    var st = store.q[qid];
+    if(st.revealed) return;
+    st.choice = o;
+    reportMCQ(qid, st);
+    render();
+  };
+  window.__revealMCQ = function(){
+    var qid = currentId(); if(!qid || !qid.startsWith("q")) return;
+    var st = store.q[qid];
+    if(st.revealed) return;
+    st.choice = null;
+    reportMCQ(qid, st);
+    render();
+  };
+
+  window.__pickTimed = function(idx, o){
+    if(store.t.submitted) return;
+    store.t.ans[idx] = o;
+    render();
+  };
+  window.__submitTimed = submitTimed;
+
+
+  if(location.search.indexOf("elhdebug")>=0){
+    window.__gotoQ = function(n){ matchBusy=false; i=n; view=(n<0?"table":"quiz"); render(); };
+    window.__peekMatch = function(){ var id=currentId(); return id?store.m[id]:null; };
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", render);
+  }else{
+    render();
+  }
+})();
+</script>
+</body>
+</html>
