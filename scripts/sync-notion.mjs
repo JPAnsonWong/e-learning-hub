@@ -7,7 +7,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { initializeApp, cert } from 'firebase-admin/app';
 import { getFirestore, Timestamp } from 'firebase-admin/firestore';
-import { buildModel, SCHEMAS } from './lib/model.mjs';
+import { buildModel, MATERIAL_CREATE_ONLY, SCHEMAS } from './lib/model.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
@@ -135,7 +135,7 @@ const ids = {
 await metaRef.set({ dbs: meta.dbs, pages: meta.pages }, { merge: true }); // 先存資料庫 ID，避免中途失敗後重複建立
 
 for (const r of model.students) meta.pages[`s:${r.key}`] = await upsert(ids.students, meta.pages[`s:${r.key}`], r.key, r.props);
-for (const r of model.materials) meta.pages[`m:${r.key}`] = await upsert(ids.materials, meta.pages[`m:${r.key}`], r.key, r.props);
+for (const r of model.materials) meta.pages[`m:${r.key}`] = await upsert(ids.materials, meta.pages[`m:${r.key}`], r.key, r.props, MATERIAL_CREATE_ONLY);
 
 for (const s of model.sessions) {
   const ref = db.doc(`sessions/${s.id}`);
