@@ -1,0 +1,72 @@
+name: Sync teaching videos
+on:
+  schedule:
+    - cron: '*/15 * * * *'    # 每 15 分鐘：Notion 已上架的教學動畫 → config/videos.json（GitHub 實際執行可能再延遲數分鐘）
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '演練：只讀 Notion 並列出數量，不寫入、不提交'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: videos-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    # 只在排程或手動執行時跑。不要改成監聽 push，否則提交目錄會把自己再叫起來。
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      # 公開資料庫 ID（與 Notion 網址相同）。要改時設定 Repository variable NOTION_VIDEOS_DATABASE_ID。
+      NOTION_VIDEOS_DATABASE_ID: ${{ vars.NOTION_VIDEOS_DATABASE_ID != '' && vars.NOTION_VIDEOS_DATABASE_ID || '4284d146-e57f-8198-94ce-d04ea0312e75' }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: 檢查是否已設定 NOTION_TOKEN
+        id: gate
+        run: |
+          if [ -z "$NOTION_TOKEN" ]; then
+            echo "尚未設定 NOTION_TOKEN，略過教學動畫同步。網站繼續使用倉庫內的 config/videos.json。"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: 22
+      - name: 從 Notion 更新教學動畫目錄
+        if: steps.gate.outputs.run == 'true'
+        run: node scripts/sync-videos.mjs
+      - name: 若目錄有變更就提交
+        id: commit
+        if: steps.gate.outputs.run == 'true' && inputs.dry_run != true
+        run: |
+          if git diff --quiet -- config/videos.json; then
+            echo "目錄沒有變更，不提交。"
+            exit 0
+          fi
+          other=$(git status --porcelain | grep -v ' config/videos.json' || true)
+          if [ -n "$other" ]; then
+            echo "工作區有目錄以外的變更，停止，避免把多餘檔案提交上去。"
+            printf '%s\n' "$other"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/videos.json
+          # [skip ci]：就算日後有人讓別的 workflow 監聽 push，這次提交也不會再觸發。
+          # 這個 workflow 本身不監聽 push。網站更新由下一步單獨啟動一次部署。
+          git commit -m "更新教學動畫目錄 [skip ci]"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: 請部署流程更新網站
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
