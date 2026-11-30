@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Unit 6 Time to eat! 教學</title>
+<style>
+:root{
+  --font-main:"PingFang TC","Microsoft JhengHei",sans-serif;
+  --gap:clamp(1rem,2vmin,2rem);
+  --radius:clamp(0.6rem,1.2vmin,1rem);
+  --btn-h:max(3rem,7vmin);
+  --btn-fs:clamp(1.1rem,2.2vmin,1.6rem);
+  --stem-fs:clamp(2.2rem,3.8vmin,3.2rem);
+  --opt-fs:clamp(1.8rem,3.2vmin,2.6rem);
+  --note-fs:clamp(1.4rem,2.4vmin,2rem);
+  --title-fs:clamp(2.4rem,4.2vmin,3.6rem);
+  --badge-fs:clamp(1.2rem,2vmin,1.6rem);
+  --prog-fs:clamp(1.2rem,2vmin,1.6rem);
+  --correct:#2e7d32;
+  --wrong:#c62828;
+  --muted:#555;
+  --bg:#fafafa;
+  --card:#fff;
+  --border:#ddd;
+  --shadow:0 2px 8px rgba(0,0,0,.08);
+  --focus-ring:0 0 0 3px rgba(25,118,210,.35);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body,#app{height:100%;margin:0;overflow:hidden;font-family:var(--font-main);background:var(--bg);color:#222;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:12vh}
+body{display:flex;flex-direction:column}
+#app{display:flex;flex:1;min-height:0;overflow:hidden}
+.left,.right{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.left{flex:0 0 56%;border-right:1px solid var(--border);background:#fdfdfd}
+.right{flex:1 1 44%;background:var(--bg)}
+@media (max-width:900px),(orientation:portrait){
+  #app{flex-direction:column}
+  .left,.right{flex:1 1 50%;border-right:none;border-bottom:1px solid var(--border)}
+  .left{order:1}.right{order:2}
+}
+.panel{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;padding:var(--gap)}
+.panel-scroll{overflow:auto;-webkit-overflow-scrolling:touch}
+.panel-scroll.need-kb::after{content:"";display:block;height:50vh}
+.sticky-top{position:sticky;top:0;z-index:10;background:inherit;padding-bottom:calc(var(--gap)/2);margin-bottom:calc(var(--gap)/2);border-bottom:1px solid var(--border)}
+.right .nav-row.sticky-top,.left .nav-row.sticky-top{background:var(--bg);z-index:12}
+.left .nav-row.sticky-top{background:#fdfdfd}
+.word-item,.bin-item{min-height:max(3rem,7vmin)}
+.opt-btn,.nav-btn,.module-btn,.word-item,.bin-item,.circlefix-seg,.speak-btn{min-height:max(3rem,7vmin)}
+h1{font-size:var(--title-fs);font-weight:700;margin:0 0 .4em;line-height:1.2}
+h2{font-size:clamp(1.6rem,2.8vmin,2.2rem);font-weight:600;margin:0 0 .5em;line-height:1.3}
+h3{font-size:clamp(1.3rem,2.2vmin,1.8rem);font-weight:600;margin:0 0 .4em}
+.badge{display:inline-block;padding:.2em .7em;border-radius:999px;font-size:var(--badge-fs);font-weight:600;background:#e3f2fd;color:#1565c0;margin-bottom:.6em}
+.badge-practice{background:#fff3e0;color:#e65100}
+.audience{font-size:var(--note-fs);color:var(--muted);margin-bottom:.4em}
+.cover-hint{font-size:var(--note-fs);color:var(--muted);line-height:1.6}
+.module-btn{display:block;width:100%;padding:calc(var(--gap)*1.2) var(--gap);margin-bottom:var(--gap);font-size:clamp(1.6rem,2.8vmin,2.2rem);font-weight:600;text-align:left;border:2px solid var(--border);border-radius:var(--radius);background:var(--card);color:#222;min-height:var(--btn-h);touch-action:manipulation;transition:border-color .15s,box-shadow .15s}
+.module-btn:active,.module-btn:focus-visible{border-color:#1976d2;box-shadow:var(--focus-ring);outline:none}
+.module-btn .mod-title{display:block;font-weight:700}
+.module-btn .mod-desc{display:block;margin-top:.3em;font-size:clamp(1.1rem,2vmin,1.4rem);font-weight:400;color:var(--muted)}
+.progress{font-size:var(--prog-fs);color:var(--muted);margin-bottom:.6em}
+.stem{font-size:var(--stem-fs);line-height:1.5;margin-bottom:calc(var(--gap)*1.2);font-weight:500}
+.options{display:flex;flex-direction:column;gap:calc(var(--gap)/2)}
+.opt-btn{display:flex;align-items:center;gap:.8em;padding:calc(var(--gap)/1.5) var(--gap);font-size:var(--opt-fs);font-weight:500;border:2px solid var(--border);border-radius:var(--radius);background:var(--card);color:#222;min-height:var(--btn-h);text-align:left;cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s,box-shadow .15s}
+.opt-btn:hover{background:#f5f5f5}
+.opt-btn:focus-visible,.opt-btn.selected{border-color:#1976d2;box-shadow:var(--focus-ring);outline:none}
+.opt-btn.correct{border-color:var(--correct);background:#e8f5e9;color:var(--correct)}
+.opt-btn.wrong{border-color:var(--wrong);background:#fdeaea;color:var(--wrong)}
+.opt-btn.disabled{opacity:.5;pointer-events:none}
+.opt-label{flex:0 0 auto;font-weight:700;color:#1976d2}
+.opt-text{flex:1;overflow-wrap:anywhere}
+.explain{margin-top:calc(var(--gap)*1.2);padding:var(--gap);font-size:var(--note-fs);line-height:1.6;border-radius:var(--radius);background:#fff3e0;border:1px solid #ffe0b2;color:#4e342e;white-space:pre-wrap}
+.explain.correct{background:#e8f5e9;border-color:#c8e6c9;color:#1b5e20}
+.explain.wrong{background:#fdeaea;border-color:#ef9a9a;color:#b71c1c}
+.nav-row{display:flex;flex-wrap:wrap;gap:calc(var(--gap)/2);margin-top:0;padding:calc(var(--gap)/2) 0;border-top:none;border-bottom:1px solid var(--border)}
+.nav-btn{flex:1 1 auto;min-width:clamp(8rem,18vmin,10rem);padding:.7em 1em;font-size:var(--btn-fs);font-weight:600;border:2px solid var(--border);border-radius:var(--radius);background:var(--card);color:#222;min-height:var(--btn-h);cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s,box-shadow .15s}
+.nav-btn.primary{border-color:#1976d2;background:#e3f2fd;color:#1565c0}
+.nav-btn.danger{border-color:var(--wrong);background:#fdeaea;color:var(--wrong)}
+.nav-btn:focus-visible{border-color:#1976d2;box-shadow:var(--focus-ring);outline:none}
+.nav-btn:disabled{opacity:.4;pointer-events:none}
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;min-height:24vmin;background:#000;border-radius:var(--radius);overflow:hidden;margin-bottom:var(--gap)}
+.video-wrap iframe{width:100%;height:100%;border:0;display:block}
+.video-link{display:inline-block;margin-top:.6em;font-size:var(--note-fs);color:#1976d2;text-decoration:underline}
+.notes{font-size:var(--note-fs);line-height:1.7;color:#333}
+.notes h4{margin:.8em 0 .3em;font-size:1.1em;font-weight:600}
+.notes ul{margin:.4em 0;padding-left:1.2em}
+.notes li{margin:.3em 0}
+.shopping-list{font-size:var(--note-fs);line-height:1.8;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:var(--gap);margin-bottom:var(--gap)}
+.shopping-list .sl-title{font-weight:700;margin-bottom:.5em;font-size:1.1em}
+.shopping-list .sl-item{display:flex;gap:.6em;padding:.2em 0}
+.shopping-list .sl-qty{flex:0 0 auto;color:#1976d2;font-weight:600;white-space:nowrap}
+.shopping-list .sl-name{flex:1}
+.passage{font-size:var(--note-fs);line-height:1.8;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:var(--gap);margin-bottom:var(--gap);white-space:pre-wrap}
+.classify-area{display:flex;flex-direction:column;gap:var(--gap);flex:1;min-height:0}
+.classify-row{display:flex;gap:var(--gap);flex:1;min-height:0}
+.classify-bin{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--card);border:2px dashed var(--border);border-radius:var(--radius);padding:calc(var(--gap)/2);transition:border-color .15s,background .15s}
+.classify-bin.active{border-color:#1976d2;background:#e3f2fd}
+.classify-bin.correct{border-color:var(--correct);background:#e8f5e9}
+.classify-bin.wrong{border-color:var(--wrong);background:#fdeaea}
+.bin-label{font-size:var(--note-fs);font-weight:700;text-align:center;padding:.4em;margin-bottom:.4em;background:rgba(0,0,0,.04);border-radius:calc(var(--radius)/2);min-height:max(3rem,7vmin);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bin-items{flex:1;display:flex;flex-wrap:wrap;gap:.5em;align-content:flex-start;overflow:auto;padding:.3em;min-height:120px}
+.bin-item{display:inline-flex;align-items:center;gap:.4em;padding:.4em .8em;font-size:var(--opt-fs);font-weight:500;background:#fff;border:2px solid var(--border);border-radius:999px;cursor:pointer;touch-action:manipulation;transition:transform .1s,box-shadow .1s,border-color .15s;user-select:none}
+.bin-item:active{transform:scale(.98)}
+.bin-item.selected{border-color:#1976d2;box-shadow:var(--focus-ring);background:#e3f2fd}
+.bin-item.correct{border-color:var(--correct);background:#e8f5e9}
+.bin-item.wrong{border-color:var(--wrong);background:#fdeaea}
+.word-pool{flex:1;display:flex;flex-wrap:wrap;gap:.5em;align-content:flex-start;overflow:auto;padding:.3em;min-height:120px;background:var(--card);border:2px solid var(--border);border-radius:var(--radius)}
+.word-item{display:inline-flex;align-items:center;gap:.4em;padding:.4em .8em;font-size:var(--opt-fs);font-weight:500;background:#fff;border:2px solid var(--border);border-radius:999px;cursor:pointer;touch-action:manipulation;transition:transform .1s,box-shadow .1s,border-color .15s;user-select:none}
+.word-item:active{transform:scale(.98)}
+.word-item.selected{border-color:#1976d2;box-shadow:var(--focus-ring);background:#e3f2fd}
+.word-item.placed{opacity:.4;pointer-events:none}
+.word-item.correct{border-color:var(--correct);background:#e8f5e9}
+.word-item.wrong{border-color:var(--wrong);background:#fdeaea}
+.circlefix-sentence{display:flex;flex-wrap:wrap;gap:.3em;align-items:center;font-size:var(--stem-fs);line-height:1.8;min-height:2.5em;padding:var(--gap);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:var(--gap)}
+.circlefix-seg{display:inline-flex;align-items:center;justify-content:center;padding:.3em .9em;border-radius:calc(var(--radius)/2);cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s,box-shadow .15s;border:2px solid transparent;min-height:var(--btn-h);min-width:max(3rem,7vmin);font-size:inherit}
+.circlefix-seg:focus-visible,.circlefix-seg.selected{border-color:#1976d2;box-shadow:var(--focus-ring);background:#e3f2fd;outline:none}
+.circlefix-seg.circled{border-color:var(--wrong);background:#fdeaea;color:var(--wrong)}
+.circlefix-seg.correct-circled{border-color:var(--correct);background:#e8f5e9;color:var(--correct)}
+.fix-input-wrap{display:flex;gap:.6em;align-items:flex-start;flex-wrap:wrap;margin-bottom:var(--gap)}
+.fix-input{flex:1 1 60%;min-width:200px;padding:.6em 1em;font-size:clamp(1.6rem,3vmin,2.2rem);font-family:inherit;border:2px solid var(--border);border-radius:var(--radius);min-height:max(3rem,8vmin);background:#fff;color:#222}
+.fix-input:focus-visible{border-color:#1976d2;box-shadow:var(--focus-ring);outline:none}
+.fix-input.correct{border-color:var(--correct);background:#e8f5e9}
+.fix-input.wrong{border-color:var(--wrong);background:#fdeaea}
+.correct-sentence{font-size:var(--note-fs);line-height:1.6;padding:var(--gap);background:#e8f5e9;border:1px solid #c8e6c9;border-radius:var(--radius);color:#1b5e20;white-space:pre-wrap;margin-top:var(--gap)}
+.sticky-top.q-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5em}
+.sticky-top.q-head .progress{flex:1;margin:0}
+.speak-btn{display:inline-flex;align-items:center;gap:.4em;padding:.5em 1em;font-size:var(--btn-fs);font-weight:600;border:2px solid var(--border);border-radius:var(--radius);background:var(--card);color:#222;min-height:var(--btn-h);cursor:pointer;touch-action:manipulation;margin:0;flex:0 0 auto;width:auto;align-self:flex-start}
+.speak-btn:focus-visible{border-color:#1976d2;box-shadow:var(--focus-ring);outline:none}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}
+}
+
+/* Unit 6 additions: match, menu, play, video placeholder */
+.video-placeholder{
+  width:100%;
+  min-height:max(8rem,24vmin);
+  aspect-ratio:16/9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:#f3f3f3;
+  border:2px dashed #c5c5c5;
+  border-radius:var(--radius);
+  font-size:var(--note-fs);
+  color:var(--muted);
+  padding:var(--gap);
+  margin-bottom:var(--gap);
+  line-height:1.6;
+}
+.menu-board{
+  background:linear-gradient(180deg,#fff8e7 0%,#fff 70%);
+  border:2px solid #e0c48a;
+  border-radius:var(--radius);
+  padding:calc(var(--gap)*0.8);
+  margin-bottom:var(--gap);
+}
+.menu-board .menu-title{
+  font-size:clamp(1.6rem,2.8vmin,2.2rem);
+  font-weight:700;
+  text-align:center;
+  margin:0 0 .15em;
+  color:#6d4c15;
+}
+.menu-board .menu-sub{
+  font-size:var(--note-fs);
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:.6em;
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:calc(var(--gap)/2);
+}
+@media (max-width:900px){
+  .menu-grid{grid-template-columns:1fr}
+}
+.menu-item{
+  display:flex;
+  align-items:center;
+  gap:.6em;
+  background:#fff;
+  border:1px solid #edd9a8;
+  border-radius:calc(var(--radius)*0.8);
+  padding:.4em .6em;
+  min-height:max(3rem,7vmin);
+}
+.menu-item .menu-ico{
+  flex:0 0 auto;
+  width:clamp(2.4rem,6vmin,3.6rem);
+  height:clamp(2.4rem,6vmin,3.6rem);
+}
+.menu-item .menu-ico svg{width:100%;height:100%;display:block}
+.menu-item .menu-info{flex:1;min-width:0}
+.menu-item .menu-name{font-size:clamp(1.2rem,2.2vmin,1.6rem);font-weight:700;line-height:1.3}
+.menu-item .menu-zh{font-size:clamp(1.1rem,2vmin,1.4rem);color:var(--muted);line-height:1.3}
+.menu-item .menu-price{
+  flex:0 0 auto;
+  text-align:right;
+  font-weight:700;
+  color:#c62828;
+  font-size:clamp(1.3rem,2.4vmin,1.8rem);
+  line-height:1.2;
+}
+.menu-item .menu-words{display:block;font-size:clamp(1rem,1.8vmin,1.3rem);font-weight:500;color:#6d4c15;white-space:normal}
+.play-script{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:var(--gap);
+  margin-bottom:var(--gap);
+  font-size:var(--note-fs);
+  line-height:1.7;
+}
+.play-script .play-title{font-size:clamp(1.6rem,2.8vmin,2.2rem);font-weight:700;text-align:center;margin:0 0 .4em}
+.play-script .play-characters,.play-script .play-scene{font-weight:600;margin:.2em 0}
+.play-script .play-setting{font-style:italic;margin:.2em 0 .6em;color:#333}
+.play-script .play-line{margin:.25em 0}
+.play-script .play-role{font-weight:700}
+.play-script .play-stage{font-style:italic;color:#555;margin:.25em 0;padding-left:.4em}
+.match-board{display:flex;gap:var(--gap);flex:1;min-height:0;margin-top:.4em}
+.match-col{flex:1;display:flex;flex-direction:column;gap:calc(var(--gap)/2);overflow:auto;min-height:0;padding:.2em}
+.match-col-title{font-size:var(--note-fs);font-weight:700;color:var(--muted);text-align:center}
+.match-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5em;
+  width:100%;
+  padding:.4em .8em;
+  font-size:var(--opt-fs);
+  font-weight:500;
+  text-align:left;
+  background:var(--card);
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  cursor:pointer;
+  touch-action:manipulation;
+  min-height:max(3rem,7vmin);
+  color:#222;
+  font-family:inherit;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.match-item:focus-visible,.match-item.selected{border-color:#1976d2;box-shadow:var(--focus-ring);background:#e3f2fd;outline:none}
+.match-item.paired{border-color:#7b1fa2;background:#f3e5f5}
+.match-item.correct{border-color:var(--correct);background:#e8f5e9;color:var(--correct)}
+.match-item.wrong{border-color:var(--wrong);background:#fdeaea;color:var(--wrong)}
+.match-item .match-cap{font-size:clamp(1rem,1.8vmin,1.3rem);font-weight:600;color:#6a1b9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.match-item.correct .match-cap,.match-item.wrong .match-cap{color:inherit}
+.match-hint{font-size:var(--note-fs);color:var(--muted);margin:.3em 0 .5em;line-height:1.5}
+.pair-key{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;border-radius:999px;background:#7b1fa2;color:#fff;font-size:clamp(1rem,1.8vmin,1.3rem);font-weight:700}
+.match-item.correct .pair-key{background:var(--correct)}
+.match-item.wrong .pair-key{background:var(--wrong)}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="left" id="left"></div>
+  <div class="right" id="right"></div>
+</div>
+<script>
+window.ELH_DATA = {"kind":"teach","title":"3D Unit 6 Time to eat! 教學","badge":"教學","total":12,"minutes":"15–20","audience":"女兒　小三／3D","coverHint":"先選一塊來看動畫，再做引導題。可按塊選做，不必一次做完。語法教學動畫稍後補上。","menu":{"title":"Menu","subtitle":"Fast-food shop","items":[{"name":"a slice of pizza","zh":"一塊薄餅","price":"$20","words":"twenty dollars","icon":"pizza"},{"name":"a packet of chips","zh":"一包薯條","price":"$12","words":"twelve dollars","icon":"chips"},{"name":"a glass of juice","zh":"一杯果汁","price":"$8.50","words":"eight dollars and fifty cents","icon":"juice"},{"name":"a scoop of ice cream","zh":"一球雪糕","price":"$15","words":"fifteen dollars","icon":"icecream"},{"name":"a plate of spaghetti","zh":"一碟意大利粉","price":"$22","words":"twenty-two dollars","icon":"spaghetti"},{"name":"a can of cola","zh":"一罐可樂","price":"$11","words":"eleven dollars","icon":"cola"}]},"play":{"title":"Lunch Time","characters":"Characters: a girl, Dad, a cashier","scene":"Scene 1","setting":"A girl and Dad are at a fast-food shop.","lines":[{"role":"Girl","text":"May I have a slice of pizza, please?"},{"stage":"(The cashier smiles.)"},{"role":"Cashier","text":"Here you are."}]},"modules":[{"id":"text","title":"課文","blurb":"先看課文動畫，再做 4 題。記住：先問價錢，有禮貌地點餐，只點需要的東西。","video":{"title":"小三英文｜Unit 6 課文：Time to eat!（教學動畫）","watch":"https://www.youtube.com/watch?v=SOsVPoDGxvY","embed":"https://www.youtube.com/embed/SOsVPoDGxvY","id":"SOsVPoDGxvY"},"notes":[{"h":"課文重點","lines":["菜單列出食物、飲品和價錢。","先問 How much is …?，再說價錢。","有禮貌地點餐：May I have …, please?／Can I have …, please?","只點需要的東西，不要浪費食物。","對服務生要有禮貌。"]}],"showPlay":true},{"id":"words","title":"單詞","blurb":"先看單詞動畫，再配對和短練。在這一課，chips 是薯條，不是薯片（crisps）。","video":{"title":"小三英文｜Unit 6 單詞：Words at a fast-food shop（教學動畫）","watch":"https://www.youtube.com/watch?v=w6YIVrKPsZ0","embed":"https://www.youtube.com/embed/w6YIVrKPsZ0","id":"w6YIVrKPsZ0"},"notes":[{"h":"必學單詞（11 項，全部以 a … of … 出現）","lines":["a bowl of noodles（一碗麵）","a bowl of tomato soup（一碗番茄湯）","a can of cola（一罐可樂）","a cup of coffee（一杯咖啡）","a glass of juice（一杯果汁）","a packet of chips（一包薯條）","a piece of toast（一塊多士）","a plate of chicken wings（一碟雞翼）","a plate of spaghetti（一碟意大利粉）","a scoop of ice cream（一球雪糕）","a slice of pizza（一塊薄餅）"]},{"h":"容器／份量詞","lines":["bowl、can、cup、glass、packet、piece、plate、scoop、slice"]},{"h":"多認識（不當必記、不考默寫）","lines":["a bowl of fried rice（一碗炒飯）","a glass of lemon tea（一杯檸檬茶）","a mug of hot chocolate（一杯熱朱古力）","a plate of salad（一碟沙律）"]}]},{"id":"grammar","title":"語法","blurb":"先看說明，再做引導題。","video":null,"videoPlaceholder":"語法教學動畫稍後補上","showMenu":true,"notes":[{"h":"有禮貌地點餐","lines":["May I have + 數量＋食物／飲品, please?","也可以用 Can I have …, please?"]},{"h":"回答","lines":["Here you are.","Sorry. It's sold out.（單數）","Sorry. They're sold out.（超過一件）","Sold out 的意思是已經沒有了。"]},{"h":"問價錢和答價錢","lines":["How much is + 項目？","It is + … dollars.","It is + … dollars and … cents.","It's = It is。"]},{"h":"語音 ch","lines":["chicken、chips、cheese、chocolate 開頭的 ch 讀音相同。"]}]}],"questions":[{"q":"T01","module":"text","type":"mcq","stem":"A menu shows the food, the drinks and the ______.","options":["colours","prices","names of the cooks"],"correct":1,"explain":"菜單列出食物、飲品和價錢。"},{"q":"T02","module":"text","type":"mcq","stem":"We should only order what we need. Why?","options":["Because the menu is too long.","Because we should not waste food.","Because juice is always free."],"correct":1,"explain":"我們只點需要的東西，不要浪費食物。"},{"q":"T03","module":"text","type":"mcq","stem":"Which sentence is a polite way to order food?","options":["Give me pizza.","I want that now.","May I have a slice of pizza, please?"],"correct":2,"explain":"點餐要用 May I have …, please? 或 Can I have …, please?"},{"q":"T04","module":"text","type":"mcq","stem":"Which line is a stage direction?","options":["Lunch Time","(The cashier smiles.)","May I have a slice of pizza, please?"],"correct":1,"explain":"括號裡的文字是舞台指示（stage directions），告訴演員怎樣做。","showPlay":true},{"q":"T05","module":"words","type":"match","prompt":"把食物／飲品配上正確的 a … of …","explain":"每個食物／飲品都要配上正確的容器或份量詞，例如 noodles 配 a bowl of，pizza 配 a slice of。","left":[{"id":"noodles","label":"noodles"},{"id":"cola","label":"cola"},{"id":"coffee","label":"coffee"},{"id":"juice","label":"juice"},{"id":"chips","label":"chips"},{"id":"toast","label":"toast"},{"id":"spaghetti","label":"spaghetti"},{"id":"icecream","label":"ice cream"},{"id":"pizza","label":"pizza"}],"right":[{"id":"slice","label":"a slice of"},{"id":"cup","label":"a cup of"},{"id":"packet","label":"a packet of"},{"id":"bowl","label":"a bowl of"},{"id":"scoop","label":"a scoop of"},{"id":"glass","label":"a glass of"},{"id":"piece","label":"a piece of"},{"id":"plate","label":"a plate of"},{"id":"can","label":"a can of"}],"pairs":{"noodles":"bowl","cola":"can","coffee":"cup","juice":"glass","chips":"packet","toast":"piece","spaghetti":"plate","icecream":"scoop","pizza":"slice"}},{"q":"T06","module":"words","type":"mcq","stem":"In this unit, chips means ______.","options":["薯片","薯條","餅乾"],"correct":1,"explain":"在這一課，chips 是薯條，不是薯片（crisps）。"},{"q":"T07","module":"words","type":"mcq","stem":"We say a ______ of ice cream.","options":["scoop","slice","can"],"correct":0,"explain":"ice cream 要用 a scoop of。"},{"q":"T08","module":"grammar","type":"mcq","stem":"Which sentence is correct?","options":["May I has a plate of spaghetti, please?","May I have a plate of spaghetti, please?","May I have a plate of spaghetti."],"correct":1,"explain":"要用 have，句末加 please 和問號。"},{"q":"T09","module":"grammar","type":"mcq","stem":"There is no more pizza. The cashier says: “Sorry. ______.”","options":["Here you are","They're sold out","It's sold out"],"correct":2,"explain":"一塊薄餅是單數，用 It's sold out。"},{"q":"T10","module":"grammar","type":"mcq","stem":"There are no more chicken wings. The cashier says: “Sorry. ______.”","options":["It's sold out","They're sold out","Here you are"],"correct":1,"explain":"雞翼是複數，用 They're sold out。"},{"q":"T11","module":"grammar","type":"mcq","stem":"How much is a glass of juice?","options":["It is eight dollars and fifty cents.","It is eight dollars.","It is fifty dollars."],"correct":0,"explain":"$8.50 要說 eight dollars and fifty cents（八元五十仙）。","showMenu":true},{"q":"T12","module":"grammar","type":"mcq","stem":"Which word has the same beginning sound as chicken?","options":["shop","juice","chips"],"correct":2,"explain":"chicken 和 chips 開頭的 ch 讀音相同。"}]};
+</script>
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+(function(){
+  const DATA = window.ELH_DATA;
+  if(!DATA){ console.error("ELH_DATA missing"); return; }
+
+  const left = document.getElementById("left");
+  const right = document.getElementById("right");
+
+  let view = "cover";
+  let moduleId = null;
+  let qIndex = -1;
+  let picked = null;
+  let revealed = false;
+  let selectedOption = null;
+  let classifyState = { selectedWord: null, selectedBin: null, placements: {} };
+  let circlefixState = { circledIndex: null, fixText: "" };
+  let matchState = { selected: null, selectedSide: null, pairs: {} };
+
+  const TOTAL = DATA.total;
+  const QUESTIONS = DATA.questions;
+  const MODULES = DATA.modules;
+
+  function qByIndex(idx){ return QUESTIONS[idx]; }
+  function moduleOfQ(idx){ return QUESTIONS[idx]?.module; }
+  function moduleQuestions(modId){ return QUESTIONS.filter(q=>q.module===modId); }
+  function qIndexInModule(idx){ const mod = moduleOfQ(idx); const arr = moduleQuestions(mod); return arr.findIndex(q=>q.q===QUESTIONS[idx].q); }
+  function moduleProgress(idx){ const mod = moduleOfQ(idx); const arr = moduleQuestions(mod); const cur = qIndexInModule(idx); return {cur:cur+1,total:arr.length}; }
+
+  function elhInit(){ elhReport({type:"init", total:TOTAL}); }
+  function reportAnswer(q, choice, correct, pickedText, answerText){
+    const stemText = q.stem || q.prompt || q.sentence || "";
+    elhReport({type:"answer", q:q.q, choice:choice, correct:correct, text:elhText(stemText), picked:pickedText, answer:elhText(answerText)});
+  }
+  function elhState(){
+    if(view==="cover" || qIndex<0) return;
+    const data = {
+      i:qIndex, p:picked, r:revealed, v:view, m:moduleId,
+      so:selectedOption,
+      cs:classifyState.placements,
+      cf:{c:circlefixState.circledIndex, f:circlefixState.fixText},
+      ms:{s:matchState.selected, sd:matchState.selectedSide, p:matchState.pairs}
+    };
+    elhReport({type:"state", data:data});
+  }
+
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+  function setHtml(el, html){ el.innerHTML = html; }
+  function appendHtml(el, html){ el.insertAdjacentHTML("beforeend", html); }
+  function clear(el){ el.innerHTML = ""; }
+  function createEl(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
+
+  function renderCover(){
+    view="cover"; moduleId=null; qIndex=-1; picked=null; revealed=false;
+    clear(left); clear(right);
+    const l = createEl("div","panel panel-scroll");
+    const r = createEl("div","panel panel-scroll");
+    left.appendChild(l); right.appendChild(r);
+    appendHtml(l, `<div class="sticky-top"><h1>${escapeHtml(DATA.title)}</h1><span class="badge ${DATA.kind==="practice"?"badge-practice":""}">${escapeHtml(DATA.badge)}</span><div class="audience">${escapeHtml(DATA.audience)}</div><div class="cover-hint">${escapeHtml(DATA.coverHint)}</div><div class="cover-hint">預計學習時間：約 ${DATA.minutes} 分鐘</div></div>`);
+    MODULES.forEach(m=>{
+      const btn = createEl("button","module-btn");
+      btn.setAttribute("data-mod", m.id);
+      btn.innerHTML = `<span class="mod-title">${escapeHtml(m.title)}</span><span class="mod-desc">${escapeHtml(m.blurb)}</span>`;
+      btn.addEventListener("click",()=>enterModule(m.id));
+      r.appendChild(btn);
+    });
+    elhState();
+  }
+
+  function enterModule(mid){
+    moduleId = mid;
+    const mod = MODULES.find(x=>x.id===mid);
+    const firstQIdx = QUESTIONS.findIndex(q=>q.module===mid);
+    qIndex = firstQIdx;
+    renderIntro(mod);
+  }
+
+  function renderIntro(mod){
+    view="intro"; revealed=false; picked=null;
+    clear(left); clear(right);
+    const l = createEl("div","panel panel-scroll");
+    const r = createEl("div","panel panel-scroll");
+    left.appendChild(l); right.appendChild(r);
+
+    appendHtml(l, `<div class="sticky-top"><h2>${escapeHtml(mod.title||"")}</h2><div class="cover-hint">${escapeHtml(mod.blurb||"")}</div></div>`);
+    if(mod.video){
+      const v = mod.video;
+      appendHtml(l, `<div class="video-wrap"><iframe src="${escapeHtml(v.embed)}" title="${escapeHtml(v.title)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`);
+      appendHtml(l, `<a class="video-link" href="${escapeHtml(v.watch)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a>`);
+    }else if(mod.videoPlaceholder){
+      appendHtml(l, `<div class="video-placeholder">${escapeHtml(mod.videoPlaceholder)}</div>`);
+    }
+    if(mod.notes){
+      mod.notes.forEach(n=>{
+        let html = "";
+        if(n.h) html += `<h4>${escapeHtml(n.h)}</h4>`;
+        if(n.lines && n.lines.length){
+          html += "<ul>";
+          n.lines.forEach(line=>{ html += `<li>${escapeHtml(line)}</li>`; });
+          html += "</ul>";
+        }
+        if(html) appendHtml(l, `<div class="notes">${html}</div>`);
+      });
+    }
+    if(mod.shoppingList){
+      const sl = mod.shoppingList;
+      let html = `<div class="shopping-list"><div class="sl-title">${escapeHtml(sl.title)}</div>`;
+      sl.lines.forEach(line=>{
+        if(typeof line==="string"){ html += `<div class="sl-item">${escapeHtml(line)}</div>`; }
+        else { html += `<div class="sl-item"><span class="sl-qty">${escapeHtml((line&&line.qty)||"")}</span><span class="sl-name">${escapeHtml((line&&line.name)||"")}</span></div>`; }
+      });
+      html += "</div>";
+      appendHtml(l, html);
+    }
+    if(mod.passage){
+      appendHtml(l, `<div class="passage">${escapeHtml(mod.passage)}</div>`);
+    }
+    if(mod.showMenu && DATA.menu) appendMenu(l, DATA.menu);
+    if(mod.showPlay && DATA.play) appendPlay(l, DATA.play);
+
+    const startBtn = createEl("button","nav-btn primary");
+    startBtn.textContent = "開始作答";
+    startBtn.addEventListener("click",()=>renderQuestion());
+    const backBtn = createEl("button","nav-btn");
+    backBtn.textContent = "返回封面";
+    backBtn.addEventListener("click",renderCover);
+    const nav = createEl("div","nav-row sticky-top");
+    nav.appendChild(startBtn); nav.appendChild(backBtn);
+    r.appendChild(nav);
+    elhState();
+  }
+
+  function renderQuestion(opts){
+    if(qIndex<0 || qIndex>=QUESTIONS.length){ renderCover(); return; }
+    opts = opts || {};
+    var keep = !!opts.keep;
+    view="q";
+    const q = QUESTIONS[qIndex];
+    if(!keep){
+      revealed=false;
+      picked=null;
+      selectedOption=null;
+      classifyState = { selectedWord: null, selectedBin: null, placements: {} };
+      circlefixState = { circledIndex: null, fixText: "" };
+      matchState = { selected: null, selectedSide: null, pairs: {} };
+    }
+    clear(left); clear(right);
+    const l = createEl("div","panel panel-scroll");
+    const r = createEl("div","panel panel-scroll");
+    if(q.type==="circlefix") r.classList.add("need-kb");
+    left.appendChild(l); right.appendChild(r);
+
+    const prog = moduleProgress(qIndex);
+    appendHtml(l, `<div class="sticky-top q-head"><div class="progress">單元：${escapeHtml(MODULES.find(m=>m.id===moduleId)?.title||"")}｜本塊第 ${prog.cur} / ${prog.total} 題｜總題號 ${escapeHtml(q.q)}</div></div>`);
+    appendHtml(l, `<div class="stem" id="stem"></div>`);
+
+    const stemElSetup = document.getElementById("stem");
+    if(q.type==="mcq") stemElSetup.textContent = q.stem;
+    else if(q.type==="classify" || q.type==="match" || q.type==="circlefix") stemElSetup.textContent = q.prompt;
+
+    if(q.type==="mcq" && q.stem) addSpeakBtn(l, q.stem);
+    else if((q.type==="classify" || q.type==="match") && q.prompt) addSpeakBtn(l, q.prompt);
+    else if(q.type==="circlefix" && q.sentence) addSpeakBtn(l, q.sentence);
+
+    if(q.showList && DATA.shoppingList){
+      const sl = DATA.shoppingList;
+      let html = `<div class="shopping-list"><div class="sl-title">${escapeHtml(sl.title)}</div>`;
+      sl.lines.forEach(line=>{
+        if(typeof line==="string"){ html += `<div class="sl-item">${escapeHtml(line)}</div>`; }
+        else { html += `<div class="sl-item"><span class="sl-qty">${escapeHtml((line&&line.qty)||"")}</span><span class="sl-name">${escapeHtml((line&&line.name)||"")}</span></div>`; }
+      });
+      html += "</div>";
+      appendHtml(l, html);
+    }
+    if(q.showPassage && DATA.passage){
+      appendHtml(l, `<div class="passage">${escapeHtml(DATA.passage)}</div>`);
+    }
+    if(q.showMenu && DATA.menu) appendMenu(l, DATA.menu);
+    if(q.showPlay && DATA.play) appendPlay(l, DATA.play);
+
+    const nav = createEl("div","nav-row sticky-top");
+    const showAnsBtn = createEl("button","nav-btn primary");
+    showAnsBtn.textContent = "顯示答案";
+    showAnsBtn.addEventListener("click",()=>showAnswer(q));
+    const retryBtn = createEl("button","nav-btn danger");
+    retryBtn.textContent = "再試一次";
+    retryBtn.classList.add("hidden");
+    retryBtn.addEventListener("click",()=>retryQuestion(q));
+    const nextBtn = createEl("button","nav-btn");
+    nextBtn.textContent = "下一題";
+    nextBtn.classList.add("hidden");
+    nextBtn.addEventListener("click",nextQuestion);
+    const prevBtn = createEl("button","nav-btn");
+    prevBtn.textContent = "上一題";
+    prevBtn.addEventListener("click",prevQuestion);
+    const backBtn = createEl("button","nav-btn");
+    backBtn.textContent = "返回封面";
+    backBtn.addEventListener("click",renderCover);
+    nav.appendChild(showAnsBtn); nav.appendChild(retryBtn); nav.appendChild(nextBtn); nav.appendChild(prevBtn); nav.appendChild(backBtn);
+    r.appendChild(nav);
+
+    if(q.type==="mcq"){
+      renderMcqLeft(q);
+      renderMcqRight(q);
+    }else if(q.type==="classify"){
+      renderClassifyLeft(q);
+      renderClassifyRight(q);
+    }else if(q.type==="circlefix"){
+      renderCirclefixLeft(q);
+      renderCirclefixRight(q);
+    }else if(q.type==="match"){
+      renderMatchLeft(q);
+      renderMatchRight(q);
+    }
+
+    if(keep){
+      if(q.type==="classify") replayClassifyPlacements(q);
+      if(q.type==="circlefix") replayCirclefix(q);
+      if(q.type==="match") replayMatch(q);
+      if(revealed) applyRevealVisual(q, false);
+    }
+    elhState();
+  }
+
+  function addSpeakBtn(container, text){
+    const btn = createEl("button","speak-btn");
+    btn.innerHTML = `<svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>朗讀`;
+    btn.addEventListener("click",()=>{ if("speechSynthesis" in window){ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang="en-GB"; speechSynthesis.speak(u); } });
+    const head = container.querySelector(".sticky-top.q-head");
+    if(head) head.appendChild(btn);
+    else container.appendChild(btn);
+  }
+
+  function renderMcqLeft(q){
+    const opts = document.getElementById("stem");
+    const container = createEl("div","options");
+    q.options.forEach((opt,i)=>{
+      const btn = createEl("button","opt-btn");
+      btn.setAttribute("data-idx",i);
+      btn.innerHTML = `<span class="opt-label">${String.fromCharCode(65+i)}.</span><span class="opt-text">${escapeHtml(opt)}</span>`;
+      btn.addEventListener("click",()=>selectOption(q,i));
+      container.appendChild(btn);
+    });
+    right.querySelector(".panel-scroll").appendChild(container);
+  }
+  function renderMcqRight(q){
+    const fb = createEl("div","explain hidden");
+    fb.id = "feedback";
+    right.querySelector(".panel-scroll").appendChild(fb);
+  }
+  function selectOption(q, idx){
+    if(revealed) return;
+    selectedOption = idx;
+    picked = idx;
+    applyRevealVisual(q, true);
+  }
+  function showAnswer(q){
+    if(revealed) return;
+    if(q.type==="classify"){ confirmClassify(q); return; }
+    if(q.type==="circlefix"){ confirmCirclefix(q); return; }
+    if(q.type==="match"){ confirmMatch(q); return; }
+    picked = null;
+    selectedOption = null;
+    applyRevealVisual(q, true);
+  }
+
+  function answerTextOf(q){
+    if(q.type==="mcq") return q.options[q.correct];
+    if(q.type==="classify") return buildClassifyAnswer(q);
+    if(q.type==="circlefix") return q.circle + "=>" + q.fix;
+    if(q.type==="match") return buildMatchAnswer(q);
+    return "";
+  }
+
+  function applyRevealVisual(q, doReport){
+    revealed = true;
+    if(q.type==="mcq"){
+      const buttons = right.querySelectorAll(".opt-btn");
+      buttons.forEach(function(b,i){
+        b.classList.add("disabled");
+        if(i===q.correct) b.classList.add("correct");
+        if(selectedOption!=null && i===selectedOption && i!==q.correct) b.classList.add("wrong");
+      });
+    }else if(q.type==="classify"){
+      paintClassify(q);
+    }else if(q.type==="circlefix"){
+      paintCirclefix(q);
+    }else if(q.type==="match"){
+      paintMatch(q);
+    }
+    var fb = document.getElementById("feedback");
+    if(fb){
+      var ok = false;
+      if(q.type==="mcq") ok = (selectedOption===q.correct);
+      else if(q.type==="classify") ok = isClassifyAllCorrect(q);
+      else if(q.type==="circlefix") ok = isCirclefixCorrect(q);
+      else if(q.type==="match") ok = isMatchAllCorrect(q);
+      var unanswered = (doReport && isUnanswered(q));
+      if(doReport && unanswered) ok = false;
+      fb.classList.remove("hidden");
+      fb.classList.remove("correct","wrong");
+      fb.classList.add(ok?"correct":"wrong");
+      if(unanswered) fb.textContent = "未作答，已顯示答案。";
+      else fb.textContent = ok ? matchFeedbackOk(q) : matchFeedbackBad(q);
+      var oldExp = fb.parentNode && fb.parentNode.querySelector(".explain-extra");
+      if(oldExp) oldExp.remove();
+      if(q.explain){
+        var exp = createEl("div","explain explain-extra "+(ok?"correct":"wrong"));
+        exp.textContent = q.explain;
+        fb.after(exp);
+      }
+    }
+    updateNavAfterReveal();
+    if(doReport){
+      if(q.type==="mcq"){
+        if(selectedOption==null) reportAnswer(q, null, false, null, answerTextOf(q));
+        else reportAnswer(q, selectedOption, selectedOption===q.correct, q.options[selectedOption], answerTextOf(q));
+      }else if(isUnanswered(q)){
+        reportAnswer(q, null, false, null, answerTextOf(q));
+      }else if(q.type==="classify"){
+        var cs = buildClassifyChoice(q);
+        reportAnswer(q, cs, isClassifyAllCorrect(q), cs, answerTextOf(q));
+      }else if(q.type==="circlefix"){
+        var cf = (q.segments[circlefixState.circledIndex]||"") + "=>" + (circlefixState.fixText||"");
+        reportAnswer(q, cf, isCirclefixCorrect(q), cf, answerTextOf(q));
+      }else if(q.type==="match"){
+        var ms = buildMatchChoice(q);
+        reportAnswer(q, ms, isMatchAllCorrect(q), ms, answerTextOf(q));
+      }
+    }
+    elhState();
+  }
+
+  function renderClassifyLeft(q){
+    const container = createEl("div","classify-area");
+    const row = createEl("div","classify-row");
+    q.bins.forEach(bin=>{
+      const box = createEl("div","classify-bin");
+      box.setAttribute("data-bin", bin.id);
+      box.innerHTML = `<div class="bin-label">${escapeHtml(bin.label)}</div><div class="bin-items" data-bin="${bin.id}"></div>`;
+      box.addEventListener("click",function(ev){ if(!ev.target.closest(".word-item")) selectBin(bin.id); });
+      row.appendChild(box);
+    });
+    const pool = createEl("div","word-pool");
+    pool.setAttribute("data-pool","1");
+    q.items.forEach((item,idx)=>{
+      const w = createEl("div","word-item");
+      w.setAttribute("data-word", idx);
+      w.textContent = item;
+      w.addEventListener("click",()=>selectWord(idx));
+      pool.appendChild(w);
+    });
+    container.appendChild(row);
+    container.appendChild(pool);
+    left.querySelector(".panel-scroll").appendChild(container);
+    const fb = createEl("div","explain hidden");
+    fb.id = "feedback";
+    right.querySelector(".panel-scroll").appendChild(fb);
+  }
+  function renderClassifyRight(q){
+    const confirmBtn = createEl("button","nav-btn primary");
+    confirmBtn.textContent = "確定";
+    confirmBtn.id = "classifyConfirm";
+    confirmBtn.addEventListener("click",()=>confirmClassify(q));
+    const navRow = right.querySelector(".nav-row");
+    navRow.insertBefore(confirmBtn, navRow.firstChild);
+  }
+  function selectWord(idx){
+    if(revealed) return;
+    left.querySelectorAll(".word-item[data-word]").forEach(function(it){
+      it.classList.toggle("selected", Number(it.getAttribute("data-word"))===idx);
+    });
+    classifyState.selectedWord = idx;
+    classifyState.selectedBin = null;
+    updateBinHighlight();
+    elhState();
+  }
+  function selectBin(binId){
+    if(revealed) return;
+    const bins = left.querySelectorAll(".classify-bin");
+    bins.forEach(b=>{ if(b.dataset.bin===binId) b.classList.add("active"); else b.classList.remove("active"); });
+    classifyState.selectedBin = binId;
+    if(classifyState.selectedWord!==null){
+      placeWord(classifyState.selectedWord, binId);
+    }
+  }
+  function placeWord(wordIdx, binId){
+    const wordEl = left.querySelector('.word-item[data-word="'+wordIdx+'"]');
+    const binItems = left.querySelector('.bin-items[data-bin="'+binId+'"]');
+    if(!wordEl || !binItems) return;
+    var existing = left.querySelectorAll(".bin-items .word-item");
+    existing.forEach(function(el){ if(el.textContent===wordEl.textContent) el.remove(); });
+    wordEl.classList.add("placed");
+    wordEl.classList.remove("selected");
+    const clone = wordEl.cloneNode(true);
+    clone.classList.remove("placed","selected");
+    clone.removeAttribute("data-word");
+    clone.addEventListener("click",function(ev){ ev.stopPropagation(); removeWord(clone, wordIdx, binId); });
+    binItems.appendChild(clone);
+    classifyState.placements[wordIdx] = binId;
+    classifyState.selectedWord = null;
+    updateBinHighlight();
+    elhState();
+  }
+  function removeWord(el, wordIdx, binId){
+    if(revealed) return;
+    el.remove();
+    const wordEl = left.querySelector('.word-item[data-word="'+wordIdx+'"]');
+    if(wordEl) wordEl.classList.remove("placed");
+    delete classifyState.placements[wordIdx];
+    selectWord(wordIdx);
+    elhState();
+  }
+  function updateBinHighlight(){
+    const bins = left.querySelectorAll(".classify-bin");
+    bins.forEach(b=>b.classList.remove("active"));
+    if(classifyState.selectedBin) left.querySelector(`.classify-bin[data-bin="${classifyState.selectedBin}"]`)?.classList.add("active");
+  }
+  function isClassifyAllCorrect(q){
+    return q.items.every(function(item,idx){
+      var correctBin = (q.bins.find(function(b){return b.accept.indexOf(item)>=0;})||{}).id;
+      return classifyState.placements[idx]===correctBin;
+    });
+  }
+  function replayClassifyPlacements(q){
+    Object.keys(classifyState.placements).forEach(function(k){
+      var idx = Number(k);
+      var binId = classifyState.placements[k];
+      if(binId) placeWord(idx, binId);
+    });
+  }
+  function paintClassify(q){
+    q.items.forEach(function(item,idx){
+      var placedBin = classifyState.placements[idx];
+      var correctBin = (q.bins.find(function(b){return b.accept.indexOf(item)>=0;})||{}).id;
+      var wordEl = left.querySelector('.word-item[data-word="'+idx+'"]');
+      var clones = left.querySelectorAll('.bin-items .word-item');
+      var binItem = null;
+      clones.forEach(function(w){ if(w.textContent===item) binItem=w; });
+      if(placedBin===correctBin && placedBin){
+        if(wordEl) wordEl.classList.add("correct");
+        if(binItem) binItem.classList.add("correct");
+      }else{
+        if(wordEl) wordEl.classList.add("wrong");
+        if(binItem) binItem.classList.add("wrong");
+      }
+    });
+    q.bins.forEach(function(bin){
+      var box = left.querySelector('.classify-bin[data-bin="'+bin.id+'"]');
+      if(!box) return;
+      var correctCount = q.items.filter(function(item,idx){return bin.accept.indexOf(item)>=0 && classifyState.placements[idx]===bin.id;}).length;
+      if(correctCount===bin.accept.length && bin.accept.length>0) box.classList.add("correct");
+      else box.classList.add("wrong");
+    });
+  }
+  function confirmClassify(q){
+    if(revealed) return;
+    if(Object.keys(classifyState.placements).length===0){
+      picked = null;
+      applyRevealVisual(q, true);
+      return;
+    }
+    picked = buildClassifyChoice(q);
+    applyRevealVisual(q, true);
+  }
+  function buildClassifyChoice(q){
+    const bins = {};
+    q.bins.forEach(b=>{ bins[b.id]=[]; });
+    Object.entries(classifyState.placements).forEach(([wi,bi])=>{ bins[bi].push(q.items[wi]); });
+    return q.bins.map(b=>`${b.id[0].toUpperCase()}:${bins[b.id].join(",")}`).join("|");
+  }
+  function buildClassifyAnswer(q){
+    const bins = {};
+    q.bins.forEach(b=>{ bins[b.id]=b.accept.slice(); });
+    return q.bins.map(b=>`${b.id[0].toUpperCase()}:${bins[b.id].join(",")}`).join("|");
+  }
+
+  function renderCirclefixLeft(q){
+    const sent = createEl("div","circlefix-sentence");
+    sent.id = "circlefixSentence";
+    q.segments.forEach((seg,idx)=>{
+      const btn = createEl("button","circlefix-seg");
+      btn.setAttribute("data-idx",idx);
+      btn.textContent = seg;
+      btn.addEventListener("click",()=>circleSelect(idx));
+      sent.appendChild(btn);
+    });
+    left.querySelector(".panel-scroll").appendChild(sent);
+    const fb = createEl("div","explain hidden");
+    fb.id = "feedback";
+    right.querySelector(".panel-scroll").appendChild(fb);
+  }
+  function renderCirclefixRight(q){
+    const wrap = createEl("div","fix-input-wrap");
+    const input = createEl("input","fix-input");
+    input.id = "fixInput";
+    input.setAttribute("inputmode","text");
+    input.setAttribute("placeholder","輸入改正詞語");
+    input.addEventListener("input",()=>{ circlefixState.fixText = input.value; });
+    const confirmBtn = createEl("button","nav-btn primary");
+    confirmBtn.textContent = "確定";
+    confirmBtn.addEventListener("click",()=>confirmCirclefix(q));
+    wrap.appendChild(input); wrap.appendChild(confirmBtn);
+    right.querySelector(".panel-scroll").appendChild(wrap);
+    const correctDiv = createEl("div","correct-sentence hidden");
+    correctDiv.id = "correctSentence";
+    right.querySelector(".panel-scroll").appendChild(correctDiv);
+  }
+  function circleSelect(idx){
+    if(revealed) return;
+    const segs = left.querySelectorAll(".circlefix-seg");
+    segs.forEach((s,i)=>{ s.classList.remove("selected","circled"); if(i===idx) s.classList.add("selected"); });
+    circlefixState.circledIndex = idx;
+    elhState();
+  }
+  function isCirclefixCorrect(q){
+    var circledCorrect = (circlefixState.circledIndex === q.circleIndex);
+    var fixCorrect = String(circlefixState.fixText||"").trim().toLowerCase() === String(q.fix||"").trim().toLowerCase();
+    return circledCorrect && fixCorrect;
+  }
+  function replayCirclefix(q){
+    if(circlefixState.circledIndex!=null){
+      left.querySelectorAll(".circlefix-seg").forEach(function(s,i){
+        s.classList.toggle("selected", i===circlefixState.circledIndex);
+      });
+    }
+    var input = document.getElementById("fixInput");
+    if(input) input.value = circlefixState.fixText||"";
+  }
+  function paintCirclefix(q){
+    var segs = left.querySelectorAll(".circlefix-seg");
+    var circledCorrect = (circlefixState.circledIndex === q.circleIndex);
+    var allCorrect = isCirclefixCorrect(q);
+    segs.forEach(function(s,i){
+      s.classList.remove("selected");
+      if(i===q.circleIndex) s.classList.add("correct-circled");
+      else if(i===circlefixState.circledIndex && !circledCorrect) s.classList.add("circled");
+    });
+    var input = document.getElementById("fixInput");
+    if(input){
+      input.value = circlefixState.fixText||"";
+      input.classList.add(allCorrect?"correct":"wrong");
+      input.disabled = true;
+    }
+    var correctDiv = document.getElementById("correctSentence");
+    if(correctDiv){
+      correctDiv.classList.remove("hidden");
+      correctDiv.textContent = q.correctSentence;
+    }
+  }
+  function confirmCirclefix(q){
+    if(revealed) return;
+    var input = document.getElementById("fixInput");
+    if(input) circlefixState.fixText = input.value;
+    var unanswered = (circlefixState.circledIndex==null && !String(circlefixState.fixText||"").trim());
+    picked = unanswered ? null : ((q.segments[circlefixState.circledIndex]||"") + "=>" + (circlefixState.fixText||""));
+    applyRevealVisual(q, true);
+  }
+
+
+  function isUnanswered(q){
+    if(q.type==="mcq") return selectedOption==null;
+    if(q.type==="classify") return Object.keys(classifyState.placements).length===0;
+    if(q.type==="circlefix") return (circlefixState.circledIndex==null && !String(circlefixState.fixText||"").trim());
+    if(q.type==="match") return Object.keys(matchState.pairs).length===0;
+    return picked==null;
+  }
+  function matchFeedbackOk(q){
+    if(q.type==="classify") return "全部分類正確！";
+    if(q.type==="circlefix") return "完全正確！";
+    if(q.type==="match") return "全部配對正確！";
+    return "答對了！";
+  }
+  function matchFeedbackBad(q){
+    if(q.type==="classify") return "有分類錯誤，請檢查紅色標示。";
+    if(q.type==="circlefix") return "圈選或改正有誤，請參考正確句子。";
+    if(q.type==="match") return "有配對錯誤，請檢查紅色標示。";
+    return "答錯了。";
+  }
+
+  function menuIcon(kind){
+    if(kind==="pizza") return '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 58,54 6,54" fill="#f4c430" stroke="#d4a017" stroke-width="2"/><circle cx="28" cy="28" r="3.2" fill="#c62828"/><circle cx="38" cy="36" r="3" fill="#c62828"/><circle cx="24" cy="40" r="2.6" fill="#2e7d32"/><circle cx="34" cy="46" r="3" fill="#c62828"/></svg>';
+    if(kind==="chips") return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="6" width="5" height="28" rx="2" fill="#f6c445"/><rect x="29" y="3" width="5" height="30" rx="2" fill="#ffd54f"/><rect x="36" y="6" width="5" height="28" rx="2" fill="#f4b400"/><rect x="25" y="8" width="5" height="24" rx="2" fill="#ffe082"/><rect x="33" y="5" width="5" height="28" rx="2" fill="#ffca28"/><path d="M16 30 L48 30 L44 58 L20 58 Z" fill="#e53935" stroke="#b71c1c" stroke-width="1.5"/><path d="M22 38 L42 38" stroke="#ffcdd2" stroke-width="2"/></svg>';
+    if(kind==="juice") return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 10 H46 L42 58 H22 Z" fill="#fff" stroke="#90a4ae" stroke-width="2"/><path d="M20.5 22 H43.5 L41 56 H23 Z" fill="#ffb74d"/><rect x="16" y="8" width="32" height="4" rx="1" fill="#90a4ae"/><path d="M40 8 C52 14 54 28 44 32" fill="none" stroke="#90a4ae" stroke-width="2"/></svg>';
+    if(kind==="icecream") return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="16" fill="#f8bbd0"/><circle cx="24" cy="20" r="7" fill="#fce4ec"/><path d="M20 32 L32 60 L44 32 Z" fill="#ffcc80" stroke="#ef6c00" stroke-width="1.5"/><path d="M24 40 L40 40" stroke="#ef6c00" stroke-width="1"/></svg>';
+    if(kind==="spaghetti") return '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="24" ry="16" fill="#fff" stroke="#bdbdbd" stroke-width="2"/><ellipse cx="32" cy="36" rx="18" ry="11" fill="#ffe082"/><path d="M18 34 C24 28 28 40 34 34 C40 28 44 40 48 34" fill="none" stroke="#f9a825" stroke-width="2"/><path d="M20 38 C26 32 30 44 36 38 C42 32 46 42 50 38" fill="none" stroke="#ef6c00" stroke-width="1.5"/></svg>';
+    if(kind==="cola") return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 8 H40 L42 16 L40 56 H24 L22 16 Z" fill="#c62828" stroke="#7f0000" stroke-width="1.5"/><rect x="24" y="18" width="16" height="10" fill="#eceff1"/><path d="M26 8 H38 L39 14 H25 Z" fill="#b0bec5"/></svg>';
+    return "";
+  }
+  function appendMenu(container, menu){
+    var html = '<div class="menu-board"><div class="menu-title">' + escapeHtml(menu.title||"Menu") + '</div>';
+    if(menu.subtitle) html += '<div class="menu-sub">' + escapeHtml(menu.subtitle) + '</div>';
+    html += '<div class="menu-grid">';
+    (menu.items||[]).forEach(function(it){
+      html += '<div class="menu-item"><div class="menu-ico">' + menuIcon(it.icon) + '</div>';
+      html += '<div class="menu-info"><div class="menu-name">' + escapeHtml(it.name||"") + '</div>';
+      html += '<div class="menu-zh">' + escapeHtml(it.zh||"") + '</div></div>';
+      html += '<div class="menu-price">' + escapeHtml(it.price||"") + '<span class="menu-words">' + escapeHtml(it.words||"") + '</span></div></div>';
+    });
+    html += '</div></div>';
+    appendHtml(container, html);
+  }
+  function appendPlay(container, play){
+    var html = '<div class="play-script">';
+    html += '<div class="play-title">' + escapeHtml(play.title||"") + '</div>';
+    if(play.characters) html += '<div class="play-characters">' + escapeHtml(play.characters) + '</div>';
+    if(play.scene) html += '<div class="play-scene">' + escapeHtml(play.scene) + '</div>';
+    if(play.setting) html += '<div class="play-setting">' + escapeHtml(play.setting) + '</div>';
+    (play.lines||[]).forEach(function(line){
+      if(line.stage) html += '<div class="play-stage">' + escapeHtml(line.stage) + '</div>';
+      else html += '<div class="play-line"><span class="play-role">' + escapeHtml(line.role||"") + ':</span> ' + escapeHtml(line.text||"") + '</div>';
+    });
+    html += '</div>';
+    appendHtml(container, html);
+  }
+
+  function renderMatchLeft(q){
+    const hint = createEl("div","match-hint");
+    hint.textContent = "先點左邊的食物／飲品，再點右邊的 a … of …。可再點一次來改配對。";
+    const board = createEl("div","match-board");
+    const leftCol = createEl("div","match-col");
+    const rightCol = createEl("div","match-col");
+    const lt = createEl("div","match-col-title"); lt.textContent = "食物／飲品";
+    const rt = createEl("div","match-col-title"); rt.textContent = "a … of …";
+    leftCol.appendChild(lt); rightCol.appendChild(rt);
+    (q.left||[]).forEach(function(item){
+      const btn = createEl("button","match-item");
+      btn.setAttribute("data-side","left");
+      btn.setAttribute("data-id", item.id);
+      const lab = createEl("span"); lab.textContent = item.label;
+      btn.appendChild(lab);
+      const cap = createEl("span","match-cap");
+      btn.appendChild(cap);
+      btn.addEventListener("click", function(){ selectMatch(q, "left", item.id); });
+      leftCol.appendChild(btn);
+    });
+    (q.right||[]).forEach(function(item){
+      const btn = createEl("button","match-item");
+      btn.setAttribute("data-side","right");
+      btn.setAttribute("data-id", item.id);
+      const lab = createEl("span"); lab.textContent = item.label;
+      btn.appendChild(lab);
+      const cap = createEl("span","match-cap");
+      btn.appendChild(cap);
+      btn.addEventListener("click", function(){ selectMatch(q, "right", item.id); });
+      rightCol.appendChild(btn);
+    });
+    board.appendChild(leftCol); board.appendChild(rightCol);
+    left.querySelector(".panel-scroll").appendChild(hint);
+    left.querySelector(".panel-scroll").appendChild(board);
+    const fb = createEl("div","explain hidden");
+    fb.id = "feedback";
+    right.querySelector(".panel-scroll").appendChild(fb);
+    refreshMatchVisual(q);
+  }
+  function renderMatchRight(q){
+    const confirmBtn = createEl("button","nav-btn primary");
+    confirmBtn.textContent = "確定";
+    confirmBtn.id = "matchConfirm";
+    confirmBtn.addEventListener("click", function(){ confirmMatch(q); });
+    const navRow = right.querySelector(".nav-row");
+    navRow.insertBefore(confirmBtn, navRow.firstChild);
+  }
+  function rightIdOfLeft(leftId){
+    return matchState.pairs[leftId] || null;
+  }
+  function leftIdOfRight(rightId){
+    var found = null;
+    Object.keys(matchState.pairs).forEach(function(lid){
+      if(matchState.pairs[lid]===rightId) found = lid;
+    });
+    return found;
+  }
+  function selectMatch(q, side, id){
+    if(revealed) return;
+    if(matchState.selected && matchState.selectedSide && matchState.selectedSide!==side){
+      var leftId = side==="left" ? id : matchState.selected;
+      var rightId = side==="right" ? id : matchState.selected;
+      var oldRight = rightIdOfLeft(leftId);
+      var oldLeft = leftIdOfRight(rightId);
+      if(oldRight) delete matchState.pairs[leftId];
+      if(oldLeft) delete matchState.pairs[oldLeft];
+      matchState.pairs[leftId] = rightId;
+      matchState.selected = null;
+      matchState.selectedSide = null;
+      refreshMatchVisual(q);
+      elhState();
+      return;
+    }
+    if(matchState.selected===id && matchState.selectedSide===side){
+      matchState.selected = null;
+      matchState.selectedSide = null;
+    }else{
+      matchState.selected = id;
+      matchState.selectedSide = side;
+    }
+    refreshMatchVisual(q);
+    elhState();
+  }
+  function labelOf(q, side, id){
+    var arr = side==="left" ? q.left : q.right;
+    var item = (arr||[]).find(function(x){ return x.id===id; });
+    return item ? item.label : id;
+  }
+  function refreshMatchVisual(q){
+    left.querySelectorAll(".match-item").forEach(function(btn){
+      var side = btn.getAttribute("data-side");
+      var id = btn.getAttribute("data-id");
+      btn.classList.remove("selected","paired");
+      var cap = btn.querySelector(".match-cap");
+      var key = btn.querySelector(".pair-key");
+      if(key) key.remove();
+      if(cap) cap.textContent = "";
+      var paired = (side==="left") ? rightIdOfLeft(id) : leftIdOfRight(id);
+      if(paired){
+        btn.classList.add("paired");
+        if(cap) cap.textContent = (side==="left") ? labelOf(q,"right",paired) : labelOf(q,"left",paired);
+      }
+      if(matchState.selected===id && matchState.selectedSide===side) btn.classList.add("selected");
+    });
+  }
+  function replayMatch(q){ refreshMatchVisual(q); }
+  function paintMatch(q){
+    refreshMatchVisual(q);
+    left.querySelectorAll(".match-item").forEach(function(btn){
+      var side = btn.getAttribute("data-side");
+      var id = btn.getAttribute("data-id");
+      btn.classList.remove("correct","wrong","selected","paired");
+      if(side==="left"){
+        var got = rightIdOfLeft(id);
+        var need = q.pairs[id];
+        btn.classList.add(got===need ? "correct" : "wrong");
+        var cap = btn.querySelector(".match-cap");
+        if(cap) cap.textContent = got ? labelOf(q,"right",got) : ("應為 " + labelOf(q,"right",need));
+      }else{
+        var lid = leftIdOfRight(id);
+        var correctLeft = null;
+        Object.keys(q.pairs).forEach(function(k){ if(q.pairs[k]===id) correctLeft=k; });
+        var ok = lid && q.pairs[lid]===id;
+        btn.classList.add(ok ? "correct" : "wrong");
+        var cap = btn.querySelector(".match-cap");
+        if(cap) cap.textContent = ok ? labelOf(q,"left",lid) : ("應為 " + labelOf(q,"left",correctLeft));
+      }
+    });
+  }
+  function isMatchAllCorrect(q){
+    return (q.left||[]).every(function(item){ return matchState.pairs[item.id]===q.pairs[item.id]; });
+  }
+  function buildMatchChoice(q){
+    return (q.left||[]).map(function(item){
+      var r = matchState.pairs[item.id];
+      return r ? (item.id + ":" + r) : null;
+    }).filter(Boolean).join("|");
+  }
+  function buildMatchAnswer(q){
+    return (q.left||[]).map(function(item){ return item.id + ":" + q.pairs[item.id]; }).join("|");
+  }
+  function confirmMatch(q){
+    if(revealed) return;
+    if(Object.keys(matchState.pairs).length===0){
+      picked = null;
+      applyRevealVisual(q, true);
+      return;
+    }
+    picked = buildMatchChoice(q);
+    applyRevealVisual(q, true);
+  }
+
+  function updateNavAfterReveal(){
+    const nav = right.querySelector(".nav-row");
+    nav.querySelectorAll("button").forEach(b=>{
+      if(b.textContent==="顯示答案" || b.textContent==="確定") b.classList.add("hidden");
+      if(b.textContent==="再試一次" || b.textContent==="下一題") b.classList.remove("hidden");
+    });
+  }
+  function retryQuestion(q){
+    revealed = false;
+    picked = null;
+    selectedOption = null;
+    classifyState = { selectedWord: null, selectedBin: null, placements: {} };
+    circlefixState = { circledIndex: null, fixText: "" };
+    matchState = { selected: null, selectedSide: null, pairs: {} };
+    renderQuestion();
+  }
+  function nextQuestion(){
+    const modQs = moduleQuestions(moduleId);
+    const curIdx = modQs.findIndex(q=>q.q===QUESTIONS[qIndex].q);
+    if(curIdx+1 < modQs.length){
+      qIndex = QUESTIONS.indexOf(modQs[curIdx+1]);
+      renderQuestion();
+    }else{
+      renderCover();
+    }
+  }
+  function prevQuestion(){
+    const modQs = moduleQuestions(moduleId);
+    const curIdx = modQs.findIndex(q=>q.q===QUESTIONS[qIndex].q);
+    if(curIdx>0){
+      qIndex = QUESTIONS.indexOf(modQs[curIdx-1]);
+      renderQuestion();
+    }
+  }
+
+  document.addEventListener("focusin",function(e){
+    var el=e.target;
+    if(el.matches("input,textarea"))setTimeout(function(){el.scrollIntoView({block:"start",behavior:"smooth"});},150);
+  });
+
+  window.addEventListener("message", function(e){
+    var m = e.data;
+    if (!m || m.elh !== 1 || m.type !== "restore" || e.source !== window.parent) return;
+    var d = m.data || {};
+    if (typeof d.i !== "number" || d.i < 0 || d.i >= QUESTIONS.length) return;
+    qIndex = d.i;
+    picked = (d.p===undefined ? null : d.p);
+    revealed = !!d.r;
+    view = d.v || "q";
+    moduleId = d.m || QUESTIONS[qIndex].module;
+    selectedOption = (typeof d.so === "number" ? d.so : (typeof picked === "number" ? picked : null));
+    classifyState = { selectedWord: null, selectedBin: null, placements: (d.cs && typeof d.cs === "object") ? d.cs : {} };
+    circlefixState = { circledIndex: (d.cf && typeof d.cf.c === "number") ? d.cf.c : null, fixText: (d.cf && d.cf.f) ? d.cf.f : "" };
+    matchState = { selected: (d.ms && d.ms.s!=null) ? d.ms.s : null, selectedSide: (d.ms && d.ms.sd) ? d.ms.sd : null, pairs: (d.ms && d.ms.p && typeof d.ms.p === "object") ? d.ms.p : {} };
+    if(view==="intro"){ const mod=MODULES.find(function(x){return x.id===moduleId;}); if(mod) renderIntro(mod); else renderQuestion({keep:true}); }
+    else renderQuestion({keep:true});
+  });
+
+  elhInit();
+  renderCover();
+})();
+</script>
+</body>
+</html>
