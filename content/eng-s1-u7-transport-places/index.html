@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>中一英文｜交通與城市地點詞彙</title>
+<style>
+:root{
+  --bg:#eef4fb;
+  --panel:#ffffff;
+  --panel2:#f7faff;
+  --ink:#17233b;
+  --muted:#52627a;
+  --line:#c9d6e8;
+  --accent:#1f6feb;
+  --accent2:#0b4fb3;
+  --ok:#137a3b;
+  --okbg:#e3f7e9;
+  --bad:#b42318;
+  --badbg:#fde8e6;
+  --warn:#8a4b00;
+  --warnbg:#fff4d6;
+  --shadow:0 .4rem 1.2rem rgba(23,35,59,.12);
+  --back:#1a3358;
+}
+*{box-sizing:border-box;}
+html,body{
+  height:100%;
+  margin:0;
+  overflow:hidden;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"PingFang TC","Microsoft JhengHei",sans-serif;
+  touch-action:manipulation;
+}
+button{font:inherit;color:inherit;touch-action:manipulation;}
+#app{height:100%;}
+.screen{
+  height:100%;
+  padding:clamp(.6rem,1.4vmin,1.4rem);
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+}
+.layout{
+  flex:1;
+  display:grid;
+  grid-template-columns:55% 45%;
+  gap:clamp(.6rem,1.4vmin,1.4rem);
+  min-height:0;
+}
+.col{
+  min-height:0;
+  overflow:auto;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:clamp(.8rem,1.8vmin,1.6rem);
+  padding:clamp(.7rem,1.6vmin,1.6rem);
+  display:flex;
+  flex-direction:column;
+  gap:clamp(.55rem,1.2vmin,1.1rem);
+  box-shadow:var(--shadow);
+}
+.col::-webkit-scrollbar{width:.6rem;}
+.col::-webkit-scrollbar-thumb{background:#b9c8dc;border-radius:1rem;}
+.kicker{
+  font-size:clamp(.85rem,2.1vmin,2.2rem);
+  color:var(--muted);
+  font-weight:700;
+  letter-spacing:.04em;
+}
+h1{
+  font-size:clamp(1.6rem,5.2vmin,5rem);
+  line-height:1.12;
+  margin:0;
+}
+h2{
+  font-size:clamp(1.25rem,3.8vmin,3.8rem);
+  line-height:1.18;
+  margin:0;
+}
+.focus{
+  font-size:clamp(1.05rem,2.8vmin,2.8rem);
+  color:var(--accent2);
+  font-weight:700;
+}
+.intro,.body{
+  font-size:clamp(.95rem,2.4vmin,2.6rem);
+  line-height:1.55;
+  margin:0;
+}
+.small{
+  font-size:clamp(.85rem,2.1vmin,2.2rem);
+  color:var(--muted);
+  line-height:1.45;
+}
+.btn{
+  appearance:none;
+  border:2px solid transparent;
+  border-radius:clamp(.7rem,1.6vmin,1.4rem);
+  background:var(--accent);
+  color:#fff;
+  font-weight:800;
+  min-height:max(3rem,7vmin);
+  padding:.55em 1em;
+  font-size:clamp(1.05rem,3vmin,3.2rem);
+  line-height:1.15;
+  cursor:pointer;
+  box-shadow:0 .25rem .6rem rgba(31,111,235,.25);
+}
+.btn:active{transform:translateY(1px);}
+.btn.secondary{background:#fff;color:var(--accent2);border-color:var(--accent);}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line);}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none;}
+.btn-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:clamp(.5rem,1.2vmin,1rem);
+  align-items:center;
+}
+.progress{
+  font-size:clamp(1rem,2.6vmin,2.6rem);
+  font-weight:800;
+  color:var(--accent2);
+}
+.stem{
+  font-size:clamp(1.25rem,4.2vmin,4.2rem);
+  line-height:1.35;
+  font-weight:800;
+  margin:0;
+}
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(.55rem,1.3vmin,1.2rem);
+}
+.option{
+  appearance:none;
+  border:2px solid var(--line);
+  border-radius:clamp(.7rem,1.6vmin,1.4rem);
+  background:#fff;
+  min-height:max(3rem,7vmin);
+  padding:.55em .9em;
+  font-size:clamp(1.1rem,3.4vmin,3.6rem);
+  font-weight:700;
+  text-align:left;
+  line-height:1.2;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:.7em;
+}
+.option .idx{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:1.8em;
+  height:1.8em;
+  border-radius:50%;
+  background:#eaf1fb;
+  color:var(--accent2);
+  font-size:.8em;
+  font-weight:900;
+  flex:0 0 auto;
+}
+.option.correct{background:var(--okbg);border-color:var(--ok);color:var(--ok);}
+.option.correct .idx{background:var(--ok);color:#fff;}
+.option.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad);}
+.option.wrong .idx{background:var(--bad);color:#fff;}
+.option:disabled{opacity:1;cursor:default;}
+.explain{
+  background:var(--panel2);
+  border-left:.35rem solid var(--accent);
+  border-radius:.6rem;
+  padding:clamp(.55rem,1.2vmin,1rem) clamp(.7rem,1.5vmin,1.2rem);
+  font-size:clamp(.95rem,2.4vmin,2.6rem);
+  line-height:1.5;
+}
+.explain.ok{border-left-color:var(--ok);}
+.explain.bad{border-left-color:var(--bad);}
+.hint{
+  background:var(--warnbg);
+  color:var(--warn);
+  border:1px solid #f0c36b;
+  border-radius:.6rem;
+  padding:.55em .8em;
+  font-size:clamp(.9rem,2.2vmin,2.3rem);
+  font-weight:700;
+}
+.pool{
+  display:flex;
+  flex-wrap:wrap;
+  gap:clamp(.45rem,1.1vmin,1rem);
+  min-height:max(4rem,10vmin);
+  padding:clamp(.5rem,1.1vmin,.9rem);
+  border:2px dashed var(--line);
+  border-radius:clamp(.7rem,1.6vmin,1.4rem);
+  background:#fbfdff;
+  align-content:flex-start;
+}
+.word{
+  appearance:none;
+  border:2px solid var(--line);
+  border-radius:clamp(.6rem,1.4vmin,1.2rem);
+  background:#fff;
+  min-height:max(3rem,7vmin);
+  padding:.45em .8em;
+  font-size:clamp(1.05rem,3.1vmin,3.3rem);
+  font-weight:800;
+  cursor:pointer;
+  line-height:1.15;
+  box-shadow:0 .15rem .35rem rgba(23,35,59,.08);
+}
+.word.selected{
+  border-color:var(--accent);
+  box-shadow:0 0 0 .25rem rgba(31,111,235,.22);
+  background:#eaf3ff;
+}
+.word.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);}
+.word.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);}
+.word:disabled{opacity:1;cursor:default;}
+.boxes{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(.55rem,1.3vmin,1.2rem);
+}
+.box{
+  min-height:max(6rem,14vmin);
+  border:2px solid var(--line);
+  border-radius:clamp(.7rem,1.6vmin,1.4rem);
+  background:#fbfdff;
+  padding:clamp(.5rem,1.1vmin,.9rem);
+  display:flex;
+  flex-direction:column;
+  gap:.45rem;
+}
+.box.drop{background:#eaf3ff;border-color:var(--accent);}
+.box-title{
+  font-size:clamp(.95rem,2.4vmin,2.5rem);
+  font-weight:900;
+  color:var(--accent2);
+}
+.box-words{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.45rem;
+  align-content:flex-start;
+}
+.cover-note{
+  background:#eaf3ff;
+  border:1px solid #b9d2ff;
+  border-radius:.8rem;
+  padding:.7em .9em;
+  font-size:clamp(.95rem,2.4vmin,2.5rem);
+  line-height:1.5;
+  font-weight:700;
+}
+.footer-note,.last-note{
+  font-size:clamp(.85rem,2.1vmin,2.2rem);
+  color:var(--muted);
+  font-weight:700;
+}
+.wordlists{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(.55rem,1.2vmin,1.1rem);
+}
+.wordlist{
+  border:1px solid var(--line);
+  border-radius:clamp(.7rem,1.6vmin,1.4rem);
+  background:var(--panel2);
+  padding:clamp(.55rem,1.2vmin,1rem);
+}
+.wordlist h2{
+  font-size:clamp(1rem,2.6vmin,2.6rem);
+  color:var(--accent2);
+  margin:0 0 .45em;
+}
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.45rem;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.chips li{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:clamp(.5rem,1.2vmin,1rem);
+  padding:.35em .7em;
+  font-size:clamp(.95rem,2.4vmin,2.6rem);
+  font-weight:700;
+  line-height:1.2;
+}
+.mem-status{
+  font-size:clamp(.95rem,2.4vmin,2.5rem);
+  color:var(--muted);
+  font-weight:700;
+  margin:0;
+}
+.mem-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(.45rem,1.1vmin,1rem);
+}
+.mem-card{
+  appearance:none;
+  border:2px solid #123;
+  border-radius:clamp(.6rem,1.4vmin,1.2rem);
+  background:var(--back);
+  color:#fff;
+  min-height:max(3.4rem,8.5vmin);
+  padding:.45em .55em;
+  font-size:clamp(1.05rem,3vmin,3.3rem);
+  font-weight:800;
+  line-height:1.2;
+  cursor:pointer;
+  text-align:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 .15rem .35rem rgba(23,35,59,.12);
+}
+.mem-card.up{
+  background:#fff;
+  color:var(--ink);
+  border-color:var(--line);
+}
+.mem-card.selected{
+  box-shadow:0 0 0 .25rem rgba(31,111,235,.22);
+  border-color:var(--accent);
+}
+.mem-card.matched,.mem-card.up.matched{
+  background:var(--okbg);
+  border-color:var(--ok);
+  color:var(--ok);
+}
+.mem-card.pair-0{box-shadow:inset .35rem 0 0 #1f6feb;}
+.mem-card.pair-1{box-shadow:inset .35rem 0 0 #137a3b;}
+.mem-card.pair-2{box-shadow:inset .35rem 0 0 #8a4b00;}
+.mem-card.pair-3{box-shadow:inset .35rem 0 0 #6e3a9e;}
+.mem-card.pair-4{box-shadow:inset .35rem 0 0 #0b7a8a;}
+.mem-card:disabled{cursor:default;}
+@media (max-width:900px), (orientation:portrait){
+  .layout{
+    grid-template-columns:1fr;
+    grid-template-rows:minmax(0,1fr) minmax(0,1fr);
+  }
+  .col{padding:clamp(.6rem,2.2vmin,1.2rem);}
+  h1{font-size:clamp(1.45rem,6.2vmin,3.2rem);}
+  .stem{font-size:clamp(1.2rem,5.2vmin,2.8rem);}
+  .option{font-size:clamp(1.05rem,4.4vmin,2.4rem);}
+  .btn{font-size:clamp(1rem,4.2vmin,2.2rem);}
+  .mem-card{font-size:clamp(1rem,3.6vmin,2.2rem);}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+const content = {
+  "title": "中一英文｜Unit 7 交通與城市地點詞彙",
+  "html_title": "中一英文｜交通與城市地點詞彙",
+  "slug": "eng-s1-u7-transport-places",
+  "unit": "Unit 7 Exploring my city",
+  "minutes": 16,
+  "total": 14,
+  "q_order": [
+    "c1",
+    "m1",
+    "m2",
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07",
+    "q08",
+    "q09",
+    "q10",
+    "q11"
+  ],
+  "cover": {
+    "heading": "Unit 7 Exploring my city",
+    "focus": "Types of transport 與 Places in a city",
+    "intro": "先把詞分成兩類，再配對意思，最後用句子選出正確的詞。本頁詞彙全部來自課本詞表，拼寫用英式，例如 aeroplane。",
+    "word_box_transport": [
+      "aeroplane",
+      "cable car",
+      "double-decker bus",
+      "ferry",
+      "Light Rail",
+      "minibus",
+      "MTR",
+      "private car",
+      "taxi",
+      "tram"
+    ],
+    "word_box_places": [
+      "beach",
+      "country park",
+      "hotel",
+      "market",
+      "museum",
+      "outlying island",
+      "pier",
+      "public housing estate",
+      "village",
+      "waterfront park"
+    ]
+  },
+  "classify": [
+    {
+      "id": "c1",
+      "type": 17,
+      "prompt": "把下列單詞分到正確的箱子。先點單詞，再點箱子。核對前可以改。",
+      "boxes": [
+        "Types of transport",
+        "Places in a city"
+      ],
+      "items": [
+        {
+          "word": "aeroplane",
+          "box": "Types of transport"
+        },
+        {
+          "word": "ferry",
+          "box": "Types of transport"
+        },
+        {
+          "word": "minibus",
+          "box": "Types of transport"
+        },
+        {
+          "word": "tram",
+          "box": "Types of transport"
+        },
+        {
+          "word": "private car",
+          "box": "Types of transport"
+        },
+        {
+          "word": "beach",
+          "box": "Places in a city"
+        },
+        {
+          "word": "hotel",
+          "box": "Places in a city"
+        },
+        {
+          "word": "museum",
+          "box": "Places in a city"
+        },
+        {
+          "word": "pier",
+          "box": "Places in a city"
+        },
+        {
+          "word": "village",
+          "box": "Places in a city"
+        }
+      ],
+      "explain": "Types of transport 是交通工具，例如 aeroplane、ferry、minibus、tram、private car。Places in a city 是城市裡的地點，例如 beach、hotel、museum、pier、village。注意 pier（碼頭）是地點，不是交通工具。"
+    }
+  ],
+  "matching": [
+    {
+      "id": "m1",
+      "type": 13,
+      "prompt": "把交通工具和意思配對。先點一張，再點另一張。配錯會翻回去，核對前可以改。",
+      "pairs": [
+        {
+          "word": "cable car",
+          "clue": "a car hanging from a cable, often going up a hillside"
+        },
+        {
+          "word": "double-decker bus",
+          "clue": "a bus with two floors"
+        },
+        {
+          "word": "Light Rail",
+          "clue": "a railway system in the New Territories"
+        },
+        {
+          "word": "MTR",
+          "clue": "Hong Kong's underground and overground railway"
+        },
+        {
+          "word": "taxi",
+          "clue": "a car you pay to take you where you want to go"
+        }
+      ],
+      "explain": "cable car 是吊在纜上、常沿山坡上行的車；double-decker bus 是雙層巴士；Light Rail 是新界的輕鐵；MTR 是香港的鐵路系統；taxi 是的士。"
+    },
+    {
+      "id": "m2",
+      "type": 13,
+      "prompt": "把城市地點和意思配對。先點一張，再點另一張。配錯會翻回去，核對前可以改。",
+      "pairs": [
+        {
+          "word": "country park",
+          "clue": "a large park in the countryside for walking and nature"
+        },
+        {
+          "word": "market",
+          "clue": "a place where people buy and sell food or goods"
+        },
+        {
+          "word": "outlying island",
+          "clue": "an island away from the main city area"
+        },
+        {
+          "word": "public housing estate",
+          "clue": "a group of government-built blocks where many families live"
+        },
+        {
+          "word": "waterfront park",
+          "clue": "a park beside the sea or a harbour"
+        }
+      ],
+      "explain": "country park 是郊外的大型郊野公園；market 是買賣食物或貨物的市場；outlying island 是遠離市區的離島；public housing estate 是公共屋邨；waterfront park 是海邊或港口旁的公園。"
+    }
+  ],
+  "mcq": [
+    {
+      "id": "q01",
+      "type": 1,
+      "stem": "To cross the harbour on water, many people take a ______.",
+      "options": [
+        "ferry",
+        "tram",
+        "taxi",
+        "minibus"
+      ],
+      "answer": 0,
+      "explain": "ferry 在水上行走，常用來過海。tram 在路軌上走，taxi 和 minibus 在路上走。"
+    },
+    {
+      "id": "q02",
+      "type": 1,
+      "stem": "A street vehicle that runs on rails in the city is a ______.",
+      "options": [
+        "tram",
+        "aeroplane",
+        "ferry",
+        "cable car"
+      ],
+      "answer": 0,
+      "explain": "tram 是在城市路軌上行走的電車。aeroplane 在天上，ferry 在水上，cable car 多沿纜索上山。"
+    },
+    {
+      "id": "q03",
+      "type": 1,
+      "stem": "A family car that is not a taxi is a ______.",
+      "options": [
+        "private car",
+        "minibus",
+        "double-decker bus",
+        "MTR"
+      ],
+      "answer": 0,
+      "explain": "private car 是私人汽車，不是的士，也不是巴士或鐵路。"
+    },
+    {
+      "id": "q04",
+      "type": 1,
+      "stem": "Boats stop at a ______ so people can get on or off.",
+      "options": [
+        "pier",
+        "beach",
+        "hotel",
+        "market"
+      ],
+      "answer": 0,
+      "explain": "pier 是碼頭，船在這裡停靠，讓人上下船。beach 是海灘，不是專門停船的地方。"
+    },
+    {
+      "id": "q05",
+      "type": 1,
+      "stem": "If you want to stay overnight, you may book a ______.",
+      "options": [
+        "hotel",
+        "museum",
+        "village",
+        "pier"
+      ],
+      "answer": 0,
+      "explain": "hotel 是過夜住宿的地方。museum 是博物館，village 是村落，pier 是碼頭。"
+    },
+    {
+      "id": "q06",
+      "type": 1,
+      "stem": "An island away from the main city area is called an ______.",
+      "options": [
+        "outlying island",
+        "public housing estate",
+        "country park",
+        "waterfront park"
+      ],
+      "answer": 0,
+      "explain": "outlying island 指遠離市區的離島。另外三個都是陸上的地點，不是島。"
+    },
+    {
+      "id": "q07",
+      "type": 1,
+      "stem": "Which word is a place, not a type of transport?",
+      "options": [
+        "pier",
+        "ferry",
+        "tram",
+        "minibus"
+      ],
+      "answer": 0,
+      "explain": "pier 是地點（碼頭）。ferry、tram、minibus 都是交通工具。"
+    },
+    {
+      "id": "q08",
+      "type": 1,
+      "stem": "Which word is a type of transport, not a place?",
+      "options": [
+        "MTR",
+        "museum",
+        "market",
+        "pier"
+      ],
+      "answer": 0,
+      "explain": "MTR 是交通工具。museum、market、pier 都是地點。"
+    },
+    {
+      "id": "q09",
+      "type": 1,
+      "stem": "People can swim or walk along the sand at the ______.",
+      "options": [
+        "beach",
+        "museum",
+        "hotel",
+        "market"
+      ],
+      "answer": 0,
+      "explain": "beach 是海灘，有沙，可以散步或游泳。"
+    },
+    {
+      "id": "q10",
+      "type": 1,
+      "stem": "A small bus that is common on Hong Kong roads is a ______.",
+      "options": [
+        "minibus",
+        "tram",
+        "ferry",
+        "aeroplane"
+      ],
+      "answer": 0,
+      "explain": "minibus 是小巴，是香港路上常見的小型巴士。"
+    },
+    {
+      "id": "q11",
+      "type": 1,
+      "stem": "Which spelling is used in the textbook word list?",
+      "options": [
+        "aeroplane",
+        "airplane",
+        "aeroplan",
+        "airoplane"
+      ],
+      "answer": 0,
+      "explain": "課本詞表用英式拼寫 aeroplane，不是美式的 airplane。"
+    }
+  ]
+};
+
+const q_order = content.q_order;
+const total = content.total;
+var i = -1;
+var states = [];
+var selectedWord = null;
+var hint = "";
+var initDone = false;
+var flipTimer = null;
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function shuffle(arr){
+  var a = arr.slice();
+  for(var n = a.length - 1; n > 0; n--){
+    var j = Math.floor(Math.random() * (n + 1));
+    var t = a[n]; a[n] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function findById(list, id){
+  for(var n = 0; n < list.length; n++){
+    if(list[n].id === id) return list[n];
+  }
+  return null;
+}
+
+function currentId(){
+  return q_order[i];
+}
+
+function isClassify(id){ return id === "c1"; }
+function isMemory(id){ return id === "m1" || id === "m2"; }
+
+function classifyItem(){ return content.classify[0]; }
+
+function memoryItem(id){
+  return findById(content.matching, id);
+}
+
+function mcqItem(id){
+  return findById(content.mcq, id);
+}
+
+function emptyState(idx){
+  var id = q_order[idx];
+  if(isClassify(id)){
+    return {
+      place: {},
+      order: classifyItem().items.map(function(it){ return it.word; }),
+      revealed: false
+    };
+  }
+  if(isMemory(id)){
+    return {
+      cards: null,
+      face: [],
+      matched: [],
+      open: [],
+      lock: false,
+      revealed: false
+    };
+  }
+  return {picked: null, revealed: false};
+}
+
+function initStates(){
+  states = [];
+  for(var n = 0; n < total; n++) states.push(emptyState(n));
+}
+
+function ensureMemory(st, item){
+  if(st.cards && st.cards.length === item.pairs.length * 2){
+    if(!st.face || st.face.length !== st.cards.length){
+      st.face = st.cards.map(function(){ return false; });
+    }
+    if(!st.matched || st.matched.length !== st.cards.length){
+      st.matched = st.cards.map(function(){ return false; });
+    }
+    if(!st.open) st.open = [];
+    return;
+  }
+  var cards = [];
+  for(var n = 0; n < item.pairs.length; n++){
+    cards.push({k: n, side: "w"});
+    cards.push({k: n, side: "c"});
+  }
+  st.cards = shuffle(cards);
+  st.face = st.cards.map(function(){ return false; });
+  st.matched = st.cards.map(function(){ return false; });
+  st.open = [];
+  st.lock = false;
+}
+
+function cardText(item, card){
+  var pair = item.pairs[card.k];
+  return card.side === "w" ? pair.word : pair.clue;
+}
+
+function officialClassifyAnswer(order){
+  var c = classifyItem();
+  return order.map(function(w){
+    var bx = "";
+    for(var n = 0; n < c.items.length; n++){
+      if(c.items[n].word === w){ bx = c.items[n].box; break; }
+    }
+    return w + "=" + bx;
+  }).join("|");
+}
+
+function officialMatchAnswer(item){
+  return item.pairs.map(function(p){ return p.word + " \u2194 " + p.clue; }).join(" | ");
+}
+
+function studentMatchChoice(st, item){
+  var seen = {};
+  var parts = [];
+  for(var n = 0; n < st.cards.length; n++){
+    if(!st.matched[n]) continue;
+    var k = st.cards[n].k;
+    if(seen[k]) continue;
+    seen[k] = true;
+    var p = item.pairs[k];
+    parts.push(p.word + " \u2194 " + p.clue);
+  }
+  return parts.join(" | ");
+}
+
+function placedCount(place){
+  var n = 0, w;
+  if(!place) return 0;
+  for(w in place){
+    if(Object.prototype.hasOwnProperty.call(place, w) && place[w]) n++;
+  }
+  return n;
+}
+
+function classifyAllCorrect(place){
+  var items = classifyItem().items;
+  for(var n = 0; n < items.length; n++){
+    if(place[items[n].word] !== items[n].box) return false;
+  }
+  return true;
+}
+
+function correctPlaceMap(){
+  var map = {};
+  var items = classifyItem().items;
+  for(var n = 0; n < items.length; n++){
+    map[items[n].word] = items[n].box;
+  }
+  return map;
+}
+
+function matchedPairCount(st){
+  var n = 0, k, seen = {};
+  for(k = 0; k < st.matched.length; k++){
+    if(st.matched[k] && !seen[st.cards[k].k]){
+      seen[st.cards[k].k] = true;
+      n++;
+    }
+  }
+  return n;
+}
+
+function clearFlipTimer(){
+  if(flipTimer){
+    clearTimeout(flipTimer);
+    flipTimer = null;
+  }
+}
+
+function start(){
+  clearFlipTimer();
+  initStates();
+  i = 0;
+  selectedWord = null;
+  hint = "";
+  render();
+}
+
+function next(){
+  if(i >= total - 1) return;
+  clearFlipTimer();
+  selectedWord = null;
+  hint = "";
+  i++;
+  render();
+}
+
+function render(){
+  if(i >= 0 && !initDone){
+    initDone = true;
+    elhReport({type:"init", total:14});
+  }
+  var app = document.getElementById("app");
+  if(i < 0){
+    app.innerHTML = renderCover();
+    bindCover();
+    return;
+  }
+  var id = currentId();
+  if(isClassify(id)){
+    app.innerHTML = renderClassify();
+    bindClassify();
+  }else if(isMemory(id)){
+    app.innerHTML = renderMemory();
+    bindMemory();
+  }else{
+    app.innerHTML = renderMCQ();
+    bindMCQ();
+  }
+  elhState();
+}
+
+function renderCover(){
+  var cov = content.cover;
+  function list(title, words){
+    return '<div class="wordlist">'
+      + '<h2>' + esc(title) + '</h2>'
+      + '<ul class="chips">' + words.map(function(w){ return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>'
+      + '</div>';
+  }
+  return '<div class="screen">'
+    + '<div class="layout">'
+    + '<div class="col">'
+    + '<h1>' + esc(cov.heading) + '</h1>'
+    + '<div class="focus">' + esc(cov.focus) + '</div>'
+    + '<p class="intro">' + esc(cov.intro) + '</p>'
+    + '<div class="cover-note">對象：兒子　｜　中一</div>'
+    + '</div>'
+    + '<div class="col">'
+    + '<div class="wordlists">'
+    + list("Types of transport", cov.word_box_transport)
+    + list("Places in a city", cov.word_box_places)
+    + '</div>'
+    + '<div class="btn-row"><button type="button" class="btn" id="coverStart">開始練習</button></div>'
+    + '<div class="footer-note">共 14 題，約 16 分鐘。</div>'
+    + '</div>'
+    + '</div>'
+    + '</div>';
+}
+
+function bindCover(){
+  var b = document.getElementById("coverStart");
+  if(b) b.addEventListener("click", start);
+}
+
+function renderClassify(){
+  var c = classifyItem();
+  var st = states[i];
+  var place = st.place || {};
+  var order = st.order || c.items.map(function(it){ return it.word; });
+  var poolWords = order.filter(function(w){ return !place[w]; });
+  var poolHtml = poolWords.map(function(w){
+    return '<button type="button" class="word' + (selectedWord === w ? ' selected' : '') + '" data-word="' + esc(w) + '"' + (st.revealed ? ' disabled' : '') + '>' + esc(w) + '</button>';
+  }).join('');
+  var boxesHtml = c.boxes.map(function(bx){
+    var words = order.filter(function(w){ return place[w] === bx; });
+    var inner = words.map(function(w){
+      var cls = 'word';
+      if(selectedWord === w && !st.revealed) cls += ' selected';
+      if(st.revealed){
+        var it = null;
+        for(var z = 0; z < c.items.length; z++){ if(c.items[z].word === w){ it = c.items[z]; break; } }
+        cls += (it && it.box === bx) ? ' ok' : ' bad';
+      }
+      return '<button type="button" class="' + cls + '" data-word="' + esc(w) + '"' + (st.revealed ? ' disabled' : '') + '>' + esc(w) + '</button>';
+    }).join('');
+    return '<div class="box' + (selectedWord && !st.revealed ? ' drop' : '') + '" data-box="' + esc(bx) + '">'
+      + '<div class="box-title">' + esc(bx) + '</div>'
+      + '<div class="box-words">' + inner + '</div>'
+      + '</div>';
+  }).join('');
+  var hintHtml = hint ? '<div class="hint">' + esc(hint) + '</div>' : '';
+  var explainHtml = st.revealed ? '<div class="explain">' + esc(c.explain) + '</div>' : '';
+  var nextDisabled = (!st.revealed || i >= total - 1) ? ' disabled' : '';
+  var lastNote = (st.revealed && i >= total - 1) ? '<div class="last-note">本題是最後一題。</div>' : '';
+  var after = st.revealed ? ' disabled' : '';
+  return '<div class="screen">'
+    + '<div class="layout">'
+    + '<div class="col">'
+    + '<div class="progress">第 ' + (i + 1) + '／' + total + ' 題</div>'
+    + '<div class="kicker">分類</div>'
+    + '<p class="stem">' + esc(c.prompt) + '</p>'
+    + '<div class="pool" id="cPool">' + poolHtml + '</div>'
+    + hintHtml
+    + '</div>'
+    + '<div class="col">'
+    + '<div class="boxes">' + boxesHtml + '</div>'
+    + '<div class="btn-row">'
+    + '<button type="button" class="btn" id="cCheck"' + after + '>核對本局</button>'
+    + '<button type="button" class="btn ghost" id="cReturn"' + after + '>放回詞卡</button>'
+    + '<button type="button" class="btn secondary" id="cShow"' + after + '>顯示答案</button>'
+    + '<button type="button" class="btn secondary" id="cNext"' + nextDisabled + '>下一題</button>'
+    + '</div>'
+    + explainHtml
+    + lastNote
+    + '</div>'
+    + '</div>'
+    + '</div>';
+}
+
+function bindClassify(){
+  var c = classifyItem();
+  var st = states[i];
+  var app = document.getElementById("app");
+  var words = app.querySelectorAll(".word");
+  var a, b;
+  for(a = 0; a < words.length; a++){
+    words[a].addEventListener("click", function(e){
+      e.stopPropagation();
+      if(st.revealed) return;
+      var w = e.currentTarget.getAttribute("data-word");
+      var boxEl = e.currentTarget.closest(".box");
+      if(selectedWord && selectedWord !== w && boxEl){
+        if(!st.place) st.place = {};
+        st.place[selectedWord] = boxEl.getAttribute("data-box");
+        selectedWord = null;
+        hint = "";
+        render();
+        return;
+      }
+      selectedWord = (selectedWord === w) ? null : w;
+      hint = "";
+      render();
+    });
+  }
+  var boxes = app.querySelectorAll(".box");
+  for(b = 0; b < boxes.length; b++){
+    boxes[b].addEventListener("click", function(e){
+      if(e.target.classList && e.target.classList.contains("word")) return;
+      if(st.revealed) return;
+      if(!selectedWord) return;
+      if(!st.place) st.place = {};
+      st.place[selectedWord] = e.currentTarget.getAttribute("data-box");
+      selectedWord = null;
+      hint = "";
+      render();
+    });
+  }
+  var ret = document.getElementById("cReturn");
+  if(ret){
+    ret.addEventListener("click", function(){
+      if(st.revealed) return;
+      if(selectedWord && st.place && st.place[selectedWord]){
+        delete st.place[selectedWord];
+        selectedWord = null;
+        hint = "";
+        render();
+        return;
+      }
+      hint = "請先點選箱子裡要放回的詞卡，再按「放回詞卡」。";
+      render();
+    });
+  }
+  var chk = document.getElementById("cCheck");
+  if(chk){
+    chk.addEventListener("click", function(){
+      if(st.revealed) return;
+      if(placedCount(st.place) < c.items.length){
+        hint = "請先把 10 個詞都放進箱子，再核對。";
+        render();
+        return;
+      }
+      st.revealed = true;
+      var choiceStr = st.order.map(function(w){ return w + "=" + st.place[w]; }).join("|");
+      elhReport({
+        type:"answer",
+        q:"c1",
+        choice:choiceStr,
+        correct:classifyAllCorrect(st.place),
+        text:elhText(c.prompt),
+        picked:choiceStr,
+        answer:officialClassifyAnswer(st.order)
+      });
+      render();
+    });
+  }
+  var show = document.getElementById("cShow");
+  if(show){
+    show.addEventListener("click", function(){
+      if(st.revealed) return;
+      var full = placedCount(st.place) >= c.items.length;
+      st.revealed = true;
+      if(full){
+        var choiceStr = st.order.map(function(w){ return w + "=" + st.place[w]; }).join("|");
+        elhReport({
+          type:"answer",
+          q:"c1",
+          choice:choiceStr,
+          correct:classifyAllCorrect(st.place),
+          text:elhText(c.prompt),
+          picked:choiceStr,
+          answer:officialClassifyAnswer(st.order)
+        });
+      }else{
+        elhReport({
+          type:"answer",
+          q:"c1",
+          choice:null,
+          correct:false,
+          text:elhText(c.prompt),
+          picked:null,
+          answer:officialClassifyAnswer(st.order)
+        });
+      }
+      st.place = correctPlaceMap();
+      render();
+    });
+  }
+  var nx = document.getElementById("cNext");
+  if(nx){
+    nx.addEventListener("click", function(){
+      if(!st.revealed) return;
+      next();
+    });
+  }
+}
+
+function renderMemory(){
+  var id = currentId();
+  var item = memoryItem(id);
+  var st = states[i];
+  ensureMemory(st, item);
+  var donePairs = matchedPairCount(st);
+  var cardsHtml = st.cards.map(function(card, idx){
+    var up = !!st.face[idx] || !!st.matched[idx] || !!st.revealed;
+    var cls = "mem-card";
+    if(up) cls += " up";
+    if(st.matched[idx] || st.revealed) cls += " matched";
+    if(!st.revealed && st.open && st.open.length === 1 && st.open[0] === idx) cls += " selected";
+    if(st.revealed) cls += " pair-" + card.k;
+    var label = up ? cardText(item, card) : "？";
+    var disabled = (st.revealed || st.matched[idx] || st.lock) ? " disabled" : "";
+    return '<button type="button" class="' + cls + '" data-idx="' + idx + '" data-k="' + card.k + '" data-side="' + esc(card.side) + '"' + disabled + '>' + esc(label) + '</button>';
+  }).join("");
+  var hintHtml = hint ? '<div class="hint">' + esc(hint) + '</div>' : '';
+  var explainHtml = st.revealed ? '<div class="explain">' + esc(item.explain) + '</div>' : '';
+  var nextDisabled = (!st.revealed || i >= total - 1) ? " disabled" : "";
+  var lastNote = (st.revealed && i >= total - 1) ? '<div class="last-note">本題是最後一題。</div>' : "";
+  var after = st.revealed ? " disabled" : "";
+  return '<div class="screen">'
+    + '<div class="layout">'
+    + '<div class="col">'
+    + '<div class="progress">第 ' + (i + 1) + '／' + total + ' 題</div>'
+    + '<div class="kicker">記憶配對</div>'
+    + '<p class="stem">' + esc(item.prompt) + '</p>'
+    + '<p class="mem-status">已配對 ' + donePairs + '／' + item.pairs.length + ' 對</p>'
+    + hintHtml
+    + '</div>'
+    + '<div class="col">'
+    + '<div class="mem-grid" id="memGrid">' + cardsHtml + '</div>'
+    + '<div class="btn-row">'
+    + '<button type="button" class="btn" id="memCheck"' + after + '>核對本局</button>'
+    + '<button type="button" class="btn secondary" id="memShow"' + after + '>顯示答案</button>'
+    + '<button type="button" class="btn secondary" id="memNext"' + nextDisabled + '>下一題</button>'
+    + '</div>'
+    + explainHtml
+    + lastNote
+    + '</div>'
+    + '</div>'
+    + '</div>';
+}
+
+function bindMemory(){
+  var id = currentId();
+  var item = memoryItem(id);
+  var st = states[i];
+  var app = document.getElementById("app");
+  var cards = app.querySelectorAll(".mem-card");
+  var n;
+  for(n = 0; n < cards.length; n++){
+    cards[n].addEventListener("click", function(e){
+      if(st.revealed || st.lock) return;
+      var idx = parseInt(e.currentTarget.getAttribute("data-idx"), 10);
+      if(st.matched[idx]) return;
+      if(st.open.indexOf(idx) !== -1) return;
+      st.face[idx] = true;
+      st.open.push(idx);
+      hint = "";
+      if(st.open.length < 2){
+        render();
+        return;
+      }
+      var a = st.open[0], b = st.open[1];
+      var ca = st.cards[a], cb = st.cards[b];
+      if(ca.k === cb.k && ca.side !== cb.side){
+        st.matched[a] = true;
+        st.matched[b] = true;
+        st.open = [];
+        render();
+        return;
+      }
+      st.lock = true;
+      render();
+      var qi = i;
+      clearFlipTimer();
+      flipTimer = setTimeout(function(){
+        flipTimer = null;
+        if(i !== qi) return;
+        var cur = states[i];
+        if(!cur || cur.revealed) return;
+        if(!cur.matched[a]) cur.face[a] = false;
+        if(!cur.matched[b]) cur.face[b] = false;
+        cur.open = [];
+        cur.lock = false;
+        render();
+      }, 800);
+    });
+  }
+  var chk = document.getElementById("memCheck");
+  if(chk){
+    chk.addEventListener("click", function(){
+      if(st.revealed) return;
+      if(matchedPairCount(st) < item.pairs.length){
+        hint = "請先配對全部 5 組，再核對。";
+        render();
+        return;
+      }
+      st.revealed = true;
+      var choiceStr = studentMatchChoice(st, item);
+      elhReport({
+        type:"answer",
+        q:item.id,
+        choice:choiceStr,
+        correct:true,
+        text:elhText(item.prompt),
+        picked:choiceStr,
+        answer:officialMatchAnswer(item)
+      });
+      render();
+    });
+  }
+  var show = document.getElementById("memShow");
+  if(show){
+    show.addEventListener("click", function(){
+      if(st.revealed) return;
+      clearFlipTimer();
+      st.lock = false;
+      st.open = [];
+      st.revealed = true;
+      var n2;
+      for(n2 = 0; n2 < st.cards.length; n2++){
+        st.face[n2] = true;
+        st.matched[n2] = true;
+      }
+      elhReport({
+        type:"answer",
+        q:item.id,
+        choice:null,
+        correct:false,
+        text:elhText(item.prompt),
+        picked:null,
+        answer:officialMatchAnswer(item)
+      });
+      render();
+    });
+  }
+  var nx = document.getElementById("memNext");
+  if(nx){
+    nx.addEventListener("click", function(){
+      if(!st.revealed) return;
+      next();
+    });
+  }
+}
+
+function renderMCQ(){
+  var id = currentId();
+  var item = mcqItem(id);
+  var st = states[i];
+  var opts = item.options.map(function(o, idx){
+    var cls = "option";
+    if(st.revealed){
+      if(idx === item.answer) cls += " correct";
+      else if(st.picked === idx) cls += " wrong";
+    }
+    return '<button type="button" class="' + cls + '" data-idx="' + idx + '"' + (st.revealed ? ' disabled' : '') + '><span class="idx">' + (idx + 1) + '</span>' + esc(o) + '</button>';
+  }).join("");
+  var explainHtml = st.revealed ? '<div class="explain">' + esc(item.explain) + '</div>' : "";
+  var nextDisabled = (!st.revealed || i >= total - 1) ? " disabled" : "";
+  var lastNote = (st.revealed && i >= total - 1) ? '<div class="last-note">本題是最後一題。</div>' : "";
+  var after = st.revealed ? " disabled" : "";
+  return '<div class="screen">'
+    + '<div class="layout">'
+    + '<div class="col">'
+    + '<div class="progress">第 ' + (i + 1) + '／' + total + ' 題</div>'
+    + '<div class="kicker">選擇題</div>'
+    + '<p class="stem">' + esc(item.stem) + '</p>'
+    + '</div>'
+    + '<div class="col">'
+    + '<div class="options">' + opts + '</div>'
+    + '<div class="btn-row">'
+    + '<button type="button" class="btn secondary" id="qShow"' + after + '>顯示答案</button>'
+    + '<button type="button" class="btn secondary" id="qNext"' + nextDisabled + '>下一題</button>'
+    + '</div>'
+    + explainHtml
+    + lastNote
+    + '</div>'
+    + '</div>'
+    + '</div>';
+}
+
+function bindMCQ(){
+  var item = mcqItem(currentId());
+  var st = states[i];
+  var app = document.getElementById("app");
+  var opts = app.querySelectorAll(".option");
+  var a;
+  for(a = 0; a < opts.length; a++){
+    opts[a].addEventListener("click", function(e){
+      if(st.revealed) return;
+      var idx = parseInt(e.currentTarget.getAttribute("data-idx"), 10);
+      st.picked = idx;
+      st.revealed = true;
+      elhReport({
+        type:"answer",
+        q:item.id,
+        choice:idx,
+        correct:idx === item.answer,
+        text:elhText(item.stem),
+        picked:item.options[idx],
+        answer:elhText(item.options[item.answer])
+      });
+      render();
+    });
+  }
+  var show = document.getElementById("qShow");
+  if(show){
+    show.addEventListener("click", function(){
+      if(st.revealed) return;
+      st.picked = null;
+      st.revealed = true;
+      elhReport({
+        type:"answer",
+        q:item.id,
+        choice:null,
+        correct:false,
+        text:elhText(item.stem),
+        picked:null,
+        answer:elhText(item.options[item.answer])
+      });
+      render();
+    });
+  }
+  var nx = document.getElementById("qNext");
+  if(nx){
+    nx.addEventListener("click", function(){
+      if(!st.revealed) return;
+      next();
+    });
+  }
+}
+
+function cloneData(v){
+  if(v == null) return v;
+  return JSON.parse(JSON.stringify(v));
+}
+
+function elhState(){
+  if(i < 0) return;
+  var p = [];
+  var r = [];
+  var n;
+  for(n = 0; n < total; n++){
+    var st = states[n] || emptyState(n);
+    r.push(!!st.revealed);
+    if(isClassify(q_order[n])){
+      p.push({place: cloneData(st.place || {}), order: (st.order || []).slice()});
+    }else if(isMemory(q_order[n])){
+      p.push({
+        cards: cloneData(st.cards),
+        face: (st.face || []).slice(),
+        matched: (st.matched || []).slice(),
+        open: (st.open || []).slice()
+      });
+    }else{
+      p.push(typeof st.picked === "number" ? st.picked : null);
+    }
+  }
+  elhReport({type:"state", data:{i:i, p:p, r:r}});
+}
+
+window.addEventListener("message", function(e){
+  if(e.source !== window.parent) return;
+  var m = e.data;
+  if(!m || m.elh !== 1 || m.type !== "restore") return;
+  var d = m.data || {};
+  if(typeof d.i !== "number" || d.i < 0 || d.i >= total) return;
+  clearFlipTimer();
+  initStates();
+  i = d.i;
+  selectedWord = null;
+  hint = "";
+  var n;
+  if(Array.isArray(d.p) && d.p.length === total){
+    for(n = 0; n < total; n++){
+      states[n].revealed = !!(Array.isArray(d.r) && d.r[n]);
+      var pv = d.p[n];
+      if(isClassify(q_order[n])){
+        if(pv && typeof pv === "object"){
+          states[n].place = (pv.place && typeof pv.place === "object") ? cloneData(pv.place) : {};
+          if(Array.isArray(pv.order)) states[n].order = pv.order.slice();
+        }
+      }else if(isMemory(q_order[n])){
+        if(pv && typeof pv === "object"){
+          if(Array.isArray(pv.cards)) states[n].cards = cloneData(pv.cards);
+          if(Array.isArray(pv.face)) states[n].face = pv.face.slice();
+          if(Array.isArray(pv.matched)) states[n].matched = pv.matched.slice();
+          if(Array.isArray(pv.open)) states[n].open = pv.open.slice();
+          states[n].lock = false;
+          var stn = states[n];
+          if(stn.open && stn.open.length > 1){
+            for(var oi = 0; oi < stn.open.length; oi++){
+              var ix = stn.open[oi];
+              if(!stn.matched[ix]) stn.face[ix] = false;
+            }
+            stn.open = [];
+          }
+        }
+      }else{
+        states[n].picked = (typeof pv === "number") ? pv : null;
+      }
+    }
+  }
+  render();
+});
+
+if(document.readyState === "complete" || document.readyState === "interactive"){
+  render();
+}else{
+  document.addEventListener("DOMContentLoaded", render);
+}
+</script>
+</body>
+</html>

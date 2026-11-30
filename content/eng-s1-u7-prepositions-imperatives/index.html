@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中一英文｜移動與交通介詞和祈使句</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;width:100%;overflow:hidden}
+body{
+  font-family:"PingFang TC","Microsoft JhengHei",sans-serif;
+  background:#eef4f6;
+  color:#12303a;
+  font-size:clamp(15px,2.2vmin,26px);
+  line-height:1.45;
+}
+#app{height:100%;width:100%;overflow:hidden}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer;border:none;background:none;color:inherit}
+
+/* ---------- 版面 ---------- */
+.screen{
+  height:100%;width:100%;
+  display:grid;
+  grid-template-columns:58% 42%;
+  gap:clamp(10px,1.6vmin,26px);
+  padding:clamp(10px,1.8vmin,28px);
+  overflow:hidden;
+}
+.col{
+  min-width:0;min-height:0;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.panel{
+  flex:1 1 auto;
+  height:100%;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  padding:clamp(10px,1.6vmin,24px);
+  border-radius:clamp(10px,1.4vmin,20px);
+  background:#ffffff;
+  box-shadow:0 2px 10px rgba(18,48,58,.10);
+}
+.panel.left{background:#ffffff}
+.panel.right{background:#f7fbfc;border:1px solid #d7e6ea}
+
+/* ---------- 封面 ---------- */
+.cover-head{
+  font-size:clamp(20px,3.4vmin,44px);
+  font-weight:800;
+  color:#0d5c6b;
+  margin:0 0 .3em;
+  line-height:1.2;
+}
+.cover-sub{
+  font-size:clamp(14px,2.2vmin,26px);
+  color:#3d6b76;
+  margin:0 0 .8em;
+  font-weight:600;
+}
+.cover-focus{
+  font-size:clamp(15px,2.5vmin,30px);
+  background:#e3f2f5;
+  border-left:6px solid #1a8fa3;
+  border-radius:8px;
+  padding:.6em .8em;
+  margin:0 0 .8em;
+  color:#0d4a56;
+}
+.cover-intro{
+  font-size:clamp(14px,2.3vmin,27px);
+  color:#2b4d56;
+  margin:0 0 1em;
+}
+.rules-title{
+  font-size:clamp(15px,2.5vmin,30px);
+  font-weight:800;
+  color:#0d5c6b;
+  margin:0 0 .5em;
+}
+.rules-list{
+  list-style:none;
+  margin:0;padding:0;
+  display:flex;flex-direction:column;
+  gap:clamp(8px,1.2vmin,16px);
+}
+.rules-list li{
+  font-size:clamp(14px,2.3vmin,27px);
+  background:#f2f8f9;
+  border:1px solid #d3e6ea;
+  border-radius:10px;
+  padding:.55em .8em;
+  color:#173f49;
+  line-height:1.4;
+}
+.rules-list li .rn{
+  display:inline-block;
+  min-width:1.6em;
+  font-weight:800;
+  color:#1a8fa3;
+}
+.cover-meta{
+  margin-top:clamp(10px,1.6vmin,22px);
+  font-size:clamp(13px,2vmin,24px);
+  color:#4a707a;
+}
+.cover-meta b{color:#0d5c6b}
+
+.start-wrap{
+  display:flex;flex-direction:column;
+  gap:clamp(10px,1.6vmin,22px);
+  justify-content:flex-start;
+}
+.start-hint{
+  font-size:clamp(15px,2.5vmin,30px);
+  color:#173f49;
+  background:#e3f2f5;
+  border-radius:12px;
+  padding:.7em .9em;
+  line-height:1.5;
+}
+.start-hint b{color:#0d5c6b}
+.big-start{
+  min-height:max(3.4rem,9vmin);
+  font-size:clamp(18px,3.2vmin,40px);
+  font-weight:800;
+  color:#ffffff;
+  background:linear-gradient(180deg,#1a9fb4,#0d7d90);
+  border-radius:14px;
+  padding:.5em 1em;
+  box-shadow:0 4px 0 #0a6273;
+  width:100%;
+}
+.big-start:active{transform:translateY(2px);box-shadow:0 2px 0 #0a6273}
+
+/* ---------- 作答頁 ---------- */
+.q-top{
+  display:flex;flex-wrap:wrap;
+  align-items:baseline;
+  gap:.4em .9em;
+  margin:0 0 .5em;
+}
+.unit-name{
+  font-size:clamp(12px,1.9vmin,22px);
+  color:#5a828c;
+  font-weight:600;
+}
+.progress{
+  font-size:clamp(13px,2.1vmin,24px);
+  font-weight:800;
+  color:#0d5c6b;
+  background:#e3f2f5;
+  border-radius:999px;
+  padding:.15em .7em;
+}
+.q-badge{
+  font-size:clamp(13px,2.1vmin,24px);
+  font-weight:800;
+  color:#ffffff;
+  background:#1a8fa3;
+  border-radius:999px;
+  padding:.15em .7em;
+}
+.instruction{
+  font-size:clamp(13px,2.4vmin,24px);
+  color:#3d6b76;
+  margin:0 0 .7em;
+  font-weight:600;
+}
+.stem{
+  font-size:clamp(19px,3.7vmin,48px);
+  font-weight:700;
+  color:#12303a;
+  line-height:1.4;
+  margin:0 0 .6em;
+  word-break:break-word;
+}
+.prompt-line{
+  font-size:clamp(15px,2.6vmin,32px);
+  color:#2b4d56;
+  margin:0 0 .5em;
+  font-weight:600;
+}
+
+/* 改錯句 token */
+.sentence{
+  display:flex;flex-wrap:wrap;
+  align-items:center;
+  gap:clamp(4px,.7vmin,10px);
+  margin:0 0 .6em;
+  line-height:1.5;
+}
+.tok{
+  display:inline-flex;align-items:center;
+  min-height:max(3rem,7vmin);
+  padding:.1em .45em;
+  font-size:clamp(18px,3.4vmin,44px);
+  font-weight:700;
+  color:#12303a;
+  background:#f2f8f9;
+  border:2px solid #d3e6ea;
+  border-radius:10px;
+  line-height:1.2;
+  word-break:break-word;
+}
+.tok:active{background:#e3f2f5}
+.tok.sel{
+  background:#fff3d6;
+  border-color:#e0a800;
+  color:#7a5200;
+}
+.tok.correct{
+  background:#d9f5e3;
+  border-color:#1f9d55;
+  color:#0d5c2e;
+}
+.tok.wrongpick{
+  background:#fde0e0;
+  border-color:#d64545;
+  color:#8a1f1f;
+}
+.tok.locked{cursor:default}
+.punct{
+  display:inline-flex;align-items:center;
+  font-size:clamp(18px,3.4vmin,44px);
+  font-weight:700;color:#12303a;
+  padding:0 .15em;cursor:default;user-select:none;
+}
+
+/* ---------- 選項 ---------- */
+.options{
+  display:flex;flex-direction:column;
+  gap:clamp(8px,1.2vmin,16px);
+  margin:0 0 .7em;
+}
+.opt{
+  display:flex;align-items:center;
+  gap:.6em;
+  width:100%;
+  text-align:left;
+  min-height:max(3rem,7vmin);
+  padding:.35em .7em;
+  font-size:clamp(16px,3vmin,38px);
+  font-weight:600;
+  color:#12303a;
+  background:#ffffff;
+  border:2px solid #cfe2e7;
+  border-radius:12px;
+  line-height:1.3;
+  word-break:break-word;
+}
+.opt:active{background:#eef7f9}
+.opt .key{
+  flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:1.7em;height:1.7em;
+  font-size:.85em;
+  font-weight:800;
+  color:#0d5c6b;
+  background:#e3f2f5;
+  border-radius:50%;
+}
+.opt.sel{
+  border-color:#1a8fa3;
+  background:#e3f2f5;
+}
+.opt.correct{
+  border-color:#1f9d55;
+  background:#d9f5e3;
+  color:#0d5c2e;
+}
+.opt.correct .key{background:#1f9d55;color:#fff}
+.opt.wrongpick{
+  border-color:#d64545;
+  background:#fde0e0;
+  color:#8a1f1f;
+}
+.opt.wrongpick .key{background:#d64545;color:#fff}
+.opt.locked{cursor:default}
+
+/* ---------- 回饋 ---------- */
+.feedback{
+  margin:0 0 .7em;
+  padding:.6em .8em;
+  border-radius:12px;
+  font-size:clamp(14px,2.4vmin,30px);
+  line-height:1.5;
+  word-break:break-word;
+}
+.feedback.ok{background:#d9f5e3;border:1px solid #1f9d55;color:#0d5c2e}
+.feedback.no{background:#fde0e0;border:1px solid #d64545;color:#8a1f1f}
+.feedback .fb-head{font-weight:800;display:block;margin-bottom:.25em}
+.feedback .fb-explain{font-weight:500;color:#173f49}
+.feedback .fb-answer{font-weight:700;margin-bottom:.25em;display:block}
+
+/* ---------- 按鈕列 ---------- */
+.actions{
+  display:flex;flex-wrap:wrap;
+  gap:clamp(8px,1.2vmin,16px);
+  margin:0 0 .6em;
+}
+.btn{
+  flex:1 1 auto;
+  min-height:max(3rem,7vmin);
+  padding:.35em .8em;
+  font-size:clamp(15px,2.6vmin,32px);
+  font-weight:800;
+  border-radius:12px;
+  border:2px solid #cfe2e7;
+  background:#ffffff;
+  color:#0d5c6b;
+  line-height:1.2;
+}
+.btn:active{background:#eef7f9}
+.btn.primary{
+  background:linear-gradient(180deg,#1a9fb4,#0d7d90);
+  color:#ffffff;
+  border-color:#0d7d90;
+  box-shadow:0 3px 0 #0a6273;
+}
+.btn.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #0a6273}
+.btn.ghost{background:#f2f8f9}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.btn:disabled:active{transform:none}
+
+.end-note{
+  font-size:clamp(14px,2.3vmin,28px);
+  color:#0d5c6b;
+  background:#e3f2f5;
+  border-radius:12px;
+  padding:.6em .8em;
+  margin:0 0 .6em;
+  font-weight:600;
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:900px){
+  .screen{
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto;
+    overflow-y:auto;
+    align-content:start;
+  }
+  .col{overflow:visible}
+  .panel{overflow:visible}
+  html,body,#app{overflow:auto}
+  .stem{font-size:clamp(19px,5vmin,34px)}
+  .opt{font-size:clamp(16px,4.4vmin,28px)}
+  .tok{font-size:clamp(17px,4.6vmin,30px)}
+  .feedback{font-size:clamp(14px,3.8vmin,24px)}
+  .btn{font-size:clamp(15px,4vmin,26px)}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+var DATA = {
+  "title": "中一英文｜Unit 7 移動與交通介詞和祈使句",
+  "html_title": "中一英文｜移動與交通介詞和祈使句",
+  "unit": "Unit 7 Exploring my city",
+  "minutes": 18,
+  "total": 14,
+  "cover": {
+    "heading": "Unit 7 Exploring my city",
+    "focus": "Prepositions of movement and transport；Imperatives",
+    "intro": "先練習表示移動和交通方式的介詞，再練習祈使句（叫人做什麼、給方向、給建議或命令）。",
+    "rules": [
+      "表示移動，常用 across, along, over, from, to, up, down, through, into, round，並與 go、walk、run、ride 等動詞一起用。",
+      "說交通方式：一般交通工具用 by（by aeroplane, by bus, by ferry, by Light Rail, by minibus, by MTR, by tram）；走路用 on foot。",
+      "by 也可以說 by land, by road, by air, by sea, by rail。",
+      "Top tip：by 後面不要加限定詞（a, the, this, my, one）。有限定詞時改用 on 或 in，例如 on the Peak Tram、in my car。",
+      "祈使句用動詞原形，例如 Fasten your seat belt.／Pay when you get off the tram.",
+      "否定：do not / don't + 動詞原形，例如 Don't leave any rubbish behind.",
+      "祈使句有時聽來不夠禮貌，可在句首加 Please 或 Do，例如 Please walk across the street.／Do sit down and rest."
+    ]
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "kind": "mcq",
+      "stem": "We walked ______ the street to the pier.",
+      "options": [
+        "across",
+        "by",
+        "on",
+        "in"
+      ],
+      "answer": 0,
+      "explain": "walk across the street 表示從街道一邊走到另一邊。by 和 on 在這裡不能表示「橫過」。"
+    },
+    {
+      "id": "q02",
+      "kind": "mcq",
+      "stem": "They rode ______ the hill to the peak.",
+      "options": [
+        "up",
+        "into",
+        "on",
+        "by"
+      ],
+      "answer": 0,
+      "explain": "ride up the hill 表示沿山向上。into 是進入裡面，不符合「上山」。"
+    },
+    {
+      "id": "q03",
+      "kind": "mcq",
+      "stem": "Please go ______ the tall wooden door.",
+      "options": [
+        "through",
+        "by",
+        "on",
+        "along"
+      ],
+      "answer": 0,
+      "explain": "go through the door 表示穿過那道門。along 多指沿著一條線，例如 along the waterfront。"
+    },
+    {
+      "id": "q04",
+      "kind": "mcq",
+      "stem": "The path goes ______ the waterfront.",
+      "options": [
+        "along",
+        "into",
+        "by",
+        "on"
+      ],
+      "answer": 0,
+      "explain": "along 表示沿著海邊或港口旁的路走。"
+    },
+    {
+      "id": "q05",
+      "kind": "mcq",
+      "stem": "Don't jump ______ the wall.",
+      "options": [
+        "over",
+        "by",
+        "on",
+        "into"
+      ],
+      "answer": 0,
+      "explain": "jump over the wall 表示越過牆的上方。"
+    },
+    {
+      "id": "q06",
+      "kind": "mcq",
+      "stem": "We went ______ the market to see the food stalls.",
+      "options": [
+        "into",
+        "by",
+        "on",
+        "across"
+      ],
+      "answer": 0,
+      "explain": "go into the market 表示走進市場裡面。"
+    },
+    {
+      "id": "q07",
+      "kind": "mcq",
+      "stem": "To get to Central, we can travel ______ MTR.",
+      "options": [
+        "by",
+        "on",
+        "in",
+        "with"
+      ],
+      "answer": 0,
+      "explain": "沒有限定詞時，一般交通工具用 by，所以是 by MTR。"
+    },
+    {
+      "id": "q08",
+      "kind": "mcq",
+      "stem": "I go to school ______.",
+      "options": [
+        "on foot",
+        "by foot",
+        "on feet",
+        "by walking"
+      ],
+      "answer": 0,
+      "explain": "走路要用 on foot，不要寫 by foot 或 on feet。"
+    },
+    {
+      "id": "e1",
+      "kind": "error",
+      "prompt": "找出句子裡用錯的部分，並選出改正。",
+      "sentence": "We went by the Peak Tram to the top.",
+      "wrong": "by the Peak Tram",
+      "options": [
+        "on the Peak Tram",
+        "in the Peak Tram",
+        "by Peak Tram",
+        "with the Peak Tram"
+      ],
+      "answer": 0,
+      "explain": "Top tip：by 後面不能加 the。有限定詞 the 時，改用 on，所以是 on the Peak Tram。"
+    },
+    {
+      "id": "e2",
+      "kind": "error",
+      "prompt": "找出句子裡用錯的部分，並選出改正。",
+      "sentence": "She came by my car.",
+      "wrong": "by my car",
+      "options": [
+        "in my car",
+        "on my car",
+        "by car my",
+        "with my car by"
+      ],
+      "answer": 0,
+      "explain": "by 後面不能加 my。有限定詞 my 時，搭私人汽車用 in my car。"
+    },
+    {
+      "id": "q09",
+      "kind": "mcq",
+      "stem": "Which sentence is an imperative?",
+      "options": [
+        "Get in line!",
+        "He gets in line.",
+        "Are you getting in line?",
+        "They are in line."
+      ],
+      "answer": 0,
+      "explain": "祈使句用動詞原形直接開頭，Get in line! 是叫人去做。另外三句是陳述句或疑問句。"
+    },
+    {
+      "id": "q10",
+      "kind": "mcq",
+      "stem": "Choose the correct negative imperative.",
+      "options": [
+        "Don't leave any rubbish behind.",
+        "Not leave any rubbish behind.",
+        "Doesn't leave any rubbish behind.",
+        "Not leaving any rubbish behind."
+      ],
+      "answer": 0,
+      "explain": "否定祈使句是 do not / don't + 動詞原形，所以是 Don't leave any rubbish behind."
+    },
+    {
+      "id": "q11",
+      "kind": "mcq",
+      "stem": "To make an imperative sound more polite, we can add ______ at the beginning.",
+      "options": [
+        "Please",
+        "Maybe",
+        "Already",
+        "Never"
+      ],
+      "answer": 0,
+      "explain": "課本提示：可在句首加 Please 或 Do，令祈使句較有禮貌，例如 Please walk across the street."
+    },
+    {
+      "id": "q12",
+      "kind": "mcq",
+      "stem": "______ comfortable sports shoes.",
+      "options": [
+        "Wear",
+        "Wears",
+        "Wearing",
+        "To wear"
+      ],
+      "answer": 0,
+      "explain": "祈使句用動詞原形，所以是 Wear comfortable sports shoes. 不要用 Wears 或 Wearing。"
+    }
+  ]
+};
+
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+(function(){
+  "use strict";
+
+  var QS = DATA.questions;
+  var TOTAL = DATA.total;
+
+  // 狀態
+  var i = -1;                 // -1 封面；否則為 QS 索引
+  var inited = false;
+
+  // 每題作答快照（長度 = TOTAL）
+  var picked = [];            // mcq: 選項序號或 null；error: 不用
+  var revealed = [];          // boolean
+  var errTok = [];            // error: 點中的 token 文字或 null
+  var errChoice = [];         // error: 改正選項序號或 null
+
+  for (var k = 0; k < TOTAL; k++){
+    picked.push(null);
+    revealed.push(false);
+    errTok.push(null);
+    errChoice.push(null);
+  }
+
+  var app = document.getElementById("app");
+
+  // ---------- 工具 ----------
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+  function clear(node){
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+  function letter(idx){
+    return String.fromCharCode(65 + idx);
+  }
+
+  // ---------- 回報 ----------
+  function doInit(){
+    if (inited) return;
+    inited = true;
+    elhReport({type:"init", total: TOTAL});
+  }
+
+  function elhState(){
+    if (i < 0) return;
+    elhReport({
+      type:"state",
+      data:{
+        i: i,
+        p: picked.slice(),
+        r: revealed.slice(),
+        et: errTok.slice(),
+        ec: errChoice.slice()
+      }
+    });
+  }
+
+  // ---------- 封面 ----------
+  function renderCover(){
+    clear(app);
+    var screen = el("div","screen");
+
+    // 左欄
+    var leftCol = el("div","col");
+    var leftPanel = el("div","panel left");
+
+    leftPanel.appendChild(el("h1","cover-head", DATA.cover.heading));
+    leftPanel.appendChild(el("p","cover-sub", DATA.title));
+    leftPanel.appendChild(el("p","cover-focus", DATA.cover.focus));
+    leftPanel.appendChild(el("p","cover-intro", DATA.cover.intro));
+
+    leftPanel.appendChild(el("h2","rules-title","先學規則"));
+    var ul = el("ul","rules-list");
+    for (var r = 0; r < DATA.cover.rules.length; r++){
+      var li = el("li");
+      var rn = el("span","rn", String(r + 1) + ".");
+      li.appendChild(rn);
+      li.appendChild(document.createTextNode(" " + DATA.cover.rules[r]));
+      ul.appendChild(li);
+    }
+    leftPanel.appendChild(ul);
+
+    var meta = el("div","cover-meta");
+    meta.appendChild(document.createTextNode("對象："));
+    meta.appendChild(el("b",null,"兒子"));
+    meta.appendChild(document.createTextNode("　年級："));
+    meta.appendChild(el("b",null,"中一"));
+    meta.appendChild(document.createTextNode("　共 " + TOTAL + " 題"));
+    leftPanel.appendChild(meta);
+
+    leftCol.appendChild(leftPanel);
+    screen.appendChild(leftCol);
+
+    // 右欄
+    var rightCol = el("div","col");
+    var rightPanel = el("div","panel right");
+    var wrap = el("div","start-wrap");
+
+    var hint = el("div","start-hint");
+    hint.appendChild(document.createTextNode("先看左邊的規則，再按下面的按鈕開始。"));
+    hint.appendChild(document.createElement("br"));
+    hint.appendChild(document.createTextNode("選擇題點選答案即時核對；改錯題先點出用錯的部分，再選正確改寫，然後按「核對本局」。"));
+    wrap.appendChild(hint);
+
+    var startBtn = el("button","big-start","開始練習");
+    startBtn.type = "button";
+    startBtn.addEventListener("click", function(){
+      i = 0;
+      doInit();
+      render();
+    });
+    wrap.appendChild(startBtn);
+
+    rightPanel.appendChild(wrap);
+    rightCol.appendChild(rightPanel);
+    screen.appendChild(rightCol);
+
+    app.appendChild(screen);
+  }
+
+  // ---------- 作答頁 ----------
+  function renderQuestion(){
+    clear(app);
+    var q = QS[i];
+    var isError = (q.kind === "error");
+    var rev = revealed[i];
+
+    var screen = el("div","screen");
+
+    // ===== 左欄 =====
+    var leftCol = el("div","col");
+    var leftPanel = el("div","panel left");
+
+    var top = el("div","q-top");
+    top.appendChild(el("span","unit-name", DATA.unit));
+    top.appendChild(el("span","progress", "第 " + (i + 1) + " / " + TOTAL + " 題"));
+    top.appendChild(el("span","q-badge", "第 " + (i + 1) + " 題"));
+    leftPanel.appendChild(top);
+
+    if (isError){
+      leftPanel.appendChild(el("p","instruction","指示：先點出句子中用錯的部分，再在右邊選出正確改寫。"));
+      if (q.prompt) leftPanel.appendChild(el("p","prompt-line", q.prompt));
+      leftPanel.appendChild(buildSentence(q, rev));
+    } else {
+      leftPanel.appendChild(el("p","instruction","指示：選出正確答案，點選即時核對。"));
+      leftPanel.appendChild(el("p","stem", q.stem));
+    }
+
+    leftCol.appendChild(leftPanel);
+    screen.appendChild(leftCol);
+
+    // ===== 右欄 =====
+    var rightCol = el("div","col");
+    var rightPanel = el("div","panel right");
+
+    if (isError){
+      buildErrorRight(rightPanel, q, rev);
+    } else {
+      buildMcqRight(rightPanel, q, rev);
+    }
+
+    rightCol.appendChild(rightPanel);
+    screen.appendChild(rightCol);
+
+    app.appendChild(screen);
+    elhState();
+  }
+
+  // 改錯句：切成 token
+  function buildSentence(q, rev){
+    var wrap = el("div","sentence");
+    var sentence = String(q.sentence == null ? "" : q.sentence);
+    var wrong = String(q.wrong == null ? "" : q.wrong);
+    var idx = wrong ? sentence.indexOf(wrong) : -1;
+
+    var parts = []; // {text, isWrong}
+    if (idx >= 0){
+      var before = sentence.slice(0, idx);
+      var after = sentence.slice(idx + wrong.length);
+      parts = splitWords(before).concat([{text: wrong, isWrong: true}]).concat(splitWords(after));
+    } else {
+      parts = splitWords(sentence);
+    }
+
+    var selTok = errTok[i];
+    var correctWrong = wrong;
+
+    for (var p = 0; p < parts.length; p++){
+      var part = parts[p];
+      if (/^[.,!?;:…。，、！？；：]+$/.test(part.text)){
+        wrap.appendChild(el("span","punct", part.text));
+        continue;
+      }
+      var t = el("button","tok", part.text);
+      t.type = "button";
+
+      if (rev){
+        t.classList.add("locked");
+        if (part.isWrong){
+          t.classList.add("correct");
+        } else if (selTok != null && part.text === selTok){
+          t.classList.add("wrongpick");
+        }
+      } else {
+        if (selTok != null && part.text === selTok){
+          t.classList.add("sel");
+        }
+        (function(txt){
+          t.addEventListener("click", function(){
+            if (revealed[i]) return;
+            errTok[i] = txt;
+            render();
+          });
+        })(part.text);
+      }
+      wrap.appendChild(t);
+    }
+    return wrap;
+  }
+
+  function splitWords(str){
+    var out = [];
+    if (!str) return out;
+    var pieces = str.split(/(\s+)/);
+    for (var s = 0; s < pieces.length; s++){
+      var piece = pieces[s];
+      if (piece === "") continue;
+      if (/^\s+$/.test(piece)) continue;
+      out.push({text: piece, isWrong: false});
+    }
+    return out;
+  }
+
+  // 選擇題右欄
+  function buildMcqRight(panel, q, rev){
+    var opts = el("div","options");
+    var sel = picked[i];
+
+    for (var o = 0; o < q.options.length; o++){
+      var b = el("button","opt");
+      b.type = "button";
+      b.appendChild(el("span","key", letter(o)));
+      b.appendChild(el("span",null, q.options[o]));
+
+      if (rev){
+        b.classList.add("locked");
+        if (o === q.answer) b.classList.add("correct");
+        else if (sel === o) b.classList.add("wrongpick");
+      } else {
+        if (sel === o) b.classList.add("sel");
+        (function(oi){
+          b.addEventListener("click", function(){
+            if (revealed[i]) return;
+            picked[i] = oi;
+            revealed[i] = true;
+            reportMcq(q, oi);
+            render();
+          });
+        })(o);
+      }
+      opts.appendChild(b);
+    }
+    panel.appendChild(opts);
+
+    panel.appendChild(buildActions(q, rev, false));
+
+    if (rev){
+      panel.appendChild(buildFeedback(q, sel, q.answer, sel === q.answer));
+    }
+
+    if (rev && i === TOTAL - 1){
+      panel.appendChild(el("div","end-note","本局題目已全部揭曉，可按上一題重看。"));
+    }
+  }
+
+  // 改錯右欄
+  function buildErrorRight(panel, q, rev){
+    var opts = el("div","options");
+    var sel = errChoice[i];
+
+    for (var o = 0; o < q.options.length; o++){
+      var b = el("button","opt");
+      b.type = "button";
+      b.appendChild(el("span","key", letter(o)));
+      b.appendChild(el("span",null, q.options[o]));
+
+      if (rev){
+        b.classList.add("locked");
+        if (o === q.answer) b.classList.add("correct");
+        else if (sel === o) b.classList.add("wrongpick");
+      } else {
+        if (sel === o) b.classList.add("sel");
+        (function(oi){
+          b.addEventListener("click", function(){
+            if (revealed[i]) return;
+            errChoice[i] = oi;
+            render();
+          });
+        })(o);
+      }
+      opts.appendChild(b);
+    }
+    panel.appendChild(opts);
+
+    panel.appendChild(buildActions(q, rev, true));
+
+    if (rev){
+      var tokOk = (errTok[i] != null && errTok[i] === q.wrong);
+      var optOk = (sel === q.answer);
+      panel.appendChild(buildFeedback(q, sel, q.answer, tokOk && optOk));
+    }
+
+    if (rev && i === TOTAL - 1){
+      panel.appendChild(el("div","end-note","本局題目已全部揭曉，可按上一題重看。"));
+    }
+  }
+
+  function buildFeedback(q, sel, answerIdx, correct){
+    var fb = el("div","feedback " + (correct ? "ok" : "no"));
+    fb.appendChild(el("span","fb-head", correct ? "答對了！" : "再想一想"));
+
+    var ansText = (answerIdx != null && q.options && q.options[answerIdx] != null)
+      ? q.options[answerIdx] : "";
+    if (q.kind === "error"){
+      var line = el("span","fb-answer", "正確改寫：" + ansText);
+      fb.appendChild(line);
+    } else {
+      var line2 = el("span","fb-answer", "正確答案：" + ansText);
+      fb.appendChild(line2);
+    }
+
+    if (q.explain){
+      fb.appendChild(el("span","fb-explain", q.explain));
+    }
+    return fb;
+  }
+
+  function buildActions(q, rev, isError){
+    var actions = el("div","actions");
+
+    var prev = el("button","btn ghost","上一題");
+    prev.type = "button";
+    prev.disabled = (i <= 0);
+    prev.addEventListener("click", function(){
+      if (i > 0){ i--; render(); }
+    });
+    actions.appendChild(prev);
+
+    if (!rev){
+      if (isError){
+        var check = el("button","btn primary","核對本局");
+        check.type = "button";
+        check.addEventListener("click", function(){
+          if (revealed[i]) return;
+          var tok = errTok[i];
+          var ch = errChoice[i];
+          if (tok == null || ch == null){
+            // 兩步未完成：提示，不揭曉
+            showHint(actions, "請先點出用錯的部分，並選出正確改寫。");
+            return;
+          }
+          revealed[i] = true;
+          reportError(q, tok, ch);
+          render();
+        });
+        actions.appendChild(check);
+      }
+
+      var show = el("button","btn","顯示答案");
+      show.type = "button";
+      show.addEventListener("click", function(){
+        if (revealed[i]) return;
+        revealed[i] = true;
+        if (isError){
+          reportErrorNull(q);
+        } else {
+          reportMcqNull(q);
+        }
+        render();
+      });
+      actions.appendChild(show);
+    }
+
+    var next = el("button","btn primary","下一題");
+    next.type = "button";
+    next.disabled = (i >= TOTAL - 1);
+    next.addEventListener("click", function(){
+      if (i < TOTAL - 1){ i++; render(); }
+    });
+    actions.appendChild(next);
+
+    if (rev){
+      var retry = el("button","btn ghost","再看一次");
+      retry.type = "button";
+      retry.addEventListener("click", function(){
+        if (isError){
+          errTok[i] = null;
+          errChoice[i] = null;
+        } else {
+          picked[i] = null;
+        }
+        revealed[i] = false;
+        render();
+      });
+      actions.appendChild(retry);
+    }
+
+    if (rev && i === TOTAL - 1){
+      var back = el("button","btn ghost","返回封面");
+      back.type = "button";
+      back.addEventListener("click", function(){
+        i = -1;
+        renderCover();
+      });
+      actions.appendChild(back);
+    }
+
+    return actions;
+  }
+
+  function showHint(container, msg){
+    var old = container.parentNode.querySelector(".end-note");
+    if (old) old.parentNode.removeChild(old);
+    var note = el("div","end-note", msg);
+    container.parentNode.insertBefore(note, container);
+  }
+
+  // ---------- 回報內容 ----------
+  function reportMcq(q, choiceIdx){
+    var correct = (choiceIdx === q.answer);
+    elhReport({
+      type:"answer",
+      q: q.id,
+      choice: choiceIdx,
+      correct: correct,
+      text: elhText(q.stem),
+      picked: q.options[choiceIdx],
+      answer: elhText(q.options[q.answer])
+    });
+  }
+  function reportMcqNull(q){
+    elhReport({
+      type:"answer",
+      q: q.id,
+      choice: null,
+      correct: false,
+      text: elhText(q.stem),
+      picked: null,
+      answer: elhText(q.options[q.answer])
+    });
+  }
+  function reportError(q, tok, choiceIdx){
+    var tokOk = (tok === q.wrong);
+    var optOk = (choiceIdx === q.answer);
+    elhReport({
+      type:"answer",
+      q: q.id,
+      choice: tok + "|" + choiceIdx,
+      correct: (tokOk && optOk),
+      text: elhText(q.sentence),
+      picked: tok + " / " + q.options[choiceIdx],
+      answer: elhText(q.wrong + " → " + q.options[q.answer])
+    });
+  }
+  function reportErrorNull(q){
+    elhReport({
+      type:"answer",
+      q: q.id,
+      choice: null,
+      correct: false,
+      text: elhText(q.sentence),
+      picked: null,
+      answer: elhText(q.wrong + " → " + q.options[q.answer])
+    });
+  }
+
+  // ---------- 主繪製 ----------
+  function render(){
+    if (i < 0){
+      renderCover();
+      return;
+    }
+    if (i >= TOTAL) i = TOTAL - 1;
+    renderQuestion();
+  }
+
+  // ---------- 還原 ----------
+  window.addEventListener("message", function(e){
+    var m = e.data;
+    if (!m || m.elh !== 1 || m.type !== "restore" || e.source !== window.parent) return;
+    var d = m.data || {};
+    if (typeof d.i !== "number" || d.i < 0 || d.i >= TOTAL) return;
+
+    i = d.i;
+    if (Array.isArray(d.p)){
+      for (var a = 0; a < TOTAL; a++){
+        picked[a] = (typeof d.p[a] === "number") ? d.p[a] : null;
+      }
+    }
+    if (Array.isArray(d.r)){
+      for (var b = 0; b < TOTAL; b++){
+        revealed[b] = !!d.r[b];
+      }
+    }
+    if (Array.isArray(d.et)){
+      for (var c = 0; c < TOTAL; c++){
+        errTok[c] = (typeof d.et[c] === "string") ? d.et[c] : null;
+      }
+    }
+    if (Array.isArray(d.ec)){
+      for (var f = 0; f < TOTAL; f++){
+        errChoice[f] = (typeof d.ec[f] === "number") ? d.ec[f] : null;
+      }
+    }
+    doInit();
+    render();
+  });
+
+  // ---------- 啟動 ----------
+  doInit();
+  renderCover();
+})();
+</script>
+</body>
+</html>
