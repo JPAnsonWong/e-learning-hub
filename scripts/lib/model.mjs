@@ -27,7 +27,7 @@ export const SCHEMAS = {
     教材: { title: {} }, 學生: { select: {} }, 科目: { select: {} }, 階段: { select: {} }, 類型: { select: {} },
     完成次數: { number: {} }, 累計用時分鐘: { number: {} }, 學習場次: { number: {} },
     最近正確率: { number: { format: 'percent' } }, 最近學習: { date: {} }, 待複習: { checkbox: {} },
-    推薦: { checkbox: {} }, Key: { rich_text: {} } } }, // 「推薦」由爸爸手動勾選（Y/N），同步程式不會寫入、不會覆蓋
+    推薦: { checkbox: {} }, Key: { rich_text: {} } } }, // 「推薦」只在新建列時預設勾選（見 MATERIAL_CREATE_ONLY）；更新既有列不會寫入、不會覆蓋
   sessions: { title: '作答記錄', props: {
     場次: { title: {} }, 學生: { select: {} }, 教材: { rich_text: {} }, 科目: { select: {} }, 階段: { select: {} },
     開始時間: { date: {} }, 用時分鐘: { number: {} }, 總題數: { number: {} }, 答對: { number: {} }, 答錯: { number: {} },
@@ -37,6 +37,9 @@ export const SCHEMAS = {
     題目: { title: {} }, 學生: { select: {} }, 教材: { rich_text: {} }, 題號: { number: {} }, 情況: { select: {} },
     所選答案: { rich_text: {} }, 正確答案: { rich_text: {} }, 日期: { date: {} }, 已跟進: { checkbox: {} }, Key: { rich_text: {} } } },
 };
+
+// 只在新建「教材進度」列時寫入。更新既有列不帶「推薦」，爸爸之後勾選或取消都不會被覆蓋。
+export const MATERIAL_CREATE_ONLY = { 推薦: P.chk(true) };
 
 export function buildModel({ students, stages, types, catalog, materials, sessions, pointsCfg, now = Date.now() }) {
   const stuName = (id) => students.find((s) => s.id === id)?.name || id;
@@ -73,7 +76,7 @@ export function buildModel({ students, stages, types, catalog, materials, sessio
   }
 
   // 教材進度（有進度或有場次的才列出）
-  // 每份教材都有一列（即使還沒學過），爸爸才能在 Notion 勾選「推薦」
+  // 每份教材都有一列（即使還沒學過）。新建列的「推薦」由同步預設勾選；之後爸爸可在 Notion 取消，更新不會覆蓋。
   const keys = new Set([...catalog.map((i) => `${i.student}|${i.id}`), ...materials.map((m) => `${m.sid}|${m.mid}`), ...sess.map((s) => `${s.student}|${s.material}`)]);
   for (const key of keys) {
     const [sid, mid] = key.split('|');
