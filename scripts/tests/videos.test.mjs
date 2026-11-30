@@ -125,6 +125,10 @@ has('既有的 Firestore 同步 workflow 沒被改掉觸發條件', notionYml.in
 
 const student = read('student.html');
 has('學習空間有教學動畫區，而且失敗時不會拖垮整頁', student.includes('id="videos"') && student.includes('ELH_VIDEOS.mount') && student.includes('教學動畫暫時未能載入，其他學習功能仍可使用。'));
+const recAt = student.indexOf('id="extras"');
+const videoAt = student.indexOf('id="videos"');
+const allAt = student.indexOf('>全部教材<');
+has('教學動畫在推薦區下面、全部教材上面', recAt !== -1 && recAt < videoAt && videoAt < allAt);
 has('首頁不嵌入教學動畫', !read('index.html').includes('videos.json') && !read('index.html').includes('ELH_VIDEOS'));
 has('瀏覽器腳本不提 Notion', !read('assets/js/videos.js').includes('notion.com') && !read('assets/js/videos.js').includes('NOTION_TOKEN'));
 
