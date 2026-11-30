@@ -8,9 +8,10 @@
   "dailyBonusPerMaterial": 1,
   "static": { "minSecondsFloor": 60, "timeRatio": 0.5, "defaultMinutes": 10 },
   "games": {
-    "_說明": "遊戲積分併入總分：perPoint 個遊戲分 = 1 分；dailyCap 是每個來源每天最多計入的分數（遊戲資料庫沒有登入保護，用來防止亂改分）。只計第一次同步之後新增的分數。",
+    "_說明": "遊戲積分併入總分：perPoint 個遊戲分 = 1 分（拔河以「勝一局」為單位，每勝一局 multiplier = 3 分）；dailyCap 是每個來源每天最多計入的分數（遊戲資料庫沒有登入保護，用來防止亂改分）。只計第一次同步之後新增的分數。",
     "snake": { "name": "貪食蛇", "icon": "🐍", "perPoint": 3, "dailyCap": 30 },
-    "vocab": { "name": "記單詞", "icon": "📖", "perPoint": 1, "dailyCap": 30 }
+    "vocab": { "name": "記單詞", "icon": "📖", "perPoint": 1, "dailyCap": 30 },
+    "tug": { "name": "拔河", "icon": "🪢", "perPoint": 1, "multiplier": 3, "dailyCap": 30 }
   },
   "tzOffsetHours": 8
 }

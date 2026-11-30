@@ -24,6 +24,7 @@ if (process.env.GAMES_FIREBASE_SERVICE_ACCOUNT && process.env.GAMES_STUDENT_MAP)
       map: JSON.parse(process.env.GAMES_STUDENT_MAP), cfg,
       source: {
         async snakeTotal(id) { const s = await gdb.collection('students').doc(id).get(); return s.exists ? Number(s.data().totalScore) || 0 : null; },
+        async tugWins(id) { const s = await gdb.collection('tugofwar_students').doc(id).get(); return s.exists ? Number(s.data().wins) || 0 : null; },
         async vocabDocs(id, sinceMs) {
           let q = gdb.collection('vocab_students').doc(id).collection('words');
           if (sinceMs) q = q.where('updatedAt', '>', Timestamp.fromMillis(sinceMs));
