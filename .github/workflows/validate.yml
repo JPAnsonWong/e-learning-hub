@@ -21,3 +21,4 @@ jobs:
           node scripts/tests/model.test.mjs
           node scripts/tests/site-recs.test.mjs
           node scripts/tests/videos.test.mjs
+          node scripts/tests/games-points.test.mjs

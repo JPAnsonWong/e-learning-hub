@@ -5,14 +5,15 @@
 //   store.listWhere(col, field, value) → [{id, ...data}]   （欄位等於某值）
 //   store.ts() → 伺服器時間戳（測試用毫秒）
 import { hkDate, addDays, mondayOf, lastEligible, planGeneration, mergeRow, quickIds, confirmedBetween, docIdFor, CHILD_NAME, rules } from './daily-sync.mjs';
+import { runGamesSync } from './games-points.mjs';
 import { locate, readPeople, readRoutine, readDailyRows, createDailyRow, patchDailyRow, readCountdowns, readRewards, createRedemptionRow, readRedemptionRow, readRecommended } from './daily-notion.mjs';
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const MISSING_GRACE_MS = 20 * 60 * 1000; // Notion 讀不到的文件，連續超過 20 分鐘才從網站移除（避免 Notion 查詢偶爾延遲而誤刪）
 
-export async function runDailySync({ notion, store, parentId, progressParentId = null, now = Date.now(), log = () => {}, purgeOrphans = false }) {
-  const summary = { generated: 0, created: 0, updated: 0, pushed: 0, flagged: 0, removed: 0, countdowns: 0, rewards: 0, redeemCreated: 0, redeemUpdated: 0, recommended: 0, totalsChanged: 0 };
+export async function runDailySync({ notion, store, parentId, progressParentId = null, games = null, now = Date.now(), log = () => {}, purgeOrphans = false }) {
+  const summary = { generated: 0, created: 0, updated: 0, pushed: 0, flagged: 0, removed: 0, countdowns: 0, rewards: 0, redeemCreated: 0, redeemUpdated: 0, recommended: 0, totalsChanged: 0, gamesChanged: 0 };
   const ids = await locate(notion, parentId);
   const today = hkDate(now), monday = mondayOf(today);
   const people = await readPeople(notion, ids.people);
