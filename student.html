@@ -15,6 +15,7 @@
 <script src="assets/js/points.js"></script>
 <script src="assets/js/daily-rules.js"></script>
 <script src="assets/js/common.js"></script>
+<script src="assets/js/videos.js"></script>
 <script src="assets/js/sync.js"></script>
 <script>
 (async () => {
@@ -43,6 +44,7 @@
         <a class="btn btn-outline-secondary elh-btn" href="records.html?s=${encodeURIComponent(sid)}">📊 學習記錄</a>
         <span class="pts" id="pts" style="font-size:1.5rem;font-weight:800;color:#b26a00"></span>
       </header>
+      <section class="elh-section" id="videos"><h2>教學動畫</h2><p class="elh-empty">教學動畫載入中…</p></section>
       <div id="extras"></div>
       <section class="elh-section"><h2>全部教材</h2>
         <div class="elh-chips" id="chips"></div>
@@ -63,6 +65,15 @@
       </section>`;
 
     ELH.mountLinks();
+    // 教學動畫讀取失敗只影響這一區，教材清單照常。
+    try {
+      const videoBox = document.getElementById('videos');
+      if (typeof ELH_VIDEOS === 'undefined') throw new Error('missing');
+      ELH_VIDEOS.mount(videoBox, sid, { subjects: stu.subjects });
+    } catch (e) {
+      const videoBox = document.getElementById('videos');
+      if (videoBox) videoBox.innerHTML = '<h2>教學動畫</h2><p class="elh-empty">教學動畫暫時未能載入，其他學習功能仍可使用。</p>';
+    }
 
     const matches = (i) => {
       const st = ELH.itemState(sid, i.id);
