@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中一英文｜will 與 be going to</title>
+<style>
+:root{
+  --wine:#7a1f2b;
+  --wine-dark:#5c1620;
+  --gold:#c9a227;
+  --gold-soft:#f0d98a;
+  --green:#1f5c3a;
+  --green-soft:#dcefe2;
+  --ink:#241a1c;
+  --ink-soft:#4a3b3e;
+  --paper:#fdf8f0;
+  --paper-2:#f6ecdc;
+  --line:#e2d3bd;
+  --ok:#1f7a45;
+  --ok-bg:#dff3e6;
+  --bad:#b3261e;
+  --bad-bg:#fbe2df;
+  --sel:#fdf1c8;
+  --sel-line:#c9a227;
+  --shadow:0 0.4vmin 1.6vmin rgba(60,30,20,0.12);
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  height:100%;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+}
+
+body{
+  font-family:"PingFang TC","Microsoft JhengHei",sans-serif;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(201,162,39,0.10), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(122,31,43,0.10), transparent 46%),
+    var(--paper);
+  color:var(--ink);
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+
+#app{
+  height:100%;
+  width:100%;
+  overflow:hidden;
+}
+
+button{
+  font-family:inherit;
+  touch-action:manipulation;
+  cursor:pointer;
+  border:none;
+  background:none;
+  color:inherit;
+}
+
+/* ---------- 封面 ---------- */
+.cover{
+  height:100%;
+  width:100%;
+  display:grid;
+  grid-template-columns:58fr 42fr;
+  gap:clamp(1rem,2.4vmin,2.4rem);
+  padding:clamp(1rem,2.6vmin,2.6rem);
+  overflow:hidden;
+}
+
+.cover-left,
+.cover-right{
+  min-height:0;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  overflow:auto;
+  border-radius:clamp(0.8rem,1.6vmin,1.6rem);
+  padding:clamp(1rem,2.6vmin,2.6rem);
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+
+.cover-left{
+  background:linear-gradient(160deg,#fffdf8 0%,var(--paper-2) 100%);
+  border-top:0.7vmin solid var(--wine);
+}
+
+.cover-right{
+  background:linear-gradient(160deg,#fffdf8 0%,#f3e7d2 100%);
+  border-top:0.7vmin solid var(--gold);
+  justify-content:flex-start;
+}
+
+.cover-kicker{
+  font-size:clamp(1rem,2.2vmin,1.6rem);
+  letter-spacing:0.08em;
+  color:var(--wine);
+  font-weight:700;
+  margin:0 0 0.6vmin 0;
+}
+
+.cover-heading{
+  font-size:clamp(1.6rem,4.4vmin,3.4rem);
+  line-height:1.2;
+  margin:0 0 1.2vmin 0;
+  color:var(--wine-dark);
+  font-weight:800;
+}
+
+.cover-focus{
+  font-size:clamp(1.05rem,2.6vmin,1.9rem);
+  line-height:1.45;
+  margin:0 0 1.2vmin 0;
+  color:var(--ink);
+  font-weight:600;
+}
+
+.cover-intro{
+  font-size:clamp(0.98rem,2.4vmin,1.6rem);
+  line-height:1.6;
+  margin:0 0 1.4vmin 0;
+  color:var(--ink-soft);
+  white-space:pre-wrap;
+}
+
+.cover-audience{
+  display:inline-block;
+  align-self:flex-start;
+  font-size:clamp(0.95rem,2.2vmin,1.5rem);
+  font-weight:700;
+  color:var(--green);
+  background:var(--green-soft);
+  border:1px solid #b9dcc6;
+  border-radius:999px;
+  padding:0.5vmin 1.6vmin;
+  margin:0 0 1.6vmin 0;
+}
+
+.rules-title{
+  font-size:clamp(1rem,2.4vmin,1.7rem);
+  font-weight:800;
+  color:var(--wine);
+  margin:0 0 0.8vmin 0;
+  padding-top:1vmin;
+  border-top:1px dashed var(--line);
+}
+
+.rules-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:0.9vmin;
+}
+
+.rules-list li{
+  position:relative;
+  font-size:clamp(0.95rem,2.2vmin,1.5rem);
+  line-height:1.5;
+  color:var(--ink);
+  padding:0.7vmin 1vmin 0.7vmin 3.2vmin;
+  background:#fffdf8;
+  border:1px solid var(--line);
+  border-radius:0.8vmin;
+}
+
+.rules-list li::before{
+  content:"";
+  position:absolute;
+  left:1.1vmin;
+  top:50%;
+  width:1.1vmin;
+  height:1.1vmin;
+  margin-top:-0.55vmin;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 0 0.35vmin rgba(201,162,39,0.22);
+}
+
+.cover-right-title{
+  font-size:clamp(1.1rem,2.8vmin,2rem);
+  font-weight:800;
+  color:var(--wine-dark);
+  margin:0 0 1vmin 0;
+}
+
+.cover-steps{
+  list-style:none;
+  margin:0 0 1.6vmin 0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:0.9vmin;
+}
+
+.cover-steps li{
+  font-size:clamp(0.95rem,2.2vmin,1.5rem);
+  line-height:1.5;
+  color:var(--ink-soft);
+  padding:0.8vmin 1.2vmin;
+  background:#fffdf8;
+  border-left:0.5vmin solid var(--gold);
+  border-radius:0.6vmin;
+}
+
+.cover-meta{
+  font-size:clamp(0.9rem,2vmin,1.35rem);
+  color:var(--ink-soft);
+  margin:0 0 1.6vmin 0;
+  line-height:1.5;
+}
+
+.btn-start{
+  align-self:flex-start;
+  min-height:max(3rem,7vmin);
+  padding:0 3vmin;
+  font-size:clamp(1.1rem,3vmin,2.1rem);
+  font-weight:800;
+  color:#fff;
+  background:linear-gradient(160deg,var(--wine) 0%,var(--wine-dark) 100%);
+  border-radius:1.2vmin;
+  box-shadow:0 0.5vmin 1.4vmin rgba(92,22,32,0.28);
+  letter-spacing:0.04em;
+}
+
+.btn-start:active{
+  transform:translateY(0.2vmin);
+}
+
+/* ---------- 作答頁 ---------- */
+.quiz{
+  height:100%;
+  width:100%;
+  display:grid;
+  grid-template-columns:58fr 42fr;
+  gap:clamp(0.8rem,2vmin,2rem);
+  padding:clamp(0.8rem,2vmin,2rem);
+  overflow:hidden;
+}
+
+.col{
+  min-height:0;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.panel{
+  min-height:0;
+  min-width:0;
+  overflow:auto;
+  border-radius:clamp(0.8rem,1.6vmin,1.6rem);
+  padding:clamp(0.9rem,2.2vmin,2.2rem);
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:1.2vmin;
+}
+
+.panel-left{
+  background:linear-gradient(160deg,#fffdf8 0%,var(--paper-2) 100%);
+  border-top:0.7vmin solid var(--wine);
+}
+
+.panel-right{
+  background:linear-gradient(160deg,#fffdf8 0%,#f3e7d2 100%);
+  border-top:0.7vmin solid var(--gold);
+}
+
+.unit-name{
+  font-size:clamp(0.85rem,1.9vmin,1.3rem);
+  font-weight:700;
+  letter-spacing:0.05em;
+  color:var(--wine);
+  margin:0;
+}
+
+.progress-row{
+  display:flex;
+  align-items:center;
+  gap:1.2vmin;
+  flex-wrap:wrap;
+}
+
+.progress-text{
+  font-size:clamp(0.9rem,2vmin,1.4rem);
+  font-weight:700;
+  color:var(--ink-soft);
+}
+
+.progress-bar{
+  flex:1 1 8vmin;
+  min-width:6vmin;
+  height:1.1vmin;
+  min-height:0.5rem;
+  background:#e8dcc8;
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--gold) 0%,var(--wine) 100%);
+  border-radius:999px;
+  transition:width 0.25s ease;
+}
+
+.q-index{
+  font-size:clamp(1rem,2.4vmin,1.7rem);
+  font-weight:800;
+  color:var(--wine-dark);
+  margin:0;
+}
+
+.q-instruction{
+  font-size:clamp(0.95rem,2.4vmin,1.55rem);
+  color:var(--green);
+  font-weight:700;
+  margin:0;
+  line-height:1.45;
+}
+
+.stem{
+  font-size:clamp(1.15rem,3.6vmin,2.6rem);
+  line-height:1.45;
+  font-weight:600;
+  color:var(--ink);
+  margin:0;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+
+.stem-prompt{
+  font-size:clamp(0.95rem,2.4vmin,1.6rem);
+  color:var(--ink-soft);
+  font-weight:600;
+  margin:0;
+  line-height:1.5;
+}
+
+/* 改錯句 */
+.sentence-box{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:0.6vmin 0.9vmin;
+  padding:1.2vmin;
+  background:#fffdf8;
+  border:1px solid var(--line);
+  border-radius:1vmin;
+}
+
+.tok{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:max(3rem,7vmin);
+  padding:0.4vmin 1.2vmin;
+  font-size:clamp(1.05rem,3.2vmin,2.3rem);
+  font-weight:600;
+  line-height:1.3;
+  color:var(--ink);
+  background:#f7f0e3;
+  border:0.35vmin solid transparent;
+  border-radius:0.9vmin;
+  word-break:break-word;
+}
+
+.tok:active{
+  background:#efe3cd;
+}
+
+.tok.is-picked{
+  background:var(--sel);
+  border-color:var(--sel-line);
+  box-shadow:0 0 0 0.35vmin rgba(201,162,39,0.25);
+}
+
+.tok.is-answer{
+  background:var(--ok-bg);
+  border-color:var(--ok);
+  color:#14532d;
+}
+
+.tok.is-answer-wrong{
+  background:var(--bad-bg);
+  border-color:var(--bad);
+  color:#7f1d1d;
+}
+
+.tok.is-locked{
+  cursor:default;
+}
+
+/* 選項 */
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:1.1vmin;
+}
+
+.opt{
+  display:flex;
+  align-items:center;
+  gap:1.2vmin;
+  width:100%;
+  min-height:max(3rem,7vmin);
+  padding:0.9vmin 1.4vmin;
+  text-align:left;
+  font-size:clamp(1rem,3vmin,2rem);
+  font-weight:600;
+  line-height:1.35;
+  color:var(--ink);
+  background:#fffdf8;
+  border:0.35vmin solid var(--line);
+  border-radius:1vmin;
+  word-break:break-word;
+}
+
+.opt:active{
+  background:#f3e7d2;
+}
+
+.opt-badge{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:max(2.2rem,5vmin);
+  height:max(2.2rem,5vmin);
+  border-radius:50%;
+  background:var(--paper-2);
+  border:0.3vmin solid var(--line);
+  font-size:clamp(0.9rem,2.2vmin,1.5rem);
+  font-weight:800;
+  color:var(--wine);
+}
+
+.opt-text{
+  flex:1 1 auto;
+  min-width:0;
+}
+
+.opt.is-picked{
+  background:var(--sel);
+  border-color:var(--sel-line);
+}
+
+.opt.is-picked .opt-badge{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#3a2a00;
+}
+
+.opt.is-correct{
+  background:var(--ok-bg);
+  border-color:var(--ok);
+  color:#14532d;
+}
+
+.opt.is-correct .opt-badge{
+  background:var(--ok);
+  border-color:var(--ok);
+  color:#fff;
+}
+
+.opt.is-wrong{
+  background:var(--bad-bg);
+  border-color:var(--bad);
+  color:#7f1d1d;
+}
+
+.opt.is-wrong .opt-badge{
+  background:var(--bad);
+  border-color:var(--bad);
+  color:#fff;
+}
+
+.opt.is-locked{
+  cursor:default;
+}
+
+/* 回饋 */
+.feedback{
+  border-radius:1vmin;
+  padding:1.1vmin 1.4vmin;
+  font-size:clamp(0.95rem,2.4vmin,1.7rem);
+  line-height:1.55;
+  border:1px solid var(--line);
+  background:#fffdf8;
+}
+
+.feedback.is-ok{
+  background:var(--ok-bg);
+  border-color:#9fd3b2;
+  color:#14532d;
+}
+
+.feedback.is-bad{
+  background:var(--bad-bg);
+  border-color:#e8b3ad;
+  color:#7f1d1d;
+}
+
+.feedback.is-info{
+  background:#fdf6e3;
+  border-color:var(--gold-soft);
+  color:#5c4a12;
+}
+
+.feedback-head{
+  font-weight:800;
+  margin:0 0 0.5vmin 0;
+  font-size:clamp(1rem,2.5vmin,1.8rem);
+}
+
+.feedback-explain{
+  margin:0;
+  font-size:clamp(0.95rem,2.4vmin,1.65rem);
+  line-height:1.6;
+  white-space:pre-wrap;
+  color:var(--ink);
+}
+
+.feedback-answer{
+  margin:0 0 0.6vmin 0;
+  font-size:clamp(0.95rem,2.4vmin,1.65rem);
+  line-height:1.55;
+  font-weight:700;
+  color:var(--wine-dark);
+  white-space:pre-wrap;
+}
+
+/* 操作按鈕 */
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1.1vmin;
+  margin-top:0.4vmin;
+}
+
+.btn{
+  min-height:max(3rem,7vmin);
+  padding:0 2.2vmin;
+  font-size:clamp(0.95rem,2.5vmin,1.7rem);
+  font-weight:800;
+  border-radius:1vmin;
+  border:0.35vmin solid var(--line);
+  background:#fffdf8;
+  color:var(--ink);
+  letter-spacing:0.03em;
+}
+
+.btn:active{
+  transform:translateY(0.15vmin);
+}
+
+.btn-primary{
+  background:linear-gradient(160deg,var(--wine) 0%,var(--wine-dark) 100%);
+  border-color:var(--wine-dark);
+  color:#fff;
+  box-shadow:0 0.4vmin 1.2vmin rgba(92,22,32,0.24);
+}
+
+.btn-gold{
+  background:linear-gradient(160deg,#e0bd45 0%,var(--gold) 100%);
+  border-color:#a8871c;
+  color:#3a2a00;
+}
+
+.btn-green{
+  background:linear-gradient(160deg,#2a7a4d 0%,var(--green) 100%);
+  border-color:#164a2e;
+  color:#fff;
+}
+
+.btn-ghost{
+  background:#fffdf8;
+  color:var(--wine-dark);
+}
+
+.btn:disabled{
+  opacity:0.45;
+  cursor:default;
+  transform:none;
+}
+
+.hint{
+  font-size:clamp(0.9rem,2.2vmin,1.5rem);
+  color:var(--bad);
+  font-weight:700;
+  margin:0;
+  line-height:1.5;
+}
+
+.done-note{
+  font-size:clamp(0.95rem,2.4vmin,1.6rem);
+  color:var(--green);
+  font-weight:700;
+  margin:0;
+  line-height:1.5;
+}
+
+/* 窄屏 */
+@media (max-width:900px){
+  .cover,
+  .quiz{
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto;
+    overflow:auto;
+    height:100%;
+    align-content:start;
+  }
+  html,body,#app{
+    overflow:auto;
+  }
+  .cover-left,
+  .cover-right,
+  .panel{
+    overflow:visible;
+  }
+  .col{
+    overflow:visible;
+  }
+  .stem{
+    font-size:clamp(1.15rem,4.6vmin,2rem);
+  }
+  .opt{
+    font-size:clamp(1rem,3.6vmin,1.6rem);
+  }
+  .tok{
+    font-size:clamp(1.05rem,3.8vmin,1.8rem);
+  }
+  .feedback-explain,
+  .feedback-answer{
+    font-size:clamp(0.95rem,3vmin,1.4rem);
+  }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+var DATA = {
+  "title": "中一英文｜Unit 5 will 與 be going to",
+  "html_title": "中一英文｜will 與 be going to",
+  "unit": "Unit 5 Time to celebrate!",
+  "minutes": 17,
+  "total": 14,
+  "cover": {
+    "heading": "Unit 5 Time to celebrate!",
+    "focus": "Simple future tense (will)；Talking about the future with be going to",
+    "intro": "先分清 will 和 be going to 的用法，再改正錯句，最後用句子選出正確形式。例子多用節日情境。",
+    "audience": "對象：兒子｜中一",
+    "rules": [
+      "will：說話當下才決定要做的事；希望或認為將來會發生的事；承諾將來會做的事。",
+      "will 後用動詞原形；否定是 will not / won't + 動詞原形。",
+      "Yes/No 問句：Will you arrive soon? 答：Yes, I will. / No, I will not/won't.（肯定簡答不要縮寫成 Yes, I'll.）",
+      "be going to：說話前已經計劃好的事；根據已知情況，肯定將會發生的事。",
+      "句型：am/is/are + going to + 動詞原形；否定把 not 放在 going to 前（I'm not going to miss the fireworks.）。",
+      "Yes/No 問句：Are you going to arrive soon? 答：Yes, I am. / No, I'm not."
+    ]
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "kind": "mcq",
+      "stem": "We use will when we make a decision ______.",
+      "options": [
+        "at the moment of speaking",
+        "before speaking",
+        "only in the past",
+        "only after a preposition"
+      ],
+      "answer": 0,
+      "explain": "課本：will 用於 a decision to do something in the future at the moment of speaking。"
+    },
+    {
+      "id": "q02",
+      "kind": "mcq",
+      "stem": "We use be going to for plans we made ______.",
+      "options": [
+        "before speaking",
+        "only when we promise",
+        "only in Yes/No answers",
+        "after every adjective"
+      ],
+      "answer": 0,
+      "explain": "課本：be going to 用於 plans we made before speaking。"
+    },
+    {
+      "id": "q03",
+      "kind": "mcq",
+      "stem": "Don't worry — I ______ the presents.",
+      "options": [
+        "will get",
+        "am get",
+        "getting",
+        "got"
+      ],
+      "answer": 0,
+      "explain": "說話當下才決定去拿禮物，用 will + 動詞原形：will get。"
+    },
+    {
+      "id": "q04",
+      "kind": "mcq",
+      "stem": "I promise I ______ the room for the party.",
+      "options": [
+        "will decorate",
+        "am decorate",
+        "decorating",
+        "decorated"
+      ],
+      "answer": 0,
+      "explain": "承諾將來會做某事，用 will：will decorate。"
+    },
+    {
+      "id": "q05",
+      "kind": "mcq",
+      "stem": "This year, I ______ my home with a beautiful rangoli. I planned it last week.",
+      "options": [
+        "am going to decorate",
+        "will to decorate",
+        "decorate going to",
+        "am decorate"
+      ],
+      "answer": 0,
+      "explain": "事先計劃好的事，用 be going to：am going to decorate。"
+    },
+    {
+      "id": "q06",
+      "kind": "mcq",
+      "stem": "We're late for the Halloween party. The host ______ upset!",
+      "options": [
+        "is going to be",
+        "will be going",
+        "is be going to",
+        "going to is"
+      ],
+      "answer": 0,
+      "explain": "根據已知情況（遲到）肯定會發生的事，用 be going to：is going to be upset。"
+    },
+    {
+      "id": "q07",
+      "kind": "mcq",
+      "stem": "There ______ fireworks on New Year's Eve.",
+      "options": [
+        "will be",
+        "will being",
+        "are will",
+        "going be"
+      ],
+      "answer": 0,
+      "explain": "will 後用動詞原形，There will be fireworks..."
+    },
+    {
+      "id": "q08",
+      "kind": "mcq",
+      "stem": "We ______ too many mooncakes this year.",
+      "options": [
+        "won't eat",
+        "won't eating",
+        "not will eat",
+        "aren't eat"
+      ],
+      "answer": 0,
+      "explain": "will 的否定是 will not / won't + 動詞原形：won't eat。"
+    },
+    {
+      "id": "e1",
+      "kind": "error",
+      "prompt": "找出句子裡用錯的部分，並選出改正。",
+      "sentence": "Will you come to the Mid-Autumn party? Yes, I'll.",
+      "wrong": "Yes, I'll.",
+      "options": [
+        "Yes, I will.",
+        "Yes, I going to.",
+        "Yes, I will to.",
+        "Yes, I'm."
+      ],
+      "answer": 0,
+      "explain": "Top tip：回答 Yes/No 問句時，肯定簡答不要縮寫 will。正確是 Yes, I will.，不是 Yes, I'll."
+    },
+    {
+      "id": "e2",
+      "kind": "error",
+      "prompt": "找出句子裡用錯的部分，並選出改正。",
+      "sentence": "She is going buy Christmas presents this year.",
+      "wrong": "is going buy",
+      "options": [
+        "is going to buy",
+        "will going buy",
+        "is go to buy",
+        "going to buying"
+      ],
+      "answer": 0,
+      "explain": "be going to 必須有 to：is going to + 動詞原形 → is going to buy。"
+    },
+    {
+      "id": "q09",
+      "kind": "mcq",
+      "stem": "______ you celebrate Chinese New Year with your family?",
+      "options": [
+        "Will",
+        "Are will",
+        "Do will",
+        "Going"
+      ],
+      "answer": 0,
+      "explain": "Yes/No 問句用 Will + 主語 + 動詞原形：Will you celebrate...?"
+    },
+    {
+      "id": "q10",
+      "kind": "mcq",
+      "stem": "What ______ you ______ tomorrow for the festival?",
+      "options": [
+        "are; going to do",
+        "will; going do",
+        "are; will do",
+        "do; going to"
+      ],
+      "answer": 0,
+      "explain": "Wh-問句用 be going to：What are you going to do tomorrow?"
+    },
+    {
+      "id": "q11",
+      "kind": "mcq",
+      "stem": "I'm not ______ the fireworks this year.",
+      "options": [
+        "going to miss",
+        "will miss",
+        "going miss",
+        "miss going to"
+      ],
+      "answer": 0,
+      "explain": "否定的 be going to：not 放在 going to 前 → I'm not going to miss..."
+    },
+    {
+      "id": "q12",
+      "kind": "mcq",
+      "stem": "I think that at dinner, we ______ roast turkey.",
+      "options": [
+        "will eat",
+        "are eating going to",
+        "eat will",
+        "going eat"
+      ],
+      "answer": 0,
+      "explain": "希望或認為將來會發生的事，可用 will：we will eat roast turkey。"
+    }
+  ]
+};
+
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+(function(){
+  "use strict";
+
+  var QS = (DATA && DATA.questions) ? DATA.questions : [];
+  var TOTAL = (typeof DATA.total === "number") ? DATA.total : QS.length;
+  var app = document.getElementById("app");
+
+  var i = -1;                 // -1 = 封面；否則為 QS 索引
+  var inited = false;
+
+  // 每題作答狀態（長度 = QS.length）
+  var pickedArr = [];         // mcq: 選項序號或 null
+  var revealedArr = [];       // boolean
+  var errTokArr = [];         // error: 點中的 token 文字或 null
+  var errChoiceArr = [];      // error: 改正選項序號或 null
+
+  for (var k = 0; k < QS.length; k++){
+    pickedArr.push(null);
+    revealedArr.push(false);
+    errTokArr.push(null);
+    errChoiceArr.push(null);
+  }
+
+  var hintMsg = "";           // 未完成兩步按核對時的提示
+
+  function safeText(v){ return (v == null) ? "" : String(v); }
+
+  function clearNode(n){
+    while (n.firstChild) n.removeChild(n.firstChild);
+  }
+
+  function el(tag, cls, txt){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  function doInit(){
+    if (inited) return;
+    inited = true;
+    elhReport({type:"init", total: TOTAL});
+  }
+
+  function elhState(){
+    if (i < 0) return;
+    elhReport({
+      type:"state",
+      data:{
+        i: i,
+        p: pickedArr.slice(),
+        r: revealedArr.slice(),
+        et: errTokArr.slice(),
+        ec: errChoiceArr.slice()
+      }
+    });
+  }
+
+  // ---------- 封面 ----------
+  function renderCover(){
+    clearNode(app);
+    var cover = el("div", "cover");
+
+    var left = el("div", "cover-left");
+    var c = DATA.cover || {};
+
+    left.appendChild(el("p", "cover-kicker", "中一英文練習"));
+    left.appendChild(el("h1", "cover-heading", safeText(c.heading)));
+    if (c.focus) left.appendChild(el("p", "cover-focus", safeText(c.focus)));
+    if (c.intro) left.appendChild(el("p", "cover-intro", safeText(c.intro)));
+    if (c.audience) left.appendChild(el("span", "cover-audience", safeText(c.audience)));
+
+    if (c.rules && c.rules.length){
+      left.appendChild(el("p", "rules-title", "規則"));
+      var ul = el("ul", "rules-list");
+      for (var r = 0; r < c.rules.length; r++){
+        ul.appendChild(el("li", null, safeText(c.rules[r])));
+      }
+      left.appendChild(ul);
+    }
+
+    var right = el("div", "cover-right");
+    right.appendChild(el("p", "cover-right-title", "怎樣做"));
+    var steps = el("ul", "cover-steps");
+    var stepTexts = [
+      "選擇題：點一下你認為正確的選項，會即時顯示對錯與解釋。",
+      "圈選改錯：先點出句子中用錯的部分，再選出正確改寫，然後按「核對本局」。",
+      "每題都可以按「顯示答案」直接看答案與解釋。",
+      "用「上一題」「下一題」在題目之間移動。"
+    ];
+    for (var s = 0; s < stepTexts.length; s++){
+      steps.appendChild(el("li", null, stepTexts[s]));
+    }
+    right.appendChild(steps);
+
+    var meta = el("p", "cover-meta");
+    meta.textContent = "共 " + TOTAL + " 題" + (DATA.minutes ? "｜預計 " + DATA.minutes + " 分鐘" : "");
+    right.appendChild(meta);
+
+    var startBtn = el("button", "btn-start", "開始練習");
+    startBtn.type = "button";
+    startBtn.addEventListener("click", function(){
+      doInit();
+      i = 0;
+      hintMsg = "";
+      render();
+    });
+    right.appendChild(startBtn);
+
+    cover.appendChild(left);
+    cover.appendChild(right);
+    app.appendChild(cover);
+  }
+
+  // ---------- 句子切 token ----------
+  function buildTokens(sentence, wrong){
+    var tokens = [];
+    var s = safeText(sentence);
+    var w = safeText(wrong);
+    var idx = (w.length > 0) ? s.indexOf(w) : -1;
+
+    if (idx < 0){
+      // 找不到 wrong：整句按空白切
+      var parts = s.split(/(\s+)/);
+      for (var p = 0; p < parts.length; p++){
+        if (parts[p] === "") continue;
+        if (/^\s+$/.test(parts[p])) continue;
+        tokens.push({text: parts[p], isWrong: false});
+      }
+      return tokens;
+    }
+
+    var before = s.slice(0, idx);
+    var after = s.slice(idx + w.length);
+
+    function pushWords(str){
+      if (!str) return;
+      var m = str.match(/\S+/g);
+      if (!m) return;
+      for (var x = 0; x < m.length; x++){
+        tokens.push({text: m[x], isWrong: false});
+      }
+    }
+
+    pushWords(before);
+    tokens.push({text: w, isWrong: true});
+    pushWords(after);
+    return tokens;
+  }
+
+  // ---------- 作答頁 ----------
+  function render(){
+    if (i < 0){ renderCover(); return; }
+    if (i >= QS.length) i = QS.length - 1;
+
+    var q = QS[i];
+    var revealed = !!revealedArr[i];
+
+    clearNode(app);
+    var wrap = el("div", "quiz");
+
+    var colL = el("div", "col");
+    var panelL = el("div", "panel panel-left");
+    var colR = el("div", "col");
+    var panelR = el("div", "panel panel-right");
+
+    // ---- 左欄 ----
+    panelL.appendChild(el("p", "unit-name", safeText(DATA.unit)));
+
+    var progRow = el("div", "progress-row");
+    progRow.appendChild(el("span", "progress-text", "第 " + (i + 1) + " / " + TOTAL + " 題"));
+    var bar = el("div", "progress-bar");
+    var fill = el("div", "progress-fill");
+    var pct = Math.round(((i + 1) / TOTAL) * 100);
+    fill.style.width = pct + "%";
+    bar.appendChild(fill);
+    progRow.appendChild(bar);
+    panelL.appendChild(progRow);
+
+    panelL.appendChild(el("p", "q-index", "第 " + (i + 1) + " 題"));
+
+    if (q.kind === "error"){
+      panelL.appendChild(el("p", "q-instruction", "圈出句子中用錯的部分，然後在右邊選出正確改寫。"));
+      if (q.prompt) panelL.appendChild(el("p", "stem-prompt", safeText(q.prompt)));
+
+      var tokens = buildTokens(q.sentence, q.wrong);
+      var sentBox = el("div", "sentence-box");
+      var pickedTok = errTokArr[i];
+
+      for (var t = 0; t < tokens.length; t++){
+        (function(tok){
+          var b = el("button", "tok", tok.text);
+          b.type = "button";
+          if (revealed){
+            b.classList.add("is-locked");
+            if (tok.isWrong){
+              b.classList.add("is-answer");
+            } else if (pickedTok != null && tok.text === pickedTok){
+              b.classList.add("is-answer-wrong");
+            }
+          } else {
+            if (pickedTok != null && tok.text === pickedTok){
+              b.classList.add("is-picked");
+            }
+            b.addEventListener("click", function(){
+              errTokArr[i] = tok.text;
+              hintMsg = "";
+              render();
+            });
+          }
+          sentBox.appendChild(b);
+        })(tokens[t]);
+      }
+      panelL.appendChild(sentBox);
+    } else {
+      panelL.appendChild(el("p", "q-instruction", "選出正確答案。"));
+      panelL.appendChild(el("p", "stem", safeText(q.stem)));
+    }
+
+    // ---- 右欄 ----
+    var opts = q.options || [];
+    var optsBox = el("div", "options");
+    var picked = (q.kind === "error") ? errChoiceArr[i] : pickedArr[i];
+
+    for (var o = 0; o < opts.length; o++){
+      (function(oi){
+        var b = el("button", "opt");
+        b.type = "button";
+        var badge = el("span", "opt-badge", String.fromCharCode(65 + oi));
+        var txt = el("span", "opt-text", safeText(opts[oi]));
+        b.appendChild(badge);
+        b.appendChild(txt);
+
+        if (revealed){
+          b.classList.add("is-locked");
+          if (oi === q.answer){
+            b.classList.add("is-correct");
+          } else if (picked === oi){
+            b.classList.add("is-wrong");
+          }
+        } else {
+          if (picked === oi) b.classList.add("is-picked");
+          b.addEventListener("click", function(){
+            if (q.kind === "error"){
+              errChoiceArr[i] = oi;
+              hintMsg = "";
+              render();
+            } else {
+              // mcq：即時揭曉
+              pickedArr[i] = oi;
+              revealedArr[i] = true;
+              hintMsg = "";
+              reportMcq(i);
+              render();
+            }
+          });
+        }
+        optsBox.appendChild(b);
+      })(o);
+    }
+    panelR.appendChild(optsBox);
+
+    // 提示
+    if (hintMsg && !revealed){
+      panelR.appendChild(el("p", "hint", hintMsg));
+    }
+
+    // 回饋
+    if (revealed){
+      var fb = el("div", "feedback");
+      var correctNow = isCorrect(i);
+      fb.classList.add(correctNow ? "is-ok" : "is-bad");
+
+      var head = el("p", "feedback-head", correctNow ? "答對了！" : "再留意一下");
+      fb.appendChild(head);
+
+      if (q.kind === "error"){
+        var ansLine = el("p", "feedback-answer");
+        ansLine.textContent = safeText(q.wrong) + " → " + safeText(opts[q.answer]);
+        fb.appendChild(ansLine);
+      } else {
+        var ansLine2 = el("p", "feedback-answer");
+        ansLine2.textContent = "正確答案：" + safeText(opts[q.answer]);
+        fb.appendChild(ansLine2);
+      }
+
+      if (q.explain){
+        fb.appendChild(el("p", "feedback-explain", safeText(q.explain)));
+      }
+      panelR.appendChild(fb);
+    }
+
+    // 操作按鈕
+    var actions = el("div", "actions");
+
+    var prevBtn = el("button", "btn btn-ghost", "上一題");
+    prevBtn.type = "button";
+    prevBtn.disabled = (i <= 0);
+    prevBtn.addEventListener("click", function(){
+      if (i > 0){ i--; hintMsg = ""; render(); }
+    });
+    actions.appendChild(prevBtn);
+
+    var nextBtn = el("button", "btn btn-ghost", "下一題");
+    nextBtn.type = "button";
+    nextBtn.disabled = (i >= QS.length - 1);
+    nextBtn.addEventListener("click", function(){
+      if (i < QS.length - 1){ i++; hintMsg = ""; render(); }
+    });
+    actions.appendChild(nextBtn);
+
+    if (!revealed){
+      if (q.kind === "error"){
+        var checkBtn = el("button", "btn btn-primary", "核對本局");
+        checkBtn.type = "button";
+        checkBtn.addEventListener("click", function(){
+          var tok = errTokArr[i];
+          var ch = errChoiceArr[i];
+          if (tok == null || ch == null){
+            hintMsg = "請先點出用錯的部分，並選出正確改寫。";
+            render();
+            return;
+          }
+          revealedArr[i] = true;
+          hintMsg = "";
+          reportError(i);
+          render();
+        });
+        actions.appendChild(checkBtn);
+      }
+
+      var showBtn = el("button", "btn btn-gold", "顯示答案");
+      showBtn.type = "button";
+      showBtn.addEventListener("click", function(){
+        revealedArr[i] = true;
+        hintMsg = "";
+        reportShowAnswer(i);
+        render();
+      });
+      actions.appendChild(showBtn);
+    } else {
+      var againBtn = el("button", "btn btn-green", "再看一次");
+      againBtn.type = "button";
+      againBtn.addEventListener("click", function(){
+        pickedArr[i] = null;
+        revealedArr[i] = false;
+        errTokArr[i] = null;
+        errChoiceArr[i] = null;
+        hintMsg = "";
+        render();
+      });
+      actions.appendChild(againBtn);
+    }
+
+    var homeBtn = el("button", "btn btn-ghost", "返回封面");
+    homeBtn.type = "button";
+    homeBtn.addEventListener("click", function(){
+      i = -1;
+      hintMsg = "";
+      render();
+    });
+    actions.appendChild(homeBtn);
+
+    panelR.appendChild(actions);
+
+    if (revealed && i === QS.length - 1){
+      panelR.appendChild(el("p", "done-note", "本局題目已全部揭曉，可按「上一題」重看。"));
+    }
+
+    colL.appendChild(panelL);
+    colR.appendChild(panelR);
+    wrap.appendChild(colL);
+    wrap.appendChild(colR);
+    app.appendChild(wrap);
+
+    elhState();
+  }
+
+  // ---------- 判定與回報 ----------
+  function isCorrect(idx){
+    var q = QS[idx];
+    if (!q) return false;
+    if (q.kind === "error"){
+      var tok = errTokArr[idx];
+      var ch = errChoiceArr[idx];
+      return (tok != null && tok === q.wrong && ch === q.answer);
+    }
+    return pickedArr[idx] === q.answer;
+  }
+
+  function reportMcq(idx){
+    var q = QS[idx];
+    var opts = q.options || [];
+    var p = pickedArr[idx];
+    var ok = (p === q.answer);
+    elhReport({
+      type:"answer",
+      q: q.id,
+      choice: (p == null ? null : p),
+      correct: ok,
+      text: elhText(q.stem),
+      picked: (p == null ? null : safeText(opts[p])),
+      answer: elhText(opts[q.answer])
+    });
+  }
+
+  function reportError(idx){
+    var q = QS[idx];
+    var opts = q.options || [];
+    var tok = errTokArr[idx];
+    var ch = errChoiceArr[idx];
+    var ok = (tok != null && tok === q.wrong && ch === q.answer);
+    var choiceStr = (tok == null ? "" : tok) + "|" + (ch == null ? "" : ch);
+    var pickedStr = (tok == null ? "" : tok) + " / " + (ch == null ? "" : safeText(opts[ch]));
+    elhReport({
+      type:"answer",
+      q: q.id,
+      choice: choiceStr,
+      correct: ok,
+      text: elhText(q.sentence),
+      picked: pickedStr,
+      answer: elhText(safeText(q.wrong) + " → " + safeText(opts[q.answer]))
+    });
+  }
+
+  function reportShowAnswer(idx){
+    var q = QS[idx];
+    var opts = q.options || [];
+    elhReport({
+      type:"answer",
+      q: q.id,
+      choice: null,
+      correct: false,
+      text: (q.kind === "error") ? elhText(q.sentence) : elhText(q.stem),
+      picked: null,
+      answer: (q.kind === "error")
+        ? elhText(safeText(q.wrong) + " → " + safeText(opts[q.answer]))
+        : elhText(opts[q.answer])
+    });
+  }
+
+  // ---------- 還原 ----------
+  window.addEventListener("message", function(e){
+    var m = e.data;
+    if (!m || m.elh !== 1 || m.type !== "restore" || e.source !== window.parent) return;
+    var d = m.data || {};
+    if (typeof d.i !== "number" || d.i < 0 || d.i >= TOTAL) return;
+
+    if (Array.isArray(d.p)){
+      for (var a = 0; a < QS.length; a++){
+        pickedArr[a] = (typeof d.p[a] === "number") ? d.p[a] : null;
+      }
+    }
+    if (Array.isArray(d.r)){
+      for (var b = 0; b < QS.length; b++){
+        revealedArr[b] = !!d.r[b];
+      }
+    }
+    if (Array.isArray(d.et)){
+      for (var c = 0; c < QS.length; c++){
+        errTokArr[c] = (typeof d.et[c] === "string") ? d.et[c] : null;
+      }
+    }
+    if (Array.isArray(d.ec)){
+      for (var f = 0; f < QS.length; f++){
+        errChoiceArr[f] = (typeof d.ec[f] === "number") ? d.ec[f] : null;
+      }
+    }
+
+    i = d.i;
+    hintMsg = "";
+    doInit();
+    render();
+  });
+
+  // ---------- 啟動 ----------
+  render();
+})();
+</script>
+</body>
+</html>
