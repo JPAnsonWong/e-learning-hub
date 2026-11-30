@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>單元5 除法｜預習・學習・練習</title>
 <style>
@@ -45,14 +46,124 @@ input{
 .numpad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vmin;max-width:28vmin;margin-top:1vmin}
 .numpad button{min-height:max(3rem,7.5vmin);min-width:0;font-size:clamp(1.2rem,3.5vmin,6rem)}
 [hidden]{display:none!important}
-@media(max-width:899px),(orientation:portrait){
+
+    .stage[hidden]{display:none!important}
+    .pane-video{display:flex;flex-direction:column;gap:1vmin}
+    h2{font-size:clamp(1.25rem,3.6vmin,5rem);line-height:1.3;margin:0.6vmin 0 1.2vmin}
+    .learn-title{font-size:clamp(1.15rem,3vmin,4.5rem);margin:1vmin 0}
+    .learn,.hint,a.yt-link{font-size:clamp(1rem,2.6vmin,5rem);line-height:1.4}
+    .learn{
+      background:#fff;border-radius:1vmin;padding:1vmin 1.4vmin;
+      border-left:8px solid #2d6cdf;margin:0 0 1vmin;
+    }
+    .learn li{margin:.5em 0}
+    .btn-primary{
+      width:100%;background:#1b579f;color:#fff;border-color:#154a86;
+      font-size:clamp(1.15rem,3.4vmin,6rem);font-weight:700;margin:1.2vmin 0;
+    }
+    .btn-secondary{
+      width:100%;background:#e8f0ff;border-color:#1b579f;color:#133a6b;
+      font-weight:700;margin:0.6vmin 0 1.2vmin;
+    }
+    .visual{
+      margin:1vmin 0;min-height:15vmin;display:grid;place-items:center;
+      background:#eef3ff;border-radius:1.2vmin;padding:1vmin;text-align:center;
+    }
+    .shapes svg{width:min(100%,560px);height:auto}
+    .shape{stroke:#17243d;stroke-width:4}
+    .blue{fill:#cde0ff}
+    .orange{fill:#ffd9a8}
+    a.yt-link{color:#1b579f;font-weight:700;display:inline-block;margin:.4vmin 0;padding:.4vmin 0}
+    .pane-video .hint{margin:0.4vmin 0}
+    .video-slot{
+      flex:1 1 auto;min-height:12rem;display:grid;place-items:center;
+      container-type:size;
+    }
+    .video-frame{
+      position:relative;width:min(100%,calc(100cqh * 16 / 9));
+      aspect-ratio:16/9;background:#111827;border-radius:1.2vmin;overflow:hidden;
+    }
+    .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .video-fallback{
+      position:absolute;inset:0;display:flex;flex-direction:column;
+      justify-content:center;gap:1.2vmin;padding:3vmin;background:#1b2436;color:#f5f7fc;
+    }
+    .video-fallback[hidden]{display:none!important}
+    .video-fallback p{margin:0;font-size:clamp(1rem,2.6vmin,5rem)}
+    .video-fallback a{color:#9ec1ff;font-size:clamp(1rem,2.6vmin,5rem);font-weight:700}
+
+    .clock-face{
+      width:min(22vmin,240px);aspect-ratio:1;
+      border:clamp(4px,.7vmin,12px) solid #1b579f;
+      border-radius:50%;position:relative;background:#fff;
+    }
+    .n{position:absolute;font-weight:700;font-size:clamp(1rem,2.5vmin,3rem)}
+    .n12{top:2%;left:46%}
+    .n3{right:3%;top:44%}
+    .n6{bottom:2%;left:47%}
+    .n9{left:3%;top:44%}
+    .hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom;border-radius:8px}
+    .h12{height:38%;width:3%;background:#1b579f;transform:rotate(0deg)}
+    .h4{height:30%;width:3%;background:#d85b3f;transform:rotate(120deg)}
+    .pin{
+      position:absolute;width:8%;aspect-ratio:1;background:#17243d;
+      border-radius:50%;left:46%;top:46%;
+    }
+    .division .chips{
+      font-size:clamp(1.2rem,4vmin,5rem);letter-spacing:.4vmin;color:#2d6cdf;
+    }
+    .balance{position:relative}
+    .beam{width:65%;height:1vmin;background:#536788;transform:rotate(0deg)}
+    .pan{
+      padding:1vmin 2vmin;border:3px solid #536788;background:#fff;
+      position:absolute;top:42%;border-radius:1vmin;
+      font-size:clamp(1rem,2.5vmin,3rem);
+    }
+    .pan.left{left:12%}
+    .pan.right{right:12%}
+    .timeline{gap:1vmin}
+    .time-row{
+      display:flex;align-items:center;gap:2vmin;
+      font-size:clamp(1.2rem,3vmin,4rem);font-weight:700;
+    }
+    .time-row span{
+      background:#fff;border:2px solid #536788;border-radius:1vmin;
+      padding:.8vmin 1.4vmin;
+    }
+    @media(max-width:899px),(orientation:portrait){.video-slot{min-height:18vmin}
   .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,42fr) minmax(0,58fr)}
   .pane+.pane{border-left:0;border-top:2px solid #d0d7e7}
 }
 </style>
 </head>
 <body>
-<main class="stage">
+<main class="stage" id="watchStage" aria-label="先看動畫">
+    <section class="pane pane-video" aria-label="教學動畫">
+      <p class="meta">單元 5｜預習・學習・練習</p>
+      <h1>單元5 除法</h1>
+      <div class="video-slot">
+        <div class="video-frame">
+          <iframe id="ytPlayer" src="https://www.youtube-nocookie.com/embed/wHfCQCyDuzY" title="單元5 除法｜教學動畫" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="video-fallback" id="ytFallback" hidden>
+            <p>教學動畫暫時未能在頁內載入。請按「在 YouTube 開啟」在新分頁觀看。右側的學習重點和示意圖仍可先閱讀，之後亦可直接開始練習。</p>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=wHfCQCyDuzY" target="_blank" rel="noopener">在 YouTube 開啟</a>
+          </div>
+        </div>
+      </div>
+      <p class="hint">教學動畫約 3 分 21 秒，可不開啟聲音，改看字幕。若影片未能顯示，請按下方連結。</p>
+      <p><a class="yt-link" href="https://www.youtube.com/watch?v=wHfCQCyDuzY" target="_blank" rel="noopener">在 YouTube 開啟</a></p>
+      <button type="button" id="videoFailBtn">影片未能顯示？</button>
+    </section>
+    <section class="pane" aria-label="學習重點">
+      <h2 class="learn-title">先學一學</h2>
+        <ul class="learn"><li>除法可以表示平均分配或分組。算式「12 ÷ 3 = 4」中，12 是被除數、3 是除數、4 是商。</li><li>有剩下的數量時，寫成「被除數 ÷ 除數 = 商……餘數」。餘數一定小於除數。</li><li>解答應用題要先找出每組幾個／有幾組，再列式；最後可用乘法和餘數驗算。</li></ul>
+        <div class="visual division"><div class="chips">● ● ● ● ● ● ● ● ● ● ● ●</div><p>12 個物件平均分成 3 組，每組 4 個：12 ÷ 3 = 4</p></div>
+      <button type="button" class="btn-primary" id="startBtn">開始練習</button>
+      <p class="meta">先看動畫，再開始預習、學習或練習。</p>
+    </section>
+  </main>
+
+<main class="stage" id="practiceStage" hidden>
   <section class="pane" aria-label="題目">
     <div class="mode-bar" id="modeBar" role="tablist">
       <button type="button" data-mode="pre" class="mode-active">預習</button>
@@ -68,6 +179,7 @@ input{
     </nav>
   </section>
   <section class="pane" aria-label="作答">
+    <button type="button" class="btn-secondary" id="watchAgainBtn">再看動畫</button>
     <div class="options" id="choices"></div>
     <div id="fillArea" hidden>
       <input type="text" id="fillInput" inputmode="numeric" placeholder="請輸入答案" autocomplete="off" spellcheck="false">
@@ -157,11 +269,44 @@ let fillVal = progress[mode].f;
 let revealed = progress[mode].r;
 const $ = id => document.getElementById(id);
 
+
+let view = "watch";
+let started = false;
+
+function updateWatchChrome(){
+  $("startBtn").textContent = started ? "返回練習" : "開始練習";
+}
+
+function setView(name){
+  view = name;
+  $("watchStage").hidden = name !== "watch";
+  $("practiceStage").hidden = name !== "practice";
+  updateWatchChrome();
+}
+
+function showYtFallback(){
+  $("ytFallback").hidden = false;
+}
+
+function goPractice(){
+  started = true;
+  setView("practice");
+  render(true);
+}
+
+function goWatch(){
+  setView("watch");
+  if (started) elhState();
+}
+
+$("ytPlayer").addEventListener("error", showYtFallback);
+
 function elhState(){
+  if (!started) return;
   if (MODES.indexOf(mode) < 0 || !Number.isInteger(i) || i < 0 || i >= TOTAL) return;
   progress[mode].i = i;
   const snap = function(k){return {i:progress[k].i, p:progress[k].p.slice(), r:progress[k].r.slice(), f:progress[k].f.slice()};};
-  const data = {mode:mode, i:i, all:ALL_TOTAL, pre:snap("pre"), learn:snap("learn"), prac:snap("prac")};
+  const data = {mode:mode, i:i, all:ALL_TOTAL, pre:snap("pre"), learn:snap("learn"), prac:snap("prac"), v:view};
   if (JSON.stringify(data).length > 8000) {
     console.error("進度快照超過 8000 字元");
     return;
@@ -264,6 +409,9 @@ document.addEventListener("click", function(e){
   if (!(e.target instanceof Element)) return;
   const b = e.target.closest("button");
   if (!b || b.disabled) return;
+  if (b.id === "startBtn") { goPractice(); return; }
+  if (b.id === "watchAgainBtn") { goWatch(); return; }
+  if (b.id === "videoFailBtn") { showYtFallback(); return; }
 
   if (b.dataset.mode) {
     switchMode(b.dataset.mode);
@@ -333,13 +481,16 @@ window.addEventListener("message", function(e){
   if (window.parent === window || e.source !== window.parent || e.origin !== location.origin ||
       !m || m.elh !== 1 || m.type !== "restore") return;
   if (!applyProgress(m.data || {})) return;
+  started = true;
+  if ((m.data || {}).v === "watch") setView("watch");
+  else setView("practice");
   document.querySelectorAll("#modeBar button").forEach(b => {
     b.classList.toggle("mode-active", b.dataset.mode === mode);
   });
   render(false);
 });
 
-render(false);
+setView("watch");
 elhReport({type:"init", total: ALL_TOTAL});
 </script>
 </body>

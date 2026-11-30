@@ -8,8 +8,9 @@
   "unit": "秒",
   "tags": [],
   "difficulty": 2,
-  "minutes": 25,
-  "version": 1,
-  "date": "2026-11-22",
-  "description": "三年級數學單元4「秒」：含預習、學習引導、綜合練習三模式，支援作答回報與斷點續做。"
+  "minutes": 28,
+  "version": 2,
+  "date": "2026-11-30",
+  "description": "三年級數學單元4「秒」：含預習、學習引導、綜合練習三模式，支援作答回報與斷點續做；已加入教學動畫。",
+  "sourceNote": "教學動畫公開觀看連結：https://www.youtube.com/watch?v=t2PIZjlEUBs"
 }

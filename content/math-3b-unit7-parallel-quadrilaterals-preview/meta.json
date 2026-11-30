@@ -8,8 +8,9 @@
   "unit": "單元 7",
   "tags": [],
   "difficulty": 2,
-  "minutes": 25,
-  "version": 1,
-  "date": "2026-11-22",
-  "description": "依 3D 數學上B課本目錄、課本、工作紙及補充練習整理的章節預習；含互動練習、作答回報及斷點續做。"
+  "minutes": 28,
+  "version": 2,
+  "date": "2026-11-30",
+  "description": "依 3D 數學上B課本目錄、課本、工作紙及補充練習整理的章節預習；含教學動畫、互動練習、作答回報及斷點續做。",
+  "sourceNote": "來源：3D數學上B 資料夾六份文件；掃描內容以 OCR 及人工整理章節概念，圖形細節未直接複製。教學動畫公開觀看連結：https://www.youtube.com/watch?v=1jg-hJrc-BY"
 }
