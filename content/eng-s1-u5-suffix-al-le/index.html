@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>中一英文｜字尾 -al 與 -le</title>
+<style>
+:root{
+  --bg:#eef4fb;
+  --panel:#ffffff;
+  --panel2:#f7faff;
+  --ink:#17233b;
+  --muted:#52627a;
+  --line:#c9d6e8;
+  --accent:#1f6feb;
+  --accent2:#0b4fb3;
+  --ok:#137a3b;
+  --okbg:#e3f7e9;
+  --bad:#b42318;
+  --badbg:#fde8e6;
+  --warn:#8a4b00;
+  --warnbg:#fff4d6;
+  --shadow:0 .4rem 1.2rem rgba(23,35,59,.12);
+}
+*{box-sizing:border-box;}
+html,body{
+  height:100%;
+  margin:0;
+  overflow:hidden;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"PingFang TC","Microsoft JhengHei",sans-serif;
+  touch-action:manipulation;
+}
+button{font:inherit;color:inherit;touch-action:manipulation;}
+#app{height:100%;}
+.screen{
+  height:100%;
+  padding:clamp(.6rem,1.4vmin,1.4rem);
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+}
+.layout{
+  flex:1;
+  display:grid;
+  grid-template-columns:55% 45%;
+  gap:clamp(.6rem,1.4vmin,1.4rem);
+  min-height:0;
+}
+.col{
+  min-height:0;
+  overflow:auto;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:clamp(.8rem,1.8vmin,1.6rem);
+  padding:clamp(.7rem,1.6vmin,1.6rem);
+  display:flex;
+  flex-direction:column;
+  gap:clamp(.55rem,1.2vmin,1.1rem);
+  box-shadow:var(--shadow);
+}
+.col::-webkit-scrollbar{width:.6rem;}
+.col::-webkit-scrollbar-thumb{background:#b9c8dc;border-radius:1rem;}
+.kicker{
+  font-size:clamp(.85rem,2.1vmin,2.2rem);
+  color:var(--muted);
+  font-weight:700;
+  letter-spacing:.04em;
+}
+h1{
+  font-size:clamp(1.6rem,5.2vmin,5rem);
+  line-height:1.12;
+  margin:0;
+}
+h2{
+  font-size:clamp(1.25rem,3.8vmin,3.8rem);
+  line-height:1.18;
+  margin:0;
+}
+.focus{
+  font-size:clamp(1.05rem,2.8vmin,2.8rem);
+  color:var(--accent2);
+  font-weight:700;
+}
+.intro,.body{
+  font-size:clamp(.95rem,2.4vmin,2.6rem);
+  line-height:1.55;
+  margin:0;
+}
+.small{
+  font-size:clamp(.85rem,2.1vmin,2.2rem);
+  color:var(--muted);
+  line-height:1.45;
+}
+.rules{
+  margin:0;
+  padding-left:1.4em;
+  display:flex;
+  flex-direction:column;
+  gap:clamp(.45rem,1vmin,.9rem);
+}
+.rules li{
+  font-size:clamp(.95rem,2.35vmin,2.5rem);
+  line-height:1.5;
+}
+.btn{
+  appearance:none;
+  border:2px solid transparent;
+  border-radius:clamp(.7rem,1.6vmin,1.4rem);
+  background:var(--accent);
+  color:#fff;
+  font-weight:800;
+  min-height:max(3rem,7vmin);
+  padding:.55em 1em;
+  font-size:clamp(1.05rem,3vmin,3.2rem);
+  line-height:1.15;
+  cursor:pointer;
+  box-shadow:0 .25rem .6rem rgba(31,111,235,.25);
+}
+.btn:active{transform:translateY(1px);}
+.btn.secondary{background:#fff;color:var(--accent2);border-color:var(--accent);}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line);}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none;}
+.btn-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:clamp(.5rem,1.2vmin,1rem);
+  align-items:center;
+}
+.spacer{flex:1;}
+.progress{
+  font-size:clamp(1rem,2.6vmin,2.6rem);
+  font-weight:800;
+  color:var(--accent2);
+}
+.stem{
+  font-size:clamp(1.25rem,4.2vmin,4.2rem);
+  line-height:1.35;
+  font-weight:800;
+  margin:0;
+}
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(.55rem,1.3vmin,1.2rem);
+}
+.option{
+  appearance:none;
+  border:2px solid var(--line);
+  border-radius:clamp(.7rem,1.6vmin,1.4rem);
+  background:#fff;
+  min-height:max(3rem,7vmin);
+  padding:.55em .9em;
+  font-size:clamp(1.1rem,3.4vmin,3.6rem);
+  font-weight:700;
+  text-align:left;
+  line-height:1.2;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:.7em;
+}
+.option .idx{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:1.8em;
+  height:1.8em;
+  border-radius:50%;
+  background:#eaf1fb;
+  color:var(--accent2);
+  font-size:.8em;
+  font-weight:900;
+  flex:0 0 auto;
+}
+.option.correct{background:var(--okbg);border-color:var(--ok);color:var(--ok);}
+.option.correct .idx{background:var(--ok);color:#fff;}
+.option.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad);}
+.option.wrong .idx{background:var(--bad);color:#fff;}
+.option:disabled{opacity:1;cursor:default;}
+.explain{
+  background:var(--panel2);
+  border-left:.35rem solid var(--accent);
+  border-radius:.6rem;
+  padding:clamp(.55rem,1.2vmin,1rem) clamp(.7rem,1.5vmin,1.2rem);
+  font-size:clamp(.95rem,2.4vmin,2.6rem);
+  line-height:1.5;
+}
+.explain.ok{border-left-color:var(--ok);}
+.explain.bad{border-left-color:var(--bad);}
+.hint{
+  background:var(--warnbg);
+  color:var(--warn);
+  border:1px solid #f0c36b;
+  border-radius:.6rem;
+  padding:.55em .8em;
+  font-size:clamp(.9rem,2.2vmin,2.3rem);
+  font-weight:700;
+}
+.pool{
+  display:flex;
+  flex-wrap:wrap;
+  gap:clamp(.45rem,1.1vmin,1rem);
+  min-height:max(4rem,10vmin);
+  padding:clamp(.5rem,1.1vmin,.9rem);
+  border:2px dashed var(--line);
+  border-radius:clamp(.7rem,1.6vmin,1.4rem);
+  background:#fbfdff;
+  align-content:flex-start;
+}
+.pool.drop{background:#eaf3ff;border-color:var(--accent);}
+.word{
+  appearance:none;
+  border:2px solid var(--line);
+  border-radius:clamp(.6rem,1.4vmin,1.2rem);
+  background:#fff;
+  min-height:max(3rem,7vmin);
+  padding:.45em .8em;
+  font-size:clamp(1.05rem,3.1vmin,3.3rem);
+  font-weight:800;
+  cursor:pointer;
+  line-height:1.15;
+  box-shadow:0 .15rem .35rem rgba(23,35,59,.08);
+}
+.word.selected{
+  border-color:var(--accent);
+  box-shadow:0 0 0 .25rem rgba(31,111,235,.22);
+  background:#eaf3ff;
+}
+.word.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);}
+.word.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);}
+.word:disabled{opacity:1;cursor:default;}
+.boxes{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(.55rem,1.3vmin,1.2rem);
+}
+.box{
+  min-height:max(6rem,14vmin);
+  border:2px solid var(--line);
+  border-radius:clamp(.7rem,1.6vmin,1.4rem);
+  background:#fbfdff;
+  padding:clamp(.5rem,1.1vmin,.9rem);
+  display:flex;
+  flex-direction:column;
+  gap:.45rem;
+}
+.box.drop{background:#eaf3ff;border-color:var(--accent);}
+.box-title{
+  font-size:clamp(.95rem,2.4vmin,2.5rem);
+  font-weight:900;
+  color:var(--accent2);
+}
+.box-words{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.45rem;
+  align-content:flex-start;
+}
+.cover-note{
+  background:#eaf3ff;
+  border:1px solid #b9d2ff;
+  border-radius:.8rem;
+  padding:.7em .9em;
+  font-size:clamp(.95rem,2.4vmin,2.5rem);
+  line-height:1.5;
+}
+.footer-note{
+  font-size:clamp(.85rem,2.1vmin,2.2rem);
+  color:var(--muted);
+}
+.last-note{
+  font-size:clamp(.85rem,2.1vmin,2.2rem);
+  color:var(--muted);
+  font-weight:700;
+}
+@media (max-width:900px), (orientation:portrait){
+  .layout{
+    grid-template-columns:1fr;
+    grid-template-rows:minmax(0,1fr) minmax(0,1fr);
+  }
+  .col{padding:clamp(.6rem,2.2vmin,1.2rem);}
+  h1{font-size:clamp(1.45rem,6.2vmin,3.2rem);}
+  .stem{font-size:clamp(1.2rem,5.2vmin,2.8rem);}
+  .option{font-size:clamp(1.05rem,4.4vmin,2.4rem);}
+  .btn{font-size:clamp(1rem,4.2vmin,2.2rem);}
+}
+
+/* cover word lists (ernie) */
+.word-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.6vmin,2.6rem);}
+.word-list{min-height:max(3rem,7vmin);padding:clamp(.8rem,2vmin,2rem);border-radius:clamp(.6rem,1.4vmin,1.4rem);}
+.word-list-title{font-size:clamp(1.05rem,2.8vmin,2.8rem);line-height:1.25;margin-bottom:clamp(.5rem,1.4vmin,1.4rem);}
+.chip{min-height:max(2.6rem,6vmin);padding:clamp(.35rem,1vmin,1rem) clamp(.7rem,1.8vmin,1.8rem);font-size:clamp(1.05rem,3.4vmin,3.4rem);line-height:1.2;border-radius:clamp(.5rem,1.2vmin,1.2rem);}
+@media (max-width:900px){.word-lists{grid-template-columns:1fr;}}
+
+.word-lists{margin-top:clamp(.55rem,1.2vmin,1.1rem);}
+.word-list{display:flex;flex-wrap:wrap;align-content:flex-start;gap:clamp(.45rem,1.1vmin,1rem);background:var(--panel2);border:1px solid var(--line);}
+.word-list-title{width:100%;font-weight:900;color:var(--accent2);}
+.chip{display:inline-flex;align-items:center;background:#eef4fb;font-weight:800;}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+const content = {
+  "title": "中一英文｜Unit 5 字尾 -al 與 -le",
+  "html_title": "中一英文｜字尾 -al 與 -le",
+  "slug": "eng-s1-u5-suffix-al-le",
+  "unit": "Unit 5 Time to celebrate!",
+  "minutes": 16,
+  "total": 14,
+  "q_order": [
+    "c1",
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07",
+    "q08",
+    "q09",
+    "q10",
+    "q11",
+    "q12",
+    "q13"
+  ],
+  "cover": {
+    "heading": "Unit 5 Time to celebrate!",
+    "focus": "Using words ending in -al and -le",
+    "intro": "字尾 -al 和 -le 讀音都有 /l/。有時 -al 是後綴，意思是 related to，加在名詞後面變成形容詞。先看規則，再分類，然後選出正確形式。",
+    "audience": "對象：兒子｜中一",
+    "rules": [
+      "Word endings -al and -le both have the /l/ sound.",
+      "Words ending in -al：animal, festival, local, social",
+      "Words ending in -le：people, candle, tale, table",
+      "Sometimes -al is a suffix meaning 'related to'. Adding it to a noun turns it into an adjective.",
+      "Examples：culture → cultural；tradition → traditional；emotion → emotional；logic → logical"
+    ],
+    "word_box_al": [
+      "animal",
+      "festival",
+      "local",
+      "social"
+    ],
+    "word_box_le": [
+      "people",
+      "candle",
+      "tale",
+      "table"
+    ]
+  },
+  "classify": [
+    {
+      "id": "c1",
+      "type": 17,
+      "prompt": "把下列單詞分到正確的箱子。先點單詞，再點箱子。核對前可以改。",
+      "boxes": [
+        "ending: -al",
+        "ending: -le"
+      ],
+      "items": [
+        {
+          "word": "animal",
+          "box": "ending: -al"
+        },
+        {
+          "word": "festival",
+          "box": "ending: -al"
+        },
+        {
+          "word": "local",
+          "box": "ending: -al"
+        },
+        {
+          "word": "social",
+          "box": "ending: -al"
+        },
+        {
+          "word": "people",
+          "box": "ending: -le"
+        },
+        {
+          "word": "candle",
+          "box": "ending: -le"
+        },
+        {
+          "word": "tale",
+          "box": "ending: -le"
+        },
+        {
+          "word": "table",
+          "box": "ending: -le"
+        }
+      ],
+      "explain": "課本 skills box：animal、festival、local、social 以 -al 結尾；people、candle、tale、table 以 -le 結尾。兩種字尾讀音都有 /l/。"
+    }
+  ],
+  "mcq": [
+    {
+      "id": "q01",
+      "type": 1,
+      "stem": "The endings -al and -le both have the ______ sound.",
+      "options": [
+        "/l/",
+        "/n/",
+        "/t/",
+        "/k/"
+      ],
+      "answer": 0,
+      "explain": "課本規則：Word endings -al and -le both have the /l/ sound。"
+    },
+    {
+      "id": "q02",
+      "type": 1,
+      "stem": "As a suffix, -al means ______.",
+      "options": [
+        "related to",
+        "without",
+        "full of",
+        "the state of"
+      ],
+      "answer": 0,
+      "explain": "課本規則：Sometimes the -al ending is a suffix. It means 'related to'。"
+    },
+    {
+      "id": "q03",
+      "type": 1,
+      "stem": "We add the suffix -al to a ______ to make an adjective.",
+      "options": [
+        "noun",
+        "verb",
+        "adverb",
+        "preposition"
+      ],
+      "answer": 0,
+      "explain": "把 -al 加在名詞後面，組成形容詞，例如 culture（名詞）→ cultural（形容詞）。"
+    },
+    {
+      "id": "q04",
+      "type": 1,
+      "stem": "culture → ______",
+      "options": [
+        "cultural",
+        "cultureal",
+        "culturle",
+        "culturful"
+      ],
+      "answer": 0,
+      "explain": "culture + -al → cultural（related to culture）。"
+    },
+    {
+      "id": "q05",
+      "type": 1,
+      "stem": "tradition → ______",
+      "options": [
+        "traditional",
+        "traditionle",
+        "traditionful",
+        "traditionness"
+      ],
+      "answer": 0,
+      "explain": "tradition + -al → traditional（related to tradition）。"
+    },
+    {
+      "id": "q06",
+      "type": 1,
+      "stem": "emotion → ______",
+      "options": [
+        "emotional",
+        "emotionle",
+        "emotionful",
+        "emotionness"
+      ],
+      "answer": 0,
+      "explain": "emotion + -al → emotional（related to emotion）。"
+    },
+    {
+      "id": "q07",
+      "type": 1,
+      "stem": "logic → ______",
+      "options": [
+        "logical",
+        "logicle",
+        "logicful",
+        "logicness"
+      ],
+      "answer": 0,
+      "explain": "logic + -al → logical（related to logic）。"
+    },
+    {
+      "id": "q08",
+      "type": 1,
+      "stem": "Which word ends in -le?",
+      "options": [
+        "candle",
+        "festival",
+        "local",
+        "social"
+      ],
+      "answer": 0,
+      "explain": "candle 以 -le 結尾。festival、local、social 都以 -al 結尾。"
+    },
+    {
+      "id": "q09",
+      "type": 1,
+      "stem": "Which word ends in -al?",
+      "options": [
+        "festival",
+        "people",
+        "table",
+        "tale"
+      ],
+      "answer": 0,
+      "explain": "festival 以 -al 結尾。people、table、tale 都以 -le 結尾。"
+    },
+    {
+      "id": "q10",
+      "type": 1,
+      "stem": "We lit some ______ for the Halloween party.",
+      "options": [
+        "candles",
+        "candle",
+        "candals",
+        "candels"
+      ],
+      "answer": 0,
+      "explain": "candle 以 -le 結尾；句意是多於一支，用複數 candles。"
+    },
+    {
+      "id": "q11",
+      "type": 1,
+      "stem": "Many ______ came to our costume party.",
+      "options": [
+        "people",
+        "peopal",
+        "peoples",
+        "peopals"
+      ],
+      "answer": 0,
+      "explain": "people 以 -le 結尾，本身已表示複數，不要寫 peoples。"
+    },
+    {
+      "id": "q12",
+      "type": 1,
+      "stem": "Grandma told us spooky ______ after dinner.",
+      "options": [
+        "tales",
+        "tals",
+        "talals",
+        "talies"
+      ],
+      "answer": 0,
+      "explain": "tale（故事）以 -le 結尾，複數是 tales。"
+    },
+    {
+      "id": "q13",
+      "type": 1,
+      "stem": "The ______ shops sold pumpkins. We put them on the ______.",
+      "options": [
+        "local; table",
+        "locle; table",
+        "local; tabal",
+        "locle; tabal"
+      ],
+      "answer": 0,
+      "explain": "local 以 -al 結尾；table 以 -le 結尾。"
+    }
+  ]
+};
+const q_order = content.q_order;
+const total = content.total;
+let i = -1;
+let p = null;
+let r = false;
+let order = null;
+let selectedWord = null;
+let hint = "";
+let initDone = false;
+
+function resetQuestion(){
+  p = null;
+  r = false;
+  selectedWord = null;
+  hint = "";
+  if(q_order[i] === "c1"){
+    p = {};
+    order = content.classify[0].items.map(function(it){ return it.word; });
+  }
+}
+
+function start(){
+  i = 0;
+  resetQuestion();
+  render();
+}
+
+function next(){
+  if(i >= total - 1) return;
+  i++;
+  resetQuestion();
+  render();
+}
+
+function render(){
+  var app = document.getElementById("app");
+  if(i < 0){
+    app.innerHTML = renderCover();
+    bindCover();
+    return;
+  }
+  if(!initDone){
+    initDone = true;
+    elhReport({type:"init", total: 14});
+  }
+  if(q_order[i] === "c1"){
+    app.innerHTML = renderClassify();
+    bindClassify();
+  }else{
+    app.innerHTML = renderMCQ();
+    bindMCQ();
+  }
+  elhState();
+}
+
+function renderCover(){
+  return '<div class="screen">'
+    + '<div class="layout">'
+    + '<div class="col">'
+    + '<div class="kicker">' + esc(content.cover.heading) + '</div>'
+    + '<div class="focus">' + esc(content.cover.focus) + '</div>'
+    + '<div class="intro">' + esc(content.cover.intro) + '</div>'
+    + '<div class="cover-note">' + esc(content.cover.audience) + '</div>'
+    + '<div class="word-lists">'
+    + '<div class="word-list">'
+    + '<div class="word-list-title">-al</div>'
+    + content.cover.word_box_al.map(function(x){ return '<span class="chip">' + esc(x) + '</span>'; }).join('')
+    + '</div>'
+    + '<div class="word-list">'
+    + '<div class="word-list-title">-le</div>'
+    + content.cover.word_box_le.map(function(x){ return '<span class="chip">' + esc(x) + '</span>'; }).join('')
+    + '</div>'
+    + '</div>'
+    + '<div class="btn-row"><button class="btn" id="coverStart">開始練習</button></div>'
+    + '</div>'
+    + '<div class="col">'
+    + '<ul class="rules">'
+    + content.cover.rules.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('')
+    + '</ul>'
+    + '<div class="footer-note">共 ' + esc(content.total) + ' 題，包含分類與選擇。</div>'
+    + '</div>'
+    + '</div>'
+    + '</div>';
+}
+
+function bindCover(){
+  var b = document.getElementById("coverStart");
+  if(b) b.addEventListener("click", start);
+}
+
+function renderClassify(){
+  var c = content.classify[0];
+  var placed = {};
+  if(p && typeof p === "object"){
+    for(var k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) placed[p[k]] = true; }
+  }
+  var poolWords = order.filter(function(w){ return !(p && p[w]); });
+  var poolHtml = poolWords.map(function(w){
+    return '<button type="button" class="word' + (selectedWord === w ? ' selected' : '') + '" data-word="' + esc(w) + '">' + esc(w) + '</button>';
+  }).join('');
+  var boxesHtml = c.boxes.map(function(bx){
+    var words = order.filter(function(w){ return p && p[w] === bx; });
+    var inner = words.map(function(w){
+      var cls = 'word';
+      if(r){
+        var it = null;
+        for(var z = 0; z < c.items.length; z++){ if(c.items[z].word === w){ it = c.items[z]; break; } }
+        if(it && it.box === bx) cls += ' ok'; else cls += ' bad';
+      }
+      return '<button type="button" class="' + cls + '" data-word="' + esc(w) + '">' + esc(w) + '</button>';
+    }).join('');
+    return '<div class="box" data-box="' + esc(bx) + '">'
+      + '<div class="box-title">' + esc(bx) + '</div>'
+      + '<div class="box-words">' + inner + '</div>'
+      + '</div>';
+  }).join('');
+  var hintHtml = hint ? '<div class="hint">' + esc(hint) + '</div>' : '';
+  var explainHtml = r ? '<div class="explain">' + esc(c.explain) + '</div>' : '';
+  var nextDisabled = (!r || i >= total - 1) ? ' disabled' : '';
+  var lastNote = (r && i >= total - 1) ? '<div class="last-note">本題是最後一題。</div>' : '';
+  return '<div class="screen">'
+    + '<div class="layout">'
+    + '<div class="col">'
+    + '<div class="progress">第 ' + (i + 1) + '／' + total + ' 題</div>'
+    + '<div class="stem">' + esc(c.prompt) + '</div>'
+    + '<div class="pool">' + poolHtml + '</div>'
+    + hintHtml
+    + explainHtml
+    + '</div>'
+    + '<div class="col">'
+    + '<div class="boxes">' + boxesHtml + '</div>'
+    + '<div class="btn-row">'
+    + (r ? '' : '<button class="btn" id="cCheck">核對本局</button>')
+    + (r ? '' : '<button class="btn secondary" id="cShow">顯示答案</button>')
+    + '<button class="btn secondary" id="cNext"' + nextDisabled + '>下一題</button>'
+    + lastNote
+    + '</div>'
+    + '</div>'
+    + '</div>'
+    + '</div>';
+}
+
+function bindClassify(){
+  var c = content.classify[0];
+  var app = document.getElementById("app");
+  var words = app.querySelectorAll(".word");
+  for(var a = 0; a < words.length; a++){
+    words[a].addEventListener("click", function(e){
+      e.stopPropagation();
+      if(r) return;
+      var w = e.currentTarget.getAttribute("data-word");
+      selectedWord = (selectedWord === w) ? null : w;
+      render();
+    });
+  }
+  var boxes = app.querySelectorAll(".box");
+  for(var b = 0; b < boxes.length; b++){
+    boxes[b].addEventListener("click", function(e){
+      if(e.target.classList && e.target.classList.contains("word")) return;
+      if(r) return;
+      if(!selectedWord) return;
+      var bx = e.currentTarget.getAttribute("data-box");
+      if(!p) p = {};
+      p[selectedWord] = bx;
+      selectedWord = null;
+      hint = "";
+      render();
+    });
+  }
+  var pool = app.querySelector(".pool");
+  if(pool){
+    pool.addEventListener("click", function(e){
+      if(r) return;
+      if(e.target.classList && e.target.classList.contains("word")){
+        var w = e.target.getAttribute("data-word");
+        if(p && p[w]){ delete p[w]; selectedWord = null; hint = ""; render(); }
+        return;
+      }
+      if(selectedWord && p && p[selectedWord]){
+        delete p[selectedWord];
+        selectedWord = null;
+        hint = "";
+        render();
+      }
+    });
+  }
+  var chk = document.getElementById("cCheck");
+  if(chk){
+    chk.addEventListener("click", function(){
+      if(r) return;
+      var count = 0;
+      if(p) for(var k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) count++; }
+      if(count < 8){
+        hint = "請先把 8 個詞都放進箱子，再核對。";
+        render();
+        return;
+      }
+      r = true;
+      var parts = order.map(function(w){ return w + "=" + p[w]; });
+      var choiceStr = parts.join("|");
+      var allOk = true;
+      for(var z = 0; z < c.items.length; z++){
+        if(p[c.items[z].word] !== c.items[z].box){ allOk = false; break; }
+      }
+      var ansParts = order.map(function(w){
+        var bx = null;
+        for(var y = 0; y < c.items.length; y++){ if(c.items[y].word === w){ bx = c.items[y].box; break; } }
+        return w + "=" + bx;
+      });
+      elhReport({type:"answer", q:"c1", choice:choiceStr, correct:allOk, text:elhText(c.prompt), picked:choiceStr, answer:ansParts.join("|")});
+      render();
+    });
+  }
+  var show = document.getElementById("cShow");
+  if(show){
+    show.addEventListener("click", function(){
+      if(r) return;
+      var count = 0;
+      if(p) for(var k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) count++; }
+      var full = (count >= 8);
+      r = true;
+      if(full){
+        var parts = order.map(function(w){ return w + "=" + p[w]; });
+        var choiceStr = parts.join("|");
+        var allOk = true;
+        for(var z = 0; z < c.items.length; z++){
+          if(p[c.items[z].word] !== c.items[z].box){ allOk = false; break; }
+        }
+        var ansParts2 = order.map(function(w){
+          var bx = null;
+          for(var y = 0; y < c.items.length; y++){ if(c.items[y].word === w){ bx = c.items[y].box; break; } }
+          return w + "=" + bx;
+        });
+        elhReport({type:"answer", q:"c1", choice:choiceStr, correct:allOk, text:elhText(c.prompt), picked:choiceStr, answer:ansParts2.join("|")});
+      }else{
+        elhReport({type:"answer", q:"c1", choice:null, correct:false, text:elhText(c.prompt), picked:null, answer:order.map(function(w){
+          var bx = null;
+          for(var y = 0; y < c.items.length; y++){ if(c.items[y].word === w){ bx = c.items[y].box; break; } }
+          return w + "=" + bx;
+        }).join("|")});
+      }
+      var correctP = {};
+      for(var y = 0; y < c.items.length; y++){ correctP[c.items[y].word] = c.items[y].box; }
+      p = correctP;
+      render();
+    });
+  }
+  var nx = document.getElementById("cNext");
+  if(nx){
+    nx.addEventListener("click", function(){
+      if(!r) return;
+      if(i >= total - 1) return;
+      next();
+    });
+  }
+}
+
+function renderMCQ(){
+  var id = q_order[i];
+  var item = null;
+  for(var z = 0; z < content.mcq.length; z++){ if(content.mcq[z].id === id){ item = content.mcq[z]; break; } }
+  var opts = item.options.map(function(o, idx){
+    var cls = "option";
+    if(r){
+      if(idx === item.answer) cls += " correct";
+      else if(p === idx) cls += " wrong";
+    }
+    return '<button class="' + cls + '" data-idx="' + idx + '"><span class="idx">' + (idx + 1) + '</span>' + esc(o) + '</button>';
+  }).join('');
+  var explainHtml = r ? '<div class="explain">' + esc(item.explain) + '</div>' : '';
+  var nextDisabled = (!r || i >= total - 1) ? ' disabled' : '';
+  var lastNote = (r && i >= total - 1) ? '<div class="last-note">本題是最後一題。</div>' : '';
+  return '<div class="screen">'
+    + '<div class="layout">'
+    + '<div class="col">'
+    + '<div class="progress">第 ' + (i + 1) + '／' + total + ' 題</div>'
+    + '<div class="stem">' + esc(item.stem) + '</div>'
+    + explainHtml
+    + '</div>'
+    + '<div class="col">'
+    + '<div class="options">' + opts + '</div>'
+    + '<div class="btn-row">'
+    + (r ? '' : '<button class="btn secondary" id="mShow">顯示答案</button>')
+    + '<button class="btn secondary" id="mNext"' + nextDisabled + '>下一題</button>'
+    + lastNote
+    + '</div>'
+    + '</div>'
+    + '</div>'
+    + '</div>';
+}
+
+function bindMCQ(){
+  var id = q_order[i];
+  var item = null;
+  for(var z = 0; z < content.mcq.length; z++){ if(content.mcq[z].id === id){ item = content.mcq[z]; break; } }
+  var app = document.getElementById("app");
+  var opts = app.querySelectorAll(".option");
+  for(var a = 0; a < opts.length; a++){
+    opts[a].addEventListener("click", function(e){
+      if(r) return;
+      var idx = parseInt(e.currentTarget.getAttribute("data-idx"), 10);
+      p = idx;
+      r = true;
+      elhReport({type:"answer", q:item.id, choice:idx, correct:idx === item.answer, text:elhText(item.stem), picked:item.options[idx], answer:elhText(item.options[item.answer])});
+      render();
+    });
+  }
+  var show = document.getElementById("mShow");
+  if(show){
+    show.addEventListener("click", function(){
+      if(r) return;
+      p = null;
+      r = true;
+      elhReport({type:"answer", q:item.id, choice:null, correct:false, text:elhText(item.stem), picked:null, answer:elhText(item.options[item.answer])});
+      render();
+    });
+  }
+  var nx = document.getElementById("mNext");
+  if(nx){
+    nx.addEventListener("click", function(){
+      if(!r) return;
+      if(i >= total - 1) return;
+      next();
+    });
+  }
+}
+
+function elhState(){
+  if(i < 0) return;
+  elhReport({type:"state", data:{i:i, p:p, r:r, order:order}});
+}
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+window.addEventListener("message", function(e){
+  if(e.source !== window.parent) return;
+  var m = e.data;
+  if(!m || m.elh !== 1 || m.type !== "restore") return;
+  var d = m.data;
+  if(!d) return;
+  if(typeof d.i !== "number") return;
+  if(!(d.i >= 0 && d.i < 14)) return;
+  i = d.i;
+  p = (d.p === undefined) ? null : d.p;
+  r = !!d.r;
+  order = d.order || order;
+  if(i < q_order.length && q_order[i] === "c1" && !Array.isArray(order)){
+    order = content.classify[0].items.map(function(x){ return x.word; });
+  }
+  selectedWord = null;
+  hint = "";
+  render();
+});
+
+if(document.readyState === "complete" || document.readyState === "interactive"){
+  render();
+}else{
+  document.addEventListener("DOMContentLoaded", render);
+}
+</script>
+</body>
+</html>
