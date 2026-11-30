@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Unit 5 At the supermarket 教學</title>
+<style>
+:root{
+  --font-main:"PingFang TC","Microsoft JhengHei",sans-serif;
+  --gap:clamp(1rem,2vmin,2rem);
+  --radius:clamp(0.6rem,1.2vmin,1rem);
+  --btn-h:max(3rem,7vmin);
+  --btn-fs:clamp(1.1rem,2.2vmin,1.6rem);
+  --stem-fs:clamp(2.2rem,3.8vmin,3.2rem);
+  --opt-fs:clamp(1.8rem,3.2vmin,2.6rem);
+  --note-fs:clamp(1.4rem,2.4vmin,2rem);
+  --title-fs:clamp(2.4rem,4.2vmin,3.6rem);
+  --badge-fs:clamp(1.2rem,2vmin,1.6rem);
+  --prog-fs:clamp(1.2rem,2vmin,1.6rem);
+  --correct:#2e7d32;
+  --wrong:#c62828;
+  --muted:#555;
+  --bg:#fafafa;
+  --card:#fff;
+  --border:#ddd;
+  --shadow:0 2px 8px rgba(0,0,0,.08);
+  --focus-ring:0 0 0 3px rgba(25,118,210,.35);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body,#app{height:100%;margin:0;overflow:hidden;font-family:var(--font-main);background:var(--bg);color:#222;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:12vh}
+body{display:flex;flex-direction:column}
+#app{display:flex;flex:1;min-height:0;overflow:hidden}
+.left,.right{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.left{flex:0 0 56%;border-right:1px solid var(--border);background:#fdfdfd}
+.right{flex:1 1 44%;background:var(--bg)}
+@media (max-width:900px),(orientation:portrait){
+  #app{flex-direction:column}
+  .left,.right{flex:1 1 50%;border-right:none;border-bottom:1px solid var(--border)}
+  .left{order:1}.right{order:2}
+}
+.panel{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;padding:var(--gap)}
+.panel-scroll{overflow:auto;-webkit-overflow-scrolling:touch}
+.panel-scroll.need-kb::after{content:"";display:block;height:50vh}
+.sticky-top{position:sticky;top:0;z-index:10;background:inherit;padding-bottom:calc(var(--gap)/2);margin-bottom:calc(var(--gap)/2);border-bottom:1px solid var(--border)}
+.right .nav-row.sticky-top,.left .nav-row.sticky-top{background:var(--bg);z-index:12}
+.left .nav-row.sticky-top{background:#fdfdfd}
+.word-item,.bin-item{min-height:max(3rem,7vmin)}
+.opt-btn,.nav-btn,.module-btn,.word-item,.bin-item,.circlefix-seg,.speak-btn{min-height:max(3rem,7vmin)}
+h1{font-size:var(--title-fs);font-weight:700;margin:0 0 .4em;line-height:1.2}
+h2{font-size:clamp(1.6rem,2.8vmin,2.2rem);font-weight:600;margin:0 0 .5em;line-height:1.3}
+h3{font-size:clamp(1.3rem,2.2vmin,1.8rem);font-weight:600;margin:0 0 .4em}
+.badge{display:inline-block;padding:.2em .7em;border-radius:999px;font-size:var(--badge-fs);font-weight:600;background:#e3f2fd;color:#1565c0;margin-bottom:.6em}
+.badge-practice{background:#fff3e0;color:#e65100}
+.audience{font-size:var(--note-fs);color:var(--muted);margin-bottom:.4em}
+.cover-hint{font-size:var(--note-fs);color:var(--muted);line-height:1.6}
+.module-btn{display:block;width:100%;padding:calc(var(--gap)*1.2) var(--gap);margin-bottom:var(--gap);font-size:clamp(1.6rem,2.8vmin,2.2rem);font-weight:600;text-align:left;border:2px solid var(--border);border-radius:var(--radius);background:var(--card);color:#222;min-height:var(--btn-h);touch-action:manipulation;transition:border-color .15s,box-shadow .15s}
+.module-btn:active,.module-btn:focus-visible{border-color:#1976d2;box-shadow:var(--focus-ring);outline:none}
+.module-btn .mod-title{display:block;font-weight:700}
+.module-btn .mod-desc{display:block;margin-top:.3em;font-size:clamp(1.1rem,2vmin,1.4rem);font-weight:400;color:var(--muted)}
+.progress{font-size:var(--prog-fs);color:var(--muted);margin-bottom:.6em}
+.stem{font-size:var(--stem-fs);line-height:1.5;margin-bottom:calc(var(--gap)*1.2);font-weight:500}
+.options{display:flex;flex-direction:column;gap:calc(var(--gap)/2)}
+.opt-btn{display:flex;align-items:center;gap:.8em;padding:calc(var(--gap)/1.5) var(--gap);font-size:var(--opt-fs);font-weight:500;border:2px solid var(--border);border-radius:var(--radius);background:var(--card);color:#222;min-height:var(--btn-h);text-align:left;cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s,box-shadow .15s}
+.opt-btn:hover{background:#f5f5f5}
+.opt-btn:focus-visible,.opt-btn.selected{border-color:#1976d2;box-shadow:var(--focus-ring);outline:none}
+.opt-btn.correct{border-color:var(--correct);background:#e8f5e9;color:var(--correct)}
+.opt-btn.wrong{border-color:var(--wrong);background:#fdeaea;color:var(--wrong)}
+.opt-btn.disabled{opacity:.5;pointer-events:none}
+.opt-label{flex:0 0 auto;font-weight:700;color:#1976d2}
+.opt-text{flex:1;overflow-wrap:anywhere}
+.explain{margin-top:calc(var(--gap)*1.2);padding:var(--gap);font-size:var(--note-fs);line-height:1.6;border-radius:var(--radius);background:#fff3e0;border:1px solid #ffe0b2;color:#4e342e;white-space:pre-wrap}
+.explain.correct{background:#e8f5e9;border-color:#c8e6c9;color:#1b5e20}
+.explain.wrong{background:#fdeaea;border-color:#ef9a9a;color:#b71c1c}
+.nav-row{display:flex;flex-wrap:wrap;gap:calc(var(--gap)/2);margin-top:0;padding:calc(var(--gap)/2) 0;border-top:none;border-bottom:1px solid var(--border)}
+.nav-btn{flex:1 1 auto;min-width:clamp(8rem,18vmin,10rem);padding:.7em 1em;font-size:var(--btn-fs);font-weight:600;border:2px solid var(--border);border-radius:var(--radius);background:var(--card);color:#222;min-height:var(--btn-h);cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s,box-shadow .15s}
+.nav-btn.primary{border-color:#1976d2;background:#e3f2fd;color:#1565c0}
+.nav-btn.danger{border-color:var(--wrong);background:#fdeaea;color:var(--wrong)}
+.nav-btn:focus-visible{border-color:#1976d2;box-shadow:var(--focus-ring);outline:none}
+.nav-btn:disabled{opacity:.4;pointer-events:none}
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:var(--radius);overflow:hidden;margin-bottom:var(--gap)}
+.video-wrap iframe{width:100%;height:100%;border:0;display:block}
+.video-link{display:inline-block;margin-top:.6em;font-size:var(--note-fs);color:#1976d2;text-decoration:underline}
+.notes{font-size:var(--note-fs);line-height:1.7;color:#333}
+.notes h4{margin:.8em 0 .3em;font-size:1.1em;font-weight:600}
+.notes ul{margin:.4em 0;padding-left:1.2em}
+.notes li{margin:.3em 0}
+.shopping-list{font-size:var(--note-fs);line-height:1.8;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:var(--gap);margin-bottom:var(--gap)}
+.shopping-list .sl-title{font-weight:700;margin-bottom:.5em;font-size:1.1em}
+.shopping-list .sl-item{display:flex;gap:.6em;padding:.2em 0}
+.shopping-list .sl-qty{flex:0 0 auto;color:#1976d2;font-weight:600;white-space:nowrap}
+.shopping-list .sl-name{flex:1}
+.passage{font-size:var(--note-fs);line-height:1.8;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:var(--gap);margin-bottom:var(--gap);white-space:pre-wrap}
+.classify-area{display:flex;flex-direction:column;gap:var(--gap);flex:1;min-height:0}
+.classify-row{display:flex;gap:var(--gap);flex:1;min-height:0}
+.classify-bin{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--card);border:2px dashed var(--border);border-radius:var(--radius);padding:calc(var(--gap)/2);transition:border-color .15s,background .15s}
+.classify-bin.active{border-color:#1976d2;background:#e3f2fd}
+.classify-bin.correct{border-color:var(--correct);background:#e8f5e9}
+.classify-bin.wrong{border-color:var(--wrong);background:#fdeaea}
+.bin-label{font-size:var(--note-fs);font-weight:700;text-align:center;padding:.4em;margin-bottom:.4em;background:rgba(0,0,0,.04);border-radius:calc(var(--radius)/2);min-height:max(3rem,7vmin);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bin-items{flex:1;display:flex;flex-wrap:wrap;gap:.5em;align-content:flex-start;overflow:auto;padding:.3em;min-height:120px}
+.bin-item{display:inline-flex;align-items:center;gap:.4em;padding:.4em .8em;font-size:var(--opt-fs);font-weight:500;background:#fff;border:2px solid var(--border);border-radius:999px;cursor:pointer;touch-action:manipulation;transition:transform .1s,box-shadow .1s,border-color .15s;user-select:none}
+.bin-item:active{transform:scale(.98)}
+.bin-item.selected{border-color:#1976d2;box-shadow:var(--focus-ring);background:#e3f2fd}
+.bin-item.correct{border-color:var(--correct);background:#e8f5e9}
+.bin-item.wrong{border-color:var(--wrong);background:#fdeaea}
+.word-pool{flex:1;display:flex;flex-wrap:wrap;gap:.5em;align-content:flex-start;overflow:auto;padding:.3em;min-height:120px;background:var(--card);border:2px solid var(--border);border-radius:var(--radius)}
+.word-item{display:inline-flex;align-items:center;gap:.4em;padding:.4em .8em;font-size:var(--opt-fs);font-weight:500;background:#fff;border:2px solid var(--border);border-radius:999px;cursor:pointer;touch-action:manipulation;transition:transform .1s,box-shadow .1s,border-color .15s;user-select:none}
+.word-item:active{transform:scale(.98)}
+.word-item.selected{border-color:#1976d2;box-shadow:var(--focus-ring);background:#e3f2fd}
+.word-item.placed{opacity:.4;pointer-events:none}
+.word-item.correct{border-color:var(--correct);background:#e8f5e9}
+.word-item.wrong{border-color:var(--wrong);background:#fdeaea}
+.circlefix-sentence{display:flex;flex-wrap:wrap;gap:.3em;align-items:center;font-size:var(--stem-fs);line-height:1.8;min-height:2.5em;padding:var(--gap);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:var(--gap)}
+.circlefix-seg{display:inline-flex;align-items:center;padding:.2em .5em;border-radius:calc(var(--radius)/2);cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s,box-shadow .15s;border:2px solid transparent;min-height:var(--btn-h)}
+.circlefix-seg:focus-visible,.circlefix-seg.selected{border-color:#1976d2;box-shadow:var(--focus-ring);background:#e3f2fd;outline:none}
+.circlefix-seg.circled{border-color:var(--wrong);background:#fdeaea;color:var(--wrong)}
+.circlefix-seg.correct-circled{border-color:var(--correct);background:#e8f5e9;color:var(--correct)}
+.fix-input-wrap{display:flex;gap:.6em;align-items:flex-start;flex-wrap:wrap;margin-bottom:var(--gap)}
+.fix-input{flex:1 1 60%;min-width:200px;padding:.6em 1em;font-size:clamp(1.6rem,3vmin,2.2rem);font-family:inherit;border:2px solid var(--border);border-radius:var(--radius);min-height:max(3rem,8vmin);background:#fff;color:#222}
+.fix-input:focus-visible{border-color:#1976d2;box-shadow:var(--focus-ring);outline:none}
+.fix-input.correct{border-color:var(--correct);background:#e8f5e9}
+.fix-input.wrong{border-color:var(--wrong);background:#fdeaea}
+.correct-sentence{font-size:var(--note-fs);line-height:1.6;padding:var(--gap);background:#e8f5e9;border:1px solid #c8e6c9;border-radius:var(--radius);color:#1b5e20;white-space:pre-wrap;margin-top:var(--gap)}
+.speak-btn{display:inline-flex;align-items:center;gap:.4em;padding:.5em 1em;font-size:var(--btn-fs);font-weight:600;border:2px solid var(--border);border-radius:var(--radius);background:var(--card);color:#222;min-height:var(--btn-h);cursor:pointer;touch-action:manipulation}
+.speak-btn:focus-visible{border-color:#1976d2;box-shadow:var(--focus-ring);outline:none}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="left" id="left"></div>
+  <div class="right" id="right"></div>
+</div>
+<script>
+window.ELH_DATA = {"kind": "teach", "title": "3D Unit 5 At the supermarket 教學", "badge": "教學", "total": 12, "minutes": "15–20", "audience": "女兒　小三／3D", "coverHint": "先選一塊來看動畫，再做引導題。可按塊選做，不必一次做完。", "modules": [{"id": "text", "title": "課文", "blurb": "先看課文動畫，再做 4 題。記住：看購物清單再買，只買需要的東西。", "video": {"title": "小三英文｜Unit 5 課文：At the supermarket（教學動畫）", "watch": "https://www.youtube.com/watch?v=CxzURGXDZWw", "embed": "https://www.youtube.com/embed/CxzURGXDZWw", "id": "CxzURGXDZWw"}, "notes": [{"h": "購物清單要有", "lines": ["標題", "要買的東西", "每樣的數量"]}, {"h": "生活提示", "lines": ["只買需要的東西，不要浪費食物。", "BYOB = Bring your own bags（自己帶袋子購物）。"]}, {"h": "建議用語", "lines": ["Can we have …? → Good idea!", "What about …? → Fantastic!", "Let’s … → I’m afraid I don’t like …"]}]}, {"id": "words", "title": "單詞", "blurb": "先看單詞動畫，再分類和短練。本課薯片要說 crisps。", "video": {"title": "小三英文｜Unit 5 單詞：Words at the supermarket（教學動畫）", "watch": "https://www.youtube.com/watch?v=kWI_XKR6Bgw", "embed": "https://www.youtube.com/embed/kWI_XKR6Bgw", "id": "kWI_XKR6Bgw"}, "notes": [{"h": "必學單詞（12 個）", "lines": ["可數 Countable：biscuits, crisps, cupcakes, sausages, tarts, vegetables", "不可數 Uncountable：bread, cheese, chocolate, fruit juice, ham, ketchup"]}, {"h": "多認識（不當必記、不考默寫）", "lines": ["celery（芹菜）", "curry powder（咖喱粉）", "mushrooms（蘑菇）", "nuts（堅果）", "peanut butter（花生醬）"]}]}, {"id": "grammar", "title": "語法", "blurb": "先看語法動畫，再改錯和短練。", "video": {"title": "小三英文｜Unit 5 語法：At the supermarket（教學動畫）", "watch": "https://www.youtube.com/watch?v=UcAyA7WJs-I", "embed": "https://www.youtube.com/embed/UcAyA7WJs-I", "id": "UcAyA7WJs-I"}, "notes": [{"h": "a … of … 表數量", "lines": ["a loaf of bread / two loaves of bread（一條麵包／兩條麵包）", "a bottle of fruit juice（一瓶果汁）", "a bunch of bananas（一串香蕉）", "a packet of biscuits（一包餅乾）", "a bar of chocolate（一條朱古力）", "a carton of milk（一盒牛奶）", "也應會認：a bag of、a can of、a jar of、a packet of sausages、a dozen apples（a dozen = 12）。", "不可說 one milk，要說 a carton of milk；可說 two cartons of milk。"]}, {"h": "some / a lot of / any", "lines": ["some / a lot of：用於肯定句。", "any：用於疑問句和否定句。", "可數、不可數都適用。", "Is there any …? → Yes, there is. / No, there isn’t.", "Are there any …? → Yes, there are. / No, there aren’t.", "There isn’t any ketchup. / There aren’t any biscuits."]}]}], "questions": [{"q": "T01", "type": "mcq", "stem": "A shopping list should have a title, the things we want to buy, and the ______ of each item.", "options": ["colour", "quantity", "shop"], "correct": 1, "explain": "購物清單要有標題、要買的東西，以及每樣的數量。", "module": "text"}, {"q": "T02", "type": "mcq", "stem": "We should only buy what we need. Why?", "options": ["Because food on sale is always better.", "Because we should not waste food.", "Because a shopping basket is too small."], "correct": 1, "explain": "", "module": "text"}, {"q": "T03", "type": "mcq", "stem": "BYOB means ______.", "options": ["Buy your own bread", "Bring your own bags", "Buy yoghurt or butter"], "correct": 1, "explain": "", "module": "text"}, {"q": "T04", "type": "mcq", "stem": "Which sentence is a good suggestion?", "options": ["Can we have a bunch of bananas?", "I want that now.", "Give me bananas."], "correct": 0, "explain": "建議可用 Can we have …?", "module": "text"}, {"q": "T05", "module": "words", "type": "classify", "prompt": "把詞放入 Countable / Uncountable", "items": ["biscuits", "crisps", "cupcakes", "sausages", "tarts", "vegetables", "bread", "cheese", "chocolate", "fruit juice", "ham", "ketchup"], "bins": [{"id": "C", "label": "Countable", "accept": ["biscuits", "crisps", "cupcakes", "sausages", "tarts", "vegetables"]}, {"id": "U", "label": "Uncountable", "accept": ["bread", "cheese", "chocolate", "fruit juice", "ham", "ketchup"]}], "explain": "可數：biscuits, crisps, cupcakes, sausages, tarts, vegetables。不可數：bread, cheese, chocolate, fruit juice, ham, ketchup。全部放對才算對。"}, {"q": "T06", "type": "mcq", "stem": "Which word is uncountable?", "options": ["sausages", "tarts", "cheese"], "correct": 2, "explain": "", "module": "words"}, {"q": "T07", "type": "mcq", "stem": "crisps 的意思是？", "options": ["薯條", "薯片", "餅乾"], "correct": 1, "explain": "在這一課，crisps 是薯片，不是薯條。", "module": "words"}, {"q": "T08", "module": "grammar", "type": "circlefix", "prompt": "圈出句子裡的錯誤，並寫出正確說法。", "sentence": "I need one milk.", "segments": ["I need ", "one milk", "."], "circleIndex": 1, "circle": "one milk", "fix": "a carton of milk", "correctSentence": "I need a carton of milk.", "explain": "不可說 one milk，要說 a carton of milk。"}, {"q": "T09", "type": "mcq", "stem": "Look! There are two ______ of bread.", "options": ["loaf", "loafs", "loaves"], "correct": 2, "explain": "", "module": "grammar"}, {"q": "T10", "type": "mcq", "stem": "______ any ketchup in the fridge?", "options": ["Is there", "Are there", "There is"], "correct": 0, "explain": "ketchup 是不可數，用 Is there any …?", "module": "grammar"}, {"q": "T11", "type": "mcq", "stem": "______ any biscuits in the cupboard?", "options": ["Is there", "Are there", "There is"], "correct": 1, "explain": "biscuits 是可數複數，用 Are there any …?", "module": "grammar"}, {"q": "T12", "type": "mcq", "stem": "Which pair has the same beginning sound?", "options": ["food and phone", "food and shop", "phone and bread"], "correct": 0, "explain": "f 和 ph 在 food、phone 裡讀音相同。", "module": "grammar"}], "moreWords": [{"en": "celery", "zh": "芹菜"}, {"en": "curry powder", "zh": "咖喱粉"}, {"en": "mushrooms", "zh": "蘑菇"}, {"en": "nuts", "zh": "堅果"}, {"en": "peanut butter", "zh": "花生醬"}], "phrases": [{"say": "Can we have …?", "reply": "Good idea!"}, {"say": "What about …?", "reply": "Fantastic!"}, {"say": "Let’s …", "reply": "I’m afraid I don’t like …"}]};
+</script>
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+(function(){
+  const DATA = window.ELH_DATA;
+  if(!DATA){ console.error("ELH_DATA missing"); return; }
+
+  const left = document.getElementById("left");
+  const right = document.getElementById("right");
+
+  let view = "cover";
+  let moduleId = null;
+  let qIndex = -1;
+  let picked = null;
+  let revealed = false;
+  let selectedOption = null;
+  let classifyState = { selectedWord: null, selectedBin: null, placements: {} };
+  let circlefixState = { circledIndex: null, fixText: "" };
+
+  const TOTAL = DATA.total;
+  const QUESTIONS = DATA.questions;
+  const MODULES = DATA.modules;
+
+  function qByIndex(idx){ return QUESTIONS[idx]; }
+  function moduleOfQ(idx){ return QUESTIONS[idx]?.module; }
+  function moduleQuestions(modId){ return QUESTIONS.filter(q=>q.module===modId); }
+  function qIndexInModule(idx){ const mod = moduleOfQ(idx); const arr = moduleQuestions(mod); return arr.findIndex(q=>q.q===QUESTIONS[idx].q); }
+  function moduleProgress(idx){ const mod = moduleOfQ(idx); const arr = moduleQuestions(mod); const cur = qIndexInModule(idx); return {cur:cur+1,total:arr.length}; }
+
+  function elhInit(){ elhReport({type:"init", total:TOTAL}); }
+  function reportAnswer(q, choice, correct, pickedText, answerText){
+    const stemText = q.type==="mcq"?q.stem : (q.type==="classify"?q.prompt : q.sentence);
+    elhReport({type:"answer", q:q.q, choice:choice, correct:correct, text:elhText(stemText), picked:pickedText, answer:elhText(answerText)});
+  }
+  function elhState(){
+    if(view==="cover" || qIndex<0) return;
+    const data = {
+      i:qIndex, p:picked, r:revealed, v:view, m:moduleId,
+      so:selectedOption,
+      cs:classifyState.placements,
+      cf:{c:circlefixState.circledIndex, f:circlefixState.fixText}
+    };
+    elhReport({type:"state", data:data});
+  }
+
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+  function setHtml(el, html){ el.innerHTML = html; }
+  function appendHtml(el, html){ el.insertAdjacentHTML("beforeend", html); }
+  function clear(el){ el.innerHTML = ""; }
+  function createEl(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
+
+  function renderCover(){
+    view="cover"; moduleId=null; qIndex=-1; picked=null; revealed=false;
+    clear(left); clear(right);
+    const l = createEl("div","panel panel-scroll");
+    const r = createEl("div","panel panel-scroll");
+    left.appendChild(l); right.appendChild(r);
+    appendHtml(l, `<div class="sticky-top"><h1>${escapeHtml(DATA.title)}</h1><span class="badge ${DATA.kind==="practice"?"badge-practice":""}">${escapeHtml(DATA.badge)}</span><div class="audience">${escapeHtml(DATA.audience)}</div><div class="cover-hint">${escapeHtml(DATA.coverHint)}</div><div class="cover-hint">預計學習時間：約 ${DATA.minutes} 分鐘</div></div>`);
+    MODULES.forEach(m=>{
+      const btn = createEl("button","module-btn");
+      btn.setAttribute("data-mod", m.id);
+      btn.innerHTML = `<span class="mod-title">${escapeHtml(m.title)}</span><span class="mod-desc">${escapeHtml(m.blurb)}</span>`;
+      btn.addEventListener("click",()=>enterModule(m.id));
+      r.appendChild(btn);
+    });
+    elhState();
+  }
+
+  function enterModule(mid){
+    moduleId = mid;
+    const mod = MODULES.find(x=>x.id===mid);
+    const firstQIdx = QUESTIONS.findIndex(q=>q.module===mid);
+    qIndex = firstQIdx;
+    renderIntro(mod);
+  }
+
+  function renderIntro(mod){
+    view="intro"; revealed=false; picked=null;
+    clear(left); clear(right);
+    const l = createEl("div","panel panel-scroll");
+    const r = createEl("div","panel panel-scroll");
+    left.appendChild(l); right.appendChild(r);
+
+    appendHtml(l, `<div class="sticky-top"><h2>${escapeHtml(mod.title||"")}</h2><div class="cover-hint">${escapeHtml(mod.blurb||"")}</div></div>`);
+    if(mod.video){
+      const v = mod.video;
+      appendHtml(l, `<div class="sticky-top video-wrap"><iframe src="${escapeHtml(v.embed)}" title="${escapeHtml(v.title)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`);
+      appendHtml(l, `<a class="video-link" href="${escapeHtml(v.watch)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a>`);
+    }
+    if(mod.notes){
+      mod.notes.forEach(n=>{
+        let html = "";
+        if(n.h) html += `<h4>${escapeHtml(n.h)}</h4>`;
+        if(n.lines && n.lines.length){
+          html += "<ul>";
+          n.lines.forEach(line=>{ html += `<li>${escapeHtml(line)}</li>`; });
+          html += "</ul>";
+        }
+        if(html) appendHtml(l, `<div class="notes">${html}</div>`);
+      });
+    }
+    if(mod.shoppingList){
+      const sl = mod.shoppingList;
+      let html = `<div class="shopping-list"><div class="sl-title">${escapeHtml(sl.title)}</div>`;
+      sl.lines.forEach(line=>{
+        if(typeof line==="string"){ html += `<div class="sl-item">${escapeHtml(line)}</div>`; }
+        else { html += `<div class="sl-item"><span class="sl-qty">${escapeHtml((line&&line.qty)||"")}</span><span class="sl-name">${escapeHtml((line&&line.name)||"")}</span></div>`; }
+      });
+      html += "</div>";
+      appendHtml(l, html);
+    }
+    if(mod.passage){
+      appendHtml(l, `<div class="passage">${escapeHtml(mod.passage)}</div>`);
+    }
+
+    const startBtn = createEl("button","nav-btn primary");
+    startBtn.textContent = "開始作答";
+    startBtn.addEventListener("click",()=>renderQuestion());
+    const backBtn = createEl("button","nav-btn");
+    backBtn.textContent = "返回封面";
+    backBtn.addEventListener("click",renderCover);
+    const nav = createEl("div","nav-row sticky-top");
+    nav.appendChild(startBtn); nav.appendChild(backBtn);
+    r.appendChild(nav);
+    elhState();
+  }
+
+  function renderQuestion(opts){
+    if(qIndex<0 || qIndex>=QUESTIONS.length){ renderCover(); return; }
+    opts = opts || {};
+    var keep = !!opts.keep;
+    view="q";
+    const q = QUESTIONS[qIndex];
+    if(!keep){
+      revealed=false;
+      picked=null;
+      selectedOption=null;
+      classifyState = { selectedWord: null, selectedBin: null, placements: {} };
+      circlefixState = { circledIndex: null, fixText: "" };
+    }
+    clear(left); clear(right);
+    const l = createEl("div","panel panel-scroll");
+    const r = createEl("div","panel panel-scroll");
+    if(q.type==="circlefix") r.classList.add("need-kb");
+    left.appendChild(l); right.appendChild(r);
+
+    const prog = moduleProgress(qIndex);
+    appendHtml(l, `<div class="sticky-top"><div class="progress">單元：${escapeHtml(MODULES.find(m=>m.id===moduleId)?.title||"")}｜本塊第 ${prog.cur} / ${prog.total} 題｜總題號 ${escapeHtml(q.q)}</div></div>`);
+    appendHtml(l, `<div class="stem" id="stem"></div>`);
+
+    const nav = createEl("div","nav-row sticky-top");
+    const showAnsBtn = createEl("button","nav-btn primary");
+    showAnsBtn.textContent = "顯示答案";
+    showAnsBtn.addEventListener("click",()=>showAnswer(q));
+    const retryBtn = createEl("button","nav-btn danger");
+    retryBtn.textContent = "再試一次";
+    retryBtn.classList.add("hidden");
+    retryBtn.addEventListener("click",()=>retryQuestion(q));
+    const nextBtn = createEl("button","nav-btn");
+    nextBtn.textContent = "下一題";
+    nextBtn.classList.add("hidden");
+    nextBtn.addEventListener("click",nextQuestion);
+    const prevBtn = createEl("button","nav-btn");
+    prevBtn.textContent = "上一題";
+    prevBtn.addEventListener("click",prevQuestion);
+    const backBtn = createEl("button","nav-btn");
+    backBtn.textContent = "返回封面";
+    backBtn.addEventListener("click",renderCover);
+    nav.appendChild(showAnsBtn); nav.appendChild(retryBtn); nav.appendChild(nextBtn); nav.appendChild(prevBtn); nav.appendChild(backBtn);
+    r.appendChild(nav);
+
+    if(q.type==="mcq"){
+      renderMcqLeft(q);
+      renderMcqRight(q);
+    }else if(q.type==="classify"){
+      renderClassifyLeft(q);
+      renderClassifyRight(q);
+    }else if(q.type==="circlefix"){
+      renderCirclefixLeft(q);
+      renderCirclefixRight(q);
+    }
+
+    if(q.showList && DATA.shoppingList){
+      const sl = DATA.shoppingList;
+      let html = `<div class="shopping-list"><div class="sl-title">${escapeHtml(sl.title)}</div>`;
+      sl.lines.forEach(line=>{
+        if(typeof line==="string"){ html += `<div class="sl-item">${escapeHtml(line)}</div>`; }
+        else { html += `<div class="sl-item"><span class="sl-qty">${escapeHtml((line&&line.qty)||"")}</span><span class="sl-name">${escapeHtml((line&&line.name)||"")}</span></div>`; }
+      });
+      html += "</div>";
+      appendHtml(l, html);
+    }
+    if(q.showPassage && DATA.passage){
+      appendHtml(l, `<div class="passage">${escapeHtml(DATA.passage)}</div>`);
+    }
+
+    const stemEl = document.getElementById("stem");
+    if(q.type==="mcq") stemEl.textContent = q.stem;
+    else if(q.type==="classify") stemEl.textContent = q.prompt;
+    else if(q.type==="circlefix") stemEl.textContent = q.prompt;
+
+    if(q.type==="mcq" && q.stem) addSpeakBtn(l, q.stem);
+    else if(q.type==="classify" && q.prompt) addSpeakBtn(l, q.prompt);
+    else if(q.type==="circlefix" && q.sentence) addSpeakBtn(l, q.sentence);
+
+    if(keep){
+      if(q.type==="classify") replayClassifyPlacements(q);
+      if(q.type==="circlefix") replayCirclefix(q);
+      if(revealed) applyRevealVisual(q, false);
+    }
+    elhState();
+  }
+
+  function addSpeakBtn(container, text){
+    const btn = createEl("button","speak-btn");
+    btn.innerHTML = `<svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>朗讀`;
+    btn.addEventListener("click",()=>{ if("speechSynthesis" in window){ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang="en-GB"; speechSynthesis.speak(u); } });
+    container.appendChild(btn);
+  }
+
+  function renderMcqLeft(q){
+    const opts = document.getElementById("stem");
+    const container = createEl("div","options");
+    q.options.forEach((opt,i)=>{
+      const btn = createEl("button","opt-btn");
+      btn.setAttribute("data-idx",i);
+      btn.innerHTML = `<span class="opt-label">${String.fromCharCode(65+i)}.</span><span class="opt-text">${escapeHtml(opt)}</span>`;
+      btn.addEventListener("click",()=>selectOption(q,i));
+      container.appendChild(btn);
+    });
+    right.querySelector(".panel-scroll").appendChild(container);
+  }
+  function renderMcqRight(q){
+    const fb = createEl("div","explain hidden");
+    fb.id = "feedback";
+    right.querySelector(".panel-scroll").appendChild(fb);
+  }
+  function selectOption(q, idx){
+    if(revealed) return;
+    selectedOption = idx;
+    picked = idx;
+    applyRevealVisual(q, true);
+  }
+  function showAnswer(q){
+    if(revealed) return;
+    picked = null;
+    selectedOption = null;
+    applyRevealVisual(q, true);
+  }
+
+  function answerTextOf(q){
+    if(q.type==="mcq") return q.options[q.correct];
+    if(q.type==="classify") return buildClassifyAnswer(q);
+    if(q.type==="circlefix") return q.circle + "=>" + q.fix;
+    return "";
+  }
+
+  function applyRevealVisual(q, doReport){
+    revealed = true;
+    if(q.type==="mcq"){
+      const buttons = right.querySelectorAll(".opt-btn");
+      buttons.forEach(function(b,i){
+        b.classList.add("disabled");
+        if(i===q.correct) b.classList.add("correct");
+        if(selectedOption!=null && i===selectedOption && i!==q.correct) b.classList.add("wrong");
+      });
+    }else if(q.type==="classify"){
+      paintClassify(q);
+    }else if(q.type==="circlefix"){
+      paintCirclefix(q);
+    }
+    var fb = document.getElementById("feedback");
+    if(fb){
+      var ok = false;
+      if(q.type==="mcq") ok = (selectedOption===q.correct);
+      else if(q.type==="classify") ok = isClassifyAllCorrect(q);
+      else if(q.type==="circlefix") ok = isCirclefixCorrect(q);
+      var unanswered = (doReport && picked==null && selectedOption==null && (q.type!=="classify" || Object.keys(classifyState.placements).length===0) && (q.type!=="circlefix" || (circlefixState.circledIndex==null && !String(circlefixState.fixText||"").trim())));
+      if(doReport && unanswered) ok = false;
+      fb.classList.remove("hidden");
+      fb.classList.remove("correct","wrong");
+      fb.classList.add(ok?"correct":"wrong");
+      if(unanswered) fb.textContent = "未作答，已顯示答案。";
+      else fb.textContent = ok ? (q.type==="classify"?"全部分類正確！":(q.type==="circlefix"?"完全正確！":"答對了！")) : (q.type==="classify"?"有分類錯誤，請檢查紅色標示。":(q.type==="circlefix"?"圈選或改正有誤，請參考正確句子。":"答錯了。"));
+      var oldExp = fb.parentNode && fb.parentNode.querySelector(".explain-extra");
+      if(oldExp) oldExp.remove();
+      if(q.explain){
+        var exp = createEl("div","explain explain-extra "+(ok?"correct":"wrong"));
+        exp.textContent = q.explain;
+        fb.after(exp);
+      }
+    }
+    updateNavAfterReveal();
+    if(doReport){
+      var unanswered2 = (picked==null && selectedOption==null && (q.type!=="mcq" || selectedOption==null));
+      if(q.type==="mcq"){
+        if(selectedOption==null) reportAnswer(q, null, false, null, answerTextOf(q));
+        else reportAnswer(q, selectedOption, selectedOption===q.correct, q.options[selectedOption], answerTextOf(q));
+      }else if(unanswered2 && q.type!=="mcq"){
+        reportAnswer(q, null, false, null, answerTextOf(q));
+      }else if(q.type==="classify"){
+        var cs = buildClassifyChoice(q);
+        reportAnswer(q, cs, isClassifyAllCorrect(q), cs, answerTextOf(q));
+      }else if(q.type==="circlefix"){
+        var cf = (q.segments[circlefixState.circledIndex]||"") + "=>" + (circlefixState.fixText||"");
+        reportAnswer(q, cf, isCirclefixCorrect(q), cf, answerTextOf(q));
+      }
+    }
+    elhState();
+  }
+
+  function renderClassifyLeft(q){
+    const container = createEl("div","classify-area");
+    const row = createEl("div","classify-row");
+    q.bins.forEach(bin=>{
+      const box = createEl("div","classify-bin");
+      box.setAttribute("data-bin", bin.id);
+      box.innerHTML = `<div class="bin-label">${escapeHtml(bin.label)}</div><div class="bin-items" data-bin="${bin.id}"></div>`;
+      box.addEventListener("click",function(ev){ if(!ev.target.closest(".word-item")) selectBin(bin.id); });
+      row.appendChild(box);
+    });
+    const pool = createEl("div","word-pool");
+    pool.setAttribute("data-pool","1");
+    q.items.forEach((item,idx)=>{
+      const w = createEl("div","word-item");
+      w.setAttribute("data-word", idx);
+      w.textContent = item;
+      w.addEventListener("click",()=>selectWord(idx));
+      pool.appendChild(w);
+    });
+    container.appendChild(row);
+    container.appendChild(pool);
+    left.querySelector(".panel-scroll").appendChild(container);
+    const fb = createEl("div","explain hidden");
+    fb.id = "feedback";
+    right.querySelector(".panel-scroll").appendChild(fb);
+  }
+  function renderClassifyRight(q){
+    const confirmBtn = createEl("button","nav-btn primary");
+    confirmBtn.textContent = "確定";
+    confirmBtn.id = "classifyConfirm";
+    confirmBtn.addEventListener("click",()=>confirmClassify(q));
+    const navRow = right.querySelector(".nav-row");
+    navRow.insertBefore(confirmBtn, navRow.firstChild);
+  }
+  function selectWord(idx){
+    if(revealed) return;
+    left.querySelectorAll(".word-item[data-word]").forEach(function(it){
+      it.classList.toggle("selected", Number(it.getAttribute("data-word"))===idx);
+    });
+    classifyState.selectedWord = idx;
+    classifyState.selectedBin = null;
+    updateBinHighlight();
+    elhState();
+  }
+  function selectBin(binId){
+    if(revealed) return;
+    const bins = left.querySelectorAll(".classify-bin");
+    bins.forEach(b=>{ if(b.dataset.bin===binId) b.classList.add("active"); else b.classList.remove("active"); });
+    classifyState.selectedBin = binId;
+    if(classifyState.selectedWord!==null){
+      placeWord(classifyState.selectedWord, binId);
+    }
+  }
+  function placeWord(wordIdx, binId){
+    const wordEl = left.querySelector('.word-item[data-word="'+wordIdx+'"]');
+    const binItems = left.querySelector('.bin-items[data-bin="'+binId+'"]');
+    if(!wordEl || !binItems) return;
+    var existing = left.querySelectorAll(".bin-items .word-item");
+    existing.forEach(function(el){ if(el.textContent===wordEl.textContent) el.remove(); });
+    wordEl.classList.add("placed");
+    wordEl.classList.remove("selected");
+    const clone = wordEl.cloneNode(true);
+    clone.classList.remove("placed","selected");
+    clone.removeAttribute("data-word");
+    clone.addEventListener("click",function(ev){ ev.stopPropagation(); removeWord(clone, wordIdx, binId); });
+    binItems.appendChild(clone);
+    classifyState.placements[wordIdx] = binId;
+    classifyState.selectedWord = null;
+    updateBinHighlight();
+    elhState();
+  }
+  function removeWord(el, wordIdx, binId){
+    if(revealed) return;
+    el.remove();
+    const wordEl = left.querySelector('.word-item[data-word="'+wordIdx+'"]');
+    if(wordEl) wordEl.classList.remove("placed");
+    delete classifyState.placements[wordIdx];
+    selectWord(wordIdx);
+    elhState();
+  }
+  function updateBinHighlight(){
+    const bins = left.querySelectorAll(".classify-bin");
+    bins.forEach(b=>b.classList.remove("active"));
+    if(classifyState.selectedBin) left.querySelector(`.classify-bin[data-bin="${classifyState.selectedBin}"]`)?.classList.add("active");
+  }
+  function isClassifyAllCorrect(q){
+    return q.items.every(function(item,idx){
+      var correctBin = (q.bins.find(function(b){return b.accept.indexOf(item)>=0;})||{}).id;
+      return classifyState.placements[idx]===correctBin;
+    });
+  }
+  function replayClassifyPlacements(q){
+    Object.keys(classifyState.placements).forEach(function(k){
+      var idx = Number(k);
+      var binId = classifyState.placements[k];
+      if(binId) placeWord(idx, binId);
+    });
+  }
+  function paintClassify(q){
+    q.items.forEach(function(item,idx){
+      var placedBin = classifyState.placements[idx];
+      var correctBin = (q.bins.find(function(b){return b.accept.indexOf(item)>=0;})||{}).id;
+      var wordEl = left.querySelector('.word-item[data-word="'+idx+'"]');
+      var clones = left.querySelectorAll('.bin-items .word-item');
+      var binItem = null;
+      clones.forEach(function(w){ if(w.textContent===item) binItem=w; });
+      if(placedBin===correctBin && placedBin){
+        if(wordEl) wordEl.classList.add("correct");
+        if(binItem) binItem.classList.add("correct");
+      }else{
+        if(wordEl) wordEl.classList.add("wrong");
+        if(binItem) binItem.classList.add("wrong");
+      }
+    });
+    q.bins.forEach(function(bin){
+      var box = left.querySelector('.classify-bin[data-bin="'+bin.id+'"]');
+      if(!box) return;
+      var correctCount = q.items.filter(function(item,idx){return bin.accept.indexOf(item)>=0 && classifyState.placements[idx]===bin.id;}).length;
+      if(correctCount===bin.accept.length && bin.accept.length>0) box.classList.add("correct");
+      else box.classList.add("wrong");
+    });
+  }
+  function confirmClassify(q){
+    if(revealed) return;
+    if(Object.keys(classifyState.placements).length===0){
+      picked = null;
+      applyRevealVisual(q, true);
+      return;
+    }
+    picked = buildClassifyChoice(q);
+    applyRevealVisual(q, true);
+  }
+  function buildClassifyChoice(q){
+    const bins = {};
+    q.bins.forEach(b=>{ bins[b.id]=[]; });
+    Object.entries(classifyState.placements).forEach(([wi,bi])=>{ bins[bi].push(q.items[wi]); });
+    return q.bins.map(b=>`${b.id[0].toUpperCase()}:${bins[b.id].join(",")}`).join("|");
+  }
+  function buildClassifyAnswer(q){
+    const bins = {};
+    q.bins.forEach(b=>{ bins[b.id]=b.accept.slice(); });
+    return q.bins.map(b=>`${b.id[0].toUpperCase()}:${bins[b.id].join(",")}`).join("|");
+  }
+
+  function renderCirclefixLeft(q){
+    const sent = createEl("div","circlefix-sentence");
+    sent.id = "circlefixSentence";
+    q.segments.forEach((seg,idx)=>{
+      const btn = createEl("button","circlefix-seg");
+      btn.setAttribute("data-idx",idx);
+      btn.textContent = seg;
+      btn.addEventListener("click",()=>circleSelect(idx));
+      sent.appendChild(btn);
+    });
+    left.querySelector(".panel-scroll").appendChild(sent);
+    const fb = createEl("div","explain hidden");
+    fb.id = "feedback";
+    right.querySelector(".panel-scroll").appendChild(fb);
+  }
+  function renderCirclefixRight(q){
+    const wrap = createEl("div","fix-input-wrap");
+    const input = createEl("input","fix-input");
+    input.id = "fixInput";
+    input.setAttribute("inputmode","text");
+    input.setAttribute("placeholder","輸入改正詞語");
+    input.addEventListener("input",()=>{ circlefixState.fixText = input.value; });
+    const confirmBtn = createEl("button","nav-btn primary");
+    confirmBtn.textContent = "確定";
+    confirmBtn.addEventListener("click",()=>confirmCirclefix(q));
+    wrap.appendChild(input); wrap.appendChild(confirmBtn);
+    right.querySelector(".panel-scroll").appendChild(wrap);
+    const correctDiv = createEl("div","correct-sentence hidden");
+    correctDiv.id = "correctSentence";
+    right.querySelector(".panel-scroll").appendChild(correctDiv);
+  }
+  function circleSelect(idx){
+    if(revealed) return;
+    const segs = left.querySelectorAll(".circlefix-seg");
+    segs.forEach((s,i)=>{ s.classList.remove("selected","circled"); if(i===idx) s.classList.add("selected"); });
+    circlefixState.circledIndex = idx;
+    elhState();
+  }
+  function isCirclefixCorrect(q){
+    var circledCorrect = (circlefixState.circledIndex === q.circleIndex);
+    var fixCorrect = String(circlefixState.fixText||"").trim().toLowerCase() === String(q.fix||"").trim().toLowerCase();
+    return circledCorrect && fixCorrect;
+  }
+  function replayCirclefix(q){
+    if(circlefixState.circledIndex!=null){
+      left.querySelectorAll(".circlefix-seg").forEach(function(s,i){
+        s.classList.toggle("selected", i===circlefixState.circledIndex);
+      });
+    }
+    var input = document.getElementById("fixInput");
+    if(input) input.value = circlefixState.fixText||"";
+  }
+  function paintCirclefix(q){
+    var segs = left.querySelectorAll(".circlefix-seg");
+    var circledCorrect = (circlefixState.circledIndex === q.circleIndex);
+    var allCorrect = isCirclefixCorrect(q);
+    segs.forEach(function(s,i){
+      s.classList.remove("selected");
+      if(i===q.circleIndex) s.classList.add("correct-circled");
+      else if(i===circlefixState.circledIndex && !circledCorrect) s.classList.add("circled");
+    });
+    var input = document.getElementById("fixInput");
+    if(input){
+      input.value = circlefixState.fixText||"";
+      input.classList.add(allCorrect?"correct":"wrong");
+      input.disabled = true;
+    }
+    var correctDiv = document.getElementById("correctSentence");
+    if(correctDiv){
+      correctDiv.classList.remove("hidden");
+      correctDiv.textContent = q.correctSentence;
+    }
+  }
+  function confirmCirclefix(q){
+    if(revealed) return;
+    var input = document.getElementById("fixInput");
+    if(input) circlefixState.fixText = input.value;
+    var unanswered = (circlefixState.circledIndex==null && !String(circlefixState.fixText||"").trim());
+    picked = unanswered ? null : ((q.segments[circlefixState.circledIndex]||"") + "=>" + (circlefixState.fixText||""));
+    applyRevealVisual(q, true);
+  }
+
+  function updateNavAfterReveal(){
+    const nav = right.querySelector(".nav-row");
+    nav.querySelectorAll("button").forEach(b=>{
+      if(b.textContent==="顯示答案" || b.textContent==="確定") b.classList.add("hidden");
+      if(b.textContent==="再試一次" || b.textContent==="下一題") b.classList.remove("hidden");
+    });
+  }
+  function retryQuestion(q){
+    revealed = false;
+    picked = null;
+    selectedOption = null;
+    classifyState = { selectedWord: null, selectedBin: null, placements: {} };
+    circlefixState = { circledIndex: null, fixText: "" };
+    renderQuestion();
+  }
+  function nextQuestion(){
+    const modQs = moduleQuestions(moduleId);
+    const curIdx = modQs.findIndex(q=>q.q===QUESTIONS[qIndex].q);
+    if(curIdx+1 < modQs.length){
+      qIndex = QUESTIONS.indexOf(modQs[curIdx+1]);
+      renderQuestion();
+    }else{
+      renderCover();
+    }
+  }
+  function prevQuestion(){
+    const modQs = moduleQuestions(moduleId);
+    const curIdx = modQs.findIndex(q=>q.q===QUESTIONS[qIndex].q);
+    if(curIdx>0){
+      qIndex = QUESTIONS.indexOf(modQs[curIdx-1]);
+      renderQuestion();
+    }
+  }
+
+  document.addEventListener("focusin",function(e){
+    var el=e.target;
+    if(el.matches("input,textarea"))setTimeout(function(){el.scrollIntoView({block:"start",behavior:"smooth"});},150);
+  });
+
+  window.addEventListener("message", function(e){
+    var m = e.data;
+    if (!m || m.elh !== 1 || m.type !== "restore" || e.source !== window.parent) return;
+    var d = m.data || {};
+    if (typeof d.i !== "number" || d.i < 0 || d.i >= QUESTIONS.length) return;
+    qIndex = d.i;
+    picked = (d.p===undefined ? null : d.p);
+    revealed = !!d.r;
+    view = d.v || "q";
+    moduleId = d.m || QUESTIONS[qIndex].module;
+    selectedOption = (typeof d.so === "number" ? d.so : (typeof picked === "number" ? picked : null));
+    classifyState = { selectedWord: null, selectedBin: null, placements: (d.cs && typeof d.cs === "object") ? d.cs : {} };
+    circlefixState = { circledIndex: (d.cf && typeof d.cf.c === "number") ? d.cf.c : null, fixText: (d.cf && d.cf.f) ? d.cf.f : "" };
+    if(view==="intro"){ const mod=MODULES.find(function(x){return x.id===moduleId;}); if(mod) renderIntro(mod); else renderQuestion({keep:true}); }
+    else renderQuestion({keep:true});
+  });
+
+  elhInit();
+  renderCover();
+})();
+</script>
+</body>
+</html>
