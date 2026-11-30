@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>中一英文｜節日食物與活動詞彙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { box-sizing: border-box; }
+  html, body, #wrapper { height: 100%; margin: 0; overflow: hidden; font-family: "PingFang TC","Microsoft JhengHei",sans-serif; }
+  #wrapper { display: flex; flex-direction: column; }
+  #cover { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; padding: 2vmin; text-align: center; background: #f8f9fa; }
+  #cover h1 { font-size: clamp(2.5rem, 5vmin, 4rem); margin: 0 0 1vmin; color: #2c3e50; }
+  #cover .focus { font-size: clamp(1.5rem, 3vmin, 2.5rem); color: #e67e22; margin-bottom: 2vmin; font-weight: 600; }
+  #cover .intro { font-size: clamp(1rem, 2.2vmin, 1.8rem); color: #34495e; margin-bottom: 2vmin; max-width: 90%; line-height: 1.6; }
+  #cover .word-boxes { display: flex; gap: 3vmin; justify-content: center; flex-wrap: wrap; margin-bottom: 2vmin; width: 100%; max-width: 1200px; }
+  #cover .word-box { flex: 1; min-width: 280px; background: white; border-radius: 12px; padding: 1.5vmin; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: left; }
+  #cover .word-box h3 { font-size: clamp(1.1rem, 2.2vmin, 1.6rem); margin: 0 0 1vmin; padding-bottom: 0.5vmin; border-bottom: 2px solid #e67e22; color: #2c3e50; }
+  #cover .word-box ul { margin: 0; padding-left: 1.2rem; font-size: clamp(1.05rem, 2.4vmin, 2.2rem); color: #34495e; line-height: 1.8; }
+  #cover .audience { font-size: clamp(1rem, 2vmin, 1.5rem); color: #7f8c8d; margin-top: 1vmin; }
+  #cover button { margin-top: 2vmin; padding: 1vmin 3vmin; font-size: clamp(1.2rem, 2.5vmin, 2rem); background: #e67e22; color: white; border: none; border-radius: 8px; cursor: pointer; min-height: max(3rem, 7vmin); touch-action: manipulation; }
+  #cover button:active { background: #d35400; }
+  #practice { display: none; flex: 1; overflow: hidden; }
+  #practice.active { display: flex; flex-direction: column; }
+  #main { display: flex; flex: 1; overflow: hidden; }
+  .col { display: flex; flex-direction: column; overflow: auto; padding: 2vmin; }
+  .col-left { flex: 0 0 60%; min-width: 0; }
+  .col-right { flex: 0 0 40%; min-width: 0; background: #fafafa; border-left: 1px solid #eee; }
+  @media (max-width: 899px) {
+    #main { flex-direction: column; }
+    .col-left, .col-right { flex: 1; width: 100%; border-left: none; border-top: 1px solid #eee; }
+  }
+  .progress { font-size: clamp(1rem, 2.4vmin, 1.5rem); color: #7f8c8d; margin-bottom: 1vmin; display: flex; justify-content: space-between; align-items: center; }
+  .qtype { font-size: clamp(1rem, 2.4vmin, 1.4rem); color: #e67e22; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .stem { font-size: clamp(1.4rem, 3.6vmin, 2.8rem); line-height: 1.5; color: #2c3e50; margin-bottom: 2vmin; font-weight: 500; }
+  .prompt { font-size: clamp(1.3rem, 3.2vmin, 2.4rem); line-height: 1.6; color: #34495e; margin-bottom: 2vmin; }
+  .word-chips { display: flex; flex-wrap: wrap; gap: 1vmin; margin-bottom: 2vmin; }
+  .chip { padding: 0.8vmin 1.5vmin; font-size: clamp(1.15rem, 3.2vmin, 4.5rem); background: #e8f4fd; border: 2px solid #3498db; border-radius: 30px; cursor: pointer; min-height: max(3rem, 7vmin); touch-action: manipulation; transition: all 0.2s; user-select: none; }
+  .chip.selected { background: #3498db; color: white; border-color: #2980b9; }
+  .chip.placed { background: #2ecc71; color: white; border-color: #27ae60; cursor: default; }
+  .chip.placed:hover { background: #27ae60; }
+  .boxes { display: flex; flex-direction: column; gap: 1.5vmin; }
+  .box { padding: 1.5vmin; font-size: clamp(1.2rem, 3.2vmin, 4.5rem); background: white; border: 2px solid #bdc3c7; border-radius: 12px; min-height: max(5rem, 12vmin); touch-action: manipulation; transition: border-color 0.2s; }
+  .box h4 { margin: 0 0 1vmin; font-size: clamp(1.1rem, 2.6vmin, 1.7rem); color: #2c3e50; border-bottom: 1px solid #eee; padding-bottom: 0.5vmin; }
+  .box .items { display: flex; flex-wrap: wrap; gap: 0.8vmin; min-height: 3vmin; }
+  .box .chip { background: #f8f9fa; border-color: #2ecc71; color: #27ae60; cursor: pointer; }
+  .box .chip:hover { background: #e8f8f0; }
+  .box.active { border-color: #e67e22; box-shadow: 0 0 0 3px rgba(230,126,34,0.2); }
+  .matching-area { display: flex; flex-direction: column; gap: 1.5vmin; }
+  .card-row { display: flex; gap: 1.5vmin; }
+  .card-col { flex: 1; display: flex; flex-direction: column; gap: 1vmin; }
+  .card { padding: 1.5vmin; font-size: clamp(1.15rem, 3.2vmin, 4.5rem); background: white; border: 2px solid #bdc3c7; border-radius: 12px; cursor: pointer; min-height: max(3.5rem, 8vmin); touch-action: manipulation; display: flex; align-items: center; justify-content: center; text-align: center; transition: all 0.2s; user-select: none; }
+  .card:hover { border-color: #3498db; }
+  .card.selected { border-color: #e67e22; box-shadow: 0 0 0 3px rgba(230,126,34,0.3); background: #fff8f0; }
+  .card.matched { border-color: #2ecc71; background: #e8f8f0; color: #27ae60; cursor: default; }
+  .card.wrong { border-color: #e74c3c; background: #fdf0f0; animation: shake 0.4s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
+  .mcq-options { display: flex; flex-direction: column; gap: 1vmin; }
+  .mcq-option { padding: 1.5vmin 2vmin; font-size: clamp(1.2rem, 3.2vmin, 4.5rem); background: white; border: 2px solid #bdc3c7; border-radius: 12px; cursor: pointer; min-height: max(3.5rem, 8vmin); touch-action: manipulation; display: flex; align-items: center; gap: 1vmin; transition: all 0.2s; }
+  .mcq-option:hover { border-color: #3498db; background: #f0f8ff; }
+  .mcq-option.selected { border-color: #e67e22; background: #fff8f0; }
+  .mcq-option.correct { border-color: #2ecc71; background: #e8f8f0; color: #27ae60; }
+  .mcq-option.wrong { border-color: #e74c3c; background: #fdf0f0; color: #e74c3c; }
+  .mcq-option .label { flex: 0 0 auto; font-weight: 600; color: #7f8c8d; }
+  .mcq-option.correct .label, .mcq-option.wrong .label { color: inherit; }
+  .actions { display: flex; gap: 1.5vmin; margin-top: 2vmin; flex-wrap: wrap; }
+  .btn { padding: 1vmin 2.5vmin; font-size: clamp(1.1rem, 2.2vmin, 1.7rem); border: none; border-radius: 8px; cursor: pointer; min-height: max(3rem, 7vmin); touch-action: manipulation; font-weight: 500; transition: all 0.2s; }
+  .btn-primary { background: #e67e22; color: white; }
+  .btn-primary:active { background: #d35400; }
+  .btn-secondary { background: #95a5a6; color: white; }
+  .btn-secondary:active { background: #7f8c8d; }
+  .btn-success { background: #2ecc71; color: white; }
+  .btn-success:active { background: #27ae60; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .explain { margin-top: 2vmin; padding: 1.5vmin; font-size: clamp(1rem, 2.4vmin, 1.6rem); line-height: 1.7; background: #fff8f0; border-left: 4px solid #e67e22; border-radius: 0 8px 8px 0; color: #34495e; white-space: pre-wrap; }
+  .hint { margin: 0 0 1vmin; font-size: clamp(1rem, 2.4vmin, 1.6rem); color: #c0392b; }
+  .hidden { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <div id="cover">
+    <h1 id="coverHeading"></h1>
+    <div class="focus" id="coverFocus"></div>
+    <div class="intro" id="coverIntro"></div>
+    <div class="word-boxes">
+      <div class="word-box">
+        <h3>Festive foods</h3>
+        <ul id="foodsList"></ul>
+      </div>
+      <div class="word-box">
+        <h3>Festive activities</h3>
+        <ul id="activitiesList"></ul>
+      </div>
+    </div>
+    <div class="audience" id="coverAudience"></div>
+    <button type="button" id="startBtn">開始練習</button>
+  </div>
+  <div id="practice">
+    <div id="main">
+      <div class="col col-left" id="colLeft">
+        <div class="progress">
+          <span class="qtype" id="qtypeLabel"></span>
+          <span id="progressText"></span>
+        </div>
+        <div id="leftContent"></div>
+      </div>
+      <div class="col col-right" id="colRight">
+        <div id="rightContent"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+const CONTENT = {
+  "title": "中一英文｜Unit 5 節日食物與活動詞彙",
+  "html_title": "中一英文｜節日食物與活動詞彙",
+  "slug": "eng-s1-u5-festive-vocab",
+  "unit": "Unit 5 Time to celebrate!",
+  "minutes": 16,
+  "total": 14,
+  "q_order": [
+    "c1",
+    "m1",
+    "m2",
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07",
+    "q08",
+    "q09",
+    "q10",
+    "q11"
+  ],
+  "cover": {
+    "heading": "Unit 5 Time to celebrate!",
+    "focus": "Festive foods 與 Festive activities",
+    "intro": "先把詞分成食物和活動兩類，再把詞和節日配對，最後用句子選出正確的詞。本頁詞彙全部來自課本詞表；節日—食物與節日—活動的配對以課本菜單／日曆為準。",
+    "audience": "對象：兒子｜中一",
+    "word_box_foods": [
+      "glutinous rice balls",
+      "ping on bun",
+      "roast turkey",
+      "turnip cake",
+      "mooncake",
+      "rice dumplings",
+      "sweets",
+      "vegetarian food"
+    ],
+    "word_box_activities": [
+      "buy peach blossoms",
+      "exchange gifts",
+      "sweep family graves",
+      "watch dragon boat races",
+      "carry lanterns",
+      "have a reunion dinner",
+      "watch a parade",
+      "watch fireworks"
+    ]
+  },
+  "classify": [
+    {
+      "id": "c1",
+      "type": 17,
+      "prompt": "把下列單詞分到正確的箱子。先點單詞，再點箱子。核對前可以改。",
+      "boxes": [
+        "Festive foods",
+        "Festive activities"
+      ],
+      "items": [
+        {
+          "word": "mooncake",
+          "box": "Festive foods"
+        },
+        {
+          "word": "rice dumplings",
+          "box": "Festive foods"
+        },
+        {
+          "word": "roast turkey",
+          "box": "Festive foods"
+        },
+        {
+          "word": "turnip cake",
+          "box": "Festive foods"
+        },
+        {
+          "word": "ping on bun",
+          "box": "Festive foods"
+        },
+        {
+          "word": "carry lanterns",
+          "box": "Festive activities"
+        },
+        {
+          "word": "exchange gifts",
+          "box": "Festive activities"
+        },
+        {
+          "word": "sweep family graves",
+          "box": "Festive activities"
+        },
+        {
+          "word": "watch fireworks",
+          "box": "Festive activities"
+        },
+        {
+          "word": "have a reunion dinner",
+          "box": "Festive activities"
+        }
+      ],
+      "explain": "Festive foods 是節日食物，例如 mooncake、rice dumplings、roast turkey、turnip cake、ping on bun。Festive activities 是節日活動，例如 carry lanterns、exchange gifts、sweep family graves、watch fireworks、have a reunion dinner。注意 have a reunion dinner 是活動，不是食物名稱。"
+    }
+  ],
+  "matching": [
+    {
+      "id": "m1",
+      "type": 13,
+      "prompt": "把節日食物和節日配對。先點一張，再點另一張。配錯會翻回去，核對前可以改。",
+      "pairs": [
+        {
+          "word": "rice dumplings",
+          "clue": "Dragon Boat Festival — steamed in bamboo leaves"
+        },
+        {
+          "word": "turnip cake",
+          "clue": "Chinese New Year — rice flour and shredded radish"
+        },
+        {
+          "word": "roast turkey",
+          "clue": "Christmas — Gobble gobble"
+        },
+        {
+          "word": "glutinous rice balls",
+          "clue": "Spring Lantern Festival — often in sweet ginger soup"
+        },
+        {
+          "word": "ping on bun",
+          "clue": "Cheung Chau Bun Festival — lotus seed paste filling"
+        }
+      ],
+      "explain": "課本菜單配對：rice dumplings → Dragon Boat Festival；turnip cake → Chinese New Year；roast turkey → Christmas；glutinous rice balls → Spring Lantern Festival；ping on bun → Cheung Chau Bun Festival。注意拼寫是 ping on bun，不是 ping an bun。"
+    },
+    {
+      "id": "m2",
+      "type": 13,
+      "prompt": "把節日活動和節日配對。先點一張，再點另一張。配錯會翻回去，核對前可以改。",
+      "pairs": [
+        {
+          "word": "buy peach blossoms",
+          "clue": "Chinese New Year — at the flower market"
+        },
+        {
+          "word": "sweep family graves",
+          "clue": "Ching Ming Festival"
+        },
+        {
+          "word": "watch a parade",
+          "clue": "Cheung Chau Bun Festival"
+        },
+        {
+          "word": "watch dragon boat races",
+          "clue": "Dragon Boat Festival"
+        },
+        {
+          "word": "carry lanterns",
+          "clue": "Mid-Autumn Festival"
+        }
+      ],
+      "explain": "課本日曆配對：buy peach blossoms → Chinese New Year；sweep family graves → Ching Ming Festival；watch a parade → Cheung Chau Bun Festival；watch dragon boat races → Dragon Boat Festival；carry lanterns → Mid-Autumn Festival。"
+    }
+  ],
+  "mcq": [
+    {
+      "id": "q01",
+      "type": 1,
+      "stem": "At the Mid-Autumn Festival, people often eat a ______.",
+      "options": [
+        "mooncake",
+        "roast turkey",
+        "ping on bun",
+        "turnip cake"
+      ],
+      "answer": 0,
+      "explain": "課本菜單：mooncake（月餅，常有 salted egg yolks）對應 Mid-Autumn Festival。"
+    },
+    {
+      "id": "q02",
+      "type": 1,
+      "stem": "On Halloween, children often get ______ when they go trick-or-treating.",
+      "options": [
+        "sweets",
+        "mooncake",
+        "rice dumplings",
+        "vegetarian food"
+      ],
+      "answer": 0,
+      "explain": "課本菜單：sweets 對應 Halloween（trick-or-treating）。"
+    },
+    {
+      "id": "q03",
+      "type": 1,
+      "stem": "On Buddha's Birthday, the festive food in the word box is ______.",
+      "options": [
+        "vegetarian food",
+        "roast turkey",
+        "sweets",
+        "turnip cake"
+      ],
+      "answer": 0,
+      "explain": "課本菜單：vegetarian food（no meat）對應 Buddha's Birthday。"
+    },
+    {
+      "id": "q04",
+      "type": 1,
+      "stem": "At Christmas, people often ______ with friends and family.",
+      "options": [
+        "exchange gifts",
+        "sweep family graves",
+        "carry lanterns",
+        "watch dragon boat races"
+      ],
+      "answer": 0,
+      "explain": "課本日曆：exchange gifts 對應 Christmas。"
+    },
+    {
+      "id": "q05",
+      "type": 1,
+      "stem": "Over Victoria Harbour at Chinese New Year, many people ______.",
+      "options": [
+        "watch fireworks",
+        "carry lanterns",
+        "watch a parade",
+        "exchange gifts"
+      ],
+      "answer": 0,
+      "explain": "課本日曆：watch fireworks 對應 Chinese New Year（over Victoria Harbour）。"
+    },
+    {
+      "id": "q06",
+      "type": 1,
+      "stem": "At grandma's house at Chinese New Year, families often ______.",
+      "options": [
+        "have a reunion dinner",
+        "watch dragon boat races",
+        "carry lanterns",
+        "exchange gifts"
+      ],
+      "answer": 0,
+      "explain": "課本日曆：have a reunion dinner 對應 Chinese New Year（at grandma's）。"
+    },
+    {
+      "id": "q07",
+      "type": 1,
+      "stem": "Which food goes with the Cheung Chau Bun Festival?",
+      "options": [
+        "ping on bun",
+        "mooncake",
+        "roast turkey",
+        "sweets"
+      ],
+      "answer": 0,
+      "explain": "課本菜單：ping on bun（lotus seed paste filling）對應 Cheung Chau Bun Festival。"
+    },
+    {
+      "id": "q08",
+      "type": 1,
+      "stem": "Which activity goes with Ching Ming Festival?",
+      "options": [
+        "sweep family graves",
+        "buy peach blossoms",
+        "watch fireworks",
+        "carry lanterns"
+      ],
+      "answer": 0,
+      "explain": "課本日曆：sweep family graves 對應 Ching Ming Festival。buy peach blossoms 和 watch fireworks 屬於 Chinese New Year。"
+    },
+    {
+      "id": "q09",
+      "type": 1,
+      "stem": "Which word is a festive food, not an activity?",
+      "options": [
+        "glutinous rice balls",
+        "carry lanterns",
+        "watch a parade",
+        "exchange gifts"
+      ],
+      "answer": 0,
+      "explain": "glutinous rice balls 是節日食物。另外三個都是 Festive activities。"
+    },
+    {
+      "id": "q10",
+      "type": 1,
+      "stem": "Which word is a festive activity, not a food?",
+      "options": [
+        "watch dragon boat races",
+        "mooncake",
+        "turnip cake",
+        "vegetarian food"
+      ],
+      "answer": 0,
+      "explain": "watch dragon boat races 是節日活動。另外三個都是 Festive foods。"
+    },
+    {
+      "id": "q11",
+      "type": 1,
+      "stem": "Which spelling is used in the textbook word list?",
+      "options": [
+        "ping on bun",
+        "ping an bun",
+        "ping'on bun",
+        "pingon bun"
+      ],
+      "answer": 0,
+      "explain": "課本詞表拼寫是 ping on bun（分開寫 on）。"
+    }
+  ]
+};
+
+const qOrder = CONTENT.q_order;
+const TOTAL = qOrder.length;
+let i = -1;
+let inited = false;
+function doInit(){
+  if (inited) return;
+  inited = true;
+  elhReport({type: "init", total: TOTAL});
+}
+function boxShort(name){
+  const n = String(name || "").toLowerCase();
+  if (n.includes("food")) return "food";
+  if (n.includes("activ")) return "act";
+  return name;
+}
+function classifyMapString(map, items){
+  return items.map(it => it.word + "=" + boxShort((map || {})[it.word] || "")).join("|");
+}
+function classifyAnswerString(items){
+  return items.map(it => it.word + "=" + boxShort(it.box)).join("|");
+}
+function festShort(clue){
+  const s = String(clue || "");
+  const cut = s.indexOf("—");
+  return (cut >= 0 ? s.slice(0, cut) : s).trim();
+}
+function matchMapString(pairsMap, pairs){
+  return pairs.map(p => p.word + "=" + festShort((pairsMap || {})[p.word] || "")).join("|");
+}
+function matchAnswerString(pairs){
+  return pairs.map(p => p.word + "=" + festShort(p.clue)).join("|");
+}
+function showHint(msg){
+  let h = document.getElementById("checkHint");
+  if (!h) {
+    h = document.createElement("div");
+    h.id = "checkHint";
+    h.className = "hint";
+    const actions = document.getElementById("actions");
+    if (actions && actions.parentNode) actions.parentNode.insertBefore(h, actions);
+    else document.getElementById("rightContent").appendChild(h);
+  }
+  h.textContent = msg;
+  h.classList.remove("hidden");
+}
+const states = Array.from({length: TOTAL}, () => ({
+  picked: null,
+  revealed: false,
+  placements: {},
+  pairs: {},
+  clueOrder: null,
+  selectedWord: null,
+  selectedClue: null,
+  selectedOption: null
+}));
+
+function getQuestion(qid) {
+  if (qid === 'c1') return CONTENT.classify.find(q => q.id === qid);
+  if (qid === 'm1' || qid === 'm2') return CONTENT.matching.find(q => q.id === qid);
+  return CONTENT.mcq.find(q => q.id === qid);
+}
+
+function elhState() {
+  if (i < 0) return;
+  const data = {
+    i: i,
+    p: states.map(s => s.picked),
+    r: states.map(s => s.revealed),
+    placements: states.map(s => s.placements),
+    pairs: states.map(s => s.pairs),
+    clueOrder: states.map(s => s.clueOrder),
+    selectedWord: states.map(s => s.selectedWord),
+    selectedClue: states.map(s => s.selectedClue),
+    selectedOption: states.map(s => s.selectedOption)
+  };
+  elhReport({type: "state", data: data});
+}
+
+function initCover() {
+  document.getElementById('coverHeading').textContent = CONTENT.cover.heading;
+  document.getElementById('coverFocus').textContent = CONTENT.cover.focus;
+  document.getElementById('coverIntro').textContent = CONTENT.cover.intro;
+  document.getElementById('coverAudience').textContent = CONTENT.cover.audience;
+  const foodsList = document.getElementById('foodsList');
+  const activitiesList = document.getElementById('activitiesList');
+  foodsList.innerHTML = CONTENT.cover.word_box_foods.map(w => `<li>${w}</li>`).join('');
+  activitiesList.innerHTML = CONTENT.cover.word_box_activities.map(w => `<li>${w}</li>`).join('');
+  document.getElementById('startBtn').addEventListener('click', () => {
+    document.getElementById('cover').style.display = 'none';
+    document.getElementById('practice').classList.add('active');
+    i = 0;
+    doInit();
+    render();
+  });
+}
+
+function render() {
+  const qid = qOrder[i];
+  const q = getQuestion(qid);
+  const state = states[i];
+  document.getElementById('qtypeLabel').textContent = getTypeLabel(q);
+  document.getElementById('progressText').textContent = `第 ${i+1} 題 / 共 ${TOTAL} 題`;
+  const left = document.getElementById('leftContent');
+  const right = document.getElementById('rightContent');
+  left.innerHTML = '';
+  right.innerHTML = '';
+
+  if (qid === 'c1') renderClassify(q, state, left, right);
+  else if (qid === 'm1' || qid === 'm2') renderMatching(q, state, left, right);
+  else renderMCQ(q, state, left, right);
+
+  elhState();
+}
+
+function getTypeLabel(q) {
+  if (q.type === 17) return '分類';
+  if (q.type === 13) return '配對';
+  if (q.type === 1) return '選擇題';
+  return '';
+}
+
+function renderClassify(q, state, left, right) {
+  // If already revealed, show the revealed view directly
+  if (state.revealed) {
+    renderClassifyRevealed(q, state, left, right);
+    return;
+  }
+
+  left.innerHTML = `<div class="stem">${q.prompt}</div><div class="word-chips" id="wordChips"></div>`;
+  const chips = document.getElementById('wordChips');
+  q.items.forEach(item => {
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.textContent = item.word;
+    chip.dataset.word = item.word;
+    if (state.placements[item.word]) {
+      chip.classList.add('placed');
+    }
+    chip.addEventListener('click', () => {
+      if (state.revealed) return;
+      if (chip.classList.contains('placed')) {
+        delete state.placements[item.word];
+        chip.classList.remove('placed');
+        state.selectedWord = null;
+        updateChips();
+        updateBoxes();
+      } else {
+        document.querySelectorAll('.chip.selected').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        state.selectedWord = item.word;
+      }
+    });
+    chips.appendChild(chip);
+  });
+
+  right.innerHTML = `<div class="boxes" id="boxes"></div><div class="actions" id="actions"></div><div class="explain hidden" id="explain"></div>`;
+  const boxes = document.getElementById('boxes');
+  q.boxes.forEach(boxName => {
+    const box = document.createElement('div');
+    box.className = 'box';
+    box.dataset.box = boxName;
+    box.innerHTML = `<h4>${boxName}</h4><div class="items" id="items-${boxName.replace(/\s+/g,'')}"></div>`;
+    boxes.appendChild(box);
+    box.addEventListener('click', () => {
+      if (state.revealed || !state.selectedWord) return;
+      state.placements[state.selectedWord] = boxName;
+      state.selectedWord = null;
+      updateChips();
+      updateBoxes();
+    });
+  });
+
+  const actions = document.getElementById('actions');
+  const checkBtn = document.createElement('button');
+  checkBtn.type = 'button';
+  checkBtn.className = 'btn btn-primary';
+  checkBtn.textContent = '核對本局';
+  checkBtn.addEventListener('click', () => checkClassify(q, state));
+  actions.appendChild(checkBtn);
+  const showBtn = document.createElement('button');
+  showBtn.type = 'button';
+  showBtn.className = 'btn btn-secondary';
+  showBtn.textContent = '顯示答案';
+  showBtn.addEventListener('click', () => showClassifyAnswer(q, state));
+  actions.appendChild(showBtn);
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'btn btn-success hidden';
+  nextBtn.id = 'nextBtn';
+  nextBtn.textContent = i < TOTAL - 1 ? '下一題' : '本練習題目已全部揭曉';
+  if (i === TOTAL - 1) nextBtn.disabled = true;
+  nextBtn.addEventListener('click', () => { if (i < TOTAL - 1) { i++; render(); } });
+  actions.appendChild(nextBtn);
+
+  function updateChips() {
+    document.querySelectorAll('.chip').forEach(chip => {
+      const w = chip.dataset.word;
+      chip.classList.remove('selected');
+      if (state.placements[w]) {
+        chip.classList.add('placed');
+      } else {
+        chip.classList.remove('placed');
+      }
+    });
+  }
+  function updateBoxes() {
+    q.boxes.forEach(boxName => {
+      const container = document.getElementById(`items-${boxName.replace(/\s+/g,'')}`);
+      container.innerHTML = '';
+      Object.entries(state.placements).forEach(([word, box]) => {
+        if (box === boxName) {
+          const chip = document.createElement('div');
+          chip.className = 'chip';
+          chip.textContent = word;
+          chip.dataset.word = word;
+          chip.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (state.revealed) return;
+            if (state.selectedWord) {
+              state.placements[state.selectedWord] = boxName;
+              state.selectedWord = null;
+              updateChips();
+              updateBoxes();
+              return;
+            }
+            delete state.placements[word];
+            updateChips();
+            updateBoxes();
+          });
+          container.appendChild(chip);
+        }
+      });
+    });
+  }
+  updateBoxes();
+
+  function checkClassify(q, state) {
+    if (state.revealed) return;
+    const placedCount = q.items.filter(item => state.placements[item.word]).length;
+    if (placedCount < q.items.length) {
+      showHint("請先把 " + q.items.length + " 個詞都放進箱子，再按核對。");
+      return;
+    }
+    let allCorrect = true;
+    q.items.forEach(item => {
+      if (state.placements[item.word] !== item.box) allCorrect = false;
+    });
+    state.revealed = true;
+    const answerStr = classifyAnswerString(q.items);
+    const pickedStr = classifyMapString(state.placements, q.items);
+    state.picked = pickedStr;
+    elhReport({
+      type: 'answer',
+      q: q.id,
+      choice: pickedStr,
+      correct: allCorrect,
+      text: elhText(q.prompt),
+      picked: pickedStr,
+      answer: answerStr
+    });
+    showResult(q, state, allCorrect);
+  }
+
+  function showClassifyAnswer(q, state) {
+    if (state.revealed) return;
+    const placedCount = q.items.filter(item => state.placements[item.word]).length;
+    const allPlaced = placedCount === q.items.length;
+    let allCorrect = false;
+    if (allPlaced) {
+      allCorrect = q.items.every(item => state.placements[item.word] === item.box);
+    }
+    const answerStr = classifyAnswerString(q.items);
+    const pickedStr = allPlaced ? classifyMapString(state.placements, q.items) : null;
+    state.revealed = true;
+    state.picked = pickedStr;
+    elhReport({
+      type: 'answer',
+      q: q.id,
+      choice: pickedStr,
+      correct: allPlaced ? allCorrect : false,
+      text: elhText(q.prompt),
+      picked: pickedStr,
+      answer: answerStr
+    });
+    const correctPlacements = {};
+    q.items.forEach(item => { correctPlacements[item.word] = item.box; });
+    state.placements = {...correctPlacements};
+    updateChips();
+    updateBoxes();
+    showResult(q, state, allPlaced ? allCorrect : false);
+  }
+
+  function showResult(q, state, correct) {
+    const hint = document.getElementById('checkHint');
+    if (hint) hint.classList.add('hidden');
+    document.getElementById('explain').textContent = q.explain;
+    document.getElementById('explain').classList.remove('hidden');
+    document.querySelectorAll('.box').forEach(b => b.style.pointerEvents = 'none');
+    document.querySelectorAll('.chip').forEach(c => c.style.pointerEvents = 'none');
+    document.querySelector('.btn-primary').classList.add('hidden');
+    document.querySelector('.btn-secondary').classList.add('hidden');
+    document.getElementById('nextBtn').classList.remove('hidden');
+    elhState();
+  }
+}
+
+function renderClassifyRevealed(q, state, left, right) {
+  left.innerHTML = `<div class="stem">${q.prompt}</div><div class="word-chips" id="wordChips"></div>`;
+  const chips = document.getElementById('wordChips');
+  q.items.forEach(item => {
+    const chip = document.createElement('div');
+    chip.className = 'chip placed';
+    chip.textContent = item.word;
+    chip.dataset.word = item.word;
+    chip.style.pointerEvents = 'none';
+    chips.appendChild(chip);
+  });
+
+  right.innerHTML = `<div class="boxes" id="boxes"></div><div class="actions" id="actions"></div><div class="explain" id="explain"></div>`;
+  const boxes = document.getElementById('boxes');
+  q.boxes.forEach(boxName => {
+    const box = document.createElement('div');
+    box.className = 'box';
+    box.dataset.box = boxName;
+    box.style.pointerEvents = 'none';
+    box.innerHTML = `<h4>${boxName}</h4><div class="items" id="items-${boxName.replace(/\s+/g,'')}"></div>`;
+    boxes.appendChild(box);
+  });
+
+  const actions = document.getElementById('actions');
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'btn btn-success';
+  nextBtn.id = 'nextBtn';
+  nextBtn.textContent = i < TOTAL - 1 ? '下一題' : '本練習題目已全部揭曉';
+  if (i === TOTAL - 1) nextBtn.disabled = true;
+  nextBtn.addEventListener('click', () => { if (i < TOTAL - 1) { i++; render(); } });
+  actions.appendChild(nextBtn);
+
+  // Keep the student's placements after 核對本局; 顯示答案 already snapped to the official boxes.
+  q.boxes.forEach(boxName => {
+    const container = document.getElementById(`items-${boxName.replace(/\s+/g,'')}`);
+    container.innerHTML = '';
+    Object.entries(state.placements || {}).forEach(([word, box]) => {
+      if (box === boxName) {
+        const chip = document.createElement('div');
+        chip.className = 'chip placed';
+        chip.textContent = word;
+        chip.style.pointerEvents = 'none';
+        container.appendChild(chip);
+      }
+    });
+  });
+
+  document.getElementById('explain').textContent = q.explain;
+  elhState();
+}
+
+function renderMatching(q, state, left, right) {
+  // If already revealed, show the revealed view directly
+  if (state.revealed) {
+    renderMatchingRevealed(q, state, left, right);
+    return;
+  }
+
+  if (!state.clueOrder) {
+    state.clueOrder = q.pairs.map((_, idx) => idx);
+    for (let k = state.clueOrder.length - 1; k > 0; k--) {
+      const j = Math.floor(Math.random() * (k + 1));
+      [state.clueOrder[k], state.clueOrder[j]] = [state.clueOrder[j], state.clueOrder[k]];
+    }
+  }
+  left.innerHTML = `<div class="stem">${q.prompt}</div><div class="matching-area" id="matchLeft"></div>`;
+  right.innerHTML = `<div class="matching-area" id="matchRight"></div><div class="actions" id="actions"></div><div class="explain hidden" id="explain"></div>`;
+  const matchLeft = document.getElementById('matchLeft');
+  const matchRight = document.getElementById('matchRight');
+  const wordCol = document.createElement('div');
+  wordCol.className = 'card-col';
+  const clueCol = document.createElement('div');
+  clueCol.className = 'card-col';
+  matchLeft.appendChild(wordCol);
+  matchRight.appendChild(clueCol);
+
+  q.pairs.forEach((pair, idx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.textContent = pair.word;
+    card.dataset.word = pair.word;
+    card.dataset.index = idx;
+    if (state.pairs[pair.word]) card.classList.add('matched');
+    if (state.selectedWord === pair.word) card.classList.add('selected');
+    card.addEventListener('click', () => {
+      if (state.revealed || state.pairs[pair.word]) return;
+      if (state.selectedWord === pair.word) {
+        state.selectedWord = null;
+      } else {
+        state.selectedWord = pair.word;
+      }
+      if (state.selectedClue) {
+        // Check if this is a correct pair
+        const correctClue = q.pairs.find(p => p.word === state.selectedWord).clue;
+        if (state.selectedClue === correctClue) {
+          state.pairs[state.selectedWord] = state.selectedClue;
+        } else {
+          // Wrong pair - show wrong animation then clear
+          const wordCard = document.querySelector(`.card[data-word="${state.selectedWord}"]`);
+          const clueCard = document.querySelector(`.card[data-clue="${state.selectedClue}"]`);
+          if (wordCard) wordCard.classList.add('wrong');
+          if (clueCard) clueCard.classList.add('wrong');
+          setTimeout(() => {
+            if (wordCard) wordCard.classList.remove('wrong');
+            if (clueCard) clueCard.classList.remove('wrong');
+          }, 400);
+        }
+        state.selectedWord = null;
+        state.selectedClue = null;
+      }
+      renderMatching(q, state, left, right);
+    });
+    wordCol.appendChild(card);
+  });
+
+  state.clueOrder.forEach((idx, pos) => {
+    const pair = q.pairs[idx];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.textContent = pair.clue;
+    card.dataset.clue = pair.clue;
+    card.dataset.index = idx;
+    if (Object.values(state.pairs).includes(pair.clue)) card.classList.add('matched');
+    if (state.selectedClue === pair.clue) card.classList.add('selected');
+    card.addEventListener('click', () => {
+      if (state.revealed || Object.values(state.pairs).includes(pair.clue)) return;
+      if (state.selectedClue === pair.clue) {
+        state.selectedClue = null;
+      } else {
+        state.selectedClue = pair.clue;
+      }
+      if (state.selectedWord) {
+        // Check if this is a correct pair
+        const correctClue = q.pairs.find(p => p.word === state.selectedWord).clue;
+        if (state.selectedClue === correctClue) {
+          state.pairs[state.selectedWord] = state.selectedClue;
+        } else {
+          // Wrong pair - show wrong animation then clear
+          const wordCard = document.querySelector(`.card[data-word="${state.selectedWord}"]`);
+          const clueCard = document.querySelector(`.card[data-clue="${state.selectedClue}"]`);
+          if (wordCard) wordCard.classList.add('wrong');
+          if (clueCard) clueCard.classList.add('wrong');
+          setTimeout(() => {
+            if (wordCard) wordCard.classList.remove('wrong');
+            if (clueCard) clueCard.classList.remove('wrong');
+          }, 400);
+        }
+        state.selectedWord = null;
+        state.selectedClue = null;
+      }
+      renderMatching(q, state, left, right);
+    });
+    clueCol.appendChild(card);
+  });
+
+  const actions = document.getElementById('actions');
+  const checkBtn = document.createElement('button');
+  checkBtn.type = 'button';
+  checkBtn.className = 'btn btn-primary';
+  checkBtn.textContent = '核對本局';
+  checkBtn.addEventListener('click', () => checkMatching(q, state));
+  actions.appendChild(checkBtn);
+  const showBtn = document.createElement('button');
+  showBtn.type = 'button';
+  showBtn.className = 'btn btn-secondary';
+  showBtn.textContent = '顯示答案';
+  showBtn.addEventListener('click', () => showMatchingAnswer(q, state));
+  actions.appendChild(showBtn);
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'btn btn-success hidden';
+  nextBtn.id = 'nextBtn';
+  nextBtn.textContent = i < TOTAL - 1 ? '下一題' : '本練習題目已全部揭曉';
+  if (i === TOTAL - 1) nextBtn.disabled = true;
+  nextBtn.addEventListener('click', () => { if (i < TOTAL - 1) { i++; render(); } });
+  actions.appendChild(nextBtn);
+
+  function checkMatching(q, state) {
+    if (state.revealed) return;
+    const pairedCount = q.pairs.filter(pair => state.pairs[pair.word]).length;
+    if (pairedCount < q.pairs.length) {
+      showHint("請先完成 " + q.pairs.length + " 組配對，再按核對。");
+      return;
+    }
+    let allCorrect = true;
+    q.pairs.forEach(pair => {
+      if (state.pairs[pair.word] !== pair.clue) allCorrect = false;
+    });
+    state.revealed = true;
+    const pickedStr = matchMapString(state.pairs, q.pairs);
+    state.picked = pickedStr;
+    const answerStr = matchAnswerString(q.pairs);
+    elhReport({
+      type: 'answer',
+      q: q.id,
+      choice: pickedStr,
+      correct: allCorrect,
+      text: elhText(q.prompt),
+      picked: pickedStr,
+      answer: answerStr
+    });
+    showMatchingResult(q, state, allCorrect);
+  }
+
+  function showMatchingAnswer(q, state) {
+    if (state.revealed) return;
+    const pairedCount = q.pairs.filter(pair => state.pairs[pair.word]).length;
+    const allPaired = pairedCount === q.pairs.length;
+    let allCorrect = false;
+    if (allPaired) {
+      allCorrect = q.pairs.every(pair => state.pairs[pair.word] === pair.clue);
+    }
+    const answerStr = matchAnswerString(q.pairs);
+    const pickedStr = allPaired ? matchMapString(state.pairs, q.pairs) : null;
+    state.revealed = true;
+    state.picked = pickedStr;
+    elhReport({
+      type: 'answer',
+      q: q.id,
+      choice: pickedStr,
+      correct: allPaired ? allCorrect : false,
+      text: elhText(q.prompt),
+      picked: pickedStr,
+      answer: answerStr
+    });
+    const correctPairs = {};
+    q.pairs.forEach(pair => { correctPairs[pair.word] = pair.clue; });
+    state.pairs = {...correctPairs};
+    renderMatching(q, state, left, right);
+  }
+
+  function showMatchingResult(q, state, correct) {
+    const hint = document.getElementById('checkHint');
+    if (hint) hint.classList.add('hidden');
+    document.getElementById('explain').textContent = q.explain;
+    document.getElementById('explain').classList.remove('hidden');
+    document.querySelectorAll('.card').forEach(c => c.style.pointerEvents = 'none');
+    document.querySelector('.btn-primary').classList.add('hidden');
+    document.querySelector('.btn-secondary').classList.add('hidden');
+    document.getElementById('nextBtn').classList.remove('hidden');
+    elhState();
+  }
+}
+
+function renderMatchingRevealed(q, state, left, right) {
+  left.innerHTML = `<div class="stem">${q.prompt}</div><div class="matching-area" id="matchLeft"></div>`;
+  right.innerHTML = `<div class="matching-area" id="matchRight"></div><div class="actions" id="actions"></div><div class="explain" id="explain"></div>`;
+  const matchLeft = document.getElementById('matchLeft');
+  const matchRight = document.getElementById('matchRight');
+  const wordCol = document.createElement('div');
+  wordCol.className = 'card-col';
+  const clueCol = document.createElement('div');
+  clueCol.className = 'card-col';
+  matchLeft.appendChild(wordCol);
+  matchRight.appendChild(clueCol);
+
+  q.pairs.forEach((pair, idx) => {
+    const card = document.createElement('div');
+    card.className = 'card matched';
+    card.textContent = pair.word;
+    card.dataset.word = pair.word;
+    card.style.pointerEvents = 'none';
+    wordCol.appendChild(card);
+  });
+
+  q.pairs.forEach((pair, idx) => {
+    const card = document.createElement('div');
+    card.className = 'card matched';
+    card.textContent = pair.clue;
+    card.dataset.clue = pair.clue;
+    card.style.pointerEvents = 'none';
+    clueCol.appendChild(card);
+  });
+
+  const actions = document.getElementById('actions');
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'btn btn-success';
+  nextBtn.id = 'nextBtn';
+  nextBtn.textContent = i < TOTAL - 1 ? '下一題' : '本練習題目已全部揭曉';
+  if (i === TOTAL - 1) nextBtn.disabled = true;
+  nextBtn.addEventListener('click', () => { if (i < TOTAL - 1) { i++; render(); } });
+  actions.appendChild(nextBtn);
+
+  document.getElementById('explain').textContent = q.explain;
+  elhState();
+}
+
+function renderMCQ(q, state, left, right) {
+  left.innerHTML = `<div class="stem">${q.stem}</div>`;
+  right.innerHTML = `<div class="mcq-options" id="options"></div><div class="actions" id="actions"></div><div class="explain hidden" id="explain"></div>`;
+  const options = document.getElementById('options');
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mcq-option';
+    btn.dataset.index = idx;
+    btn.innerHTML = `<span class="label">${String.fromCharCode(65+idx)}.</span><span>${opt}</span>`;
+    if (state.revealed) {
+      if (idx === q.answer) btn.classList.add('correct');
+      else if (state.selectedOption === idx) btn.classList.add('wrong');
+      btn.style.pointerEvents = 'none';
+    } else {
+      if (state.selectedOption === idx) btn.classList.add('selected');
+      btn.addEventListener('click', () => {
+        if (state.revealed) return;
+        state.selectedOption = idx;
+        state.revealed = true;
+        state.picked = idx;
+        const correct = idx === q.answer;
+        elhReport({
+          type: 'answer',
+          q: q.id,
+          choice: idx,
+          correct: correct,
+          text: elhText(q.stem),
+          picked: q.options[idx],
+          answer: q.options[q.answer]
+        });
+        renderMCQ(q, state, left, right);
+      });
+    }
+    options.appendChild(btn);
+  });
+
+  const actions = document.getElementById('actions');
+  const showBtn = document.createElement('button');
+  showBtn.type = 'button';
+  showBtn.className = 'btn btn-secondary';
+  showBtn.textContent = '顯示答案';
+  showBtn.addEventListener('click', () => showMCQAnswer(q, state));
+  actions.appendChild(showBtn);
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'btn btn-success hidden';
+  nextBtn.id = 'nextBtn';
+  nextBtn.textContent = i < TOTAL - 1 ? '下一題' : '本練習題目已全部揭曉';
+  if (i === TOTAL - 1) nextBtn.disabled = true;
+  nextBtn.addEventListener('click', () => { if (i < TOTAL - 1) { i++; render(); } });
+  actions.appendChild(nextBtn);
+
+  if (state.revealed) {
+    document.getElementById('explain').textContent = q.explain;
+    document.getElementById('explain').classList.remove('hidden');
+    showBtn.classList.add('hidden');
+    nextBtn.classList.remove('hidden');
+  }
+  elhState();
+
+  function showMCQAnswer(q, state) {
+    if (state.revealed) return;
+    state.revealed = true;
+    state.selectedOption = q.answer;
+    state.picked = null;
+    elhReport({
+      type: 'answer',
+      q: q.id,
+      choice: null,
+      correct: false,
+      text: elhText(q.stem),
+      picked: null,
+      answer: q.options[q.answer]
+    });
+    renderMCQ(q, state, left, right);
+  }
+}
+
+window.addEventListener('message', function(e) {
+  var m = e.data;
+  if (!m || m.elh !== 1 || m.type !== 'restore' || e.source !== window.parent) return;
+  var d = m.data || {};
+  if (typeof d.i !== 'number' || d.i < 0 || d.i >= TOTAL) return;
+  i = d.i;
+  if (d.p) states.forEach((s, idx) => { s.picked = d.p[idx] ?? null; });
+  if (d.r) states.forEach((s, idx) => { s.revealed = !!d.r[idx]; });
+  if (d.placements) states.forEach((s, idx) => { s.placements = d.placements[idx] || {}; });
+  if (d.pairs) states.forEach((s, idx) => { s.pairs = d.pairs[idx] || {}; });
+  if (d.clueOrder) states.forEach((s, idx) => { s.clueOrder = d.clueOrder[idx] || null; });
+  if (d.selectedWord) states.forEach((s, idx) => { s.selectedWord = d.selectedWord[idx] || null; });
+  if (d.selectedClue) states.forEach((s, idx) => { s.selectedClue = d.selectedClue[idx] || null; });
+  if (d.selectedOption) states.forEach((s, idx) => { s.selectedOption = d.selectedOption[idx] ?? null; });
+  if (i >= 0) {
+    document.getElementById('cover').style.display = 'none';
+    document.getElementById('practice').classList.add('active');
+    doInit();
+  }
+  render();
+});
+
+initCover();
+</script>
+</body>
+</html>
