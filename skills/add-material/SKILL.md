@@ -5,7 +5,7 @@ description: 為 E_learning Hub（公開 GitHub 倉庫 JPAnsonWong/e-learning-hu
 
 # 新增教材到 E_learning Hub
 
-**規則版本：v4**（歷次更新見同資料夾的 `Version_Change.md`；已讀過舊版本的 AI 只需讀尚未讀過的版本）
+**規則版本：v5**（歷次更新見同資料夾的 `Version_Change.md`；已讀過舊版本的 AI 只需讀尚未讀過的版本）
 
 這份說明不依賴任何特定 AI 工具，只需要 `git`、`gh`（GitHub CLI）和 Node.js 18+。
 
@@ -39,7 +39,7 @@ content/<id>/meta.json
 - `<id>`：小寫英文、數字、連字號，全倉庫唯一，例如 `math-3d-fractions-01`。資料夾名必須等於 meta.json 的 `id`。
 
 ### 4. 製作 index.html
-- **單頁自足**：CSS、JS 都寫在同一檔內，圖片用 `data:` URI 或同資料夾相對路徑，不依賴外部網路資源。
+- **單頁自足**：CSS、JS 都寫在同一檔內，圖片用 `data:` URI 或同資料夾相對路徑，不依賴外部網路資源。**例外**：公開的 YouTube 影片可在教材頁內直接播放，僅限使用 YouTube 官方嵌入（`youtube.com` 或 `youtube-nocookie.com` 的播放器）；也可用文字連結開新分頁。這不是允許引用其他外部 CSS、JS、字體、圖片或 CDN。不要自動播放出聲（不要加 `autoplay=1`）；影片無法載入時，頁面其餘內容仍要可用。
 - 要能在手機、平板、電腦和 65 寸 4K 觸控大屏正常使用：用相對單位（`rem`、`vmin`、`clamp()`），按鈕和可點擊區域夠大（建議不小於 3rem），不依賴滑鼠懸停。
 - 網站會用 iframe 顯示教材，上方有一條約 3.6rem 的工具列，頁面不要假設自己佔滿整個視窗高度以外的任何東西。
 - 字體用系統字體（`"PingFang TC","Microsoft JhengHei",sans-serif`）。
@@ -116,6 +116,7 @@ PR 的 GitHub Actions 會自動重跑驗證。然後**停下來**，告訴爸爸
 - [ ] id 唯一，且資料夾名 = id
 - [ ] student / subject / stage / type 都取自 `config/` 現有的值
 - [ ] `node scripts/build-catalog.mjs --check` 輸出 OK
+- [ ] 無外部資源（公開 YouTube 影片的頁內播放除外）
 - [ ] 收到的 HTML 已對照 `ai-html-rules.md` 最後的「交付前自我檢查」；有題目的頁面確認有作答回報（`elhReport` 的 `init` 和 `answer`），10 題以上的確認有斷點續做（`elhState` 和 `restore` 監聽）
 - [ ] `minutes` 合理；修改既有教材時 `version` 已加 1、題號 `q` 沒有重編
 - [ ] 只開了 PR，沒有合併、沒有推送到 main
