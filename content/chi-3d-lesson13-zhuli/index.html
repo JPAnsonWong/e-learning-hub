@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>第十三課講讀〈朱莉〉｜閱讀練習</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#faf9f6; --card:#ffffff; --ink:#2d2b28; --muted:#5c5852;
+  --accent:#2a7ae2; --accent-weak:#e8f0fe; --ok:#2e7d32; --ok-bg:#e8f5e9;
+  --warn:#c62828; --warn-bg:#fdeaea; --line:#e0ddd8; --shadow:0 2px 8px rgba(0,0,0,.08);
+  --radius:14px; --gap:1.2rem;
+}
+*{box-sizing:border-box}
+html,body,#app{height:100%;margin:0;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:clamp(1rem,2.2vmin,1.6rem);line-height:1.6;touch-action:manipulation}
+#app{display:flex;flex-direction:column;height:100%;overflow:hidden}
+.row{display:flex;flex:1;overflow:hidden;gap:var(--gap);padding:var(--gap)}
+@media (max-width:900px){.row{flex-direction:column}}
+.col{display:flex;flex-direction:column;overflow:auto;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(1rem,2vmin,1.5rem)}
+.col-left{flex:0 0 60%}
+.col-right{flex:0 0 40%;min-width:0}
+.hint{font-size:clamp(.85rem,1.6vmin,1.1rem);color:var(--muted);margin:0 0 .6rem}
+.stem{font-size:clamp(1.1rem,2.8vmin,1.8rem);font-weight:600;margin:0 0 1rem;line-height:1.4}
+.explain{font-size:clamp(.95rem,2vmin,1.3rem);color:var(--muted);margin-top:1rem;line-height:1.6;white-space:pre-wrap}
+.btn{appearance:none;border:none;border-radius:10px;padding:.7rem 1.2rem;font-size:clamp(1rem,2.2vmin,1.5rem);font-weight:600;cursor:pointer;min-height:max(3rem,7vmin);touch-action:manipulation;transition:background .15s,transform .05s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:disabled{background:#a8c8f0;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn-ghost:disabled{color:#a8c8f0;border-color:#a8c8f0;cursor:not-allowed}
+.btn-danger{background:var(--warn);color:#fff}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:auto;padding-top:.5rem}
+.opt{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;background:var(--accent-weak);border-radius:10px;margin-bottom:.6rem;cursor:pointer;min-height:max(3rem,7vmin);border:2px solid transparent;transition:border .15s,background .15s}
+.opt input{width:1.6rem;height:1.6rem;accent-color:var(--accent);flex-shrink:0}
+.opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--warn);background:var(--warn-bg)}
+.opt.selected{border-color:var(--accent);background:#dce8fa}
+.opt label{flex:1;font-size:clamp(1rem,2.2vmin,1.5rem);cursor:pointer}
+.checkbox-opt{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;background:#f5f5f0;border-radius:10px;margin-bottom:.6rem;cursor:pointer;min-height:max(3rem,7vmin);border:2px solid transparent;transition:border .15s,background .15s}
+.checkbox-opt input{width:1.6rem;height:1.6rem;accent-color:var(--ok);flex-shrink:0}
+.checkbox-opt.checked{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.checkbox-opt label{flex:1;font-size:clamp(1rem,2.2vmin,1.5rem);cursor:pointer}
+.figures{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+.figure{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.figure svg{width:120px;height:160px}
+.namebox{width:120px;height:2.8rem;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:clamp(.9rem,1.8vmin,1.2rem);background:#fafafa}
+.cloze-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:clamp(1.1rem,2.5vmin,1.7rem);line-height:2}
+.cloze-blank{min-width:6ch;max-width:14ch;height:2.8rem;border:2px solid var(--line);border-radius:8px;background:#fff;font:inherit;text-align:center;padding:0 .4rem;touch-action:manipulation}
+.cloze-blank.filled{border-color:var(--accent);background:#f0f7ff}
+.wordbank{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.wb-btn{padding:.5rem 1rem;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;min-height:max(3rem,7vmin);cursor:pointer;transition:all .15s}
+.wb-btn.used{opacity:.4;pointer-events:none}
+.wb-btn.correct{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.wb-btn.wrong{border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}
+.classify-area{display:flex;gap:1rem;flex-wrap:wrap}
+.classify-box{flex:1;min-width:140px;background:#f8f8f5;border:2px dashed var(--line);border-radius:12px;padding:.8rem;min-height:120px;display:flex;flex-direction:column;gap:.4rem}
+.classify-box h4{margin:0 0 .4rem;font-size:clamp(1rem,2vmin,1.3rem);color:var(--muted);text-align:center}
+.classify-item{padding:.5rem .8rem;background:#fff;border:2px solid var(--line);border-radius:8px;font-size:clamp(.95rem,2vmin,1.3rem);cursor:pointer;transition:all .15s;min-height:max(3rem,7vmin);display:flex;align-items:center;justify-content:center;text-align:center}
+.classify-item.selected{background:#e8f0fe;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.classify-box .classify-item.placed{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);cursor:default}
+.footer-note{font-size:clamp(.75rem,1.4vmin,1rem);color:var(--muted);text-align:center;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.cover-title{font-size:clamp(2rem,5vmin,3.5rem);font-weight:700;margin-bottom:.5rem;text-align:center}
+.cover-sub{font-size:clamp(1.1rem,2.5vmin,1.8rem);color:var(--muted);text-align:center;margin-bottom:1.5rem}
+.disclaimer{font-size:clamp(.85rem,1.6vmin,1.1rem);color:var(--warn);background:#fff3f3;border:1px solid #fcc;border-radius:8px;padding:1rem;margin:1rem 0;text-align:center}
+.yt-note{font-size:clamp(.9rem,1.8vmin,1.2rem);color:var(--muted);text-align:center;margin:1rem 0}
+.paragraph-block{font-size:clamp(1rem,2.2vmin,1.5rem);line-height:1.8;margin:.8rem 0;padding:.8rem;background:#fafafa;border-radius:8px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+const YT_ID = "ufCoL_qus38";
+const TOTAL = 12;
+const QIDS = ["zl-01","zl-02","zl-03","zl-04","zl-05","zl-06","zl-07","zl-08","zl-09","zl-10","zl-11","zl-12"];
+
+let i = -1; // -1 = cover
+let revealed = false;
+let picked = null; // per-question answer snapshot for state
+
+const QUESTIONS = [
+  // zl-01
+  {
+    id:"zl-01", type:"mc",
+    stem:"讀描寫人物外貌和動作的句子時，怎樣做最有幫助？",
+    options:["只把生字抄一遍","在心裏把樣子和動作畫出來","先把文章改成日記格式"],
+    answer:1,
+    explain:"課本閱讀策略是：把文中描寫外貌和動作的內容化成圖像，比較容易理解文章。"
+  },
+  // zl-02
+  {
+    id:"zl-02", type:"evidence",
+    stem:"根據文字，抬頭看着天上的雲、長得很高、頭髮長長的是誰？",
+    paragraphs:[
+      "美美長得很高，眼睛小小的，鼻子高高的，嘴巴大大的，頭髮長長的，她正抬頭看着天上的雲。",
+      "嘉嘉長得很矮，眼睛大大的，鼻子扁扁的，嘴巴小小的，頭髮短短的，她正在低頭欣賞草地上的花兒。"
+    ],
+    options:["美美","嘉嘉","朱莉"],
+    answer:0,
+    explain:"文字寫美美長得很高、頭髮長長的，並且正抬頭看雲。嘉嘉是長得很矮、頭髮短短、低頭看花。"
+  },
+  // zl-03
+  {
+    id:"zl-03", type:"mc",
+    stem:"根據課文，朱莉的外貌有甚麼特徵？",
+    options:["個子很高，頭髮長長的","有點胖，眼睛很小，嘴唇厚厚的","鼻子扁扁的，嘴巴小小的"],
+    answer:1,
+    explain:"課文寫「朱莉長得有點胖，眼睛很小，嘴唇厚厚的。」A 是美美，C 較像嘉嘉，都不是朱莉。"
+  },
+  // zl-04
+  {
+    id:"zl-04", type:"mc",
+    stem:"根據課文，朱莉見到同學時是甚麼表情？",
+    options:["笑咪咪的","很生氣","說刺耳的話"],
+    answer:0,
+    explain:"課文寫她「見了同學就笑咪咪的。」很生氣的是討球時的男生；她教人時從不說刺耳的話。"
+  },
+  // zl-05
+  {
+    id:"zl-05", type:"mc",
+    stem:"哪一句主要是動作描寫？",
+    options:["朱莉長得有點胖，眼睛很小。","她奔過去，出其不意地抱起一個球。","她的名字同聰明、細緻聯繫在一塊了。"],
+    answer:1,
+    explain:"B 寫她做了甚麼；A 是外貌；C 是後來別人對她的評價。"
+  },
+  // zl-06
+  {
+    id:"zl-06", type:"mc",
+    stem:"為甚麼男生說朱莉的力氣比豬八戒大？",
+    options:["因為她的名字與「豬」諧音","因為她長得有點胖","因為她去討球，用肩膀一撞，男生都到一邊去了"],
+    answer:2,
+    explain:"要在課文裏找事情的證據。男生是在她討球、用肩膀一撞之後才這樣說的。"
+  },
+  // zl-07
+  {
+    id:"zl-07", type:"classify",
+    stem:"把下面各句放到合適的箱子。箱子有「外貌」「動作」「評價」。全部放對才算本題正確。",
+    items:[
+      {text:"眼睛很小", target:"look"},
+      {text:"她奔過去，抱起一個球", target:"act"},
+      {text:"用肩膀一撞", target:"act"},
+      {text:"嘴唇厚厚的", target:"look"},
+      {text:"她的名字同聰明、細緻聯繫在一塊", target:"eval"}
+    ],
+    targets:["look","act","act","look","eval"],
+    boxes:[
+      {id:"look", label:"外貌"},
+      {id:"act", label:"動作"},
+      {id:"eval", label:"評價"}
+    ],
+    explain:"外貌寫樣子，動作寫她做過甚麼，評價寫別人後來怎樣看她。"
+  },
+  // zl-08
+  {
+    id:"zl-08", type:"mc",
+    stem:"班上的女生都提防被叫作「豬八戒」，運用「……但是……」續寫，哪一句最合適？",
+    options:["但是她們都很喜歡這個綽號。","但是只有朱莉例外。","但是男生再也不說這個綽號了。"],
+    answer:1,
+    explain:"「但是」後面要接與前句相反或作補充的意思。課文先寫許多女生提防着，接着寫「只有朱莉例外。」C 說的是後來綽號消失，並不是緊接這一句的相反意思；A 與課文不符。"
+  },
+  // zl-09
+  {
+    id:"zl-09", type:"cloze",
+    stem:"課文中怎樣形容朱莉的外貌和她的編織品？",
+    template:[
+      {type:"text", val:"長得有點"},
+      {type:"blank", key:"b1", answer:"胖"},
+      {type:"text", val:"，眼睛很"},
+      {type:"blank", key:"b2", answer:"小"},
+      {type:"text", val:"，嘴唇很"},
+      {type:"blank", key:"b3", answer:"厚"},
+      {type:"text", val:"，"},
+      {type:"blank", key:"b4", answer:"粗大"},
+      {type:"text", val:"的手，甲殼"},
+      {type:"blank", key:"b5", answer:"五彩繽紛"},
+      {type:"text", val:"的小烏龜，"},
+      {type:"blank", key:"b6", answer:"毛茸茸"},
+      {type:"text", val:"的小羔羊。"}
+    ],
+    bank:["胖","小","厚","粗大","五彩繽紛","毛茸茸","高","靈巧","刺耳"],
+    explain:"這些詞都要回到課文原句來填，不要憑想像更換。"
+  },
+  // zl-10
+  {
+    id:"zl-10", type:"multi",
+    stem:"你認為朱莉是一個怎樣的孩子？選出所有正確項。",
+    options:["勇敢","兇惡","有耐性","大意","友善","不愛說話"],
+    correctSet:new Set([0,2,4,5]),
+    explain:"要根據課文裏她做過的事和寫法來判斷，不是只看外貌。兇惡、大意在課文裏沒有根據。"
+  },
+  // zl-11
+  {
+    id:"zl-11", type:"mc",
+    stem:"後來朱莉的那個綽號怎樣了？為甚麼？",
+    options:["自動消失了，因為大家看見她聰明、細緻，還耐心教同學","變得更難聽了，因為男生說她力氣大","一直沒有改變，因為她長得有點胖"],
+    answer:0,
+    explain:"課文寫綽號自動消失了，她的名字反而同聰明、細緻這些美好的字眼聯繫在一塊。"
+  },
+  // zl-12
+  {
+    id:"zl-12", type:"mc",
+    stem:"外貌描寫和動作描寫，最主要的作用是甚麼？",
+    options:["讓我們把人物的樣子和做事的情形想得更清楚","用來給同學取難聽的綽號","只要寫外貌，就不必寫她做過甚麼"],
+    answer:0,
+    explain:"把外貌和動作寫具體，讀者才能在心裏畫出來，更明白這個人。看人也要看她做過的事，不能只看外貌。"
+  }
+];
+
+// State for interactive questions
+let classifySelected = null; // index of selected item
+let classifyPlacements = []; // array of target ids or null
+let clozeBlanks = {}; // key -> value
+let clozeActiveBlank = null;
+let multiChecks = []; // boolean array
+
+function initCloze(){
+  clozeBlanks = {};
+  QUESTIONS[8].template.forEach(t=>{ if(t.type==="blank") clozeBlanks[t.key]=""; });
+  clozeActiveBlank = null;
+}
+function initClassify(){
+  classifySelected = null;
+  classifyPlacements = Array(QUESTIONS[6].items.length).fill(null);
+}
+function initMulti(){
+  multiChecks = Array(QUESTIONS[9].options.length).fill(false);
+}
+
+function elhState(){
+  if(i < 0) return;
+  let p = null;
+  const q = QUESTIONS[i];
+  if(q.type==="mc" || q.type==="evidence"){
+    p = picked;
+  }else if(q.type==="classify"){
+    p = classifyPlacements.join("|");
+  }else if(q.type==="cloze"){
+    p = Object.values(clozeBlanks).join("|");
+  }else if(q.type==="multi"){
+    p = multiChecks.map((v,idx)=>v?idx:-1).filter(v=>v>=0).join(",");
+  }
+  elhReport({type:"state", data:{i:i, p:p, r:revealed}});
+}
+
+function correctAnswerText(q){
+  if(q.type==="mc" || q.type==="evidence"){
+    return elhText(q.options[q.answer]);
+  }
+  if(q.type==="classify"){
+    var label={look:"外貌",act:"動作",eval:"評價"};
+    return elhText(q.items.map(function(it){return it.text+"→"+label[it.target];}).join(" / "));
+  }
+  if(q.type==="cloze"){
+    return "胖 / 小 / 厚 / 粗大 / 五彩繽紛 / 毛茸茸";
+  }
+  if(q.type==="multi"){
+    return elhText([0,2,4,5].map(function(i){return q.options[i];}).join("、"));
+  }
+  return "";
+}
+function reportAnswer(q, choice, pickedText, correct){
+  elhReport({
+    type:"answer",
+    q:q.id,
+    choice:choice,
+    correct:correct,
+    text:elhText(q.stem),
+    picked:pickedText,
+    answer:correctAnswerText(q)
+  });
+}
+
+function checkMC(q, sel){
+  const correct = sel === q.answer;
+  const pickedText = q.options[sel] || "";
+  reportAnswer(q, sel, pickedText, correct);
+  return correct;
+}
+function checkEvidence(q, sel){
+  const correct = sel === q.answer;
+  const pickedText = q.options[sel] || "";
+  reportAnswer(q, sel, pickedText, correct);
+  return correct;
+}
+function checkClassify(){
+  const q = QUESTIONS[6];
+  const child = classifyPlacements.slice();
+  const correct = child.every((v,idx)=>v===q.targets[idx]);
+  const pickedText = child.join("|");
+  reportAnswer(q, pickedText, pickedText, correct);
+  return correct;
+}
+function checkCloze(){
+  const q = QUESTIONS[8];
+  const keys = q.template.filter(t=>t.type==="blank").map(t=>t.key);
+  const child = keys.map(k=>clozeBlanks[k]||"");
+  const correct = keys.every((k,idx)=> (clozeBlanks[k]||"").trim() === q.template.find(t=>t.key===k).answer);
+  const pickedText = child.join(" / ");
+  reportAnswer(q, child.join("|"), pickedText, correct);
+  return correct;
+}
+function checkMulti(){
+  const q = QUESTIONS[9];
+  const selected = multiChecks.map((v,i)=>v?i:-1).filter(v=>v>=0);
+  const correct = selected.length===q.correctSet.size && selected.every(v=>q.correctSet.has(v));
+  const pickedText = selected.map(i=>q.options[i]).join("、");
+  reportAnswer(q, selected.join(","), pickedText, correct);
+  return correct;
+}
+
+function render(){
+  const app = document.getElementById("app");
+  if(i === -1){
+    app.innerHTML = `
+      <div class="row" style="align-items:center;justify-content:center">
+        <div class="col col-left" style="flex:1;max-width:700px;text-align:center">
+          <div class="cover-title">第十三課　講讀〈朱莉〉</div>
+          <div class="cover-sub">作者：秦文君　（選入教材時有改動）</div>
+          <div class="disclaimer">本課依據已見課本頁。若老師或學校另有要求，以學校為準。</div>
+          ${YT_ID ? `<iframe width="100%" height="360" src="https://www.youtube-nocookie.com/embed/${YT_ID}" title="教學影片" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius:12px;margin:1rem 0"></iframe>` : `<div class="yt-note">動畫稍後上架，可先開始練習。</div>`}
+          <div class="btn-row" style="justify-content:center;margin-top:1rem">
+            <button class="btn btn-primary" id="startBtn" style="min-width:180px">開始練習</button>
+          </div>
+          <div class="footer-note">課本用字：着、裏面、甚麼、笑咪咪</div>
+        </div>
+        <div class="col col-right" style="flex:0 0 300px;display:none"></div>
+      </div>
+    `;
+    document.getElementById("startBtn").onclick = ()=>{ i=0; revealed=false; picked=null; initCloze(); initClassify(); initMulti(); render(); };
+    elhReport({type:"init", total:TOTAL});
+    return;
+  }
+  const q = QUESTIONS[i];
+  let leftHTML = `<div class="hint">第 ${i+1} 題 / 共 ${TOTAL} 題</div><div class="stem">${q.stem}</div>`;
+  let rightHTML = `<div class="hint">作答區</div>`;
+
+  if(q.type==="mc"){
+    q.options.forEach((opt,idx)=>{
+      const isSel = picked===idx;
+      const cls = revealed ? (idx===q.answer?"correct":(isSel?"wrong":"")) : (isSel?"selected":"");
+      leftHTML += `<label class="opt ${cls}" data-idx="${idx}"><input type="radio" name="mc" ${isSel?"checked":""} ${revealed?"disabled":""}><span>${opt}</span></label>`;
+    });
+    if(revealed){
+      leftHTML += `<div class="explain">${q.explain}</div>`;
+    }
+    rightHTML += `<div class="btn-row">`;
+    if(!revealed){
+      rightHTML += `<button class="btn btn-primary" id="confirmBtn" ${picked===null?"disabled":""}>確定</button>`;
+    }
+    rightHTML += `<button class="btn btn-ghost" id="showAnsBtn">顯示答案</button>`;
+    if(i>0) rightHTML += `<button class="btn btn-ghost" id="prevBtn">上一題</button>`;
+    if(i<TOTAL-1) rightHTML += `<button class="btn btn-primary" id="nextBtn">下一題</button>`;
+    rightHTML += `</div>`;
+  }
+  else if(q.type==="classify"){
+    leftHTML += `<div class="figures">`;
+    q.items.forEach((item,idx)=>{
+      const placed = classifyPlacements[idx];
+      const isSel = classifySelected===idx;
+      leftHTML += `<div class="classify-item ${placed?"placed":""} ${isSel&&!placed?"selected":""}" data-idx="${idx}" style="width:100%;max-width:480px;margin:.4rem auto">${item.text}</div>`;
+    });
+    leftHTML += `</div>`;
+    rightHTML += `<div class="classify-area">`;
+    q.boxes.forEach(b=>{
+      rightHTML += `<div class="classify-box" data-target="${b.id}"><h4>${b.label}</h4>`;
+      classifyPlacements.forEach((target,idx)=>{
+        if(target===b.id){
+          rightHTML += `<div class="classify-item placed" data-idx="${idx}">${q.items[idx].text}</div>`;
+        }
+      });
+      rightHTML += `</div>`;
+    });
+    rightHTML += `</div>`;
+    if(revealed){
+      rightHTML += `<div class="explain">${q.explain}</div>`;
+    }
+    rightHTML += `<div class="btn-row">`;
+    if(!revealed){
+      rightHTML += `<button class="btn btn-primary" id="confirmBtn" ${classifyPlacements.some(v=>v===null)?"disabled":""}>確定</button>`;
+    }
+    rightHTML += `<button class="btn btn-ghost" id="showAnsBtn">顯示答案</button>`;
+    if(i>0) rightHTML += `<button class="btn btn-ghost" id="prevBtn">上一題</button>`;
+    if(i<TOTAL-1) rightHTML += `<button class="btn btn-primary" id="nextBtn">下一題</button>`;
+    rightHTML += `</div>`;
+  }
+  else if(q.type==="cloze"){
+    leftHTML += `<div class="cloze-row">`;
+    q.template.forEach(t=>{
+      if(t.type==="text"){
+        leftHTML += `<span>${t.val}</span>`;
+      }else{
+        const val = clozeBlanks[t.key]||"";
+        const isActive = clozeActiveBlank===t.key;
+        leftHTML += `<input type="text" class="cloze-blank ${val?"filled":""} ${isActive?"active":""}" data-key="${t.key}" value="${val}" readonly ${revealed?"disabled":""}>`;
+      }
+    });
+    leftHTML += `</div>`;
+    if(!revealed){
+      leftHTML += `<div class="wordbank">`;
+      q.bank.forEach(w=>{
+        const used = Object.values(clozeBlanks).includes(w);
+        leftHTML += `<button class="wb-btn ${used?"used":""}" data-word="${w}" ${used||revealed?"disabled":""}>${w}</button>`;
+      });
+      leftHTML += `</div>`;
+    }
+    if(revealed){
+      leftHTML += `<div class="explain">${q.explain}</div>`;
+    }
+    rightHTML += `<div class="btn-row">`;
+    if(!revealed){
+      rightHTML += `<button class="btn btn-primary" id="confirmBtn" ${Object.values(clozeBlanks).some(v=>!v)?"disabled":""}>確定</button>`;
+      rightHTML += `<button class="btn btn-ghost" id="clearBtn">清除所有</button>`;
+    }
+    rightHTML += `<button class="btn btn-ghost" id="showAnsBtn">顯示答案</button>`;
+    if(i>0) rightHTML += `<button class="btn btn-ghost" id="prevBtn">上一題</button>`;
+    if(i<TOTAL-1) rightHTML += `<button class="btn btn-primary" id="nextBtn">下一題</button>`;
+    rightHTML += `</div>`;
+  }
+  else if(q.type==="multi"){
+    q.options.forEach((opt,idx)=>{
+      const checked = multiChecks[idx];
+      rightHTML += `<label class="checkbox-opt ${checked?"checked":""}"><input type="checkbox" ${checked?"checked":""} ${revealed?"disabled":""}><span>${opt}</span></label>`;
+    });
+    if(revealed){
+      rightHTML += `<div class="explain">${q.explain}</div>`;
+    }
+    rightHTML += `<div class="btn-row">`;
+    if(!revealed){
+      rightHTML += `<button class="btn btn-primary" id="confirmBtn">確定</button>`;
+    }
+    rightHTML += `<button class="btn btn-ghost" id="showAnsBtn">顯示答案</button>`;
+    if(i>0) rightHTML += `<button class="btn btn-ghost" id="prevBtn">上一題</button>`;
+    if(i<TOTAL-1) rightHTML += `<button class="btn btn-primary" id="nextBtn">下一題</button>`;
+    rightHTML += `</div>`;
+  }
+  else if(q.type==="evidence"){
+    // Render paragraphs and figures above options
+    leftHTML += `<div class="paragraph-block">${q.paragraphs[0]}</div>`;
+    leftHTML += `<div class="paragraph-block">${q.paragraphs[1]}</div>`;
+    leftHTML += `<div class="figures">`;
+    // Figure 1: tall looking at clouds
+    leftHTML += `<div class="figure"><svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="高個子女孩抬頭看雲">
+      <defs><linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#87ceeb"/><stop offset="100%" stop-color="#e0f4ff"/></linearGradient></defs>
+      <rect width="120" height="160" fill="url(#skyGrad)"/>
+      <g transform="translate(60,140) scale(0.7)">
+        <ellipse cx="0" cy="-60" rx="22" ry="35" fill="#ffe0bd"/>
+        <ellipse cx="-18" cy="-70" rx="5" ry="6" fill="#2d2b28"/>
+        <ellipse cx="10" cy="-70" rx="5" ry="6" fill="#2d2b28"/>
+        <path d="M-8 -55 Q0 -50 8 -55" stroke="#2d2b28" stroke-width="2" fill="none"/>
+        <path d="M-25 -30 Q-10 -10 0 -20 Q10 -10 25 -30" stroke="#8b4513" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M-15 -30 Q-10 -5 0 -15 Q10 -5 15 -30" stroke="#8b4513" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-15" cy="10" rx="18" ry="25" fill="#ffb6c1"/>
+        <ellipse cx="15" cy="10" rx="18" ry="25" fill="#ffb6c1"/>
+        <ellipse cx="0" cy="45" rx="25" ry="15" fill="#ffb6c1"/>
+      </g>
+      <g transform="translate(20,20)">
+        <ellipse cx="0" cy="0" rx="18" ry="10" fill="white" opacity="0.9"/>
+        <ellipse cx="30" cy="-10" rx="15" ry="8" fill="white" opacity="0.7"/>
+        <ellipse cx="60" cy="5" rx="12" ry="6" fill="white" opacity="0.5"/>
+      </g>
+    </svg><div class="namebox"></div></div>`;
+    // Figure 2: short looking at flowers
+    leftHTML += `<div class="figure"><svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="矮個子女孩低頭看花">
+      <defs><linearGradient id="skyGrad2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#87ceeb"/><stop offset="100%" stop-color="#e0f4ff"/></linearGradient></defs>
+      <rect width="120" height="160" fill="url(#skyGrad2)"/>
+      <g transform="translate(60,145) scale(0.55)">
+        <ellipse cx="0" cy="-55" rx="20" ry="30" fill="#ffe0bd"/>
+        <ellipse cx="-15" cy="-65" rx="5" ry="6" fill="#2d2b28"/>
+        <ellipse cx="8" cy="-65" rx="5" ry="6" fill="#2d2b28"/>
+        <path d="M-6 -50 Q0 -45 6 -50" stroke="#2d2b28" stroke-width="2" fill="none"/>
+        <path d="M-20 -25 Q-8 -5 0 -15 Q8 -5 20 -25" stroke="#8b4513" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M-12 -25 Q-6 0 0 -10 Q6 0 12 -25" stroke="#8b4513" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-12" cy="15" rx="16" ry="22" fill="#ffb6c1"/>
+        <ellipse cx="12" cy="15" rx="16" ry="22" fill="#ffb6c1"/>
+        <ellipse cx="0" cy="40" rx="22" ry="12" fill="#ffb6c1"/>
+      </g>
+      <g transform="translate(30,110)">
+        <circle cx="0" cy="0" r="8" fill="#ff6b6b"/>
+        <ellipse cx="-12" cy="5" rx="6" ry="4" fill="#ff6b6b" transform="rotate(-30)"/>
+        <ellipse cx="12" cy="5" rx="6" ry="4" fill="#ff6b6b" transform="rotate(30)"/>
+        <circle cx="-20" cy="15" r="6" fill="#ffd93d"/>
+        <ellipse cx="-28" cy="18" rx="5" ry="3" fill="#ffd93d" transform="rotate(-20)"/>
+        <ellipse cx="-12" cy="20" rx="5" ry="3" fill="#ffd93d" transform="rotate(20)"/>
+        <circle cx="22" cy="10" r="7" fill="#6bcb77"/>
+        <ellipse cx="28" cy="15" rx="5" ry="3" fill="#6bcb77" transform="rotate(15)"/>
+        <ellipse cx="16" cy="18" rx="5" ry="3" fill="#6bcb77" transform="rotate(-15)"/>
+      </g>
+    </svg><div class="namebox"></div></div>`;
+    leftHTML += `</div>`;
+    // Options
+    q.options.forEach((opt,idx)=>{
+      const isSel = picked===idx;
+      const cls = revealed ? (idx===q.answer?"correct":(isSel?"wrong":"")) : (isSel?"selected":"");
+      leftHTML += `<label class="opt ${cls}" data-idx="${idx}"><input type="radio" name="mc" ${isSel?"checked":""} ${revealed?"disabled":""}><span>${opt}</span></label>`;
+    });
+    if(revealed){
+      leftHTML += `<div class="explain">${q.explain}</div>`;
+    }
+    rightHTML += `<div class="btn-row">`;
+    if(!revealed){
+      rightHTML += `<button class="btn btn-primary" id="confirmBtn" ${picked===null?"disabled":""}>確定</button>`;
+    }
+    rightHTML += `<button class="btn btn-ghost" id="showAnsBtn">顯示答案</button>`;
+    if(i>0) rightHTML += `<button class="btn btn-ghost" id="prevBtn">上一題</button>`;
+    if(i<TOTAL-1) rightHTML += `<button class="btn btn-primary" id="nextBtn">下一題</button>`;
+    rightHTML += `</div>`;
+  }
+
+  app.innerHTML = `
+    <div class="row">
+      <div class="col col-left">${leftHTML}</div>
+      <div class="col col-right">${rightHTML}</div>
+    </div>
+  `;
+  bindEvents(q);
+  elhState();
+}
+
+function bindEvents(q){
+  // Common buttons
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const showAnsBtn = document.getElementById("showAnsBtn");
+  const confirmBtn = document.getElementById("confirmBtn");
+  if(prevBtn) prevBtn.onclick = ()=>{ i--; revealed=false; picked=null; initCloze(); initClassify(); initMulti(); render(); };
+  if(nextBtn) nextBtn.onclick = ()=>{ i++; revealed=false; picked=null; initCloze(); initClassify(); initMulti(); render(); };
+  if(showAnsBtn) showAnsBtn.onclick = ()=>{
+    if(!revealed){
+      revealed = true;
+      if(q.type==="mc" || q.type==="evidence"){
+        if(picked!==null){ checkMC(q, picked); }
+        else { reportAnswer(q, null, null, false); }
+      }else if(q.type==="classify"){
+        if(classifyPlacements.every(v=>v===null)){ reportAnswer(q, null, null, false); }
+        else { checkClassify(); }
+      }else if(q.type==="cloze"){
+        const keys = q.template.filter(t=>t.type==="blank").map(t=>t.key);
+        if(keys.every(k=>!(clozeBlanks[k]||"").trim())){ reportAnswer(q, null, null, false); }
+        else { checkCloze(); }
+      }else if(q.type==="multi"){
+        if(multiChecks.every(v=>!v)){ reportAnswer(q, null, null, false); }
+        else { checkMulti(); }
+      }
+      render();
+    }
+  };
+  if(confirmBtn) confirmBtn.onclick = ()=>{
+    if(revealed) return;
+    revealed = true;
+    let correct = false, choice = null, pickedText = null;
+    if(q.type==="mc" || q.type==="evidence"){
+      if(picked!==null){ correct = checkMC(q, picked); choice = picked; pickedText = q.options[picked]; }
+      else { correct = false; choice = null; pickedText = null; reportAnswer(q, null, null, false); }
+    }else if(q.type==="classify"){
+      correct = checkClassify(); choice = classifyPlacements.join("|"); pickedText = choice;
+    }else if(q.type==="cloze"){
+      correct = checkCloze(); choice = Object.values(clozeBlanks).join("|"); pickedText = Object.values(clozeBlanks).join(" / ");
+    }else if(q.type==="multi"){
+      correct = checkMulti(); choice = multiChecks.map((v,i)=>v?i:-1).filter(v=>v>=0).join(","); pickedText = multiChecks.map((v,i)=>v?q.options[i]:"").filter(v=>v).join("、");
+    }
+    render();
+  };
+
+  // Question-specific interactions
+  if(q.type==="mc" || q.type==="evidence"){
+    document.querySelectorAll(".opt").forEach(el=>{
+      el.onclick = ()=>{
+        if(revealed) return;
+        const idx = parseInt(el.dataset.idx,10);
+        picked = idx;
+        document.querySelectorAll(".opt").forEach(o=>o.classList.remove("selected"));
+        el.classList.add("selected");
+        document.getElementById("confirmBtn").disabled = false;
+      };
+    });
+  }
+  else if(q.type==="classify"){
+    // Click item in left list to select
+    document.querySelectorAll(".col-left .classify-item").forEach(el=>{
+      el.onclick = ()=>{
+        if(revealed) return;
+        const idx = parseInt(el.dataset.idx,10);
+        if(classifyPlacements[idx]!==null) return; // already placed
+        classifySelected = idx;
+        document.querySelectorAll(".col-left .classify-item").forEach(o=>o.classList.remove("selected"));
+        el.classList.add("selected");
+      };
+    });
+    // Click box to place selected item
+    document.querySelectorAll(".classify-box").forEach(box=>{
+      box.onclick = (e)=>{
+        if(revealed) return;
+        if(classifySelected===null) return;
+        const target = box.dataset.target;
+        classifyPlacements[classifySelected] = target;
+        classifySelected = null;
+        render();
+      };
+    });
+    // Click placed item in box to remove
+    document.querySelectorAll(".classify-box .classify-item.placed").forEach(el=>{
+      el.onclick = (e)=>{
+        if(revealed) return;
+        e.stopPropagation();
+        const idx = parseInt(el.dataset.idx,10);
+        classifyPlacements[idx] = null;
+        render();
+      };
+    });
+  }
+  else if(q.type==="cloze"){
+    document.querySelectorAll(".cloze-blank").forEach(inp=>{
+      inp.onclick = ()=>{
+        if(revealed) return;
+        clozeActiveBlank = inp.dataset.key;
+        document.querySelectorAll(".cloze-blank").forEach(o=>o.classList.remove("active"));
+        inp.classList.add("active");
+      };
+    });
+    document.querySelectorAll(".wb-btn").forEach(btn=>{
+      btn.onclick = ()=>{
+        if(revealed || !clozeActiveBlank) return;
+        const word = btn.dataset.word;
+        clozeBlanks[clozeActiveBlank] = word;
+        clozeActiveBlank = null;
+        render();
+      };
+    });
+    const clearBtn = document.getElementById("clearBtn");
+    if(clearBtn) clearBtn.onclick = ()=>{ initCloze(); render(); };
+  }
+  else if(q.type==="multi"){
+    document.querySelectorAll(".checkbox-opt").forEach((el,idx)=>{
+      el.addEventListener("click", function(e){
+        e.preventDefault();
+        if(revealed) return;
+        multiChecks[idx] = !multiChecks[idx];
+        render();
+      });
+    });
+  }
+}
+
+// Restore handler
+window.addEventListener("message", function(e){
+  var m = e.data;
+  if(!m || m.elh!==1 || m.type!=="restore" || e.source!==window.parent) return;
+  var d = m.data || {};
+  if(typeof d.i !== "number" || d.i < 0 || d.i >= TOTAL) return;
+  i = d.i;
+  revealed = !!d.r;
+  // restore picked data
+  const q = QUESTIONS[i];
+  if(q.type==="mc" || q.type==="evidence"){
+    picked = (typeof d.p === "number" ? d.p : null);
+  }else if(q.type==="classify"){
+    if(typeof d.p === "string"){
+      classifyPlacements = d.p.split("|").map(v=>v===""?null:v);
+    }else{ initClassify(); }
+  }else if(q.type==="cloze"){
+    if(typeof d.p === "string"){
+      const vals = d.p.split("|");
+      const keys = q.template.filter(t=>t.type==="blank").map(t=>t.key);
+      clozeBlanks = {};
+      keys.forEach((k,idx)=>{ clozeBlanks[k] = vals[idx]||""; });
+    }else{ initCloze(); }
+  }else if(q.type==="multi"){
+    if(typeof d.p === "string" && d.p){
+      multiChecks = Array(q.options.length).fill(false);
+      d.p.split(",").forEach(s=>{ const idx=parseInt(s,10); if(idx>=0) multiChecks[idx]=true; });
+    }else{ initMulti(); }
+  }else{ initCloze(); initClassify(); initMulti(); }
+  render();
+});
+
+// Initial render
+render();
+</script>
+</body>
+</html>

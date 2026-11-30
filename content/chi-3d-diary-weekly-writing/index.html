@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>日記和周記｜寫作</title>
+  <!-- 科目：中文；階段：小三；類型：寫作練習；預計分鐘：18；題數：12。教學影片 YouTube ID 於 YT_ID 填入。 -->
+  <style>
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;overflow:hidden}
+    body{
+      font-family:"PingFang TC","Microsoft JhengHei",sans-serif;
+      background:#f7f3e8;color:#23262d;touch-action:manipulation;
+    }
+    .stage{
+      height:100%;display:grid;
+      grid-template-columns:minmax(0,60fr) minmax(0,40fr);
+      min-height:0;
+    }
+    .stage[hidden]{display:none!important}
+    .pane{min-width:0;min-height:0;overflow:auto;padding:1.6vmin 2.2vmin}
+    .pane+.pane{border-left:2px solid #d6d0c0}
+    .pane-video{display:flex;flex-direction:column;gap:0.8vmin}
+    h1{
+      font-size:clamp(1.4rem,4vmin,6.2rem);line-height:1.2;
+      margin:0.2vmin 0 0.8vmin;
+    }
+    h2{
+      font-size:clamp(1.2rem,3.6vmin,5rem);line-height:1.3;
+      margin:0.4vmin 0 1vmin;
+    }
+    .learn-title{font-size:clamp(1.15rem,3vmin,4.2rem);margin:0.6vmin 0}
+    .meta,.feedback,.learn,.hint,a.yt-link,.passage,.box,.item-btn,.note,.ref{
+      font-size:clamp(1rem,2.6vmin,4.4rem);line-height:1.45;
+    }
+    .learn{
+      background:#fffdf7;border-radius:1vmin;padding:1vmin 1.4vmin;
+      border-left:8px solid #146c7a;margin:0 0 1vmin;
+    }
+    .learn li{margin:.45em 0}
+    button,input,textarea{font:inherit}
+    button{
+      min-height:max(3rem,7vmin);min-width:max(3rem,7vmin);
+      font-size:clamp(1.05rem,3.1vmin,4.2rem);
+      padding:.45vmin 1.1vmin;border:2px solid #6b6458;border-radius:1vmin;
+      background:#fff;color:inherit;white-space:normal;overflow-wrap:anywhere;
+      touch-action:manipulation;
+    }
+    button:focus-visible{outline:4px solid #ad5400;outline-offset:3px}
+    button[aria-pressed="true"]{border:4px solid #146c7a;background:#dcecec}
+    button:disabled{opacity:.5}
+    .btn-primary{
+      width:100%;background:#146c7a;color:#fff;border-color:#0e5661;
+      font-size:clamp(1.15rem,3.4vmin,5.5rem);font-weight:700;margin:1vmin 0;
+    }
+    .btn-secondary{
+      width:100%;background:#e8f3f4;border-color:#146c7a;color:#0e5661;
+      font-weight:700;margin:0.5vmin 0 1vmin;
+    }
+    .options{display:grid;gap:1vmin;margin-bottom:1vmin}
+    .options button{font-size:clamp(1.05rem,3.1vmin,4.2rem);text-align:left}
+    .actions{display:flex;flex-wrap:wrap;gap:1vmin;margin:1vmin 0}
+    .actions button{flex:1 1 auto}
+    .feedback{margin-top:0.8vmin;overflow-wrap:anywhere;min-height:2.4em}
+    .feedback.ok{color:#116b3b}
+    .feedback.bad{color:#a83a20}
+    .progress{height:1.3vmin;background:#e4ddd0;border-radius:9px;overflow:hidden;margin:0.6vmin 0 1vmin}
+    .progress b{display:block;height:100%;background:#146c7a}
+    a.yt-link{color:#146c7a;font-weight:700;display:inline-block;margin:.3vmin 0;padding:.4vmin 0}
+    .hint{margin:0.3vmin 0}
+    .note{color:#5c5852;margin:0.4vmin 0 0.8vmin}
+    .video-slot{
+      flex:1 1 auto;min-height:10rem;display:grid;place-items:center;
+      container-type:size;
+    }
+    .video-frame{
+      position:relative;width:min(100%,calc(100cqh * 16 / 9));
+      aspect-ratio:16/9;background:#1b2436;border-radius:1.2vmin;overflow:hidden;
+    }
+    .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .video-fallback{
+      position:absolute;inset:0;display:flex;flex-direction:column;
+      justify-content:center;gap:1vmin;padding:2.4vmin;background:#1b2436;color:#f7f3e8;
+    }
+    .video-fallback[hidden]{display:none!important}
+    .video-fallback p{margin:0;font-size:clamp(1rem,2.6vmin,4.4rem)}
+    .video-fallback a{color:#9ec1ff;font-size:clamp(1rem,2.6vmin,4.4rem);font-weight:700}
+    .passage{
+      background:#fffdf7;border:2px solid #d6d0c0;border-radius:1.2vmin;
+      padding:1.4vmin 1.6vmin;margin:0.6vmin 0;
+    }
+    .passage p{margin:0.4em 0}
+    .passage .date{font-weight:700;color:#146c7a}
+    .passage.show-date .hl-date{background:#dcecec;border-radius:.4em;box-decoration-break:clone}
+    .passage.show-event .hl-event{background:#fcead8;border-radius:.4em;box-decoration-break:clone}
+    .passage.show-feel .hl-feel{background:#ece4f6;border-radius:.4em;box-decoration-break:clone}
+    .hl-tools{display:flex;flex-wrap:wrap;gap:0.8vmin;margin:0.6vmin 0}
+    .evidence{display:grid;gap:1vmin;margin:0.6vmin 0}
+    .evidence button{text-align:left;background:#fffdf7}
+    .circ{
+      min-height:auto;min-width:auto;display:inline;padding:0 .15em;
+      border:2px dashed transparent;border-radius:.4em;background:transparent;
+      font-size:inherit;line-height:inherit;
+    }
+    .circ[aria-pressed="true"]{border-color:#a4343a;background:#fae4e2;border-style:solid}
+    .gap-mark{
+      min-height:max(3rem,7vmin);margin-top:0.8vmin;border-style:dashed;color:#7048a0;
+      background:#f4eefb;
+    }
+    .boxes{display:grid;gap:1vmin;margin:0.8vmin 0}
+    .box{
+      min-height:max(4.5rem,10vmin);border:3px solid #146c7a;border-radius:1vmin;
+      background:#fffdf7;padding:0.8vmin;text-align:left;
+    }
+    .box[aria-pressed="true"]{background:#dcecec;border-width:4px}
+    .box .box-title{font-weight:700;margin:0 0 0.4vmin;font-size:clamp(1rem,2.8vmin,4rem)}
+    .box .chip{
+      display:inline-block;margin:0.3vmin;padding:0.5vmin 1vmin;
+      border-radius:0.8vmin;background:#e8f3f4;border:2px solid #146c7a;
+      min-height:max(2.6rem,6vmin);
+    }
+    .items{display:grid;gap:0.8vmin;margin:0.6vmin 0}
+    .item-btn.placed{opacity:.55}
+    .order-btn .ord{
+      display:inline-block;min-width:1.6em;font-weight:700;color:#146c7a;margin-right:0.4em;
+    }
+    .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vmin;margin:0.6vmin 0}
+    .pic{
+      background:#fffdf7;border:2px solid #d6d0c0;border-radius:1vmin;
+      padding:0.6vmin;text-align:center;
+    }
+    .pic svg{width:100%;height:auto;display:block}
+    .pic p{margin:0.3vmin 0 0;font-size:clamp(0.95rem,2.4vmin,3.6rem)}
+    .bank{display:flex;flex-wrap:wrap;gap:0.7vmin;margin:0.6vmin 0}
+    .bank button{font-size:clamp(1rem,2.8vmin,3.8rem)}
+    #writeBox{
+      width:100%;min-height:8vmin;height:clamp(8vmin,16vmin,9rem);
+      font-size:clamp(1.15rem,4vmin,4.4rem);line-height:1.4;
+      padding:0.8vmin 1vmin;border:3px solid #146c7a;border-radius:1vmin;
+      background:#fff;resize:none;
+    }
+    .ref{background:#e8f3f4;border-radius:1vmin;padding:0.8vmin 1vmin;margin-top:0.6vmin}
+    html{scroll-padding-top:12vh}
+    input,textarea{scroll-margin-top:12vh}
+    .scroll-area::after{content:"";display:block;height:0}
+    @media (max-width:899px),(orientation:portrait){
+      .stage{
+        grid-template-columns:minmax(0,1fr);
+        grid-template-rows:minmax(0,45fr) minmax(0,55fr);
+      }
+      .pane+.pane{border-left:0;border-top:2px solid #d6d0c0}
+      .video-slot{min-height:18vmin}
+      .scroll-area::after{height:50vh}
+    }
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <main class="stage" id="watchStage" aria-label="先看動畫">
+    <section class="pane pane-video" aria-label="教學動畫">
+      <p class="meta">寫作｜日記和周記</p>
+      <h1>日記和周記</h1>
+      <div class="video-slot">
+        <div class="video-frame">
+          <iframe id="ytPlayer" hidden title="日記和周記教學動畫" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="video-fallback" id="ytFallback">
+            <p id="ytFallbackText">教學動畫上傳後會在這裏播放。請先閱讀右側的示範日記和示範周記，再開始練習。影片無法載入時，練習仍然可以使用。</p>
+            <a class="yt-link" id="ytOpenLink" hidden href="#" target="_blank" rel="noopener">在 YouTube 開啟</a>
+          </div>
+        </div>
+      </div>
+      <p class="hint">建議先看教學動畫（約 3 分鐘），可不開聲音，改看字幕。若影片未能顯示，請閱讀右側兩篇示範文，再開始練習。</p>
+      <p><a class="yt-link" id="ytOpenLink2" hidden href="#" target="_blank" rel="noopener">在 YouTube 開啟</a></p>
+      <button type="button" class="btn-primary" id="startBtn">開始練習</button>
+      <button type="button" id="videoFailBtn">影片未能顯示？</button>
+    </section>
+    <section class="pane" aria-label="學習重點與示範文">
+      <h2 class="learn-title">先學一學</h2>
+      <ul class="learn">
+        <li>日記寫一天的事；周記寫一段日子（常常是一星期）裏較記得的事。</li>
+        <li>兩種都要讓人知道日期，都要寫事情和感受，句子也要寫完整。</li>
+        <li>周記是挑選重點，不是把七天日記抄七次；也不要只記流水帳。</li>
+      </ul>
+      <p class="note">這是一般香港小學三年級寫作常見做法，若老師或學校另有要求，以學校為準。也有人把「周記」寫成「週記」，指的是同一種。</p>
+      <button type="button" class="btn-primary" id="startBtn2">開始練習</button>
+      <p class="meta">先看動畫或示範文，再開始練習。看影片不算一題。</p>
+      <h2 class="learn-title">示範日記</h2>
+      <div class="passage" id="demoDiary"></div>
+      <h2 class="learn-title">示範周記</h2>
+      <div class="passage" id="demoWeekly"></div>
+    </section>
+  </main>
+
+  <main class="stage" id="practiceStage" hidden aria-label="互動練習">
+    <section class="pane scroll-area" id="leftPane" aria-label="短文與提示"></section>
+    <section class="pane scroll-area" id="rightPane" aria-label="作答區"></section>
+  </main>
+
+  <script>
+  // ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+  function elhReport(m){
+    try{
+      if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+      if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+    }catch(e){}
+  }
+  function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+  // 上傳到 YouTube 後填入影片 ID，例如 "xxxxxxxxxxx"。未填時頁面仍出示示範文，練習可用。
+  const YT_ID = "94H8goLZI3Y";
+  const YT_WATCH = YT_ID ? ("https://www.youtube.com/watch?v=" + YT_ID) : "";
+  const YT_EMBED = YT_ID ? ("https://www.youtube-nocookie.com/embed/" + YT_ID + "?rel=0&modestbranding=1") : "";
+
+  const DIARY_HTML = '<p class="date hl-date">十一月十六日　星期日　晴</p>'
+    + '<p><span class="hl-event">今天早上，我和家人一起去公園散步。公園裏有很多小朋友在踢球，我也走過去看了一會兒。後來，弟弟請我推他盪鞦韆，我推了好幾次，他笑得很開心。回家的路上，我還看到一隻小貓躺在太陽下睡覺，樣子很可愛。</span></p>'
+    + '<p><span class="hl-feel">今天雖然沒有做很特別的事，可是和家人一起玩，我覺得很開心。</span></p>';
+  const WEEKLY_HTML = '<p class="date">十一月十日至十一月十六日　晴天為主</p>'
+    + '<p>這一星期，我做了幾件印象深刻的事。星期一，我在課餘和同學一起跳繩，玩到差點忘記時間，以後要早一點停下來。星期三晚上，媽媽做了我喜歡的湯，香噴噴的，我喝了兩碗。星期六，我把房間的圖書整理好，以後找書就容易多了。星期日，我們一家去了公園，我推弟弟盪鞦韆，大家都很高興。</p>'
+    + '<p>這一星期有玩、有幫忙，也有和家人在一起的時間，我覺得過得很充實。</p>';
+
+  const QBAD = "今天星期一我測驗，今天星期二我畫畫，今天星期三我去公園，今天星期四我看書，今天星期五我在家休息。我做了很多事。";
+  const Q9_DATE = "十一月二十日　星期四　雨";
+  const Q9_BODY = "下午我在家裏整理書包。我把書本按科目放好，明天就不用翻很久。";
+
+  const QUESTIONS = [
+    {id:"dw-01",type:"mcq",passage:"diary",tools:true,
+      prompt:"這一篇主要寫的是多久的事？",
+      options:["一年的事","一天的事","還沒發生的將來很多年"],
+      answer:1,
+      hint:"再看開頭的日期，還有文中的「今天早上」「後來」。這些詞大概指向多長的時間？",
+      explain:"文中有「十一月十六日」和「今天早上」「後來」「回家的路上」，寫的是同一天，所以較像日記。"},
+    {id:"dw-02",type:"mcq",passage:"diary",tools:true,
+      prompt:"上面那一篇，除了寫做過什麼事，結尾還寫了什麼？",
+      options:["只重複寫了天氣","寫了自己的感受：覺得很開心","寫了明天的功課表"],
+      answer:1,
+      hint:"看最後一句。作者有沒有說出自己的心情或想法？",
+      explain:"最後一句「我覺得很開心」是感受。事情和感受都有，這篇才完整。"},
+    {id:"dw-03",type:"evidence",passage:"diary",
+      prompt:"請點出文中寫「感受」的那一句。",
+      options:["十一月十六日　星期日　晴","後來，弟弟請我推他盪鞦韆，我推了好幾次，他笑得很開心。","今天雖然沒有做很特別的事，可是和家人一起玩，我覺得很開心。"],
+      answer:2,
+      hint:"A 是日期和天氣。B 寫的是發生了什麼事，裏面「他笑得很開心」是弟弟的樣子，還不是作者自己總結的心情。再找作者用「我覺得」說出心情的句子。",
+      explain:"C 句用「我覺得」寫出作者的心情，這就是感受句。B 是事情經過。"},
+    {id:"dw-04",type:"mcq",passage:"weekly",
+      prompt:"這一篇較像日記還是周記？為甚麼？",
+      options:["較像日記，因為有寫天氣","較像周記，因為寫了從十一月十日到十六日好幾天的事，而且只選了部分日子","較像日記，因為有「我」"],
+      answer:1,
+      hint:"先看開頭寫的是一個日子，還是一段日子。再看裏面有沒有星期一、星期三……不同的天。",
+      explain:"開頭是「十一月十日至十一月十六日」，文中有好幾天，又不是天天都寫，這是周記常見的寫法。有天氣或用「我」，兩種文體都可以有，不能單靠這兩點來判斷。"},
+    {id:"dw-05",type:"mcq",passage:"weekly",
+      prompt:"日記和周記最主要的分別是什麼？",
+      options:["日記用鉛筆寫，周記用原子筆寫","日記一定要寫動物，周記一定要寫家人","日記寫一天的事，周記寫一段日子（常常是一星期）裏較記得的事"],
+      answer:2,
+      hint:"想一想剛才兩篇：一篇老是圍繞「今天」，一篇說「這一星期」。差別是文具還是時間範圍？",
+      explain:"主要分別是時間範圍和是否挑選幾天的重點。寫什麼題材都可以，只要真實、有感受。"},
+    {id:"dw-06",type:"boxes",
+      prompt:"把下面各項放到合適的箱子。可以先點選項，再點箱子。",
+      items:["十一月十六日　星期日　晴","十一月十日至十一月十六日","我覺得很開心。","這一星期，我做了幾件印象深刻的事。","今天早上……後來……回家的路上……（同一天的先後）"],
+      boxes:["較常見於日記","較常見於周記","兩種都常有"],
+      answer:[0,1,2,1,0],
+      hint:"先問自己：這句是在說「哪一天」，還是「哪一段日子」，還是「心情」？心情通常兩種都需要。",
+      explain:"日期寫法不同，感受卻是兩邊都要有的。"},
+    {id:"dw-07",type:"mcq",
+      prompt:"哪一句最能說明「周記」的常見寫法？",
+      options:["把七天的日記，一字不漏地再抄七次","挑選這一星期裏較重要或較記得的幾件事，並寫出感受","只寫星期日，其他日子一律不能提"],
+      answer:1,
+      hint:"周記要讓人知道這星期過得怎樣，但又不必變成七篇日記貼在一起。哪一句符合「有重點、又不是只寫一天」？",
+      explain:"周記是挑選重點，不是照抄七天，也不是只准寫一天。"},
+    {id:"dw-08",type:"mcq",passage:"q8",circle:"今天",
+      prompt:"這篇想寫一星期的事，但有什麼不妥？請選出主要問題。你也可以先圈出文中有問題的詞。",
+      options:["不應該寫公園","用了五個「今天」來寫五天，時間亂了，而且幾乎只有流水帳，感受不夠清楚","字數太多"],
+      answer:1,
+      hint:"仔細看每一句開頭的「今天」。星期一到星期五，還能都叫做「今天」嗎？結尾有沒有說出自己的心情？",
+      explain:"寫不同的日子時，應用「星期一……星期二……」或「這星期」。另外「我做了很多事」太空，最好補一句真實感受。題材（公園等）沒有問題。"},
+    {id:"dw-09",type:"mcq",passage:"q9",
+      prompt:"這篇已經有日期、天氣和事情。還缺了哪一樣比較重要的？",
+      options:["還缺感受，例如自己覺得怎樣","還缺七天的天氣表","還缺一個收件人姓名，因為這是賀卡"],
+      answer:0,
+      hint:"這篇寫的是一天，不必變成周記或賀卡。讀完後，你知不知道作者高興、輕鬆，還是有點累？",
+      explain:"可以補一句如「整理好以後，我覺得輕鬆多了。」賀卡是另一種實用文，不是日記必備的格式。"},
+    {id:"dw-10",type:"order",
+      prompt:"寫日記時，下面三句怎樣排列較清楚？請按 1、2、3 點選順序。",
+      items:["我覺得又累又高興。","十一月二十一日　星期五　陰","放學後我先做作業，後來才下去跑了十分鐘。"],
+      labels:["甲","乙","丙"],
+      answer:[1,2,0],
+      hint:"讀者先要知道哪一天，再看發生了什麼，最後才容易明白你的心情。你現在的順序，是不是日期在最前面？",
+      explain:"常見也較清楚的順序是：日期（和天氣）→ 事情的先後 → 感受。不是唯一學校公式，但小三先這樣寫會更清楚。"},
+    {id:"dw-11",type:"write",
+      prompt:"用詞庫點選或自己打字，寫 2–3 句，組成一則迷你日記。須包含：日期或「今天」、一件事、一句感受。",
+      bank:["今天","陰天","我","整理書包","後來","覺得","輕鬆","開心","。","，"],
+      hintFeel:"事情有了。你自己覺得怎樣？加一句「我覺得……」。",
+      hintEvent:"感受可以後寫。先寫你做過的一件事。",
+      hintTime:"先讓讀者知道是哪一天，或用「今天」開頭。",
+      hintSent:"請用完整句子，記得加上句號。",
+      explain:"有時間、有事情、有感受，就是一則小小的日記了。句子可以和參考答案不一樣，只要這三樣齊、而且是完整句。",
+      sample:"今天陰天。我先整理書包，把書本放好。整理完以後，我覺得輕鬆多了。"},
+    {id:"dw-12",type:"mcq",
+      prompt:"下列哪一項是日記和周記都應該有的？",
+      options:["一定要畫三張圖","事情和感受","一定要寫七天的天氣"],
+      answer:1,
+      hint:"想一想重溫卡片上「都要有」的那一張。是圖畫數量，還是內容？",
+      explain:"兩種都要寫事情和感受。圖不是必須；七天天氣表也不是周記的必要條件。"}
+  ];
+
+  const TOTAL = QUESTIONS.length;
+  let i = -1, view = "watch";
+  let picked = QUESTIONS.map(emptyPick);
+  let revealed = Array(TOTAL).fill(false);
+  let hl = {date:false,event:false,feel:false};
+  let selectedItem = null;
+  let circled = {};
+
+  function emptyPick(q){
+    if(q.type==="boxes") return q.items.map(function(){return null;});
+    if(q.type==="order") return [];
+    if(q.type==="write") return "";
+    return null;
+  }
+  function clonePick(v){
+    if(Array.isArray(v)) return v.slice();
+    return v;
+  }
+  function cloneAll(arr){return arr.map(clonePick);}
+  function $(id){return document.getElementById(id);}
+
+  function elhState(){
+    if(i<0)return;
+    const data={i:i,p:cloneAll(picked),r:revealed.slice(),v:view,hl:hl,circ:circled};
+    if(JSON.stringify(data).length<=8000)elhReport({type:"state",data:data});
+  }
+
+  function setupVideo(){
+    $("demoDiary").innerHTML = DIARY_HTML;
+    $("demoWeekly").innerHTML = WEEKLY_HTML;
+    if(YT_ID){
+      $("ytPlayer").hidden = false;
+      $("ytPlayer").src = YT_EMBED;
+      $("ytFallback").hidden = true;
+      ["ytOpenLink","ytOpenLink2"].forEach(function(id){
+        $(id).hidden = false;
+        $(id).href = YT_WATCH;
+      });
+      $("ytFallbackText").textContent = "教學動畫暫時未能在頁內載入。請按「在 YouTube 開啟」在新分頁觀看。右側的示範日記、示範周記和學習重點仍可先閱讀，之後亦可直接開始練習。";
+    }
+  }
+  function showYtFallback(){
+    $("ytFallback").hidden = false;
+    if($("ytPlayer")) $("ytPlayer").hidden = true;
+  }
+
+  function updateWatchChrome(){
+    var label = i<0 ? "開始練習" : "返回練習";
+    $("startBtn").textContent = label;
+    if($("startBtn2")) $("startBtn2").textContent = label;
+  }
+  function setView(name){
+    view = name;
+    $("watchStage").hidden = name!=="watch";
+    $("practiceStage").hidden = name!=="practice";
+    updateWatchChrome();
+  }
+  function goPractice(){
+    if(i<0) i=0;
+    setView("practice");
+    render(true);
+  }
+  function goWatch(){
+    setView("watch");
+    if(i>=0) elhState();
+  }
+
+  function passageHTML(q){
+    if(q.passage==="diary") return '<div class="passage" id="qPassage">'+DIARY_HTML+"</div>";
+    if(q.passage==="weekly") return '<div class="passage" id="qPassage">'+WEEKLY_HTML+"</div>";
+    if(q.passage==="q8"){
+      const html = QBAD.replace(/今天/g, '<button type="button" class="circ" data-circ="今天">今天</button>');
+      return '<div class="passage" id="qPassage">'+html+"</div>";
+    }
+    if(q.passage==="q9"){
+      return '<div class="passage" id="qPassage"><p class="date">'+Q9_DATE+"</p><p>"+Q9_BODY+'</p><button type="button" class="gap-mark" data-circ="gap" id="q9gap">（結尾好像還缺一句……）</button></div>';
+    }
+    return "";
+  }
+
+  function picsHTML(){
+    return '<div class="pics" aria-label="三格圖">'
+      + '<div class="pic">'+svgWindow()+'<p>陰天</p></div>'
+      + '<div class="pic">'+svgDesk()+'<p>整理書本</p></div>'
+      + '<div class="pic">'+svgSmile()+'<p>微笑</p></div>'
+      + "</div>";
+  }
+  function svgWindow(){
+    return '<svg viewBox="0 0 160 120" role="img" aria-label="陰天窗戶"><rect x="10" y="8" width="140" height="104" rx="8" fill="#e8eef4" stroke="#23262d" stroke-width="3"/><line x1="80" y1="8" x2="80" y2="112" stroke="#23262d" stroke-width="3"/><line x1="10" y1="60" x2="150" y2="60" stroke="#23262d" stroke-width="3"/><path d="M20 28c10 8 18 6 28 0 8 8 20 8 30 0" fill="none" stroke="#7a8494" stroke-width="3"/><path d="M92 24c8 7 16 6 24 0" fill="none" stroke="#7a8494" stroke-width="3"/></svg>';
+  }
+  function svgDesk(){
+    return '<svg viewBox="0 0 160 120" role="img" aria-label="在桌前整理書本"><rect x="20" y="70" width="120" height="14" fill="#c4a574" stroke="#23262d" stroke-width="2"/><rect x="28" y="84" width="8" height="28" fill="#8b6914" stroke="#23262d" stroke-width="2"/><rect x="124" y="84" width="8" height="28" fill="#8b6914" stroke="#23262d" stroke-width="2"/><circle cx="80" cy="36" r="12" fill="#f3e0c8" stroke="#23262d" stroke-width="2"/><rect x="62" y="48" width="36" height="28" rx="6" fill="#dcecec" stroke="#23262d" stroke-width="2"/><rect x="40" y="58" width="18" height="14" fill="#146c7a" stroke="#23262d" stroke-width="2"/><rect x="102" y="56" width="16" height="16" fill="#7048a0" stroke="#23262d" stroke-width="2"/></svg>';
+  }
+  function svgSmile(){
+    return '<svg viewBox="0 0 160 120" role="img" aria-label="微笑"><circle cx="80" cy="60" r="36" fill="#f3e0c8" stroke="#23262d" stroke-width="3"/><circle cx="68" cy="52" r="4" fill="#23262d"/><circle cx="92" cy="52" r="4" fill="#23262d"/><path d="M64 72c6 10 26 10 32 0" fill="none" stroke="#23262d" stroke-width="3" stroke-linecap="round"/></svg>';
+  }
+
+  function toolsHTML(){
+    return '<div class="hl-tools">'
+      + '<button type="button" data-hl="date" aria-pressed="'+hl.date+'">日期</button>'
+      + '<button type="button" data-hl="event" aria-pressed="'+hl.event+'">事情</button>'
+      + '<button type="button" data-hl="feel" aria-pressed="'+hl.feel+'">感受</button>'
+      + '<span class="note">點一點看位置，這不計分。</span></div>';
+  }
+
+  function leftHTML(q){
+    let html = '<p class="meta">寫作｜日記和周記</p><h1>日記和周記</h1>';
+    html += '<div class="progress" aria-label="練習進度"><b style="width:'+(((i+1)/TOTAL)*100)+'%"></b></div>';
+    if(q.type==="write"){
+      html += picsHTML();
+      html += '<p class="note">看圖寫 2–3 句。可用下面的詞，或自己打字。</p>';
+      html += '<div class="bank" id="bank"></div>';
+    } else {
+      if(q.tools) html += toolsHTML();
+      html += passageHTML(q);
+      if(q.type==="boxes"){
+        html += '<div class="items" id="itemList"></div>';
+      }
+    }
+    html += '<button type="button" class="btn-secondary" id="watchAgainBtn">再看動畫／示範文</button>';
+    return html;
+  }
+
+  function applyPassageHighlights(){
+    const el = $("qPassage");
+    if(!el) return;
+    el.classList.toggle("show-date", !!hl.date);
+    el.classList.toggle("show-event", !!hl.event);
+    el.classList.toggle("show-feel", !!hl.feel);
+    el.querySelectorAll("[data-circ]").forEach(function(b){
+      const key = b.getAttribute("data-circ") + ":" + Array.prototype.indexOf.call(el.querySelectorAll("[data-circ]"), b);
+      const on = !!circled[i] && circled[i][key];
+      // mark all "今天" together as a group if any clicked? keep per-instance
+      b.setAttribute("aria-pressed", String(!!(circled[i] && circled[i][instKey(b)])));
+    });
+    const gap = $("q9gap");
+    if(gap) gap.setAttribute("aria-pressed", String(!!(circled[i] && circled[i]["gap"])));
+  }
+  function instKey(b){
+    const root = $("qPassage") || document;
+    const all = root.querySelectorAll("[data-circ]");
+    return b.getAttribute("data-circ") + ":" + Array.prototype.indexOf.call(all, b);
+  }
+
+  function render(save){
+    if(save===undefined) save = true;
+    if(i<0){
+      setView("watch");
+      return;
+    }
+    setView("practice");
+    const q = QUESTIONS[i];
+    $("leftPane").innerHTML = leftHTML(q);
+
+    let right = '<p class="meta" id="meta">寫作練習　第 '+(i+1)+" / "+TOTAL+" 題</p>";
+    right += "<h2 id='prompt'></h2>";
+    right += '<div id="work"></div>';
+    right += '<div class="actions">'
+      + '<button type="button" id="check">確定／看答案</button>'
+      + '<button type="button" id="prev">上一題</button>'
+      + '<button type="button" id="next">下一題</button>'
+      + "</div>";
+    right += '<div class="feedback" id="feedback" aria-live="polite"></div>';
+    $("rightPane").innerHTML = right;
+    $("prompt").textContent = q.prompt;
+
+    const work = $("work");
+    if(q.type==="mcq" || q.type==="evidence"){
+      const wrap = document.createElement("div");
+      wrap.className = q.type==="evidence" ? "evidence" : "options";
+      q.options.forEach(function(t,n){
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.pick = String(n);
+        b.textContent = String.fromCharCode(65+n) + "．" + t;
+        b.setAttribute("aria-pressed", String(picked[i]===n));
+        wrap.appendChild(b);
+      });
+      work.appendChild(wrap);
+    } else if(q.type==="boxes"){
+      if(!Array.isArray(picked[i]) || picked[i].length!==q.items.length) picked[i] = q.items.map(function(){return null;});
+      const list = $("itemList");
+      q.items.forEach(function(t,n){
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "item-btn" + (picked[i][n]!==null ? " placed" : "");
+        b.dataset.item = String(n);
+        b.textContent = t;
+        b.setAttribute("aria-pressed", String(selectedItem===n));
+        list.appendChild(b);
+      });
+      const boxes = document.createElement("div");
+      boxes.className = "boxes";
+      q.boxes.forEach(function(name,bi){
+        const box = document.createElement("button");
+        box.type = "button";
+        box.className = "box";
+        box.dataset.box = String(bi);
+        const title = document.createElement("div");
+        title.className = "box-title";
+        title.textContent = name;
+        box.appendChild(title);
+        picked[i].forEach(function(dest,ii){
+          if(dest===bi){
+            const chip = document.createElement("span");
+            chip.className = "chip";
+            chip.textContent = q.items[ii];
+            box.appendChild(chip);
+          }
+        });
+        boxes.appendChild(box);
+      });
+      work.appendChild(boxes);
+      const clr = document.createElement("button");
+      clr.type = "button";
+      clr.id = "clearBoxes";
+      clr.textContent = "清空重放";
+      work.appendChild(clr);
+    } else if(q.type==="order"){
+      if(!Array.isArray(picked[i])) picked[i] = [];
+      const wrap = document.createElement("div");
+      wrap.className = "options";
+      q.items.forEach(function(t,n){
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "order-btn";
+        b.dataset.ord = String(n);
+        const pos = picked[i].indexOf(n);
+        const mark = document.createElement("span");
+        mark.className = "ord";
+        mark.textContent = pos>=0 ? String(pos+1) : "·";
+        b.appendChild(mark);
+        b.appendChild(document.createTextNode((q.labels?q.labels[n]+"、":"")+t));
+        b.setAttribute("aria-pressed", String(pos>=0));
+        wrap.appendChild(b);
+      });
+      work.appendChild(wrap);
+      const clr = document.createElement("button");
+      clr.type = "button";
+      clr.id = "clearOrder";
+      clr.textContent = "重設順序";
+      work.appendChild(clr);
+    } else if(q.type==="write"){
+      const ta = document.createElement("textarea");
+      ta.id = "writeBox";
+      ta.setAttribute("inputmode","text");
+      ta.setAttribute("aria-label","迷你日記輸入框");
+      ta.value = typeof picked[i]==="string" ? picked[i] : "";
+      work.appendChild(ta);
+      const bank = $("bank");
+      q.bank.forEach(function(w){
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.word = w;
+        b.textContent = w;
+        bank.appendChild(b);
+      });
+      const back = document.createElement("button");
+      back.type = "button";
+      back.id = "writeBack";
+      back.textContent = "退格";
+      bank.appendChild(back);
+      const clr = document.createElement("button");
+      clr.type = "button";
+      clr.id = "writeClear";
+      clr.textContent = "清除";
+      bank.appendChild(clr);
+    }
+
+    $("prev").disabled = i===0;
+    $("next").disabled = i===TOTAL-1;
+    applyPassageHighlights();
+    showFeedback(q);
+    if(save) elhState();
+  }
+
+  function showFeedback(q){
+    const f = $("feedback");
+    f.className = "feedback";
+    f.textContent = "";
+    if(!revealed[i]) return;
+    const res = grade(q, picked[i]);
+    if(res.blank){
+      f.className = "feedback bad";
+      f.textContent = "未作答。";
+    } else if(res.ok){
+      f.className = "feedback ok";
+      f.textContent = "答對了！";
+    } else {
+      f.className = "feedback bad";
+      f.textContent = "再想一想。" + (res.hint ? res.hint : q.hint||"");
+    }
+    const extra = document.createElement("div");
+    extra.className = "ref";
+    let ans = "正確答案：" + answerText(q) + "。" + (q.explain||"");
+    if(q.type==="write") ans = (q.explain||"") + "參考答案（非唯一）：" + q.sample;
+    extra.textContent = ans;
+    f.appendChild(extra);
+  }
+
+  function arraysEqual(a,b){
+    return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every(function(v,i){return v===b[i];});
+  }
+  function assessWriting(s){
+    const t = String(s||"").replace(/\s+/g,"");
+    if(!t) return {blank:true,ok:false,hasTime:false,hasEvent:false,hasFeel:false,complete:false};
+    const hasTime = /今天|陰天|十一月|星期[一二三四五六日天]|日期/.test(t);
+    const hasEvent = /整理|書包|書本|放好/.test(t);
+    const hasFeel = /覺得|輕鬆|開心|高興|心情/.test(t);
+    const complete = /[。！？!?]/.test(s) && t.length>=8;
+    return {blank:false,ok:hasTime&&hasEvent&&hasFeel&&complete,hasTime:hasTime,hasEvent:hasEvent,hasFeel:hasFeel,complete:complete};
+  }
+  function grade(q, p){
+    if(q.type==="boxes"){
+      const blank = !Array.isArray(p) || p.every(function(v){return v===null || v===undefined;});
+      return {blank:blank,ok:!blank && arraysEqual(p,q.answer),hint:q.hint};
+    }
+    if(q.type==="order"){
+      const blank = !Array.isArray(p) || p.length===0;
+      return {blank:blank,ok:!blank && arraysEqual(p,q.answer),hint:q.hint};
+    }
+    if(q.type==="write"){
+      const a = assessWriting(p);
+      let hint = q.hintSent;
+      if(!a.blank){
+        if(!a.hasFeel) hint = q.hintFeel;
+        else if(!a.hasEvent) hint = q.hintEvent;
+        else if(!a.hasTime) hint = q.hintTime;
+        else if(!a.complete) hint = q.hintSent;
+      }
+      return {blank:a.blank,ok:a.ok,hint:hint};
+    }
+    const blank = p===null || p===undefined || p==="";
+    return {blank:blank,ok:!blank && p===q.answer,hint:q.hint};
+  }
+  function answerText(q){
+    if(q.type==="mcq"||q.type==="evidence") return q.options[q.answer];
+    if(q.type==="boxes") return q.items.map(function(t,n){return t+" → "+q.boxes[q.answer[n]];}).join("；");
+    if(q.type==="order") return q.answer.map(function(n,k){return (k+1)+"." +(q.labels?q.labels[n]+" ":"")+q.items[n];}).join(" ");
+    if(q.type==="write") return q.sample;
+    return "";
+  }
+  function choicePayload(q,p,res){
+    if(res.blank) return {choice:null,picked:null};
+    if(q.type==="mcq"||q.type==="evidence") return {choice:p,picked:elhText(q.options[p])};
+    if(q.type==="boxes") return {choice:p.map(function(v){return v===null?"":String(v);}).join("|"),picked:elhText(p.map(function(v,n){return q.items[n]+"→"+(v===null?"未放":q.boxes[v]);}).join(" / "))};
+    if(q.type==="order") return {choice:p.join("|"),picked:elhText(p.map(function(n){return (q.labels?q.labels[n]:"")+q.items[n];}).join(" / "))};
+    if(q.type==="write") return {choice:p,picked:elhText(p)};
+    return {choice:p,picked:elhText(p)};
+  }
+
+  function submit(){
+    if(i<0) return;
+    const q = QUESTIONS[i];
+    if(q.type==="write"){
+      const ta = $("writeBox");
+      if(ta) picked[i] = ta.value;
+    }
+    const p = picked[i];
+    const res = grade(q,p);
+    const pay = choicePayload(q,p,res);
+    elhReport({
+      type:"answer",
+      q:q.id,
+      choice:pay.choice,
+      correct:!!res.ok,
+      text:elhText(q.prompt),
+      picked:pay.picked,
+      answer:elhText(answerText(q))
+    });
+    revealed[i] = true;
+    render();
+  }
+
+  function insertWord(w){
+    const ta = $("writeBox");
+    if(!ta) return;
+    const start = ta.selectionStart||ta.value.length;
+    const end = ta.selectionEnd||ta.value.length;
+    const v = ta.value;
+    const piece = (w==="。"||w==="，") ? w : w;
+    ta.value = v.slice(0,start) + piece + v.slice(end);
+    const pos = start + piece.length;
+    ta.selectionStart = ta.selectionEnd = pos;
+    picked[i] = ta.value;
+    ta.focus();
+  }
+
+  document.addEventListener("focusin", function(e){
+    const el = e.target;
+    if(el && el.matches && el.matches("input,textarea")){
+      setTimeout(function(){el.scrollIntoView({block:"start",behavior:"smooth"});},150);
+    }
+  });
+
+  document.addEventListener("input", function(e){
+    if(e.target && e.target.id==="writeBox" && i>=0){
+      picked[i] = e.target.value;
+    }
+  });
+
+  document.addEventListener("click", function(e){
+    if(!(e.target instanceof Element)) return;
+    const b = e.target.closest("button");
+    if(!b || b.disabled) return;
+    if(b.id==="startBtn"||b.id==="startBtn2"){goPractice();return;}
+    if(b.id==="watchAgainBtn"){goWatch();return;}
+    if(b.id==="videoFailBtn"){showYtFallback();return;}
+    if(b.dataset.hl){
+      hl[b.dataset.hl] = !hl[b.dataset.hl];
+      render();
+      return;
+    }
+    if(b.dataset.circ){
+      if(!circled[i]) circled[i] = {};
+      const k = b.id==="q9gap" ? "gap" : instKey(b);
+      circled[i][k] = !circled[i][k];
+      applyPassageHighlights();
+      return;
+    }
+    if(b.dataset.pick!==undefined){
+      if(i<0) return;
+      const n = Number(b.dataset.pick);
+      const q = QUESTIONS[i];
+      if(Number.isInteger(n) && n>=0 && q.options && n<q.options.length){
+        picked[i] = n;
+        revealed[i] = false;
+        render();
+      }
+      return;
+    }
+    if(b.dataset.item!==undefined){
+      selectedItem = Number(b.dataset.item);
+      render();
+      return;
+    }
+    if(b.dataset.box!==undefined){
+      const bi = Number(b.dataset.box);
+      const q = QUESTIONS[i];
+      if(!Array.isArray(picked[i])) picked[i] = q.items.map(function(){return null;});
+      if(selectedItem!==null && selectedItem>=0 && selectedItem<q.items.length){
+        picked[i][selectedItem] = bi;
+        selectedItem = null;
+        revealed[i] = false;
+        render();
+      }
+      return;
+    }
+    if(b.dataset.ord!==undefined){
+      const n = Number(b.dataset.ord);
+      if(!Array.isArray(picked[i])) picked[i] = [];
+      const pos = picked[i].indexOf(n);
+      if(pos>=0) picked[i].splice(pos,1);
+      else if(picked[i].length<QUESTIONS[i].items.length) picked[i].push(n);
+      revealed[i] = false;
+      render();
+      return;
+    }
+    if(b.dataset.word!==undefined){insertWord(b.dataset.word);return;}
+    if(b.id==="writeBack"){
+      const ta=$("writeBox"); if(!ta) return;
+      ta.value = ta.value.slice(0,-1);
+      picked[i]=ta.value; ta.focus(); return;
+    }
+    if(b.id==="writeClear"){
+      const ta=$("writeBox"); if(!ta) return;
+      ta.value=""; picked[i]=""; ta.focus(); return;
+    }
+    if(b.id==="clearBoxes"){
+      picked[i] = QUESTIONS[i].items.map(function(){return null;});
+      selectedItem = null; revealed[i]=false; render(); return;
+    }
+    if(b.id==="clearOrder"){
+      picked[i]=[]; revealed[i]=false; render(); return;
+    }
+    if(b.id==="check") submit();
+    else if(b.id==="prev" && i>0){i--; selectedItem=null; render();}
+    else if(b.id==="next" && i<TOTAL-1){i++; selectedItem=null; render();}
+  });
+
+  function validRestore(d){
+    if(!d || !Number.isInteger(d.i) || d.i<0 || d.i>=TOTAL) return false;
+    if(!Array.isArray(d.p) || d.p.length!==TOTAL || !Array.isArray(d.r) || d.r.length!==TOTAL) return false;
+    for(let k=0;k<TOTAL;k++){
+      if(typeof d.r[k]!=="boolean") return false;
+      const q=QUESTIONS[k], p=d.p[k];
+      if(q.type==="mcq"||q.type==="evidence"){
+        if(p!==null && (!Number.isInteger(p) || p<0 || p>=q.options.length)) return false;
+      } else if(q.type==="boxes"){
+        if(!Array.isArray(p) || p.length!==q.items.length) return false;
+        if(p.some(function(v){return v!==null && (!Number.isInteger(v) || v<0 || v>=q.boxes.length);})) return false;
+      } else if(q.type==="order"){
+        if(!Array.isArray(p)) return false;
+        if(p.some(function(v){return !Number.isInteger(v) || v<0 || v>=q.items.length;})) return false;
+      } else if(q.type==="write"){
+        if(p!==null && typeof p!=="string") return false;
+      }
+    }
+    return true;
+  }
+
+  window.addEventListener("message", function(e){
+    const m=e.data, d=m&&m.data;
+    if(window.parent===window || e.source!==window.parent || e.origin!==location.origin || !m || m.elh!==1 || m.type!=="restore" || !validRestore(d)) return;
+    i=d.i;
+    picked=cloneAll(d.p);
+    revealed=d.r.slice();
+    if(d.hl && typeof d.hl==="object") hl=d.hl;
+    if(d.circ && typeof d.circ==="object") circled=d.circ;
+    if(d.v==="watch") setView("watch");
+    else setView("practice");
+    render(false);
+  });
+
+  setupVideo();
+  setView("watch");
+  elhReport({type:"init",total:TOTAL});
+  </script>
+</body>
+</html>

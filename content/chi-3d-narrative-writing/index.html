@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>記敘文｜寫作</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#F7F3E8;
+  --ink:#23262D;
+  --muted:#5a5f66;
+  --start:#007b83;
+  --mid:#d97300;
+  --end:#7b3f9e;
+  --warn:#c0392b;
+  --card:#ffffffee;
+  --line:#d8d0c0;
+  --btn:#ffffff;
+  --btn-ink:#23262D;
+  --btn-hover:#efe9dc;
+  --focus:#ffbf00;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",sans-serif;font-size:clamp(14px,2.2vmin,22px);line-height:1.6;overflow:hidden;touch-action:manipulation}
+a{color:var(--start);text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button{background:var(--btn);color:var(--btn-ink);border:2px solid var(--line);border-radius:10px;padding:clamp(10px,2vmin,16px) clamp(14px,2.5vmin,20px);font-size:clamp(14px,2.2vmin,20px);cursor:pointer;min-height:max(3rem,7vmin);transition:background .15s,transform .05s}
+button:hover{background:var(--btn-hover)}button:active{transform:scale(.98)}
+button[disabled]{opacity:.5;cursor:not-allowed}
+.small{font-size:clamp(11px,1.6vmin,15px);color:var(--muted)}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:clamp(11px,1.5vmin,14px);font-weight:600}
+.tag-start{background:#e0f4f5;color:var(--start);border:1px solid #b8ebe9}
+.tag-mid{background:#fff4e0;color:var(--mid);border:1px solid #f0d9b8}
+.tag-end{background:#f3e8fa;color:var(--end);border:1px solid #e0cff0}
+.row{display:flex;gap:clamp(8px,1.5vmin,16px);flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:clamp(8px,1.5vmin,16px)}
+.center{display:flex;align-items:center;justify-content:center}
+.space-between{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vmin,20px);box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.scroll-y{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scroll-y::after{content:"";display:block;height:50vh}
+input,textarea{background:#fff;border:2px solid var(--line);border-radius:10px;padding:clamp(10px,2vmin,14px);font-size:clamp(16px,3vmin,22px);font-family:inherit;color:var(--ink);min-height:max(3rem,8vmin);width:100%}
+input:focus,textarea:focus{border-color:var(--start);box-shadow:0 0 0 3px rgba(0,123,131,.15)}
+input[readonly]{background:#fafafa;cursor:default}
+.word-btn{background:#fff;border:2px solid var(--line);color:var(--ink);border-radius:10px;padding:clamp(8px,1.5vmin,12px) clamp(10px,2vmin,16px);font-size:clamp(13px,2vmin,18px);min-height:max(3rem,7vmin);cursor:pointer;transition:.1s}
+.word-btn:hover{background:#f0f7f7;border-color:var(--start)}
+.word-btn.used{opacity:.4;text-decoration:line-through}
+.box-btn{background:#fff;border:2px dashed var(--line);color:var(--muted);border-radius:12px;padding:clamp(12px,2vmin,18px);font-size:clamp(14px,2.2vmin,20px);min-height:max(4rem,9vmin);cursor:pointer;transition:.1s;text-align:center}
+.box-btn:hover{border-color:var(--start);color:var(--start)}
+.box-btn.active{border-style:solid;border-color:var(--start);color:var(--start);background:#f0f7f7}
+.box-btn.start.active{background:#e0f4f5;border-color:var(--start);color:var(--start)}
+.box-btn.mid.active{background:#fff4e0;border-color:var(--mid);color:var(--mid)}
+.box-btn.end.active{background:#f3e8fa;border-color:var(--end);color:var(--end)}
+.sentence-btn{background:#fff;border:2px solid var(--line);color:var(--ink);border-radius:10px;padding:clamp(10px,2vmin,14px);font-size:clamp(13px,2vmin,18px);min-height:max(3rem,7vmin);cursor:pointer;text-align:left;transition:.1s}
+.sentence-btn:hover{border-color:var(--start);background:#f0f7f7}
+.sentence-btn.selected{border-color:var(--start);background:#e0f4f5;box-shadow:0 0 0 3px rgba(0,123,131,.15)}
+.sentence-btn.done{opacity:.5;background:#f5f5f5}
+.feedback{padding:clamp(10px,2vmin,14px);border-radius:10px;font-size:clamp(13px,2vmin,17px);line-height:1.7}
+.feedback.hint{background:#fff8e1;border:1px solid #ffe082;color:#7b5b00}
+.feedback.explain{background:#e8f5e9;border:1px solid #a5d6a7;color:#1b5e20}
+.feedback.warn{background:#fdeaea;border:1px solid #f5b7b1;color:#c0392b}
+.progress{font-size:clamp(12px,1.8vmin,16px);color:var(--muted)}
+.hidden{display:none!important}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr!important}
+  .left-col,.right-col{min-height:auto}
+  .scroll-y::after{height:30vh}
+}
+</style>
+</head>
+<body>
+<div id="cover" class="cover-page" style="display:flex;flex-direction:column;height:100%;justify-content:center;align-items:center;padding:clamp(20px,4vmin,40px);text-align:center;gap:clamp(16px,3vmin,28px)">
+  <h1 style="font-size:clamp(28px,5vmin,44px);font-weight:700;line-height:1.3">記敘文｜寫作</h1>
+  <p class="small" style="max-width:90%">練習把一件事按「起始—經過—結尾」寫清楚，並寫出感受。</p>
+  <p class="small" style="max-width:90%;color:var(--muted)">這是一般香港小學三年級寫作常見做法，若老師或學校另有要求，以學校為準。家中短寫若出現，「約數句到一小段」只是家中建議，不是學校指定字數。</p>
+  <div class="row" style="justify-content:center;gap:clamp(12px,2vmin,20px)">
+    <button id="btnPreview" style="min-width:clamp(180px,30vmin,280px)">先看動畫／示範文</button>
+    <button id="btnStart" style="min-width:clamp(180px,30vmin,280px);background:var(--start);color:#fff;border-color:var(--start)">開始練習</button>
+  </div>
+</div>
+
+<div id="preview" class="page hidden" style="display:grid;grid-template-columns:60% 40%;height:100%;grid-template-rows:auto 1fr;grid-template-areas:'header header''left right'">
+  <header style="grid-area:header;padding:clamp(12px,2vmin,20px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+    <div>
+      <div style="font-size:clamp(18px,3vmin,26px);font-weight:700">先看動畫／示範文</div>
+      <div class="small">記敘文結構：起始 → 經過 → 結尾</div>
+    </div>
+    <button id="btnBackFromPreview" class="small" style="padding:8px 14px;min-height:auto">返回封面</button>
+  </header>
+  <section id="previewLeft" class="left-col scroll-y" style="grid-area:left;padding:clamp(16px,3vmin,28px);overflow-y:auto"></section>
+  <aside id="previewRight" class="right-col scroll-y" style="grid-area:right;padding:clamp(16px,3vmin,28px);border-left:1px solid var(--line);overflow-y:auto">
+    <div class="card" style="margin-bottom:16px">
+      <div style="font-weight:700;margin-bottom:8px">示範記敘文</div>
+      <div id="demoEssay" style="white-space:pre-wrap;line-height:1.8"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:8px">對照短文（非主範文）</div>
+      <div style="white-space:pre-wrap;line-height:1.8;color:var(--muted)">我今天很高興。我覺得很開心，也覺得特別滿足。真是美好的一天。</div>
+    </div>
+    <div class="row" style="justify-content:center;margin-top:16px;gap:12px">
+      <button id="btnStartFromPreview" style="min-width:clamp(160px,25vmin,240px);background:var(--start);color:#fff;border-color:var(--start)">開始練習</button>
+      <button id="btnBackFromPreview2" class="small" style="padding:8px 14px;min-height:auto">返回封面</button>
+    </div>
+  </aside>
+</div>
+
+<div id="practice" class="page hidden" style="display:grid;grid-template-columns:60% 40%;height:100%;grid-template-rows:auto 1fr;grid-template-areas:'header header''left right'">
+  <header style="grid-area:header;padding:clamp(10px,2vmin,16px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+    <div>
+      <div id="practiceTitle" style="font-size:clamp(16px,2.5vmin,22px);font-weight:700">練習</div>
+      <div id="practiceSub" class="small"></div>
+    </div>
+    <div class="row" style="gap:8px">
+      <span id="progressText" class="progress"></span>
+      <button id="btnRePreview" class="small" style="padding:8px 14px;min-height:auto">再看動畫／示範文</button>
+      <button id="btnBackFromPractice" class="small" style="padding:8px 14px;min-height:auto">返回封面</button>
+    </div>
+  </header>
+  <section id="leftCol" class="left-col scroll-y" style="grid-area:left;padding:clamp(16px,3vmin,28px);overflow-y:auto"></section>
+  <aside id="rightCol" class="right-col scroll-y" style="grid-area:right;padding:clamp(16px,3vmin,28px);border-left:1px solid var(--line);overflow-y:auto"></aside>
+</div>
+
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+const YT_ID = "NI1dh3sH6lM";
+const DEMO_ESSAY = `星期日下午，我和家人一起去社區圖書館。
+
+一進門，我就走到兒童區找故事書。走了兩排，我看見一本封面有小船的書，就坐在窗邊看起來。故事很有趣，我看得連媽媽走到身邊也沒發覺。後來，媽媽輕聲說該辦借書手續了，我才把書拿到櫃檯。
+
+走出圖書館時，我把書抱得緊緊的，心裏很期待回家繼續看。這一天，我不但借到了喜歡的書，還覺得特別滿足。`;
+
+const SCRAMBLED = `我連忙說謝謝，心裏很感激。一位同學跑過來，幫我拾起掉在地上的書。昨天下課後，我在走廊走着，書包裏的書才掉了出來。`;
+
+const MISSING_FEEL = `昨天下課後，我在走廊走着。書包一歪，幾本書掉了出來。一位同學幫我拾起來。我走回教室。`;
+
+const WORD_BANK = ["昨天下課後","走廊","書本掉了","同學","我","幫忙拾起來","後來","謝謝","我覺得","着急","感激","高興"];
+
+const QUESTIONS = [
+  {
+    id:"jx-01",type:"mcq",
+    stem:"這一篇主要在做什麼？",
+    options:["在介紹圖書館是什麼地方","在寫一件已經發生的事，還寫出自己的感受","在寫一張賀卡，祝賀別人"],
+    answer:1,
+    hint:"再看開頭的「星期日下午」和後面「把書拿到櫃檯」「我覺得特別滿足」。這是在說明一個地方，還是在說作者自己做過的事？",
+    explain:"這篇寫「我」去圖書館找書、借書，結尾還有感受，所以是在記一件發生過的事。介紹一個地方，或寫賀卡祝賀別人，是另外的寫法。"
+  },
+  {
+    id:"jx-02",type:"pick",
+    stem:"請點出文中屬於「起始」的那一句。（三句可點）",
+    sentences:["星期日下午，我和家人一起去社區圖書館。","走了兩排，我看見一本封面有小船的書，就坐在窗邊看起來。","這一天，我不但借到了喜歡的書，還覺得特別滿足。"],
+    answer:0,
+    hint:"起始是事情怎樣開始，常常會先讓人知道時間、地點或人物。哪一句是在說「我們出發去做這件事」？",
+    explain:"A 句寫出時間、人物和地點，事情從這裏開始，這就是起始。B 是經過裏的一步，C 是結尾的感受和結果。"
+  },
+  {
+    id:"jx-03",type:"pick",
+    stem:"請點出文中屬於「結尾」的那一句。（三句可點）",
+    sentences:["一進門，我就走到兒童區找故事書。","後來，媽媽輕聲說該辦借書手續了，我才把書拿到櫃檯。","走出圖書館時，我把書抱得緊緊的，心裏很期待回家繼續看。"],
+    answer:2,
+    hint:"結尾常常寫事情的結果，還有自己的心情或想法。哪一句既寫了走出圖書館，又寫了心裏的感覺？",
+    explain:"C 句寫出結果（要回家繼續看這本書）和感受（期待），這是結尾。A、B 都是事情進行中的經過。"
+  },
+  {
+    id:"jx-04",type:"mcq",
+    stem:"記敘文常見的結構，下面哪一項較合適？",
+    options:["起始 → 經過 → 結尾","先寫祝賀語，再寫收件人姓名","先把七天的天氣全部列出來，才可以開始寫"],
+    answer:0,
+    hint:"想一想動畫最後的三張卡，也想一想「事情怎樣開始、後來怎樣、結果和心情如何」。賀卡或天天記天氣，是不是這一篇最需要的結構？",
+    explain:"一般來說，記敘文按起始、經過、結尾來寫，較容易讓人看懂。賀卡是另一種實用文；把七天天氣全列出來也不是記敘文的必要條件。若老師有另一套稱呼，以學校為準。"
+  },
+  {
+    id:"jx-05",type:"mcq",
+    stem:"下面這一句，較屬於記敘文的哪一部分？\n「走了兩排，我看見一本封面有小船的書，就坐在窗邊看起來。」",
+    options:["起始","經過","結尾"],
+    answer:1,
+    hint:"這句是事情剛開始出發，還是已經在圖書館裏發生的一步？讀完這句，事情結束了沒有？",
+    explain:"這句寫的是找書、開始看的過程，屬於經過。起始是出發去圖書館那一句；結尾才寫走出圖書館和感受。"
+  },
+  {
+    id:"jx-06",type:"sort",
+    stem:"把下面各句放到合適的箱子。箱子有「起始」「經過」「結尾」。全部放對才算本題正確。",
+    items:[
+      {text:"「星期日下午，我和家人一起去社區圖書館。」",target:"start"},
+      {text:"「一進門，我就走到兒童區找故事書。」",target:"mid"},
+      {text:"「後來，媽媽輕聲說該辦借書手續了，我才把書拿到櫃檯。」",target:"mid"},
+      {text:"「這一天，我不但借到了喜歡的書，還覺得特別滿足。」",target:"end"}
+    ],
+    hint:"先問自己：這句是在說事情怎樣開始，還是進行中的一步，還是結果和心情？",
+    explain:"起始把時間、人物、地點和出發說清楚；中間找書、借書是經過；最後借到書並且覺得滿足，是結尾。"
+  },
+  {
+    id:"jx-07",type:"mcq",
+    stem:"下面哪一句最符合「記敘文」的常見寫法？",
+    options:["一定要先寫「星期Ｘ　晴」，否則就不算記敘文","選一件主要的事，按起始、經過、結尾寫清楚，並寫出感受","把當天看到的每一件事，全部不漏地寫進文章裏"],
+    answer:1,
+    hint:"記敘文的重點，是把一件事寫清楚，還是先完成某一個格式？「全部寫進去」會不會讓主要的事反而看不清？",
+    explain:"記敘文要選重點，把一件事的起始、經過、結尾寫明白，並寫出感受。日記常常會寫日期、天氣和星期，但那不是記敘文必須先具備的格式。也不必把看到的全部寫進去。"
+  },
+  {
+    id:"jx-08",type:"mcq",
+    stem:"這篇想寫一件在走廊發生的事，但有什麼不妥？",
+    options:["不應該寫「謝謝」","把後來的事先寫了，開始的部分反而在後面，事情的先後亂了","字數太多"],
+    answer:1,
+    hint:"先找出「書掉出來」是在哪一句。這件事應該先發生，還是最後才發生？讀起來順不順？",
+    explain:"較清楚的順序是：先寫下課後在走廊、書掉了（起始），再寫同學幫忙拾起來（經過），最後寫謝謝和心裏感激（結尾）。題材和「謝謝」沒有問題；也不是因為字數。"
+  },
+  {
+    id:"jx-09",type:"mcq",
+    stem:"這篇已經有起始和經過。還缺了哪一樣比較重要的？",
+    options:["還缺感受，例如自己覺得怎樣","還缺七天的天氣表","還缺一個收件人姓名，因為這是賀卡"],
+    answer:0,
+    hint:"讀完以後，你知不知道作者當時着急、感激，還是覺得沒事？這篇是在記一件事，還是在寫賀卡？",
+    explain:"可以在結尾補一句，如「我連忙說謝謝，心裏既着急又感激。」賀卡是另一種實用文；七天天氣表也不是記敘文的必要條件。"
+  },
+  {
+    id:"jx-10",type:"sequence",
+    stem:"寫一件事時，下面三句怎樣排列較清楚？請按 1、2、3 點選順序。",
+    sentences:["我連忙說謝謝，心裏既着急又感激。","昨天下課後，我在走廊走着。","忽然書包一歪，幾本書掉了出來，一位同學跑來和我一起拾。"],
+    answer:[1,2,0],
+    hint:"讀者先要知道事情在什麼時候、什麼地方開始，再看後來發生了什麼，最後才容易明白你的心情。你現在的順序，是不是開始的那一句在最前面？",
+    explain:"常見也較清楚的順序是：起始 → 經過 → 結尾（結果和感受）。這不是唯一的學校公式，但小三先這樣寫會更清楚。若老師有指定寫法，以學校為準。"
+  },
+  {
+    id:"jx-11",type:"writing",
+    stem:"用詞庫點選或自己打字，寫 3–4 句，組成一小段記敘。須包含：事情怎樣開始、經過裏的一件事、一句感受。",
+    wordBank:WORD_BANK,
+    refAnswer:"昨天下課後，我在走廊走着。書本掉了，一位同學幫忙拾起來。後來我說謝謝，覺得很感激。",
+    hintMissingFeel:"事情有了。你自己覺得怎樣？加一句「我覺得……」。",
+    hintMissingEvent:"感受可以後寫。先寫事情在哪裏開始、後來發生了什麼。",
+    explain:"有起始、有經過、有感受，就是一小段記敘了。句子可以和參考答案不一樣，只要這幾樣齊、而且是完整句。",
+    backup:{
+      stem:"下面哪一段把這件走廊上的事寫得較完整？",
+      options:["我很高興。我很感激。真是美好的一天。","昨天下課後，我在走廊走着。書本掉了，一位同學幫忙拾起來。我連忙說謝謝，心裏很感激。","走廊是讓同學走路的地方。書包用來放書。"],
+      answer:1,
+      hint:"哪一段有時間地點、有事情經過、又有感受？",
+      explain:"B 句有起始（昨天下課後、走廊）、經過（書本掉了、同學幫忙拾起來）、結尾感受（說謝謝、心裏很感激）。A 只有感受詞語，C 是說明句。"
+    }
+  },
+  {
+    id:"jx-12",type:"mcq",
+    stem:"下列哪一項是記敘文都應該力求具備的？",
+    options:["一定要畫三張圖，並且先寫天氣和星期","把一件事的起始、經過和結尾寫清楚，並寫出感受","一定要寫成賀卡的格式"],
+    answer:1,
+    hint:"想一想重溫卡片上「記敘文」和「結構」那兩張。是圖畫數量，還是把事情寫清楚？",
+    explain:"記敘文要把一件事寫清楚，有起始、經過、結尾，還要有感受。圖不是必須；先寫天氣和星期是日記常見做法，不是記敘文的必要開頭；賀卡則是另一種文體。"
+  }
+];
+
+let i=-1;
+let picked=null;
+let revealed=false;
+let writingMode=true;
+let sortAssign=[null,null,null,null];
+let sortSelectedIdx=null;
+let seqOrder=[];
+let seqSelectedIdx=null;
+
+const cover=document.getElementById("cover");
+const preview=document.getElementById("preview");
+const practice=document.getElementById("practice");
+const leftCol=document.getElementById("leftCol");
+const rightCol=document.getElementById("rightCol");
+const previewLeft=document.getElementById("previewLeft");
+const previewRight=document.getElementById("previewRight");
+const demoEssay=document.getElementById("demoEssay");
+const practiceTitle=document.getElementById("practiceTitle");
+const practiceSub=document.getElementById("practiceSub");
+const progressText=document.getElementById("progressText");
+
+function show(page){
+  cover.classList.toggle("hidden",page!=="cover");
+  preview.classList.toggle("hidden",page!=="preview");
+  practice.classList.toggle("hidden",page!=="practice");
+  if(page==="cover"){
+    cover.style.display="flex";
+    i=-1;
+    picked=null;
+    revealed=false;
+    writingMode=true;
+    sortAssign=[null,null,null,null];
+    sortSelectedIdx=null;
+    seqOrder=[];
+    seqSelectedIdx=null;
+  }else{
+    cover.style.display="none";
+  }
+}
+function renderPreview(){
+  if(YT_ID){
+    previewLeft.innerHTML=`<div class="card" style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center"><iframe src="https://www.youtube-nocookie.com/embed/${YT_ID}?rel=0" title="教學動畫" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:none;border-radius:10px"></iframe></div>`;
+  }else{
+    previewLeft.innerHTML=`<div class="card" style="text-align:center;padding:clamp(20px,4vmin,40px);color:var(--muted)">教學動畫稍後上架</div>`;
+  }
+  demoEssay.textContent=DEMO_ESSAY;
+}
+function renderPractice(){
+  if(i<0||i>=QUESTIONS.length){return;}
+  const q=QUESTIONS[i];
+  progressText.textContent=`第 ${i+1} 題 / 共 ${QUESTIONS.length} 題`;
+  practiceTitle.textContent=`練習｜第 ${i+1} 題`;
+  practiceSub.textContent=q.id;
+  leftCol.innerHTML="";
+  rightCol.innerHTML="";
+
+  // LEFT CONTENT
+  if(q.id==="jx-08"){
+    leftCol.appendChild(makeScrambledCard());
+  }else if(q.id==="jx-09"){
+    leftCol.appendChild(makeMissingFeelCard());
+  }else if(q.type==="writing"){
+    leftCol.appendChild(makeWritingPictures());
+  }else if(q.type==="sequence"){
+    leftCol.appendChild(makeScrambledCard());
+  }else{
+    leftCol.appendChild(makeEssayCard(q));
+  }
+
+  // RIGHT CONTENT
+  const wrap=document.createElement("div");
+  wrap.className="col";
+  wrap.style.gap="clamp(12px,2vmin,18px)";
+  wrap.style.height="100%";
+  wrap.style.display="flex";
+  wrap.style.flexDirection="column";
+
+  const stemDiv=document.createElement("div");
+  stemDiv.className="card";
+  stemDiv.style.flexShrink="0";
+  stemDiv.innerHTML=`<div style="font-weight:700;margin-bottom:8px">題目</div><div style="white-space:pre-wrap;line-height:1.7;font-size:clamp(14px,2.4vmin,20px)">${escapeHtml(q.stem)}</div>`;
+  wrap.appendChild(stemDiv);
+
+  const interaction=document.createElement("div");
+  interaction.id="interaction";
+  interaction.style.flex="1";
+  interaction.style.minHeight="0";
+  interaction.style.overflowY="auto";
+  wrap.appendChild(interaction);
+
+  const feedback=document.createElement("div");
+  feedback.id="feedback";
+  feedback.style.display="none";
+  feedback.style.flexShrink="0";
+  wrap.appendChild(feedback);
+
+  const btnRow=document.createElement("div");
+  btnRow.className="row";
+  btnRow.style.justifyContent="center";
+  btnRow.style.gap="12px";
+  btnRow.style.flexShrink="0";
+  btnRow.style.paddingTop="clamp(8px,1.5vmin,12px)";
+
+  const btnPrev=document.createElement("button");
+  btnPrev.textContent="上一題";
+  btnPrev.disabled=i===0;
+  btnPrev.onclick=()=>{if(i>0){i--;resetQuestionState();renderPractice();}};
+  btnRow.appendChild(btnPrev);
+
+  const btnSubmit=document.createElement("button");
+  btnSubmit.id="btnSubmit";
+  btnSubmit.textContent=revealed?"看答案":"確定";
+  btnSubmit.style.background=revealed?"var(--btn)":"var(--start)";
+  btnSubmit.style.color=revealed?"var(--btn-ink)":"#fff";
+  btnSubmit.style.borderColor=revealed?"var(--line)":"var(--start)";
+  btnSubmit.onclick=()=>{if(!revealed)submitAnswer(q);else showExplain(q);};
+  btnRow.appendChild(btnSubmit);
+
+  const btnNext=document.createElement("button");
+  btnNext.textContent="下一題";
+  btnNext.disabled=i===QUESTIONS.length-1;
+  btnNext.onclick=()=>{if(i<QUESTIONS.length-1){i++;resetQuestionState();renderPractice();}};
+  btnRow.appendChild(btnNext);
+
+  wrap.appendChild(btnRow);
+  rightCol.appendChild(wrap);
+  rightCol.scrollTop=0;
+
+  buildInteraction(q);
+  if(revealed){
+    const fb=document.getElementById("feedback");
+    const correct=checkAnswer(q);
+    fb.className="feedback "+(correct?"explain":"hint");
+    fb.style.display="block";
+    fb.textContent=correct?q.explain:q.hint;
+    const btnSubmit=document.getElementById("btnSubmit");
+    btnSubmit.textContent=correct?"已揭曉":"看答案";
+    btnSubmit.disabled=correct;
+    btnSubmit.style.background=correct?"var(--btn)":"var(--btn)";
+    btnSubmit.style.color=correct?"var(--btn-ink)":"var(--btn-ink)";
+    btnSubmit.style.borderColor=correct?"var(--line)":"var(--line)";
+  }
+  elhState();
+}
+function makeEssayCard(q){
+  const card=document.createElement("div");
+  card.className="card";
+  card.style.maxHeight="100%";
+  card.style.overflowY="auto";
+  let html=`<div style="font-weight:700;margin-bottom:12px">示範記敘文</div><div style="white-space:pre-wrap;line-height:1.9;font-size:clamp(14px,2.2vmin,19px)">${escapeHtml(DEMO_ESSAY)}</div>`;
+  if(q.type==="pick"||q.type==="sort"){
+    html+=`<div class="row" style="margin-top:16px;justify-content:center;gap:8px">
+      <button class="tag tag-start" data-highlight="start">起始</button>
+      <button class="tag tag-mid" data-highlight="mid">經過</button>
+      <button class="tag tag-end" data-highlight="end">結尾</button>
+    </div>`;
+  }
+  card.innerHTML=html;
+  if(q.type==="pick"||q.type==="sort"){
+    card.querySelectorAll("[data-highlight]").forEach(b=>{
+      b.onclick=()=>highlightEssay(b.dataset.highlight);
+    });
+  }
+  return card;
+}
+function highlightEssay(part){
+  const txt=DEMO_ESSAY;
+  let html=txt;
+  if(part==="start"){
+    html=txt.replace("星期日下午，我和家人一起去社區圖書館。",'<mark style="background:#e0f4f5;padding:2px 4px;border-radius:4px">星期日下午，我和家人一起去社區圖書館。</mark>');
+  }else if(part==="mid"){
+    html=txt.replace("一進門，我就走到兒童區找故事書。",'<mark style="background:#fff4e0;padding:2px 4px;border-radius:4px">一進門，我就走到兒童區找故事書。</mark>')
+      .replace("走了兩排，我看見一本封面有小船的書，就坐在窗邊看起來。",'<mark style="background:#fff4e0;padding:2px 4px;border-radius:4px">走了兩排，我看見一本封面有小船的書，就坐在窗邊看起來。</mark>')
+      .replace("故事很有趣，我看得連媽媽走到身邊也沒發覺。",'<mark style="background:#fff4e0;padding:2px 4px;border-radius:4px">故事很有趣，我看得連媽媽走到身邊也沒發覺。</mark>')
+      .replace("後來，媽媽輕聲說該辦借書手續了，我才把書拿到櫃檯。",'<mark style="background:#fff4e0;padding:2px 4px;border-radius:4px">後來，媽媽輕聲說該辦借書手續了，我才把書拿到櫃檯。</mark>');
+  }else if(part==="end"){
+    html=txt.replace("走出圖書館時，我把書抱得緊緊的，心裏很期待回家繼續看。",'<mark style="background:#f3e8fa;padding:2px 4px;border-radius:4px">走出圖書館時，我把書抱得緊緊的，心裏很期待回家繼續看。</mark>')
+      .replace("這一天，我不但借到了喜歡的書，還覺得特別滿足。",'<mark style="background:#f3e8fa;padding:2px 4px;border-radius:4px">這一天，我不但借到了喜歡的書，還覺得特別滿足。</mark>');
+  }
+  leftCol.querySelector(".card").innerHTML=`<div style="font-weight:700;margin-bottom:12px">示範記敘文</div><div style="white-space:pre-wrap;line-height:1.9;font-size:clamp(14px,2.2vmin,19px)">${html}</div><div class="row" style="margin-top:16px;justify-content:center;gap:8px"><button class="tag tag-start" data-highlight="start">起始</button><button class="tag tag-mid" data-highlight="mid">經過</button><button class="tag tag-end" data-highlight="end">結尾</button></div>`;
+  leftCol.querySelectorAll("[data-highlight]").forEach(b=>b.onclick=()=>highlightEssay(b.dataset.highlight));
+}
+function makeMissingFeelCard(){
+  const card=document.createElement("div");
+  card.className="card";
+  card.style.maxHeight="100%";
+  card.style.overflowY="auto";
+  card.innerHTML=`<div style="font-weight:700;margin-bottom:12px">練習短文</div><div style="white-space:pre-wrap;line-height:1.9;font-size:clamp(14px,2.2vmin,19px)">${escapeHtml(MISSING_FEEL)}</div>`;
+  return card;
+}
+function makeScrambledCard(){
+  const card=document.createElement("div");
+  card.className="card";
+  card.style.maxHeight="100%";
+  card.style.overflowY="auto";
+  card.innerHTML=`<div style="font-weight:700;margin-bottom:12px">次序有問題的短文</div><div style="white-space:pre-wrap;line-height:1.9;font-size:clamp(14px,2.2vmin,19px)">${escapeHtml(SCRAMBLED)}</div>`;
+  return card;
+}
+function makeWritingPictures(){
+  const card=document.createElement("div");
+  card.className="card";
+  card.style.maxHeight="100%";
+  card.style.overflowY="auto";
+  const pics=[
+    {title:"(1) 下課後的走廊，書包歪了，書掉在地上",svg:drawPic1()},
+    {title:"(2) 兩人一起拾書",svg:drawPic2()},
+    {title:"(3) 說謝謝，面帶笑容",svg:drawPic3()}
+  ];
+  let html=`<div style="font-weight:700;margin-bottom:12px">看圖寫句（程式繪製示意）</div><div style="display:flex;flex-direction:column;gap:16px">`;
+  pics.forEach(p=>{
+    html+=`<div style="text-align:center"><div class="small" style="margin-bottom:6px">${p.title}</div><div style="width:100%;max-width:320px;margin:0 auto">${p.svg}</div></div>`;
+  });
+  html+=`</div>`;
+  card.innerHTML=html;
+  return card;
+}
+function drawPic1(){
+  return `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="background:#fafafa;border:1px solid var(--line);border-radius:8px"><rect x="20" y="20" width="280" height="140" fill="none" stroke="#ccc" stroke-width="2"/><path d="M60 140 L80 100 L100 140" fill="#d97300"/><path d="M70 100 L90 60 L110 100" fill="#d97300"/><circle cx="160" cy="90" r="30" fill="#7b3f9e"/><circle cx="160" cy="90" r="15" fill="#fff"/><rect x="200" y="100" width="80" height="40" fill="#999" rx="4"/><circle cx="220" cy="150" r="8" fill="#555"/><circle cx="250" cy="155" r="6" fill="#555"/><circle cx="270" cy="145" r="7" fill="#555"/></svg>`;
+}
+function drawPic2(){
+  return `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="background:#fafafa;border:1px solid var(--line);border-radius:8px"><circle cx="100" cy="90" r="30" fill="#007b83"/><circle cx="100" cy="90" r="15" fill="#fff"/><circle cx="220" cy="90" r="30" fill="#d97300"/><circle cx="220" cy="90" r="15" fill="#fff"/><path d="M130 100 L190 100" stroke="#555" stroke-width="4" stroke-linecap="round"/><path d="M130 110 L190 110" stroke="#555" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="150" r="10" fill="#7b3f9e"/><circle cx="160" cy="150" r="4" fill="#fff"/></svg>`;
+}
+function drawPic3(){
+  return `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="background:#fafafa;border:1px solid var(--line);border-radius:8px"><circle cx="160" cy="70" r="40" fill="#007b83"/><ellipse cx="145" cy="60" rx="6" ry="8" fill="#fff"/><ellipse cx="175" cy="60" rx="6" ry="8" fill="#fff"/><path d="M140 95 Q160 110 180 95" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><text x="160" y="150" text-anchor="middle" fill="#23262D" font-size="18" font-family="PingFang TC,Microsoft JhengHei,sans-serif">謝謝</text></svg>`;
+}
+
+function buildInteraction(q){
+  const box=document.getElementById("interaction");
+  box.innerHTML="";
+  switch(q.type){
+    case "mcq":
+      q.options.forEach((opt,idx)=>{
+        const btn=document.createElement("button");
+        btn.type="button";
+        btn.className="sentence-btn";
+        btn.style.width="100%";
+        btn.textContent=opt;
+        btn.dataset.idx=idx;
+        if(picked===idx)btn.classList.add("selected");
+        btn.onclick=()=>{box.querySelectorAll(".sentence-btn").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");picked=idx;};
+        box.appendChild(btn);
+      });
+      break;
+    case "pick":
+      q.sentences.forEach((s,idx)=>{
+        const btn=document.createElement("button");
+        btn.type="button";
+        btn.className="sentence-btn";
+        btn.style.width="100%";
+        btn.textContent=s;
+        btn.dataset.idx=idx;
+        if(picked===idx)btn.classList.add("selected");
+        btn.onclick=()=>{box.querySelectorAll(".sentence-btn").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");picked=idx;};
+        box.appendChild(btn);
+      });
+      break;
+    case "sort":
+      renderSortUI(q,box);
+      break;
+    case "sequence":
+      renderSequenceUI(q,box);
+      break;
+    case "writing":
+      renderWritingUI(q,box);
+      break;
+  }
+}
+function renderSortUI(q,box){
+  box.innerHTML="";
+  const wrap=document.createElement("div");
+  wrap.className="col";
+  wrap.style.gap="16px";
+  const sentBox=document.createElement("div");
+  sentBox.className="card";
+  sentBox.innerHTML=`<div style="font-weight:700;margin-bottom:8px">句子（點選一句）</div><div class="col" id="sortSentences" style="gap:8px"></div>`;
+  wrap.appendChild(sentBox);
+  const targetBox=document.createElement("div");
+  targetBox.className="card";
+  targetBox.innerHTML=`<div style="font-weight:700;margin-bottom:8px">箱子（再點一個箱子）</div><div class="row" id="sortBoxes" style="justify-content:center;gap:12px"></div>`;
+  wrap.appendChild(targetBox);
+  box.appendChild(wrap);
+  const sentDiv=sentBox.querySelector("#sortSentences");
+  q.items.forEach((it,idx)=>{
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="sentence-btn";
+    btn.style.width="100%";
+    btn.textContent=it.text;
+    btn.dataset.idx=idx;
+    if(sortAssign[idx]!==null)btn.classList.add("done");
+    if(sortSelectedIdx===idx)btn.classList.add("selected");
+    btn.onclick=()=>{
+      if(sortAssign[idx]!==null)return;
+      sentDiv.querySelectorAll(".sentence-btn").forEach(b=>b.classList.remove("selected"));
+      btn.classList.add("selected");
+      sortSelectedIdx=idx;
+    };
+    sentDiv.appendChild(btn);
+  });
+  const boxes=[{id:"start",label:"起始",cls:"box-btn start"},{id:"mid",label:"經過",cls:"box-btn mid"},{id:"end",label:"結尾",cls:"box-btn end"}];
+  const boxDiv=targetBox.querySelector("#sortBoxes");
+  boxes.forEach(b=>{
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className=b.cls;
+    btn.textContent=b.label;
+    btn.dataset.target=b.id;
+    btn.onclick=()=>{
+      if(sortSelectedIdx===null)return;
+      sortAssign[sortSelectedIdx]=b.id;
+      sortSelectedIdx=null;
+      renderSortUI(q,box);
+    };
+    boxDiv.appendChild(btn);
+  });
+}
+function renderSequenceUI(q,box){
+  const wrap=document.createElement("div");
+  wrap.className="col";
+  wrap.style.gap="12px";
+  const orderDiv=document.createElement("div");
+  orderDiv.className="card";
+  orderDiv.innerHTML=`<div style="font-weight:700;margin-bottom:8px">你的排序（點選句子按 1→2→3）</div><div id="seqOrder" class="row" style="justify-content:center;gap:8px;min-height:60px;flex-wrap:wrap"></div>`;
+  wrap.appendChild(orderDiv);
+  const poolDiv=document.createElement("div");
+  poolDiv.className="card";
+  poolDiv.innerHTML=`<div style="font-weight:700;margin-bottom:8px">句子池（點選加入排序）</div><div id="seqPool" class="col" style="gap:8px"></div>`;
+  wrap.appendChild(poolDiv);
+  box.appendChild(wrap);
+  updateSequenceUI(q);
+}
+function updateSequenceUI(q){
+  const orderDiv=document.getElementById("seqOrder");
+  const poolDiv=document.getElementById("seqPool");
+  orderDiv.innerHTML="";
+  seqOrder.forEach((idx,pos)=>{
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="sentence-btn";
+    btn.style.minWidth="120px";
+    btn.textContent=`${pos+1}. ${q.sentences[idx]}`;
+    btn.onclick=()=>{seqOrder.splice(pos,1);updateSequenceUI(q);};
+    orderDiv.appendChild(btn);
+  });
+  poolDiv.innerHTML="";
+  q.sentences.forEach((s,idx)=>{
+    if(seqOrder.includes(idx))return;
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="sentence-btn";
+    btn.style.width="100%";
+    btn.textContent=s;
+    btn.onclick=()=>{seqOrder.push(idx);updateSequenceUI(q);};
+    poolDiv.appendChild(btn);
+  });
+  picked=seqOrder.length===q.sentences.length?seqOrder.join(","):null;
+}
+function renderWritingUI(q,box){
+  const wrap=document.createElement("div");
+  wrap.className="col";
+  wrap.style.gap="12px";
+  const modeRow=document.createElement("div");
+  modeRow.className="row";
+  modeRow.style.justifyContent="center";
+  modeRow.style.gap="12px";
+  const btnToggle=document.createElement("button");
+  btnToggle.id="btnToggleMode";
+  btnToggle.type="button";
+  btnToggle.textContent=writingMode?"改用選擇題":"改回寫句";
+  btnToggle.onclick=()=>{writingMode=!writingMode;renderWritingUI(q,box);};
+  modeRow.appendChild(btnToggle);
+  wrap.appendChild(modeRow);
+  if(writingMode){
+    const bankDiv=document.createElement("div");
+    bankDiv.className="card";
+    bankDiv.innerHTML=`<div style="font-weight:700;margin-bottom:8px">詞庫（點選插入）</div><div class="row" id="wordBank" style="gap:8px"></div>`;
+    wrap.appendChild(bankDiv);
+    const ta=document.createElement("textarea");
+    ta.id="writingInput";
+    ta.rows=4;
+    ta.placeholder="在這裏寫 3–4 句話……";
+    ta.inputMode="text";
+    ta.style.minHeight="max(8vmin,120px)";
+    ta.style.fontSize="clamp(16px,3vmin,22px)";
+    if(picked!==null)ta.value=picked;
+    wrap.appendChild(ta);
+    const btnConfirm=document.createElement("button");
+    btnConfirm.type="button";
+    btnConfirm.textContent="確定";
+    btnConfirm.style.width="100%";
+    btnConfirm.style.background="var(--start)";
+    btnConfirm.style.color="#fff";
+    btnConfirm.style.borderColor="var(--start)";
+    btnConfirm.onclick=()=>{picked=ta.value.trim();};
+    wrap.appendChild(btnConfirm);
+    box.appendChild(wrap);
+    const bank=bankDiv.querySelector("#wordBank");
+    q.wordBank.forEach(w=>{
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.className="word-btn";
+      btn.textContent=w;
+      btn.onclick=()=>{
+        const ta=document.getElementById("writingInput");
+        const start=ta.selectionStart;
+        const end=ta.selectionEnd;
+        ta.value=ta.value.slice(0,start)+w+ta.value.slice(end);
+        ta.selectionStart=ta.selectionEnd=start+w.length;
+        ta.focus();
+        btn.classList.add("used");
+      };
+      bank.appendChild(btn);
+    });
+  }else{
+    const bq=q.backup;
+    bq.options.forEach((opt,idx)=>{
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.className="sentence-btn";
+      btn.style.width="100%";
+      btn.textContent=opt;
+      btn.dataset.idx=idx;
+      if(picked===idx)btn.classList.add("selected");
+      btn.onclick=()=>{box.querySelectorAll(".sentence-btn").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");picked=idx;};
+      box.appendChild(btn);
+    });
+  }
+}
+
+function hasStudentAnswer(q){
+  if(q.type==="sort") return sortAssign.some(function(v){return v!==null;});
+  if(q.type==="sequence") return seqOrder.length>0;
+  if(q.type==="writing" && writingMode){
+    var ta=document.getElementById("writingInput");
+    if(ta && ta.value && ta.value.trim()){picked=ta.value.trim();}
+  }
+  return picked!==null && picked!=="";
+}
+function resetQuestionState(){
+  picked=null;
+  revealed=false;
+  sortAssign=[null,null,null,null];
+  sortSelectedIdx=null;
+  seqOrder=[];
+  seqSelectedIdx=null;
+  writingMode=true;
+}
+function submitAnswer(q){
+  if(!hasStudentAnswer(q)){
+    revealed=true;
+    reportAnswer(q,false);
+    const fb=document.getElementById("feedback");
+    fb.className="feedback hint";
+    fb.style.display="block";
+    fb.textContent=q.hint;
+    const btnSubmit=document.getElementById("btnSubmit");
+    btnSubmit.textContent="看答案";
+    btnSubmit.style.background="var(--btn)";
+    btnSubmit.style.color="var(--btn-ink)";
+    btnSubmit.style.borderColor="var(--line)";
+    elhState();
+    return;
+  }
+  revealed=true;
+  const correct=checkAnswer(q);
+  const fb=document.getElementById("feedback");
+  fb.className="feedback "+(correct?"explain":"hint");
+  fb.style.display="block";
+  fb.textContent=correct?q.explain:q.hint;
+  const btnSubmit=document.getElementById("btnSubmit");
+  btnSubmit.textContent=correct?"已揭曉":"看答案";
+  btnSubmit.disabled=correct;
+  btnSubmit.style.background="var(--btn)";
+  btnSubmit.style.color="var(--btn-ink)";
+  btnSubmit.style.borderColor="var(--line)";
+  reportAnswer(q,correct);
+  elhState();
+}
+function showExplain(q){
+  const correct=checkAnswer(q);
+  const fb=document.getElementById("feedback");
+  fb.className="feedback explain";
+  fb.textContent=q.explain;
+  const btnSubmit=document.getElementById("btnSubmit");
+  btnSubmit.textContent="已揭曉";
+  btnSubmit.disabled=true;
+}
+function checkAnswer(q){
+  switch(q.type){
+    case "mcq":return picked===q.answer;
+    case "pick":return picked===q.answer;
+    case "sort":return sortAssign.every((v,i)=>v===q.items[i].target);
+    case "sequence":return JSON.stringify(seqOrder)===JSON.stringify(q.answer);
+    case "writing":
+      if(writingMode){
+        const txt=picked||"";
+        const hasTimeLoc=/昨天下課後|走廊|今天|上午|下午|晚上|早上/.test(txt);
+        const hasEvent=/掉|拾|同學|幫忙|跑|撿|抱|借|看|說|寫|走|進|出/.test(txt);
+        const hasFeel=/謝|着急|感激|高興|開心|滿足|期待|覺得|心裏|感受/.test(txt);
+        const notOnlyWords=/[。！？]/.test(txt);
+        return hasTimeLoc&&hasEvent&&hasFeel&&notOnlyWords;
+      }else{
+        return picked===q.backup.answer;
+      }
+  }
+}
+function reportAnswer(q,correct){
+  let choice=null,pickedText=null,answerText="";
+  switch(q.type){
+    case "mcq":
+      choice=picked;pickedText=q.options[picked];answerText=q.options[q.answer];break;
+    case "pick":
+      choice=picked;pickedText=q.sentences[picked];answerText=q.sentences[q.answer];break;
+    case "sort":
+      choice=sortAssign.join("|");pickedText=sortAssign.map((v,i)=>`${q.items[i].text}→${v}`).join(" / ");answerText=q.items.map(it=>`${it.text}→${it.target}`).join(" / ");break;
+    case "sequence":
+      choice=seqOrder.join(",");pickedText=seqOrder.map(idx=>q.sentences[idx]).join(" → ");answerText=q.answer.map(idx=>q.sentences[idx]).join(" → ");break;
+    case "writing":
+      if(writingMode){
+        choice=picked;pickedText=picked;answerText=q.refAnswer;
+      }else{
+        choice=picked;pickedText=q.backup.options[picked];answerText=q.backup.options[q.backup.answer];
+      }
+      break;
+  }
+  if(!hasStudentAnswer(q)){choice=null;pickedText=null;}
+  elhReport({type:"answer",q:q.id,choice,correct,picked:pickedText,answer:elhText(answerText),text:elhText(q.stem)});
+}
+function elhState(){
+  if(i<0)return;
+  let extra={};
+  if(QUESTIONS[i].type==="sort")extra.sortAssign=sortAssign;
+  if(QUESTIONS[i].type==="sequence")extra.seqOrder=seqOrder;
+  if(QUESTIONS[i].type==="writing")extra.writingMode=writingMode;
+  elhReport({type:"state",data:{i:i,p:picked,r:revealed,...extra}});
+}
+function restoreState(d){
+  i=d.i;
+  picked=d.p;
+  revealed=!!d.r;
+  if(d.sortAssign)sortAssign=d.sortAssign;
+  if(d.seqOrder)seqOrder=d.seqOrder;
+  if(typeof d.writingMode==="boolean")writingMode=d.writingMode;
+  renderPractice();
+}
+window.addEventListener("message",function(e){
+  var m=e.data;
+  if(!m||m.elh!==1||m.type!=="restore"||e.source!==window.parent)return;
+  var d=m.data||{};
+  if(typeof d.i!=="number"||d.i<0||d.i>=QUESTIONS.length)return;
+  restoreState(d);
+});
+document.addEventListener("focusin",function(e){
+  var el=e.target;
+  if(el.matches("input,textarea"))setTimeout(function(){el.scrollIntoView({block:"start",behavior:"smooth"});},150);
+});
+
+// EVENTS
+document.getElementById("btnPreview").onclick=()=>{show("preview");renderPreview();};
+document.getElementById("btnStart").onclick=()=>{show("practice");i=0;resetQuestionState();renderPractice();};
+document.getElementById("btnBackFromPreview").onclick=()=>show("cover");
+document.getElementById("btnBackFromPreview2").onclick=()=>show("cover");
+document.getElementById("btnStartFromPreview").onclick=()=>{show("practice");i=0;resetQuestionState();renderPractice();};
+document.getElementById("btnRePreview").onclick=()=>{show("preview");renderPreview();};
+document.getElementById("btnBackFromPractice").onclick=()=>show("cover");
+
+// INIT
+elhReport({type:"init",total:QUESTIONS.length});
+show("cover");
+function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+</script>
+</body>
+</html>
