@@ -112,7 +112,7 @@ const ELH_SYNC = (() => {
     try {
       const snap = await f.fsMod.getDoc(f.fsMod.doc(f.db, 'checkin_totals', sid));
       if (snap.exists()) {
-        ELH.setExtra(sid, { base: Number(snap.data().base) || 0, confirmed: Number(snap.data().confirmed) || 0 });
+        ELH.setExtra(sid, { base: Number(snap.data().base) || 0, confirmed: Number(snap.data().confirmed) || 0, games: snap.data().games || {} });
         ELH.setRecs(sid, snap.data().recommended || []); // 爸爸在 Notion 勾選的「推薦學習」
       }
     } catch (e) { /* 沒有權限或離線就沿用本機快取 */ }

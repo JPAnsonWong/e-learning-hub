@@ -87,7 +87,7 @@
       $('#ptsHint').textContent = s.pending || s.pendingUnscored
         ? `待確認 +${s.pending}${s.pendingUnscored ? `（另有 ${s.pendingUnscored} 項待爸爸評分）` : ''}，還沒進入總分；次日 12:00 前沒被爸爸更正就自動確認。`
         : '點一下任務卡片打卡，積分會先變成「待確認」，爸爸沒有更正就會自動確認。';
-      $('#ptsDetail').innerHTML = `<div class="ck-row2"><span>舊總分（起始，已凍結）</span><b>${ex.base}</b></div><div class="ck-row2"><span>學習積分（作答）</span><b>${ELH.points(sid)}</b></div><div class="ck-row2"><span>打卡積分（已確認）</span><b>${ex.confirmed}</b></div>`;
+      $('#ptsDetail').innerHTML = `<div class="ck-row2"><span>舊總分（起始，已凍結）</span><b>${ex.base}</b></div><div class="ck-row2"><span>學習積分（作答）</span><b>${ELH.points(sid)}</b></div><div class="ck-row2"><span>打卡積分（已確認）</span><b>${ex.confirmed}</b></div>${ELH.gamesPoints(sid) ? `<div class="ck-row2"><span>🐍 貪食蛇 ＋ 📖 記單詞</span><b>${ELH.gamesPoints(sid)}</b></div>` : ''}`;
     }
 
     // ---------- 推薦學習：爸爸在 Notion「教材進度」勾選的；最近學習過的排最前面 ----------

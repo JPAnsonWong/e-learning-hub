@@ -66,8 +66,8 @@ const ELH = (() => {
   // 打卡系統的積分（舊 Notion 總分起始值、已確認的打卡積分）由同步程式寫入 Firestore，這裡只存本機快取
   const XKEY = 'elh.extra.v1';
   const readExtraAll = () => { try { return JSON.parse(localStorage.getItem(XKEY) || '{}'); } catch { return {}; } };
-  const extraOf = (sid) => ({ base: 0, confirmed: 0, ...(readExtraAll()[sid] || {}) });
-  function setExtra(sid, v) { const o = readExtraAll(); o[sid] = { base: v.base || 0, confirmed: v.confirmed || 0 }; try { localStorage.setItem(XKEY, JSON.stringify(o)); } catch { /* 忽略 */ } }
+  const extraOf = (sid) => ({ base: 0, confirmed: 0, games: { snake: 0, vocab: 0 }, ...(readExtraAll()[sid] || {}) });
+  function setExtra(sid, v) { const o = readExtraAll(); o[sid] = { base: v.base || 0, confirmed: v.confirmed || 0, games: { snake: Number(v.games?.snake) || 0, vocab: Number(v.games?.vocab) || 0 } }; try { localStorage.setItem(XKEY, JSON.stringify(o)); } catch { /* 忽略 */ } }
   // ---------- 推薦學習（爸爸在 Notion「教材進度」勾選「推薦」；同步後存在本機快取） ----------
   const RKEY = 'elh.recs.v1';
   const readRecs = () => { try { return JSON.parse(localStorage.getItem(RKEY) || '{}'); } catch { return {}; } };
@@ -83,7 +83,8 @@ const ELH = (() => {
     return d.students.flatMap((s) => recommended(d, s.id).map((i) => ({ i, last: itemState(s.id, i.id).last || 0 })))
       .sort(byRecent).slice(0, limit).map((x) => x.i);
   }
-  const totalPoints = (sid) => points(sid) + extraOf(sid).base + extraOf(sid).confirmed; // 合併總分
+  const totalPoints = (sid) => points(sid) + extraOf(sid).base + extraOf(sid).confirmed + gamesPoints(sid); // 合併總分
+  const gamesPoints = (sid) => { const g = extraOf(sid).games || {}; return (Number(g.snake) || 0) + (Number(g.vocab) || 0); };
   // 完成次數 = 舊的完成記錄（cutover 前）+ 有效場次數
   function completedTimes(sid, id) {
     if (!pointsCfg || typeof ELH_POINTS === 'undefined') return 0;
@@ -266,7 +267,7 @@ const ELH = (() => {
     el.innerHTML = `<p class="elh-empty">載入失敗：${esc(e.message)}。請確認是透過網址（不是直接雙擊檔案）打開。</p>`;
   }
 
-  return { loadAll, hooks, itemState, getRaw, mergeItem, applyRemote, points, totalPoints, extraOf, setExtra, setRecs, recommended, recommendedAll, pointsInfo, completedTimes, doneCount, markStart, complete, toggleReview, getResume, setResume, sessionById,
+  return { loadAll, hooks, itemState, getRaw, mergeItem, applyRemote, points, totalPoints, gamesPoints, extraOf, setExtra, setRecs, recommended, recommendedAll, pointsInfo, completedTimes, doneCount, markStart, complete, toggleReview, getResume, setResume, sessionById,
     saveSession, mergeSession, sessionsOf, summarize,
     esc, stageLabel, typeLabel, student, subject, badges, isNew, card, recent, reviewList, latest, section, mountLinks, fail };
 })();
