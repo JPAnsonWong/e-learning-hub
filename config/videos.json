@@ -1,0 +1,213 @@
+{
+  "videos": [
+    {
+      "id": "94H8goLZI3Y",
+      "student": "daughter",
+      "level": "小三",
+      "subject": "中文",
+      "kind": "教學動畫",
+      "title": "日記和周記",
+      "youtube": "https://www.youtube.com/watch?v=94H8goLZI3Y",
+      "order": 1,
+      "playlist": "https://www.youtube.com/playlist?list=PLJcb5QqDbmWM"
+    },
+    {
+      "id": "NI1dh3sH6lM",
+      "student": "daughter",
+      "level": "小三",
+      "subject": "中文",
+      "kind": "教學動畫",
+      "title": "記敘文",
+      "youtube": "https://www.youtube.com/watch?v=NI1dh3sH6lM",
+      "order": 2,
+      "playlist": "https://www.youtube.com/playlist?list=PLJcb5QqDbmWM"
+    },
+    {
+      "id": "ufCoL_qus38",
+      "student": "daughter",
+      "level": "小三",
+      "subject": "中文",
+      "kind": "教學動畫",
+      "title": "第十三課〈朱莉〉",
+      "youtube": "https://www.youtube.com/watch?v=ufCoL_qus38",
+      "order": 3,
+      "playlist": "https://www.youtube.com/playlist?list=PLJcb5QqDbmWM"
+    },
+    {
+      "id": "kWI_XKR6Bgw",
+      "student": "daughter",
+      "level": "小三",
+      "subject": "英文",
+      "kind": "教學動畫",
+      "title": "Unit 5 單詞",
+      "youtube": "https://www.youtube.com/watch?v=kWI_XKR6Bgw",
+      "order": 51,
+      "playlist": "https://www.youtube.com/playlist?list=PLU5CMOBhuk6Q"
+    },
+    {
+      "id": "UcAyA7WJs-I",
+      "student": "daughter",
+      "level": "小三",
+      "subject": "英文",
+      "kind": "教學動畫",
+      "title": "Unit 5 語法",
+      "youtube": "https://www.youtube.com/watch?v=UcAyA7WJs-I",
+      "order": 52,
+      "playlist": "https://www.youtube.com/playlist?list=PLU5CMOBhuk6Q"
+    },
+    {
+      "id": "CxzURGXDZWw",
+      "student": "daughter",
+      "level": "小三",
+      "subject": "英文",
+      "kind": "教學動畫",
+      "title": "Unit 5 課文",
+      "youtube": "https://www.youtube.com/watch?v=CxzURGXDZWw",
+      "order": 53,
+      "playlist": "https://www.youtube.com/playlist?list=PLU5CMOBhuk6Q"
+    },
+    {
+      "id": "w6YIVrKPsZ0",
+      "student": "daughter",
+      "level": "小三",
+      "subject": "英文",
+      "kind": "教學動畫",
+      "title": "Unit 6 單詞",
+      "youtube": "https://www.youtube.com/watch?v=w6YIVrKPsZ0",
+      "order": 61,
+      "playlist": "https://www.youtube.com/playlist?list=PLU5CMOBhuk6Q"
+    },
+    {
+      "id": "SOsVPoDGxvY",
+      "student": "daughter",
+      "level": "小三",
+      "subject": "英文",
+      "kind": "教學動畫",
+      "title": "Unit 6 課文",
+      "youtube": "https://www.youtube.com/watch?v=SOsVPoDGxvY",
+      "order": 62,
+      "playlist": "https://www.youtube.com/playlist?list=PLU5CMOBhuk6Q"
+    },
+    {
+      "id": "t2PIZjlEUBs",
+      "student": "daughter",
+      "level": "小三",
+      "subject": "數學",
+      "kind": "教學動畫",
+      "title": "單元4 秒",
+      "youtube": "https://www.youtube.com/watch?v=t2PIZjlEUBs",
+      "order": 4,
+      "playlist": "https://www.youtube.com/playlist?list=PLf2EBVAst7kk"
+    },
+    {
+      "id": "wHfCQCyDuzY",
+      "student": "daughter",
+      "level": "小三",
+      "subject": "數學",
+      "kind": "教學動畫",
+      "title": "單元5 除法",
+      "youtube": "https://www.youtube.com/watch?v=wHfCQCyDuzY",
+      "order": 5,
+      "playlist": "https://www.youtube.com/playlist?list=PLf2EBVAst7kk"
+    },
+    {
+      "id": "gCeub7LdIDM",
+      "student": "daughter",
+      "level": "小三",
+      "subject": "數學",
+      "kind": "教學動畫",
+      "title": "單元6 重量",
+      "youtube": "https://www.youtube.com/watch?v=gCeub7LdIDM",
+      "order": 6,
+      "playlist": "https://www.youtube.com/playlist?list=PLf2EBVAst7kk"
+    },
+    {
+      "id": "1jg-hJrc-BY",
+      "student": "daughter",
+      "level": "小三",
+      "subject": "數學",
+      "kind": "教學動畫",
+      "title": "單元7 平行線和四邊形",
+      "youtube": "https://www.youtube.com/watch?v=1jg-hJrc-BY",
+      "order": 7,
+      "playlist": "https://www.youtube.com/playlist?list=PLf2EBVAst7kk"
+    },
+    {
+      "id": "Kn6Itul00FE",
+      "student": "daughter",
+      "level": "小三",
+      "subject": "數學",
+      "kind": "教學動畫",
+      "title": "單元8 24小時報時制",
+      "youtube": "https://www.youtube.com/watch?v=Kn6Itul00FE",
+      "order": 8,
+      "playlist": "https://www.youtube.com/playlist?list=PLf2EBVAst7kk"
+    },
+    {
+      "id": "88wfyDIeZDY",
+      "student": "son",
+      "level": "中一",
+      "subject": "中文",
+      "kind": "教學動畫",
+      "title": "1.1 孟母三遷",
+      "youtube": "https://www.youtube.com/watch?v=88wfyDIeZDY",
+      "order": 1,
+      "playlist": "https://www.youtube.com/playlist?list=PLI_rjz5J-l70"
+    },
+    {
+      "id": "Loecb-DfJ1k",
+      "student": "son",
+      "level": "中一",
+      "subject": "中文",
+      "kind": "教學動畫",
+      "title": "1.2 芝蘭之室",
+      "youtube": "https://www.youtube.com/watch?v=Loecb-DfJ1k",
+      "order": 2,
+      "playlist": "https://www.youtube.com/playlist?list=PLI_rjz5J-l70"
+    },
+    {
+      "id": "TF_GAsmpIJg",
+      "student": "son",
+      "level": "中一",
+      "subject": "中文",
+      "kind": "情景短片",
+      "title": "孟母三遷",
+      "youtube": "https://www.youtube.com/watch?v=TF_GAsmpIJg",
+      "order": 1,
+      "playlist": "https://www.youtube.com/playlist?list=PLUYX2mNmiB_I"
+    },
+    {
+      "id": "VPdOPnkEnRc",
+      "student": "son",
+      "level": "中一",
+      "subject": "英文",
+      "kind": "朗誦練習",
+      "title": "I Did Not Eat the Goldfish",
+      "youtube": "https://www.youtube.com/watch?v=VPdOPnkEnRc",
+      "order": 1,
+      "playlist": "https://www.youtube.com/playlist?list=PLcErMY7gQJLo"
+    },
+    {
+      "id": "S3vMhMufUsA",
+      "student": "son",
+      "level": "中一",
+      "subject": "科學",
+      "kind": "教學動畫",
+      "title": "第1集",
+      "youtube": "https://www.youtube.com/watch?v=S3vMhMufUsA",
+      "order": 1,
+      "playlist": "https://www.youtube.com/playlist?list=PLG0ejKHXnsMg"
+    },
+    {
+      "id": "OWsdjqQ4GnI",
+      "student": "son",
+      "level": "中一",
+      "subject": "科學",
+      "kind": "教學動畫",
+      "title": "第2集",
+      "youtube": "https://www.youtube.com/watch?v=OWsdjqQ4GnI",
+      "order": 2,
+      "playlist": "https://www.youtube.com/playlist?list=PLG0ejKHXnsMg"
+    }
+  ]
+}

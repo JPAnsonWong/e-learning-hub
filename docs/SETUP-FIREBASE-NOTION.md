@@ -46,3 +46,13 @@ gh secret set FIREBASE_SERVICE_ACCOUNT --repo JPAnsonWong/e-learning-hub < 下�
 - 公開倉庫若 60 天沒有任何活動，GitHub 會自動停用定時任務；收到通知時到 Actions 頁按啟用即可。
 - Notion「錯題跟進」的「已跟進」勾選框由你手動勾，同步不會覆蓋。
 - Firestore 免費額度（每天 2 萬次寫入、5 萬次讀取）對家用綽綽有餘。
+
+## E. 教學動畫（Notion → 網站目錄）
+
+孩子學習空間上的「教學動畫」**不是**上面的 Firestore 同步。瀏覽器只讀倉庫裡的 `config/videos.json`，不會連到 Notion。
+
+沿用這一頁已經設定的 Secret **`NOTION_TOKEN`**，不必再新增密鑰。資料庫 ID 已寫在 workflow（公開網址裡的 `4284d146-e57f-8198-94ce-d04ea0312e75`）。若資料庫以後換了位置，再在倉庫 **Settings → Secrets and variables → Actions → Variables** 新增 `NOTION_VIDEOS_DATABASE_ID`。
+
+如果 `NOTION_TOKEN` 還沒設定，Action **Sync teaching videos** 會在日誌寫明略過並成功結束，網站繼續用倉庫裡的目錄，也不會讓 **Sync to Notion**、**Sync daily check-in** 或驗證教材的檢查失敗。
+
+日常怎麼加片、以及 Actions 要有寫入權限才能自動更新網站，見 [TEACHING-VIDEOS.md](TEACHING-VIDEOS.md)。
