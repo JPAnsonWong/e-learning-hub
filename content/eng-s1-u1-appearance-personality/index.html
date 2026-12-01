@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>中一英文｜外貌與性格詞彙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #wrapper { height: 100%; overflow: hidden; }
+  body {
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: #f5f7fa;
+    color: #1a1a2e;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #wrapper { display: flex; flex-direction: column; }
+  #cover {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(1.5rem, 3vmin, 3rem);
+    gap: clamp(1rem, 2vmin, 2rem);
+    overflow-y: auto;
+    background: linear-gradient(135deg, #e8f0fe 0%, #f5f7fa 100%);
+  }
+  #cover.hidden { display: none; }
+  .cover-title {
+    font-size: clamp(2rem, 4.5vmin, 6rem);
+    font-weight: 700;
+    color: #1a3c6e;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .cover-focus {
+    font-size: clamp(1.4rem, 3vmin, 4rem);
+    color: #2c5aa0;
+    text-align: center;
+    font-weight: 500;
+  }
+  .cover-intro {
+    font-size: clamp(1.1rem, 2.4vmin, 3rem);
+    line-height: 1.6;
+    text-align: center;
+    color: #334;
+  }
+  .cover-wordlists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1rem, 2vmin, 2rem);
+  }
+  @media (max-width: 899px) {
+    .cover-wordlists { grid-template-columns: 1fr; }
+  }
+  .wordlist-box {
+    background: white;
+    border-radius: 12px;
+    padding: clamp(1rem, 2vmin, 1.5rem);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .wordlist-label {
+    font-size: clamp(1.1rem, 2.4vmin, 3rem);
+    font-weight: 600;
+    color: #1a3c6e;
+    margin-bottom: clamp(0.5rem, 1vmin, 1rem);
+    padding-bottom: clamp(0.3rem, 0.8vmin, 0.8rem);
+    border-bottom: 2px solid #e8f0fe;
+  }
+  .wordlist-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.4rem, 1vmin, 0.8rem);
+  }
+  .word-chip {
+    background: #e8f0fe;
+    color: #1a3c6e;
+    padding: clamp(0.4rem, 1vmin, 0.7rem) clamp(0.6rem, 1.2vmin, 1rem);
+    border-radius: 20px;
+    font-size: clamp(1.2rem, 3.4vmin, 4.5rem);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .cover-notes {
+    background: #fff8e1;
+    border-radius: 12px;
+    padding: clamp(1rem, 2vmin, 1.5rem);
+    border-left: 4px solid #ffb300;
+  }
+  .cover-notes-title {
+    font-size: clamp(1.1rem, 2.4vmin, 3rem);
+    font-weight: 600;
+    color: #e65100;
+    margin-bottom: clamp(0.5rem, 1vmin, 1rem);
+  }
+  .cover-notes-list {
+    font-size: clamp(1.1rem, 3vmin, 4.5rem);
+    line-height: 1.8;
+    color: #4a3b00;
+  }
+  .cover-notes-list li { margin-left: clamp(1rem, 2vmin, 1.5rem); }
+  .cover-audience {
+    font-size: clamp(1rem, 2.2vmin, 2.8rem);
+    color: #556;
+    text-align: center;
+    font-weight: 500;
+  }
+  .btn-primary {
+    appearance: none;
+    border: none;
+    border-radius: 12px;
+    background: #1a3c6e;
+    color: white;
+    font-size: clamp(1.2rem, 2.8vmin, 3.5rem);
+    font-weight: 600;
+    padding: clamp(0.8rem, 1.8vmin, 1.2rem) clamp(1.5rem, 3vmin, 2.5rem);
+    min-height: max(3rem, 7vmin);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.15s, transform 0.05s;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { background: #99a; cursor: not-allowed; }
+  .btn-secondary {
+    appearance: none;
+    border: 2px solid #1a3c6e;
+    border-radius: 12px;
+    background: white;
+    color: #1a3c6e;
+    font-size: clamp(1.1rem, 2.6vmin, 3.2rem);
+    font-weight: 600;
+    padding: clamp(0.7rem, 1.6vmin, 1.1rem) clamp(1.2rem, 2.5vmin, 2rem);
+    min-height: max(3rem, 7vmin);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn-secondary:active { background: #e8f0fe; }
+  .btn-secondary:disabled { border-color: #99a; color: #99a; cursor: not-allowed; }
+  .btn-danger {
+    appearance: none;
+    border: none;
+    border-radius: 12px;
+    background: #c62828;
+    color: white;
+    font-size: clamp(1.1rem, 2.6vmin, 3.2rem);
+    font-weight: 600;
+    padding: clamp(0.7rem, 1.6vmin, 1.1rem) clamp(1.2rem, 2.5vmin, 2rem);
+    min-height: max(3rem, 7vmin);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  #practice { display: none; flex-direction: column; height: 100%; }
+  #practice.active { display: flex; }
+  #main {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    height: 100%;
+    overflow: hidden;
+  }
+  @media (max-width: 899px) {
+    #main { grid-template-columns: 1fr; }
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1rem, 2vmin, 2rem);
+    gap: clamp(0.8rem, 1.5vmin, 1.5rem);
+    overflow-y: auto;
+  }
+  .col-left { border-right: 1px solid #e0e4eb; }
+  @media (max-width: 899px) {
+    .col-left { border-right: none; border-bottom: 1px solid #e0e4eb; }
+  }
+  .progress-bar {
+    height: clamp(0.4rem, 1vmin, 0.8rem);
+    background: #e0e4eb;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #1a3c6e;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .progress-text {
+    font-size: clamp(1rem, 2.2vmin, 2.8rem);
+    color: #556;
+    text-align: right;
+    font-weight: 500;
+  }
+  .stem {
+    font-size: clamp(1.6rem, 3.8vmin, 5rem);
+    line-height: 1.4;
+    font-weight: 500;
+    color: #1a1a2e;
+  }
+  .classify-prompt {
+    font-size: clamp(1.4rem, 3.2vmin, 4.5rem);
+    line-height: 1.5;
+    color: #334;
+    background: #e8f0fe;
+    padding: clamp(0.8rem, 1.5vmin, 1.2rem);
+    border-radius: 10px;
+    border-left: 4px solid #1a3c6e;
+  }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.5rem, 1vmin, 1rem);
+  }
+  .word-bank-item {
+    background: white;
+    border: 2px solid #d0d8e8;
+    color: #1a3c6e;
+    padding: clamp(0.5rem, 1.2vmin, 0.9rem) clamp(0.8rem, 1.5vmin, 1.2rem);
+    border-radius: 12px;
+    font-size: clamp(1.2rem, 3.4vmin, 4.5rem);
+    font-weight: 500;
+    min-height: max(3rem, 7vmin);
+    min-width: max(6rem, 12vmin);
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color 0.15s, background 0.15s, transform 0.05s;
+    user-select: none;
+  }
+  .word-bank-item:hover { border-color: #1a3c6e; }
+  .word-bank-item:active { transform: scale(0.97); }
+  .word-bank-item.selected {
+    border-color: #1a3c6e;
+    background: #e8f0fe;
+    box-shadow: 0 0 0 3px rgba(26,60,110,0.15);
+  }
+  .word-bank-item.placed {
+    opacity: 0.5;
+    border-color: #b0b8c8;
+    cursor: default;
+  }
+  .word-bank-item.placed.selected {
+    opacity: 1;
+    border-color: #1a3c6e;
+    background: #e8f0fe;
+  }
+  .boxes-area {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.8rem, 1.5vmin, 1.5rem);
+    flex: 1;
+    overflow-y: auto;
+  }
+  .box {
+    background: white;
+    border: 2px solid #d0d8e8;
+    border-radius: 14px;
+    padding: clamp(0.8rem, 1.5vmin, 1.2rem);
+    min-height: clamp(8rem, 18vmin, 14rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 1vmin, 1rem);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .box.drop-target {
+    border-color: #1a3c6e;
+    box-shadow: 0 0 0 4px rgba(26,60,110,0.1);
+    background: #f0f5fc;
+  }
+  .box-label {
+    font-size: clamp(1.1rem, 2.6vmin, 3.5rem);
+    font-weight: 700;
+    color: #1a3c6e;
+    padding-bottom: clamp(0.4rem, 0.8vmin, 0.8rem);
+    border-bottom: 2px solid #e8f0fe;
+  }
+  .box-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.4rem, 0.8vmin, 0.8rem);
+    flex: 1;
+    min-height: clamp(5rem, 12vmin, 10rem);
+    align-content: flex-start;
+  }
+  .box-chip {
+    background: #e8f0fe;
+    color: #1a3c6e;
+    padding: clamp(0.4rem, 1vmin, 0.7rem) clamp(0.7rem, 1.3vmin, 1rem);
+    border-radius: 20px;
+    font-size: clamp(1.2rem, 3.4vmin, 4.5rem);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.05s, box-shadow 0.15s;
+    border: 2px solid transparent;
+    min-width: max(3rem, 7vmin);
+    min-height: max(3rem, 7vmin);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .box-chip:active { transform: scale(0.95); }
+  .box-chip.correct { background: #c8e6c9; border-color: #2e7d32; color: #1b5e20; }
+  .box-chip.wrong { background: #ffcdd2; border-color: #c62828; color: #b71c1c; }
+  .options-area {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.6rem, 1.2vmin, 1rem);
+    flex: 1;
+    overflow-y: auto;
+  }
+  .option-btn {
+    appearance: none;
+    border: 2px solid #d0d8e8;
+    border-radius: 12px;
+    background: white;
+    color: #1a1a2e;
+    font-size: clamp(1.2rem, 3.4vmin, 4.5rem);
+    font-weight: 500;
+    padding: clamp(0.8rem, 1.5vmin, 1.2rem) clamp(1rem, 2vmin, 1.5rem);
+    min-height: max(3rem, 7vmin);
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color 0.15s, background 0.15s, transform 0.05s;
+  }
+  .option-btn:active { transform: scale(0.98); }
+  .option-btn.selected { border-color: #1a3c6e; background: #e8f0fe; }
+  .option-btn.correct { border-color: #2e7d32; background: #c8e6c9; color: #1b5e20; }
+  .option-btn.wrong { border-color: #c62828; background: #ffcdd2; color: #b71c1c; }
+  .option-btn:disabled { cursor: default; }
+  .explain-box {
+    background: #f0f5fc;
+    border-left: 4px solid #1a3c6e;
+    border-radius: 8px;
+    padding: clamp(0.8rem, 1.5vmin, 1.2rem);
+    font-size: clamp(1.05rem, 2.4vmin, 4.5rem);
+    line-height: 1.6;
+    color: #2c3e50;
+    white-space: pre-wrap;
+  }
+  .hint-box {
+    background: #fff8e1;
+    border-left: 4px solid #ffb300;
+    border-radius: 8px;
+    padding: clamp(0.8rem, 1.5vmin, 1.2rem);
+    font-size: clamp(1.05rem, 2.4vmin, 4.5rem);
+    line-height: 1.6;
+    color: #4a3b00;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.6rem, 1.2vmin, 1rem);
+    padding-top: clamp(0.4rem, 1vmin, 0.9rem);
+  }
+  .actions .btn-primary,
+  .actions .btn-secondary,
+  .actions .btn-danger {
+    flex: 1 1 auto;
+    min-width: max(10rem, 20vmin);
+  }
+  @media (max-width: 899px) {
+    .actions .btn-primary,
+    .actions .btn-secondary,
+    .actions .btn-danger { width: 100%; }
+  }
+  .hidden { display: none !important; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  html { scroll-padding-top: 12vh; }
+  input, textarea { scroll-margin-top: 12vh; }
+  .scroll-area::after { content: ""; display: block; height: 50vh; }
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <div id="cover">
+    <h1 class="cover-title" id="coverHeading"></h1>
+    <p class="cover-focus" id="coverFocus"></p>
+    <p class="cover-intro" id="coverIntro"></p>
+    <div class="cover-wordlists">
+      <div class="wordlist-box">
+        <div class="wordlist-label" id="appearanceLabel"></div>
+        <div class="wordlist-items" id="appearanceWords"></div>
+      </div>
+      <div class="wordlist-box">
+        <div class="wordlist-label" id="personalityLabel"></div>
+        <div class="wordlist-items" id="personalityWords"></div>
+      </div>
+    </div>
+    <div class="cover-notes">
+      <div class="cover-notes-title">課本 Note（p.2）</div>
+      <ul class="cover-notes-list" id="coverNotes"></ul>
+    </div>
+    <p class="cover-audience" id="coverAudience"></p>
+    <button class="btn-primary" id="startBtn">開始練習</button>
+  </div>
+
+  <div id="practice">
+    <div id="main">
+      <div class="col col-left">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText"></div>
+        <div id="leftContent"></div>
+      </div>
+      <div class="col col-right">
+        <div id="rightContent"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+const CONTENT = {
+  "title": "中一英文｜Unit 1 外貌與性格詞彙",
+  "html_title": "中一英文｜外貌與性格詞彙",
+  "slug": "eng-s1-u1-appearance-personality",
+  "unit": "Unit 1 Who am I?",
+  "minutes": 16,
+  "total": 14,
+  "q_order": [
+    "c1",
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07",
+    "q08",
+    "q09",
+    "q10",
+    "q11",
+    "q12",
+    "q13"
+  ],
+  "cover": {
+    "heading": "Unit 1 Who am I?",
+    "focus": "Describing appearance 與 Describing personality",
+    "intro": "先把詞分成外貌和性格兩類，再練習 fair、pale、dark 能形容什麼，以及用官方詞框完成句子。本頁主詞表來自課本 p.2 和 p.12 完整詞框。",
+    "audience": "對象：兒子｜中一",
+    "word_box_appearance": [
+      "curly",
+      "fair",
+      "narrow",
+      "plump",
+      "dark",
+      "lean",
+      "pale",
+      "round"
+    ],
+    "word_box_personality": [
+      "adventurous",
+      "competitive",
+      "confident",
+      "considerate",
+      "energetic",
+      "generous",
+      "introverted",
+      "outgoing"
+    ],
+    "note": [
+      "We use fair to describe hair and skin.",
+      "We use pale to describe eyes and skin.",
+      "We use dark to describe eyes, hair and skin."
+    ]
+  },
+  "classify": [
+    {
+      "id": "c1",
+      "type": 17,
+      "prompt": "把下列單詞分到正確的箱子。先點單詞，再點箱子。核對前可以改。",
+      "boxes": [
+        "Appearance",
+        "Personality"
+      ],
+      "items": [
+        {
+          "word": "curly",
+          "box": "Appearance"
+        },
+        {
+          "word": "fair",
+          "box": "Appearance"
+        },
+        {
+          "word": "plump",
+          "box": "Appearance"
+        },
+        {
+          "word": "lean",
+          "box": "Appearance"
+        },
+        {
+          "word": "narrow",
+          "box": "Appearance"
+        },
+        {
+          "word": "introverted",
+          "box": "Personality"
+        },
+        {
+          "word": "outgoing",
+          "box": "Personality"
+        },
+        {
+          "word": "generous",
+          "box": "Personality"
+        },
+        {
+          "word": "competitive",
+          "box": "Personality"
+        },
+        {
+          "word": "considerate",
+          "box": "Personality"
+        }
+      ],
+      "explain": "p.2 Describing appearance 包括 curly、fair、plump、lean、narrow 等外貌詞。p.12 Describing personality 包括 introverted、outgoing、generous、competitive、considerate 等性格詞。本單元的 fair 是外貌詞（頭髮或皮膚），不是性格。"
+    }
+  ],
+  "mcq": [
+    {
+      "id": "q01",
+      "type": 1,
+      "stem": "We use fair to describe ______.",
+      "options": [
+        "eyes and skin",
+        "only eyes",
+        "hair and skin",
+        "only height"
+      ],
+      "answer": 2,
+      "explain": "課本 p.2 Note：We use fair to describe hair and skin."
+    },
+    {
+      "id": "q02",
+      "type": 1,
+      "stem": "We use pale to describe ______.",
+      "options": [
+        "hair and skin",
+        "eyes and skin",
+        "only hair",
+        "only build"
+      ],
+      "answer": 1,
+      "explain": "課本 p.2 Note：We use pale to describe eyes and skin。pale 不用來形容頭髮。"
+    },
+    {
+      "id": "q03",
+      "type": 1,
+      "stem": "We use dark to describe ______.",
+      "options": [
+        "only skin",
+        "only hair",
+        "only eyes and face shape",
+        "eyes, hair and skin"
+      ],
+      "answer": 3,
+      "explain": "課本 p.2 Note：We use dark to describe eyes, hair and skin。"
+    },
+    {
+      "id": "q04",
+      "type": 1,
+      "stem": "She has ______ hair. She uses a special hairbrush to brush it every morning.",
+      "options": [
+        "plump",
+        "curly",
+        "lean",
+        "generous"
+      ],
+      "answer": 1,
+      "explain": "curly 是 p.2 外貌詞，用來形容頭髮。plump 和 lean 形容身材；generous 是性格詞。"
+    },
+    {
+      "id": "q05",
+      "type": 1,
+      "stem": "His face is ______ in shape, like a circle, not long and narrow.",
+      "options": [
+        "generous",
+        "outgoing",
+        "round",
+        "introverted"
+      ],
+      "answer": 2,
+      "explain": "round 和 narrow 都是 p.2 外貌詞，可用來形容臉型。generous、outgoing、introverted 是性格詞。"
+    },
+    {
+      "id": "q06",
+      "type": 1,
+      "stem": "After months of exercise, his body looks ______ and fit, not plump.",
+      "options": [
+        "curly",
+        "fair",
+        "introverted",
+        "lean"
+      ],
+      "answer": 3,
+      "explain": "lean 和 plump 都是 p.2 外貌詞，用來形容身材。curly、fair 多用於頭髮或膚色；introverted 是性格詞。"
+    },
+    {
+      "id": "q07",
+      "type": 1,
+      "stem": "This unit's writing tip says lean is more appropriate than skinny because lean means ______.",
+      "options": [
+        "too thin",
+        "thin but healthy",
+        "having curly hair",
+        "having a round face"
+      ],
+      "answer": 1,
+      "explain": "這是本單元寫作提示（Describing people），不是 p.2 詞框的定義句。課本寫：Luke is skinny.（= He is too thin.）Sarah is lean.（= She is thin but healthy.）"
+    },
+    {
+      "id": "q08",
+      "type": 1,
+      "stem": "Mia is quiet and happy to be alone with her thoughts. She is more ______ than outgoing.",
+      "options": [
+        "plump",
+        "curly",
+        "introverted",
+        "fair"
+      ],
+      "answer": 2,
+      "explain": "introverted 和 outgoing 都是 p.12 性格詞。introverted 的人較安靜、享受獨處；outgoing 的人喜歡和別人在一起。plump、curly、fair 是外貌詞。"
+    },
+    {
+      "id": "q09",
+      "type": 1,
+      "stem": "He is always busy and full of energy at parties. He is very ______.",
+      "options": [
+        "fair",
+        "curly",
+        "narrow",
+        "energetic"
+      ],
+      "answer": 3,
+      "explain": "energetic 是 p.12 性格詞，指精力充沛。fair、curly、narrow 是外貌詞。"
+    },
+    {
+      "id": "q10",
+      "type": 1,
+      "stem": "She often shares her snacks and gives time to help others. She is ______.",
+      "options": [
+        "dark",
+        "generous",
+        "round",
+        "curly"
+      ],
+      "answer": 1,
+      "explain": "generous 是 p.12 性格詞，指慷慨、樂於分享或幫助別人。dark、round、curly 是外貌詞。"
+    },
+    {
+      "id": "q11",
+      "type": 1,
+      "stem": "He always wants to be first in every race and game. He is very ______.",
+      "options": [
+        "pale",
+        "fair",
+        "competitive",
+        "plump"
+      ],
+      "answer": 2,
+      "explain": "competitive 是 p.12 性格詞，指好勝、總想爭第一。pale、fair、plump 是外貌詞。"
+    },
+    {
+      "id": "q12",
+      "type": 1,
+      "stem": "She believes in herself and speaks clearly in front of the class. She is ______.",
+      "options": [
+        "confident",
+        "plump",
+        "curly",
+        "pale"
+      ],
+      "answer": 0,
+      "explain": "confident 是 p.12 性格詞，指有自信、相信自己。plump、curly、pale 是外貌詞。"
+    },
+    {
+      "id": "q13",
+      "type": 1,
+      "stem": "These students love to try new things and go to new places. They are ______.",
+      "options": [
+        "narrow",
+        "dark",
+        "round",
+        "adventurous"
+      ],
+      "answer": 3,
+      "explain": "adventurous 是 p.12 性格詞，指喜歡嘗試新事物、去新地方。narrow、dark、round 是外貌詞。"
+    }
+  ]
+};
+
+const qOrder = CONTENT.q_order;
+const TOTAL = qOrder.length;
+let i = -1;
+let initDone = false;
+const states = Array.from({ length: TOTAL }, () => ({
+  picked: null,
+  revealed: false,
+  placements: {},
+  selectedWord: null,
+  selectedOption: null
+}));
+
+const coverEl = document.getElementById('cover');
+const practiceEl = document.getElementById('practice');
+const leftContentEl = document.getElementById('leftContent');
+const rightContentEl = document.getElementById('rightContent');
+const progressFillEl = document.getElementById('progressFill');
+const progressTextEl = document.getElementById('progressText');
+
+function doInit() {
+  if (initDone) return;
+  initDone = true;
+  elhReport({ type: 'init', total: TOTAL });
+}
+
+function elhState() {
+  if (i < 0) return;
+  const pickedArr = states.map(s => s.picked);
+  const revealedArr = states.map(s => s.revealed);
+  const data = {
+    i: i,
+    p: pickedArr,
+    r: revealedArr,
+    states: states.map(s => ({
+      picked: s.picked,
+      revealed: s.revealed,
+      placements: { ...s.placements },
+      selectedWord: s.selectedWord,
+      selectedOption: s.selectedOption
+    }))
+  };
+  elhReport({ type: 'state', data });
+}
+
+function getClassifyData() {
+  return CONTENT.classify.find(c => c.id === 'c1');
+}
+
+function getMcqData(qid) {
+  return CONTENT.mcq.find(m => m.id === qid);
+}
+
+function buildGroupedString(placements, items, boxes) {
+  const boxOrder = boxes;
+  const parts = [];
+  for (const box of boxOrder) {
+    const words = items
+      .filter(it => placements[it.word] === box)
+      .map(it => it.word);
+    if (words.length > 0) {
+      parts.push(`${box}: ${words.join(', ')}`);
+    }
+  }
+  return parts.join(' | ');
+}
+
+function renderCover() {
+  document.getElementById('coverHeading').textContent = CONTENT.cover.heading;
+  document.getElementById('coverFocus').textContent = CONTENT.cover.focus;
+  document.getElementById('coverIntro').textContent = CONTENT.cover.intro;
+  document.getElementById('appearanceLabel').textContent = 'Describing appearance (Appearance)';
+  document.getElementById('personalityLabel').textContent = 'Describing personality (Personality)';
+  const appWordsEl = document.getElementById('appearanceWords');
+  const perWordsEl = document.getElementById('personalityWords');
+  appWordsEl.innerHTML = CONTENT.cover.word_box_appearance.map(w => `<span class="word-chip">${w}</span>`).join('');
+  perWordsEl.innerHTML = CONTENT.cover.word_box_personality.map(w => `<span class="word-chip">${w}</span>`).join('');
+  const notesEl = document.getElementById('coverNotes');
+  notesEl.innerHTML = CONTENT.cover.note.map(n => `<li>${n}</li>`).join('');
+  document.getElementById('coverAudience').textContent = CONTENT.cover.audience;
+  document.getElementById('startBtn').addEventListener('click', () => {
+    coverEl.classList.add('hidden');
+    practiceEl.classList.add('active');
+    i = 0;
+    doInit();
+    render();
+  });
+}
+
+function render() {
+  const qid = qOrder[i];
+  const isClassify = qid === 'c1';
+  const progress = ((i + 1) / TOTAL) * 100;
+  progressFillEl.style.width = `${progress}%`;
+  progressTextEl.textContent = `第 ${i + 1} 題 / 共 ${TOTAL} 題`;
+
+  if (isClassify) {
+    renderClassify();
+  } else {
+    renderMcq();
+  }
+  elhState();
+}
+
+function renderClassify() {
+  const data = getClassifyData();
+  const state = states[i];
+  const { items, boxes, prompt, explain } = data;
+
+  leftContentEl.innerHTML = `
+    <div class="stem">${prompt}</div>
+    <div class="word-bank" id="wordBank"></div>
+  `;
+  rightContentEl.innerHTML = `
+    <div class="boxes-area" id="boxesArea"></div>
+    <div class="actions" id="actions"></div>
+  `;
+
+  const wordBankEl = document.getElementById('wordBank');
+  const boxesAreaEl = document.getElementById('boxesArea');
+  const actionsEl = document.getElementById('actions');
+
+  wordBankEl.innerHTML = items.map((item, idx) => {
+    const placedBox = state.placements[item.word];
+    const isPlaced = !!placedBox;
+    const isSelected = state.selectedWord === item.word;
+    return `<button class="word-bank-item ${isPlaced ? 'placed' : ''} ${isSelected ? 'selected' : ''}" data-word="${item.word}" data-idx="${idx}" ${isPlaced && !isSelected ? 'disabled' : ''}>${item.word}</button>`;
+  }).join('');
+
+  boxesAreaEl.innerHTML = boxes.map(box => {
+    const wordsInBox = items.filter(it => state.placements[it.word] === box).map(it => it.word);
+    return `
+      <div class="box" data-box="${box}">
+        <div class="box-label">${box}</div>
+        <div class="box-content">${wordsInBox.map(w => `<span class="box-chip" data-word="${w}">${w}</span>`).join('')}</div>
+      </div>
+    `;
+  }).join('');
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'btn-primary';
+  checkBtn.textContent = '核對本局';
+  checkBtn.addEventListener('click', () => handleClassifyCheck());
+
+  const showAnswerBtn = document.createElement('button');
+  showAnswerBtn.className = 'btn-danger';
+  showAnswerBtn.textContent = '顯示答案';
+  showAnswerBtn.addEventListener('click', () => handleClassifyShowAnswer());
+
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'btn-primary';
+  nextBtn.textContent = i === TOTAL - 1 ? '本練習題目已全部揭曉' : '下一題';
+  nextBtn.disabled = true;
+  nextBtn.classList.add('hidden');
+  nextBtn.addEventListener('click', () => {
+    if (i < TOTAL - 1) {
+      i++;
+      render();
+    }
+  });
+
+  actionsEl.append(checkBtn, showAnswerBtn, nextBtn);
+  state.checkBtn = checkBtn;
+  state.showAnswerBtn = showAnswerBtn;
+  state.nextBtn = nextBtn;
+
+  if (state.revealed) {
+    checkBtn.classList.add('hidden');
+    showAnswerBtn.classList.add('hidden');
+    nextBtn.classList.remove('hidden');
+    nextBtn.disabled = (i === TOTAL - 1);
+    showClassifyExplain(explain);
+    applyClassifyRevealedState();
+  }
+
+  attachClassifyListeners();
+}
+
+function attachClassifyListeners() {
+  const state = states[i];
+  document.querySelectorAll('.word-bank-item:not(.placed)').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const word = btn.dataset.word;
+      state.selectedWord = word;
+      document.querySelectorAll('.word-bank-item').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.querySelectorAll('.box').forEach(b => b.classList.add('drop-target'));
+    });
+  });
+
+  document.querySelectorAll('.word-bank-item.placed').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const word = btn.dataset.word;
+      if (state.selectedWord === word) {
+        state.selectedWord = null;
+        btn.classList.remove('selected');
+        document.querySelectorAll('.box').forEach(b => b.classList.remove('drop-target'));
+      } else {
+        state.selectedWord = word;
+        document.querySelectorAll('.word-bank-item').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.querySelectorAll('.box').forEach(b => b.classList.add('drop-target'));
+      }
+    });
+  });
+
+  document.querySelectorAll('.box').forEach(boxEl => {
+    boxEl.addEventListener('click', e => {
+      if (e.target.classList.contains('box-chip')) return;
+      const box = boxEl.dataset.box;
+      if (state.selectedWord) {
+        const oldBox = state.placements[state.selectedWord];
+        if (oldBox) {
+          delete state.placements[state.selectedWord];
+        }
+        state.placements[state.selectedWord] = box;
+        state.selectedWord = null;
+        renderClassify();
+      }
+    });
+  });
+
+  document.querySelectorAll('.box-chip').forEach(chip => {
+    chip.addEventListener('click', e => {
+      e.stopPropagation();
+      const word = chip.dataset.word;
+      const box = chip.closest('.box').dataset.box;
+      if (state.selectedWord && state.selectedWord !== word) {
+        const oldBox = state.placements[state.selectedWord];
+        if (oldBox) delete state.placements[state.selectedWord];
+        state.placements[state.selectedWord] = box;
+        state.selectedWord = null;
+        renderClassify();
+      } else if (!state.selectedWord) {
+        delete state.placements[word];
+        state.selectedWord = word;
+        renderClassify();
+      } else {
+        state.selectedWord = null;
+        document.querySelectorAll('.word-bank-item').forEach(b => b.classList.remove('selected'));
+        document.querySelectorAll('.box').forEach(b => b.classList.remove('drop-target'));
+      }
+    });
+  });
+}
+
+function handleClassifyCheck() {
+  const state = states[i];
+  const data = getClassifyData();
+  const placedCount = Object.keys(state.placements).length;
+  if (placedCount < data.items.length) {
+    rightContentEl.insertAdjacentHTML('afterbegin', `<div class="hint-box">請先把所有 ${data.items.length} 個單詞都放進箱子，才能核對。</div>`);
+    setTimeout(() => {
+      const hint = rightContentEl.querySelector('.hint-box');
+      if (hint) hint.remove();
+    }, 3000);
+    return;
+  }
+  state.revealed = true;
+  const officialAnswer = buildGroupedString(
+    data.items.reduce((acc, it) => { acc[it.word] = it.box; return acc; }, {}),
+    data.items,
+    data.boxes
+  );
+  const studentAnswer = buildGroupedString(state.placements, data.items, data.boxes);
+  const correct = studentAnswer === officialAnswer;
+  elhReport({
+    type: 'answer',
+    q: data.id,
+    choice: studentAnswer,
+    correct: correct,
+    text: elhText(data.prompt),
+    picked: studentAnswer,
+    answer: officialAnswer
+  });
+  state.picked = studentAnswer;
+  state.checkBtn.classList.add('hidden');
+  state.showAnswerBtn.classList.add('hidden');
+  state.nextBtn.classList.remove('hidden');
+  state.nextBtn.disabled = (i === TOTAL - 1);
+  showClassifyExplain(data.explain);
+  applyClassifyRevealedState();
+  elhState();
+}
+
+function handleClassifyShowAnswer() {
+  const state = states[i];
+  const data = getClassifyData();
+  const officialMap = data.items.reduce((acc, it) => { acc[it.word] = it.box; return acc; }, {});
+  const officialAnswer = buildGroupedString(officialMap, data.items, data.boxes);
+  const placedCount = Object.keys(state.placements).length;
+  if (placedCount < data.items.length) {
+    elhReport({
+      type: 'answer',
+      q: data.id,
+      choice: null,
+      correct: false,
+      text: elhText(data.prompt),
+      picked: null,
+      answer: officialAnswer
+    });
+    state.picked = null;
+  } else {
+    const studentAnswer = buildGroupedString(state.placements, data.items, data.boxes);
+    const correct = studentAnswer === officialAnswer;
+    elhReport({
+      type: 'answer',
+      q: data.id,
+      choice: studentAnswer,
+      correct: correct,
+      text: elhText(data.prompt),
+      picked: studentAnswer,
+      answer: officialAnswer
+    });
+    state.picked = studentAnswer;
+  }
+  state.revealed = true;
+  state.placements = officialMap;
+  renderClassify();
+  elhState();
+}
+
+function showClassifyExplain(explain) {
+  const explainEl = document.createElement('div');
+  explainEl.className = 'explain-box';
+  explainEl.id = 'explain';
+  explainEl.textContent = explain;
+  rightContentEl.insertBefore(explainEl, rightContentEl.firstChild);
+}
+
+function applyClassifyRevealedState() {
+  const state = states[i];
+  const data = getClassifyData();
+  document.querySelectorAll('.word-bank-item').forEach(btn => {
+    btn.disabled = true;
+    btn.classList.remove('selected');
+  });
+  document.querySelectorAll('.box').forEach(boxEl => {
+    boxEl.classList.remove('drop-target');
+  });
+  document.querySelectorAll('.box-chip').forEach(chip => {
+    chip.style.pointerEvents = 'none';
+    const word = chip.dataset.word;
+    const box = chip.closest('.box').dataset.box;
+    const official = data.items.find(it => it.word === word);
+    chip.classList.remove('correct', 'wrong');
+    if (official && official.box === box) chip.classList.add('correct');
+    else chip.classList.add('wrong');
+  });
+}
+
+function renderMcq() {
+  const qid = qOrder[i];
+  const data = getMcqData(qid);
+  const state = states[i];
+  const { stem, options, answer: correctIdx, explain } = data;
+
+  leftContentEl.innerHTML = `<div class="stem">${stem}</div>`;
+  rightContentEl.innerHTML = `
+    <div class="options-area" id="optionsArea"></div>
+    <div class="actions" id="actions"></div>
+  `;
+
+  const optionsAreaEl = document.getElementById('optionsArea');
+  const actionsEl = document.getElementById('actions');
+
+  optionsAreaEl.innerHTML = options.map((opt, idx) => {
+    const isSelected = state.selectedOption === idx;
+    const isRevealed = state.revealed;
+    let cls = 'option-btn';
+    if (isRevealed) {
+      if (idx === correctIdx) cls += ' correct';
+      else if (isSelected) cls += ' wrong';
+    } else if (isSelected) {
+      cls += ' selected';
+    }
+    return `<button class="${cls}" data-idx="${idx}" ${isRevealed ? 'disabled' : ''}>${opt}</button>`;
+  }).join('');
+
+  const showAnswerBtn = document.createElement('button');
+  showAnswerBtn.className = 'btn-danger';
+  showAnswerBtn.textContent = '顯示答案';
+  showAnswerBtn.addEventListener('click', () => handleMcqShowAnswer());
+
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'btn-primary';
+  nextBtn.textContent = i === TOTAL - 1 ? '本練習題目已全部揭曉' : '下一題';
+  nextBtn.disabled = true;
+  nextBtn.classList.add('hidden');
+  nextBtn.addEventListener('click', () => {
+    if (i < TOTAL - 1) {
+      i++;
+      render();
+    }
+  });
+
+  actionsEl.append(showAnswerBtn, nextBtn);
+  state.showAnswerBtn = showAnswerBtn;
+  state.nextBtn = nextBtn;
+
+  if (state.revealed) {
+    showAnswerBtn.classList.add('hidden');
+    nextBtn.classList.remove('hidden');
+    nextBtn.disabled = (i === TOTAL - 1);
+    showMcqExplain(explain);
+  }
+
+  attachMcqListeners();
+}
+
+function attachMcqListeners() {
+  const state = states[i];
+  const data = getMcqData(qOrder[i]);
+  document.querySelectorAll('.option-btn:not(:disabled)').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.revealed) return;
+      const idx = parseInt(btn.dataset.idx, 10);
+      state.selectedOption = idx;
+      state.revealed = true;
+      const correct = idx === data.answer;
+      state.picked = data.options[idx];
+      elhReport({
+        type: 'answer',
+        q: data.id,
+        choice: idx,
+        correct: correct,
+        text: elhText(data.stem),
+        picked: data.options[idx],
+        answer: data.options[data.answer]
+      });
+      state.showAnswerBtn.classList.add('hidden');
+      state.nextBtn.classList.remove('hidden');
+      state.nextBtn.disabled = (i === TOTAL - 1);
+      renderMcq();
+      elhState();
+    });
+  });
+}
+
+function handleMcqShowAnswer() {
+  const state = states[i];
+  const data = getMcqData(qOrder[i]);
+  if (state.selectedOption === null) {
+    state.picked = null;
+    elhReport({
+      type: 'answer',
+      q: data.id,
+      choice: null,
+      correct: false,
+      text: elhText(data.stem),
+      picked: null,
+      answer: data.options[data.answer]
+    });
+  }
+  state.revealed = true;
+  state.showAnswerBtn.classList.add('hidden');
+  state.nextBtn.classList.remove('hidden');
+  state.nextBtn.disabled = (i === TOTAL - 1);
+  renderMcq();
+  elhState();
+}
+
+function showMcqExplain(explain) {
+  const existing = document.getElementById('explain');
+  if (existing) existing.remove();
+  const explainEl = document.createElement('div');
+  explainEl.className = 'explain-box';
+  explainEl.id = 'explain';
+  explainEl.textContent = explain;
+  rightContentEl.insertBefore(explainEl, rightContentEl.firstChild);
+}
+
+window.addEventListener('message', function(e) {
+  var m = e.data;
+  if (!m || m.elh !== 1 || m.type !== 'restore' || e.source !== window.parent) return;
+  var d = m.data || {};
+  if (typeof d.i !== 'number' || d.i < 0 || d.i >= TOTAL) return;
+  if (!d.states || !Array.isArray(d.states) || d.states.length !== TOTAL) return;
+  i = d.i;
+  for (let idx = 0; idx < TOTAL; idx++) {
+    const s = d.states[idx];
+    if (s) {
+      states[idx].picked = s.picked ?? null;
+      states[idx].revealed = !!s.revealed;
+      states[idx].placements = s.placements || {};
+      states[idx].selectedWord = s.selectedWord ?? null;
+      states[idx].selectedOption = s.selectedOption ?? null;
+    }
+  }
+  coverEl.classList.add('hidden');
+  practiceEl.classList.add('active');
+  doInit();
+  render();
+});
+
+document.addEventListener('focusin', function(e) {
+  var el = e.target;
+  if (el.matches('input,textarea')) setTimeout(function() { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 150);
+});
+
+renderCover();
+</script>
+</body>
+</html>
