@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中一科學 Unit1｜認識科學與科學的影響</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{
+  font-family:"PingFang TC","Microsoft JhengHei",sans-serif;
+  background:#f5f7fc;color:#17243d;touch-action:manipulation;
+}
+.stage{
+  height:100%;display:grid;
+  grid-template-columns:minmax(0,58fr) minmax(0,42fr);
+  min-height:0;
+}
+.pane{min-width:0;min-height:0;overflow:auto;padding:2vmin 2.4vmin}
+.pane+.pane{border-left:2px solid #d0d7e7}
+h1{font-size:clamp(1.4rem,3.8vmin,6.5rem);line-height:1.3;margin:1vmin 0 2vmin}
+.meta,.feedback{font-size:clamp(1rem,2.5vmin,4.5rem);line-height:1.45}
+button,input,textarea{font:inherit}
+button{
+  min-height:max(3rem,7vmin);min-width:max(3rem,7vmin);
+  font-size:clamp(1rem,3vmin,5.5rem);
+  padding:.6vmin 1.4vmin;border:2px solid #536788;
+  border-radius:1vmin;background:white;color:inherit;
+  white-space:normal;overflow-wrap:anywhere;touch-action:manipulation;
+}
+button:focus-visible{outline:4px solid #ad5400;outline-offset:3px}
+button[aria-pressed="true"]{border:4px solid #1b579f;background:#dceaff}
+button:disabled{opacity:.5}
+.options{display:grid;gap:1.2vmin;margin-bottom:1.5vmin}
+.actions{display:flex;flex-wrap:wrap;gap:1vmin;margin:1.5vmin 0}
+.feedback{margin-top:1.5vmin;overflow-wrap:anywhere;padding:1vmin;border-radius:0.8vmin}
+.feedback.correct{background:#e6f7e6;border:1px solid #8bc98b}
+.feedback.wrong{background:#fdecea;border:1px solid #e8a0a0}
+.feedback.neutral{background:#f0f4fa;border:1px solid #c5d0e0}
+img,svg{max-width:100%;height:auto}
+[hidden]{display:none!important}
+.note{font-size:clamp(0.9rem,2.2vmin,3.8rem);color:#445;margin-top:1vmin}
+@media(max-width:899px),(orientation:portrait){
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,42fr) minmax(0,58fr)}
+  .pane+.pane{border-left:0;border-top:2px solid #d0d7e7}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="pane" aria-label="題目">
+    <p class="meta" id="meta"></p>
+    <h1 id="prompt"></h1>
+    <div id="visual"></div>
+    <p class="note" id="note"></p>
+    <nav class="actions" aria-label="換題">
+      <button type="button" id="prev">上一題</button>
+      <button type="button" id="next">下一題</button>
+    </nav>
+  </section>
+  <section class="pane" aria-label="作答">
+    <div class="options" id="choices"></div>
+    <div class="actions">
+      <button type="button" id="check">確定／看答案</button>
+    </div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+const QUESTIONS = [
+  {
+    id: "u1-learn-01",
+    prompt: "科學（science）的定義是什麼？",
+    options: [
+      "只研究動物和植物的學問",
+      "通過系統觀察與實驗，研究自然界現象與事件的學問",
+      "只靠想像力解決問題的方法",
+      "只學習課本知識的過程"
+    ],
+    answer: 1,
+    explain: "Science 是通過 systematic observation and experimentation 來研究自然界現象與事件。科學家對周遭事物充滿好奇心，想知道「為什麼」和「如何發生」。"
+  },
+  {
+    id: "u1-learn-02",
+    prompt: "以下哪個是「物理學」（Physics）主要研究的範圍？",
+    options: [
+      "生物與生命現象",
+      "物質、能量與力",
+      "地球的結構",
+      "人體與疾病"
+    ],
+    answer: 1,
+    explain: "Physics 研究 matter, energy and forces。Chemistry 研究物質的性質與反應；Biology 研究 living things；Geology 研究地球結構；Medicine 研究人體與疾病。"
+  },
+  {
+    id: "u1-learn-03",
+    prompt: "以下哪個是「化學」（Chemistry）主要研究的範圍？",
+    options: [
+      "星星與宇宙",
+      "物質的性質、組成、結構與反應",
+      "植物與動物",
+      "力與運動"
+    ],
+    answer: 1,
+    explain: "Chemistry 研究 the properties, composition, structure and reactions of matter。"
+  },
+  {
+    id: "u1-learn-04",
+    prompt: "Louis Pasteur 的重要貢獻之一是什麼？",
+    options: [
+      "發明飛機",
+      "發現微生物可導致疾病，並發展疫苗與巴斯德消毒法",
+      "提出相對論",
+      "發現青蒿素"
+    ],
+    answer: 1,
+    explain: "Pasteur 發現微生物可令酒變酸，也是發現微生物可致病的科學家之一，其發現促成疫苗與 pasteurization（巴斯德消毒法）的發明。"
+  },
+  {
+    id: "u1-learn-05",
+    prompt: "以下哪個屬於「可再生資源」（renewable resource）？",
+    options: [
+      "石油（fossil fuels）",
+      "金屬礦石（metal ores）",
+      "植物與動物",
+      "煤炭"
+    ],
+    answer: 2,
+    explain: "可再生資源可在自然界中持續補充，例如 plants、animals、water、air。不可再生資源（如 fossil fuels、metal ores）一旦用盡，短期內無法補充。"
+  },
+  {
+    id: "u1-learn-06",
+    prompt: "以下哪個屬於「不可再生資源」（non-renewable resource）？",
+    options: [
+      "水",
+      "空氣",
+      "化石燃料（fossil fuels）",
+      "植物"
+    ],
+    answer: 2,
+    explain: "Fossil fuels（石油、煤、天然氣）和 metal ores 是不可再生資源，供應有限，用完後短期內無法再生。"
+  },
+  {
+    id: "u1-learn-07",
+    prompt: "科學知識可以幫助我們管理自然資源，以下哪個是正確例子？",
+    options: [
+      "增加使用化石燃料",
+      "使用太陽能板把光能轉成電能，減少依賴化石燃料",
+      "把所有樹木砍光",
+      "完全停止使用任何資源"
+    ],
+    answer: 1,
+    explain: "科學知識可發展新方法管理資源，例如 solar panels 把太陽光轉成電能，減少化石燃料使用；reclaimed water 技術也可解決水資源短缺。"
+  },
+  {
+    id: "u1-learn-08",
+    prompt: "科學發現與發明帶來好處，但也可能造成傷害。以下哪個是「可能造成傷害」的例子？",
+    options: [
+      "發明疫苗保護健康",
+      "塑膠製品造成環境污染",
+      "發明電燈改善生活",
+      "發明電腦提高效率"
+    ],
+    answer: 1,
+    explain: "科學發明若使用不當會帶來傷害。例如 plastics 帶來方便但造成污染；農藥、抗生素等也可能產生副作用或抗藥性問題。"
+  },
+  {
+    id: "u1-learn-09",
+    prompt: "Charles Darwin 的主要貢獻是什麼？",
+    options: [
+      "發明光纖",
+      "提出進化論（theory of evolution）",
+      "發現放射性",
+      "發明相對論"
+    ],
+    answer: 1,
+    explain: "Charles Darwin 提出 theory of evolution（進化論）。其他例子：Charles Kao 發明 optical fibres；Marie Curie 研究 radioactivity；Albert Einstein 提出 relativity。"
+  },
+  {
+    id: "u1-learn-10",
+    prompt: "以下哪項關於科學的描述是正確的？",
+    options: [
+      "科學知識永遠不會改變",
+      "所有問題都能用科學解決",
+      "科學知識建立在證據上，並可能隨新證據而改變",
+      "科學只靠投票決定對錯"
+    ],
+    answer: 2,
+    explain: "科學建立在 evidence 之上。當新證據出現時，舊知識可能被修改或推翻。同時，並非所有問題都能用科學方法解決。"
+  }
+];
+
+const TOTAL = QUESTIONS.length;
+if (!TOTAL || new Set(QUESTIONS.map(q => q.id)).size !== TOTAL) {
+  throw new Error("題庫為空或題目 ID 重複");
+}
+for (const q of QUESTIONS) {
+  if (!Array.isArray(q.options) || !q.options.length ||
+      !Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) {
+    throw new Error("題目選項或答案索引不合法：" + q.id);
+  }
+}
+
+let i = 0;
+let picked = Array(TOTAL).fill(null);
+let revealed = Array(TOTAL).fill(false);
+const $ = id => document.getElementById(id);
+
+function elhState(){
+  if (!Number.isInteger(i) || i < 0 || i >= TOTAL) return;
+  const data = {i:i, p:picked.slice(), r:revealed.slice()};
+  if (JSON.stringify(data).length > 8000) {
+    console.error("進度快照超過 8000 字元，請改用更精簡格式");
+    return;
+  }
+  elhReport({type:"state", data:data});
+}
+
+function render(saveState = true){
+  const q = QUESTIONS[i];
+  $("meta").textContent = "認識科學與科學的影響｜第 " + (i + 1) + " / " + TOTAL + " 題";
+  $("prompt").textContent = q.prompt;
+  $("note").textContent = "";
+  $("choices").replaceChildren();
+  q.options.forEach(function(text, n){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.pick = String(n);
+    b.textContent = String.fromCharCode(65 + n) + "．" + text;
+    b.setAttribute("aria-pressed", String(picked[i] === n));
+    $("choices").appendChild(b);
+  });
+  $("prev").disabled = i === 0;
+  $("next").disabled = i === TOTAL - 1;
+  $("check").disabled = revealed[i];
+  const feedback = $("feedback");
+  feedback.textContent = "";
+  feedback.className = "feedback";
+  if (revealed[i]) {
+    const p = picked[i];
+    let result = "";
+    if (p === null) {
+      result = "未作答。";
+      feedback.classList.add("neutral");
+    } else if (p === q.answer) {
+      result = "答對了！";
+      feedback.classList.add("correct");
+    } else {
+      result = "再想一想。";
+      feedback.classList.add("wrong");
+    }
+    feedback.textContent = result + " 正確答案：" + q.options[q.answer] + "。" + q.explain;
+  }
+  if (saveState) elhState();
+}
+
+function submitCurrent(){
+  if (revealed[i]) return;
+  const q = QUESTIONS[i], p = picked[i];
+  elhReport({
+    type:"answer", q:q.id, choice:p,
+    correct:p !== null && p === q.answer,
+    text:elhText(q.prompt),
+    picked:p === null ? null : elhText(q.options[p]),
+    answer:elhText(q.options[q.answer])
+  });
+  revealed[i] = true;
+  render();
+}
+
+document.addEventListener("click", function(e){
+  if (!(e.target instanceof Element)) return;
+  const b = e.target.closest("button");
+  if (!b || b.disabled) return;
+  if (b.hasAttribute("data-pick")) {
+    const n = Number(b.dataset.pick);
+    if (!Number.isInteger(n) || n < 0 || n >= QUESTIONS[i].options.length) return;
+    picked[i] = n;
+    revealed[i] = false;
+    render();
+  } else if (b.id === "check") {
+    submitCurrent();
+  } else if (b.id === "prev" && i > 0) {
+    i--; render();
+  } else if (b.id === "next" && i < TOTAL - 1) {
+    i++; render();
+  }
+});
+
+window.addEventListener("message", function(e){
+  const m = e.data;
+  if (window.parent === window || e.source !== window.parent || e.origin !== location.origin ||
+      !m || m.elh !== 1 || m.type !== "restore") return;
+  const d = m.data;
+  if (!d || !Number.isInteger(d.i) || d.i < 0 || d.i >= TOTAL ||
+      !Array.isArray(d.p) || d.p.length !== TOTAL ||
+      !Array.isArray(d.r) || d.r.length !== TOTAL) return;
+  for (let k = 0; k < TOTAL; k++) {
+    const p = d.p[k];
+    if (p !== null && (!Number.isInteger(p) || p < 0 || p >= QUESTIONS[k].options.length)) return;
+    if (typeof d.r[k] !== "boolean") return;
+  }
+  i = d.i;
+  picked = d.p.slice();
+  revealed = d.r.slice();
+  render(false);
+});
+
+render(false);
+elhReport({type:"init", total:TOTAL});
+</script>
+</body>
+</html>
