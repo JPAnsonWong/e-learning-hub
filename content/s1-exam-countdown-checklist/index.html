@@ -1,0 +1,3516 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中一上學期考試溫習打卡</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#f1f3f5;color:#1b2330;font-size:clamp(16px,1.1vw,20px);line-height:1.5;touch-action:manipulation;overflow-wrap:anywhere}
+.wrap{max-width:1500px;margin:0 auto;padding:12px clamp(10px,2vw,28px) 32px}
+h1{font-size:clamp(1.5rem,2.6vw,2.6rem);margin:.2em 0 .4em;line-height:1.25}
+h2{font-size:clamp(1.15rem,1.6vw,1.6rem);margin:0}
+button,input,textarea{font:inherit}
+button{min-height:max(48px,7vmin);min-width:max(48px,7vmin);padding:.35em 1em;border:2px solid #495057;border-radius:10px;background:#fff;color:#1b2330;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid #ad5400;outline-offset:2px}
+button.primary{background:#1c5fb8;border-color:#1c5fb8;color:#fff}
+[hidden]{display:none!important}
+
+/* 總覽 */
+.overview{background:#fff;border:2px solid #ced4da;border-radius:14px;padding:14px clamp(12px,2vw,24px);margin-bottom:14px}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 24px;align-items:start}
+.ov-label{font-weight:700;color:#343a40}
+.ov-next{font-size:clamp(1.15rem,1.8vw,1.8rem);font-weight:700}
+.ov-next .big{font-size:clamp(1.6rem,3vw,3rem);color:#b02a37;display:block;line-height:1.2}
+.ov-pct{font-size:clamp(1.6rem,3vw,3rem);font-weight:700;color:#0b6b4f;line-height:1.2}
+.now{margin:.5em 0 0;color:#495057;font-size:.95em}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+
+/* 進度條 */
+.bars{display:grid;gap:8px;margin:10px 0}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+.bar-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.bar-label{display:inline-flex;align-items:center;gap:.3em}
+.bar-label .ico{display:inline-block;width:1.1em;text-align:center}
+.bar{height:clamp(16px,1.6vw,22px);background:#e9ecef;border:1px solid #adb5bd;border-radius:999px;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;border-radius:999px}
+.bar.time>span{background:#e03131;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px)}
+.bar.study>span{background:#1c7ed6}
+.bar.overall>span{background:#0ca678}
+.time .bar-label{color:#b02a37}
+.study .bar-label{color:#135ba3}
+
+/* 科目卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px;align-items:start}
+.card{background:#fff;border:3px solid #ced4da;border-radius:14px;padding:12px clamp(10px,1.4vw,20px) 14px;min-width:0}
+.card.behind{border:5px solid #e8590c;background:#fff9f5}
+.card.done{background:#f8f9fa}
+.card.done .cd,.card.done .bars{opacity:.5}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:nowrap}
+.card-title{flex:1 1 auto;min-width:0}
+.badges{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.card-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .6em}
+.card-when{color:#343a40;font-weight:600}
+.badge{display:inline-block;padding:.15em .7em;border-radius:999px;font-weight:700;white-space:nowrap}
+.badge.push{background:#e8590c;color:#fff;border:2px solid #a33c05}
+.badge.done{background:#495057;color:#fff}
+.badge.live{background:#5f3dc4;color:#fff}
+.cd{font-size:clamp(1.7rem,3vw,3rem);font-weight:800;line-height:1.2;margin:.15em 0;color:#b02a37}
+.cd.live{color:#5f3dc4}
+.cd.done{color:#495057}
+.cd small{font-size:.55em;font-weight:700;margin-right:.4em;color:#1b2330}
+.tip{margin:.3em 0 .6em;padding:.45em .7em;border-radius:8px;background:#e7f5ff;font-weight:600}
+.tip.push{background:#ffe8d9;color:#7a2e00}
+.tip.done{background:#e6fcf5;color:#0b5240}
+.note{margin:.3em 0;font-size:.95em;color:#343a40}
+.papers{list-style:none;padding:0;margin:.4em 0 .6em;border-top:1px dashed #ced4da}
+.papers li{display:flex;flex-wrap:wrap;gap:.2em .6em;padding:.3em 0;border-bottom:1px dashed #ced4da}
+.papers .pst{font-weight:700;color:#5f3dc4}
+details>summary{list-style:none;cursor:pointer;touch-action:manipulation}
+details>summary::-webkit-details-marker{display:none}
+.subj-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:max(48px,7vmin);padding:.3em .9em;border:2px solid #1c5fb8;border-radius:10px;color:#135ba3;font-weight:700;background:#f1f7ff}
+.subj-toggle .arrow::before{content:"▼ 打開清單"}
+details[open]>.subj-toggle .arrow::before{content:"▲ 收起清單"}
+.groups{margin-top:8px;display:grid;gap:8px}
+.group{border:1px solid #ced4da;border-radius:10px;background:#fff}
+.group>summary{display:flex;flex-wrap:wrap;align-items:center;gap:.2em .6em;min-height:max(48px,7vmin);padding:.3em .7em;font-weight:700}
+.group>summary .gname{flex:1 1 12em;min-width:0}
+.group>summary .gcount{color:#135ba3;white-space:nowrap}
+.group>summary .gextra{font-weight:600;color:#495057;font-size:.9em}
+.group>summary .garrow::before{content:"▶"}
+.group[open]>summary .garrow::before{content:"▼"}
+.items{list-style:none;margin:0;padding:0 4px 6px}
+.item label{display:flex;align-items:center;gap:10px;min-height:max(48px,7vmin);padding:.3em .5em;border-top:1px solid #e9ecef;cursor:pointer;touch-action:manipulation}
+.item input[type=checkbox]{width:30px;height:30px;flex:0 0 auto;margin:0;accent-color:#1c7ed6;cursor:pointer}
+.item .txt{flex:1 1 auto;min-width:0}
+.item.checked .txt{text-decoration:line-through;color:#6c757d}
+.tag{display:inline-block;font-size:.82em;font-weight:700;padding:.05em .5em;border-radius:6px;margin-left:.4em;white-space:nowrap;text-decoration:none}
+.tag.grey{background:#868e96;color:#fff}
+.tag.ext{background:#fff3bf;color:#664d03;border:1px solid #b08900}
+.item.checked .tag{text-decoration:none}
+
+/* 頁尾與進度管理 */
+footer{margin-top:18px;background:#fff;border:2px solid #ced4da;border-radius:14px;padding:12px clamp(12px,2vw,24px)}
+footer h2{margin-bottom:.3em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:.3em 0}
+.swatch{display:inline-block;width:1.6em;height:.9em;border-radius:4px;vertical-align:middle;margin-right:.3em;border:1px solid #868e96}
+.privacy{color:#343a40}
+.warn{color:#7a2e00;font-weight:700}
+#import-panel{margin-top:10px;padding:10px;border:2px solid #1c5fb8;border-radius:10px;background:#f1f7ff}
+#import-panel .choice{display:flex;align-items:center;gap:10px;min-height:max(48px,7vmin);cursor:pointer}
+#import-panel input[type=radio]{width:26px;height:26px;accent-color:#1c5fb8}
+textarea{width:100%;min-height:8em;font-family:inherit}
+.msg{font-weight:700;margin:.4em 0}
+.msg.err{color:#b02a37}
+.msg.ok{color:#0b5240}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="overview" aria-label="總覽">
+    <h1>中一上學期考試溫習打卡</h1>
+    <div class="ov-grid">
+      <div>
+        <div class="ov-label">最近一科</div>
+        <div class="ov-next" id="ov-next"></div>
+      </div>
+      <div>
+        <div class="ov-label">整體完成率</div>
+        <div class="ov-pct" id="ov-pct"></div>
+        <div class="bar overall" role="progressbar" aria-label="整體溫習進度" aria-valuemin="0" aria-valuemax="100" id="ov-bar-wrap"><span id="ov-bar"></span></div>
+        <div id="ov-count"></div>
+      </div>
+    </div>
+    <p class="now" id="now"></p>
+    <div class="toolbar">
+      <button type="button" id="btn-expand-all">展開全部清單</button>
+      <button type="button" id="btn-collapse-all">收起全部清單</button>
+    </div>
+  </header>
+
+  <main class="cards" id="cards" aria-label="各科溫習卡"></main>
+
+  <footer>
+    <h2>進度管理</h2>
+    <div class="legend" aria-label="圖例">
+      <span><i class="swatch" style="background:#e03131"></i>⏳ 時間已過（紅色斜紋）</span>
+      <span><i class="swatch" style="background:#1c7ed6"></i>✅ 溫習進度（藍色）</span>
+      <span><span class="badge push">要加把勁</span> 溫習進度比時間進度慢，橙紅邊框</span>
+      <span><span class="tag grey">待資料</span><span class="tag grey">待確認</span> 可勾選，但不計入進度</span>
+    </div>
+    <div class="toolbar">
+      <button type="button" id="btn-export" class="primary">匯出進度</button>
+      <button type="button" id="btn-import">匯入進度</button>
+      <button type="button" id="btn-clear">清除全部進度</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+    <div id="export-fallback" hidden>
+      <p>未能直接下載，請複製以下文字另存為 .json 檔：</p>
+      <textarea id="export-text" readonly aria-label="匯出進度內容"></textarea>
+    </div>
+    <div id="import-panel" hidden>
+      <p id="import-info"></p>
+      <label class="choice"><input type="radio" name="import-mode" value="merge" checked> 合併（保留兩邊已勾選）</label>
+      <label class="choice"><input type="radio" name="import-mode" value="replace"> 取代（以匯入檔為準）</label>
+      <div class="toolbar">
+        <button type="button" id="btn-import-ok" class="primary">確認匯入</button>
+        <button type="button" id="btn-import-cancel">取消</button>
+      </div>
+    </div>
+    <div id="clear-panel" hidden class="toolbar" role="group" aria-label="確認清除">
+      <span class="warn">確定要清除全部勾選記錄嗎？此動作不能復原。</span>
+      <button type="button" id="btn-clear-ok">確定清除</button>
+      <button type="button" id="btn-clear-cancel">取消</button>
+    </div>
+    <p class="msg" id="io-msg" role="status" aria-live="polite"></p>
+    <p class="privacy">進度只保存在這部裝置的這個瀏覽器內；換裝置、換瀏覽器或清除瀏覽資料後會失去記錄，請定期按「匯出進度」備份。</p>
+    <p class="privacy" id="storage-warn" hidden>此瀏覽器不能保存進度，請用匯出備份。</p>
+    <p class="privacy">所有時間均按香港時間計算。英文科說話考試時間待公布。</p>
+  </footer>
+</div>
+
+<script type="application/json" id="checklist-data">
+{
+  "schemaVersion": 1,
+  "title": "中一上學期考試溫習打卡",
+  "timezone": "Asia/Hong_Kong",
+  "reviewStart": "2026-12-18T00:00:00+08:00",
+  "behindTolerance": 0.1,
+  "dailySuggest": 2,
+  "statusRules": {
+    "ok": {
+      "countsTowardProgress": true
+    },
+    "pending": {
+      "countsTowardProgress": false,
+      "label": "待資料"
+    },
+    "confirm": {
+      "countsTowardProgress": false,
+      "label": "待確認"
+    }
+  },
+  "subjects": [
+    {
+      "id": "chi",
+      "name": "中文",
+      "papers": [
+        {
+          "id": "chi-p2",
+          "name": "中文卷二：寫作能力",
+          "start": "2027-01-07T10:00:00+08:00",
+          "end": "2027-01-07T11:15:00+08:00"
+        },
+        {
+          "id": "chi-p1",
+          "name": "中文卷一：閱讀能力",
+          "start": "2027-01-12T08:20:00+08:00",
+          "end": "2027-01-12T09:35:00+08:00"
+        }
+      ],
+      "groups": [
+        {
+          "name": "卷二甲部 實用文",
+          "items": [
+            {
+              "id": "chi-g01-01",
+              "text": "私人書信的格式（按學校範圍，待教材細化）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g01-02",
+              "text": "啟事的格式（按學校範圍，待教材細化）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g01-03",
+              "text": "待資料：缺寫作文件夾的實用文教材",
+              "status": "pending"
+            }
+          ],
+          "id": "chi-g01"
+        },
+        {
+          "name": "卷二乙部 命題寫作",
+          "items": [
+            {
+              "id": "chi-g02-01",
+              "text": "審題：找出題目的中心",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-02",
+              "text": "審題：看清範圍（數量、時間、地點、性質）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-03",
+              "text": "審題：分辨體裁（記敍、抒情、描寫、說明、議論）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-04",
+              "text": "審題：分辨人稱（第一人稱、第三人稱）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-05",
+              "text": "確立主題和中心思想",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-06",
+              "text": "運用記敍六要素：時間、地點、人物",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-07",
+              "text": "運用記敍六要素：起因、經過、結果",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-08",
+              "text": "順敍法：按事情發生的先後次序寫",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-09",
+              "text": "倒敍法：先寫結果或重要情節",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-10",
+              "text": "取材：用五分鐘速寫法想材料",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-11",
+              "text": "組織：從材料中選合適內容作大綱",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-12",
+              "text": "寫一篇記敍文，寫足 400 字",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-13",
+              "text": "寫完後用評鑒表自我檢查",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-14",
+              "text": "限時完成一篇命題寫作",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g02-15",
+              "text": "待資料：缺寫作文件夾的命題寫作題目和要求",
+              "status": "pending"
+            }
+          ],
+          "id": "chi-g02"
+        },
+        {
+          "name": "卷一 單元一 楊修之死",
+          "items": [
+            {
+              "id": "chi-g03-01",
+              "text": "讀懂課文詞語和注釋",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g03-02",
+              "text": "按「課文概覽」說出各段事件經過",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g03-03",
+              "text": "找出雞肋事件的記敍要素",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g03-04",
+              "text": "說出文章用倒敍法的原因和好處",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g03-05",
+              "text": "找出全文要旨的中心句",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g03-06",
+              "text": "分清直接和間接導致楊修被殺的事",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g03-07",
+              "text": "分析楊修在各事件中的行為和性格",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g03-08",
+              "text": "用一個成語形容楊修的遭遇",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g03-09",
+              "text": "思考楊修被曹操殺死是否咎由自取",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g03-10",
+              "text": "完成《楊修之死》課文練習",
+              "status": "ok"
+            }
+          ],
+          "id": "chi-g03"
+        },
+        {
+          "name": "卷一 單元一 歪兒",
+          "items": [
+            {
+              "id": "chi-g04-01",
+              "text": "讀懂課文詞語和注釋",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g04-02",
+              "text": "按「課文概覽」說出各段內容",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g04-03",
+              "text": "找出「踢罐電報」風波的記敍要素",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g04-04",
+              "text": "說出記敍「一場風波」用了哪種記敍方法",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g04-05",
+              "text": "比較作者和歪兒玩踢罐電報的不同",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g04-06",
+              "text": "說出作者對歪兒的情感變化及原因",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g04-07",
+              "text": "歸納歪兒和作者兩個男孩子的性格",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g04-08",
+              "text": "用詞語造句（快快、眼巴巴、歪歪扭扭等）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g04-09",
+              "text": "仿寫明喻句子",
+              "status": "ok"
+            }
+          ],
+          "id": "chi-g04"
+        },
+        {
+          "name": "卷一 單元一 記敍知識",
+          "items": [
+            {
+              "id": "chi-g05-01",
+              "text": "記敍的要素：時間、地點、人物",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g05-02",
+              "text": "記敍的要素：起因、經過、結果",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g05-03",
+              "text": "人物：身份、職業、年齡、性格",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g05-04",
+              "text": "順敍法的作用：清楚交代事情的來龍去脈",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g05-05",
+              "text": "倒敍法的作用：吸引讀者追看",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g05-06",
+              "text": "記敍人稱：第一人稱、第三人稱",
+              "status": "ok"
+            }
+          ],
+          "id": "chi-g05"
+        },
+        {
+          "name": "卷一 單元一 語文運用",
+          "items": [
+            {
+              "id": "chi-g06-01",
+              "text": "標點符號：頓號、逗號、句號",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g06-02",
+              "text": "詞性：名詞的種類",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g06-03",
+              "text": "詞性：動詞的種類",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g06-04",
+              "text": "短文填動詞練習（《曲突徙薪》）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g06-05",
+              "text": "偏旁和部首的分別",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g06-06",
+              "text": "同一偏旁的不同寫法（例如刀和刂）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g06-07",
+              "text": "偏旁和部首練習",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g06-08",
+              "text": "單音節詞：文言譯白話的方法",
+              "status": "ok"
+            }
+          ],
+          "id": "chi-g06"
+        },
+        {
+          "name": "卷一 單元二 背影",
+          "items": [
+            {
+              "id": "chi-g07-01",
+              "text": "了解課文內容（按學校範圍，待教材細化）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g07-02",
+              "text": "從事件分析人物的特點（按學校範圍）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g07-03",
+              "text": "掌握作者所抒發的情感（按學校範圍）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g07-04",
+              "text": "待資料：缺《背影》課文和練習",
+              "status": "pending"
+            }
+          ],
+          "id": "chi-g07"
+        },
+        {
+          "name": "卷一 單元二 岳飛之少年時代",
+          "items": [
+            {
+              "id": "chi-g08-01",
+              "text": "了解課文內容（按學校範圍，待教材細化）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g08-02",
+              "text": "從事件分析人物的特點（按學校範圍）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g08-03",
+              "text": "掌握作者所抒發的情感（按學校範圍）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g08-04",
+              "text": "待資料：缺《岳飛之少年時代》課文和練習",
+              "status": "pending"
+            }
+          ],
+          "id": "chi-g08"
+        },
+        {
+          "name": "卷一 單元二 慈烏夜啼",
+          "items": [
+            {
+              "id": "chi-g09-01",
+              "text": "掌握詩歌表達的思想感情（按學校範圍）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g09-02",
+              "text": "待資料：缺《慈烏夜啼》課文和練習",
+              "status": "pending"
+            }
+          ],
+          "id": "chi-g09"
+        },
+        {
+          "name": "卷一 單元二 抒情手法",
+          "items": [
+            {
+              "id": "chi-g10-01",
+              "text": "直接抒情的方法（按學校範圍，待教材細化）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g10-02",
+              "text": "間接抒情的方法（按學校範圍，待教材細化）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g10-03",
+              "text": "待資料：缺單元二的抒情手法筆記",
+              "status": "pending"
+            }
+          ],
+          "id": "chi-g10"
+        },
+        {
+          "name": "卷一 單元三、四",
+          "items": [
+            {
+              "id": "chi-g11-01",
+              "text": "待資料：缺單元三、四的課本和講義",
+              "status": "pending"
+            }
+          ],
+          "id": "chi-g11"
+        },
+        {
+          "name": "卷一 文言知識",
+          "items": [
+            {
+              "id": "chi-g12-01",
+              "text": "單音節詞",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g12-02",
+              "text": "古今異義詞：詞義擴大、縮小、轉移、褒貶變化",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g12-03",
+              "text": "文言虛詞：之、也、者",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g12-04",
+              "text": "文言虛詞：而、所、其",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g12-05",
+              "text": "一詞多義：及、善、故、嘗、顧",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g12-06",
+              "text": "一詞多義：如、去、道、少、亡",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g12-07",
+              "text": "文言句式：判斷句",
+              "status": "ok"
+            }
+          ],
+          "id": "chi-g12"
+        },
+        {
+          "name": "卷一 老井新泉",
+          "items": [
+            {
+              "id": "chi-g13-01",
+              "text": "《義氣也可以退賊》（按學校範圍，待教材細化）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g13-02",
+              "text": "《孫叔敖和兩頭蛇》（按學校範圍，待教材細化）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g13-03",
+              "text": "《百男不如一緹縈》（按學校範圍，待教材細化）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g13-04",
+              "text": "待資料：缺《老井新泉》三篇原文和練習",
+              "status": "pending"
+            }
+          ],
+          "id": "chi-g13"
+        },
+        {
+          "name": "卷一 讀文言學成語",
+          "items": [
+            {
+              "id": "chi-g14-01",
+              "text": "〈孟母三遷〉：字解、釋義和原文故事",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g14-02",
+              "text": "〈孟母三遷〉：近義、反義和練習",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g14-03",
+              "text": "〈樹欲靜而風不止〉（按學校範圍，待教材細化）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g14-04",
+              "text": "〈割席分坐〉（按學校範圍，待教材細化）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g14-05",
+              "text": "待資料：缺〈樹欲靜而風不止〉〈割席分坐〉的內容",
+              "status": "pending"
+            }
+          ],
+          "id": "chi-g14"
+        },
+        {
+          "name": "卷一 閱讀理解技巧",
+          "items": [
+            {
+              "id": "chi-g15-01",
+              "text": "細閱題目，找出重點詞句",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g15-02",
+              "text": "概括段落大意",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g15-03",
+              "text": "歸納文章主旨",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g15-04",
+              "text": "從上下文推測詞義",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g15-05",
+              "text": "注意讀音和詞義的關係",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g15-06",
+              "text": "待資料：缺閱讀理解練習卷",
+              "status": "pending"
+            }
+          ],
+          "id": "chi-g15"
+        },
+        {
+          "name": "卷一 修辭",
+          "items": [
+            {
+              "id": "chi-g16-01",
+              "text": "修辭（按學校範圍，待教材細化）",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g16-02",
+              "text": "明喻：用「像」「好像」作比喻",
+              "status": "ok"
+            },
+            {
+              "id": "chi-g16-03",
+              "text": "待資料：缺修辭筆記",
+              "status": "pending"
+            }
+          ],
+          "id": "chi-g16"
+        },
+        {
+          "name": "待確認 桑中生李、兩角錢",
+          "items": [
+            {
+              "id": "chi-g17-01",
+              "text": "〈桑中生李〉：解釋文言字詞（持、因、間）",
+              "status": "confirm"
+            },
+            {
+              "id": "chi-g17-02",
+              "text": "〈桑中生李〉：把文言句子譯成白話",
+              "status": "confirm"
+            },
+            {
+              "id": "chi-g17-03",
+              "text": "〈桑中生李〉：按「課文概覽」說出故事經過",
+              "status": "confirm"
+            },
+            {
+              "id": "chi-g17-04",
+              "text": "〈桑中生李〉：說出張助種李一事用的記敍方法",
+              "status": "confirm"
+            },
+            {
+              "id": "chi-g17-05",
+              "text": "〈桑中生李〉：分析患眼疾的人和戴氏女的行為",
+              "status": "confirm"
+            },
+            {
+              "id": "chi-g17-06",
+              "text": "〈桑中生李〉：比較閱讀〈戴侯祠〉",
+              "status": "confirm"
+            },
+            {
+              "id": "chi-g17-07",
+              "text": "〈桑中生李〉：文化知識——民間信仰",
+              "status": "confirm"
+            },
+            {
+              "id": "chi-g17-08",
+              "text": "〈兩角錢〉：分清文章四部分和各部分大意",
+              "status": "confirm"
+            },
+            {
+              "id": "chi-g17-09",
+              "text": "〈兩角錢〉：摘錄文章的中心句",
+              "status": "confirm"
+            },
+            {
+              "id": "chi-g17-10",
+              "text": "〈兩角錢〉：寫出「兩角錢」事件的起因、經過、結果",
+              "status": "confirm"
+            },
+            {
+              "id": "chi-g17-11",
+              "text": "〈兩角錢〉：明白男孩說感謝不還錢的原因",
+              "status": "confirm"
+            },
+            {
+              "id": "chi-g17-12",
+              "text": "〈兩角錢〉：理解男孩三次「笑」的含意",
+              "status": "confirm"
+            },
+            {
+              "id": "chi-g17-13",
+              "text": "待確認：這兩課是否在考試範圍內",
+              "status": "confirm"
+            }
+          ],
+          "id": "chi-g17"
+        }
+      ]
+    },
+    {
+      "id": "eng",
+      "name": "英文",
+      "papers": [
+        {
+          "id": "eng-p2",
+          "name": "English Paper 2: Writing",
+          "start": "2027-01-07T08:20:00+08:00",
+          "end": "2027-01-07T09:20:00+08:00"
+        },
+        {
+          "id": "eng-p3",
+          "name": "English Paper 3: Listening（含默書）",
+          "start": "2027-01-11T08:20:00+08:00",
+          "end": "2027-01-11T08:50:00+08:00",
+          "endApprox": true
+        },
+        {
+          "id": "eng-p5",
+          "name": "English Paper 5: Usage",
+          "start": "2027-01-12T10:15:00+08:00",
+          "end": "2027-01-12T11:25:00+08:00"
+        },
+        {
+          "id": "eng-p4",
+          "name": "English Paper 4: Speaking",
+          "start": null,
+          "end": null,
+          "startTBA": true
+        },
+        {
+          "id": "eng-p1",
+          "name": "English Paper 1: Reading",
+          "start": "2027-01-19T08:20:00+08:00",
+          "end": "2027-01-19T08:55:00+08:00"
+        }
+      ],
+      "groups": [
+        {
+          "id": "eng-g1",
+          "name": "P1 Reading",
+          "items": [
+            {
+              "id": "eng-g1-01",
+              "text": "M1 課文1 Itinerary U7 p68",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-02",
+              "text": "M1 課文2 Blog entry U7 p70",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-03",
+              "text": "M1 課文3 酒店評論 U7 p72",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-04",
+              "text": "M1 猜生字意思 U7 p74",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-05",
+              "text": "M2 課文1 歌詞 U5 p4–5",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-06",
+              "text": "M2 課文2 宣傳網頁 U5 p6–7",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-07",
+              "text": "M2 課文3 討論區帖文 U5 p8–9",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-08",
+              "text": "M2 找主旨、猜生字 U5 p3、p10",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-09",
+              "text": "M3 課文1 Blog entry U1 p4–7",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-10",
+              "text": "M3 課文2 個人描述 U1 p8–11",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-11",
+              "text": "M3 Skimming and scanning",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-12",
+              "text": "題型：Word banks",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-13",
+              "text": "題型：Fill in the blanks",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-14",
+              "text": "題型：Multiple choice",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-15",
+              "text": "題型：Short answers",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-16",
+              "text": "題型：T/F/NG questions",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-17",
+              "text": "題型：Referencing",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-18",
+              "text": "題型：Word meaning",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g1-19",
+              "text": "待資料：其他題材閱讀材料",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "id": "eng-g2",
+          "name": "P2 Writing",
+          "items": [
+            {
+              "id": "eng-g2-01",
+              "text": "Part A IR 約100字（待確認）",
+              "status": "confirm"
+            },
+            {
+              "id": "eng-g2-02",
+              "text": "待資料：IR Package",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g2-03",
+              "text": "Part B Blog 約150字",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g2-04",
+              "text": "Part B 宣傳網頁 約150字",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g2-05",
+              "text": "Part B 描述文章 約150字",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g2-06",
+              "text": "M1 寫作 Blog 景點 U7 p86–89",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g2-07",
+              "text": "M2 寫作宣傳網頁 U5 p22–25",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g2-08",
+              "text": "M3 寫作個人描述 U1 p25–29",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g2-09",
+              "text": "待資料：Study Companion",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g2-10",
+              "text": "待資料：寫作工作紙及範文",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g2-11",
+              "text": "待資料：All writings",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "id": "eng-g3",
+          "name": "P3 Listening/Dictation",
+          "items": [
+            {
+              "id": "eng-g3-01",
+              "text": "待資料：Dictation Book 48詞",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g3-02",
+              "text": "待資料：Listening book 及音檔",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g3-03",
+              "text": "待資料：Study Companion",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g3-04",
+              "text": "技巧：理解情境",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-05",
+              "text": "技巧：角色與職責",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-06",
+              "text": "技巧：回應",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-07",
+              "text": "技巧：完成表格",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-08",
+              "text": "技巧：形狀、顏色、大小",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-09",
+              "text": "技巧：做筆記",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-10",
+              "text": "技巧：地圖標示",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-11",
+              "text": "技巧：比較、原因、後果",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-12",
+              "text": "技巧：指示、建議、活動描述",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-13",
+              "text": "技巧：名稱、數字、時間、日期、地點",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-14",
+              "text": "技巧：事實與意見",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-15",
+              "text": "題型：Dictation",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-16",
+              "text": "題型：Fill in the blanks",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-17",
+              "text": "題型：Form filling",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-18",
+              "text": "題型：Multiple choice",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-19",
+              "text": "題型：Short answer",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-20",
+              "text": "題型：Labelling items",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-21",
+              "text": "M1 課本聆聽：方向 U7 p84",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-22",
+              "text": "M2 課本聆聽：意見 U5 p20",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g3-23",
+              "text": "M3 課本聆聽：人物描述 U1 p20",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "id": "eng-g4",
+          "name": "P4 Speaking",
+          "items": [
+            {
+              "id": "eng-g4-01",
+              "text": "待資料：30詞朗讀詞彙表",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g4-02",
+              "text": "Part A 朗讀 M1–3 共30詞",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g4-03",
+              "text": "待資料：Speaking handouts",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g4-04",
+              "text": "Part B 回答一條 IR 問題",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g4-05",
+              "text": "待資料：IR Package",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g4-06",
+              "text": "準備8分鐘：計時練習",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g4-07",
+              "text": "M1 課本口語：語調 U7 p85",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g4-08",
+              "text": "M2 課本口語：匯報開首結尾 U5 p21",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g4-09",
+              "text": "M3 課本口語：眼神接觸 U1 p24",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "id": "eng-g5",
+          "name": "P5 Usage",
+          "items": [
+            {
+              "id": "eng-g5-01",
+              "text": "M1 詞彙：交通工具 U7 p75",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-02",
+              "text": "M1 詞彙：城市地點 U7 p76",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-03",
+              "text": "M2 詞彙：節日食物 U5 p11",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-04",
+              "text": "M2 詞彙：節日活動 U5 p12",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-05",
+              "text": "M3 詞彙：外貌 U1 p2–3",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-06",
+              "text": "M3 詞彙：性格 U1 p12",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-07",
+              "text": "M1 詞綴-ful/-less/-ness p77",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-08",
+              "text": "M2 詞尾 -al/-le U5 p13",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-09",
+              "text": "文法：移動介詞 U7 p80",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-10",
+              "text": "文法 future tense U5 p14",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-11",
+              "text": "文法：be going to U5 p16–17",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-12",
+              "text": "文法 gerunds/不定詞 U5 p18",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-13",
+              "text": "文法 現在簡單式 U1 p14",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-14",
+              "text": "待資料：Present continuous",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g5-15",
+              "text": "待資料：Wh-words/questions",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g5-16",
+              "text": "課本延伸：形容詞次序 U7 p78",
+              "status": "ok",
+              "tags": [
+                "課本延伸"
+              ]
+            },
+            {
+              "id": "eng-g5-17",
+              "text": "課本延伸：Imperatives U7 p82",
+              "status": "ok",
+              "tags": [
+                "課本延伸"
+              ]
+            },
+            {
+              "id": "eng-g5-18",
+              "text": "課本延伸：冠詞 U1 p16",
+              "status": "ok",
+              "tags": [
+                "課本延伸"
+              ]
+            },
+            {
+              "id": "eng-g5-19",
+              "text": "課本延伸：人稱代名詞 U1 p17",
+              "status": "ok",
+              "tags": [
+                "課本延伸"
+              ]
+            },
+            {
+              "id": "eng-g5-20",
+              "text": "課本延伸：頻率副詞 U1 p18",
+              "status": "ok",
+              "tags": [
+                "課本延伸"
+              ]
+            },
+            {
+              "id": "eng-g5-21",
+              "text": "題型：Fill in the table",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-22",
+              "text": "題型：Fill in the blanks",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-23",
+              "text": "題型：Name the pictures",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-24",
+              "text": "題型：Question and Answer",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-25",
+              "text": "題型：Rewrite sentences",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-26",
+              "text": "題型：用所給字詞造句",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-27",
+              "text": "M1 自評 U7 p90–91",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-28",
+              "text": "M2 自評 U5 p26–27",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-29",
+              "text": "M3 自評 U1 p30–31",
+              "status": "ok"
+            },
+            {
+              "id": "eng-g5-30",
+              "text": "待資料：Study Companion",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g5-31",
+              "text": "待資料：Grammar book",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g5-32",
+              "text": "待資料：Revision quizzes/工作紙",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g5-33",
+              "text": "待資料：Unit Quizzes",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g5-34",
+              "text": "待資料：補充材料",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g5-35",
+              "text": "待資料：Short Writing Book",
+              "status": "pending"
+            },
+            {
+              "id": "eng-g5-36",
+              "text": "待資料：Dictation Book",
+              "status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "name": "數學",
+      "papers": [
+        {
+          "id": "math-main",
+          "name": "Mathematics",
+          "start": "2027-01-18T08:20:00+08:00",
+          "end": "2027-01-18T09:20:00+08:00"
+        }
+      ],
+      "groups": [
+        {
+          "name": "Ch.0 Revision on Fundamental Arithmetic",
+          "items": [
+            {
+              "id": "math-ch0-01",
+              "text": "待資料：缺本章課本練習、筆記或工作紙",
+              "status": "pending"
+            }
+          ],
+          "id": "math-ch0"
+        },
+        {
+          "name": "Ch.1 Basic Mathematics",
+          "items": [
+            {
+              "id": "math-ch1-01",
+              "text": "質因數分解（寫成質數相乘）",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch1-02",
+              "text": "用質因數分解求 H.C.F.",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch1-03",
+              "text": "用質因數分解求 L.C.M.",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch1-04",
+              "text": "H.C.F./L.C.M. 應用題",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch1-05",
+              "text": "H.C.F./L.C.M. 多項選擇題",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch1-06",
+              "text": "四則運算次序（先乘除後加減、括號）",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch1-07",
+              "text": "分數加減",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch1-08",
+              "text": "分數乘除",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch1-09",
+              "text": "分數混合運算",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch1-10",
+              "text": "All-in-One Practice 第1節（Q1–30）",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch1-11",
+              "text": "All-in-One Practice 第2節（Q31–60）",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch1-12",
+              "text": "待資料：Ch.1 的筆記、Quiz、工作紙",
+              "status": "pending"
+            }
+          ],
+          "id": "math-ch1"
+        },
+        {
+          "name": "Ch.2 Directed Numbers and the Number Line",
+          "items": [
+            {
+              "id": "math-ch2-01",
+              "text": "用正負數表示生活中的相反量",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-02",
+              "text": "在數線上表示及比較正負數",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-03",
+              "text": "絕對值的計算",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-04",
+              "text": "正負數的加法和減法",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-05",
+              "text": "去括號（連續正負號）",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-06",
+              "text": "正負數乘法的符號規則",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-07",
+              "text": "正負數除法的符號規則",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-08",
+              "text": "正負數混合運算",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-09",
+              "text": "列正負數算式（文字轉算式）",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-10",
+              "text": "正負數應用題（溫度、高度、分數等）",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-11",
+              "text": "Exercise 2A",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-12",
+              "text": "Exercise 2B",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-13",
+              "text": "Consolidation Corner",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-14",
+              "text": "Revision Exercise 2（Q1–41）",
+              "status": "ok"
+            },
+            {
+              "id": "math-ch2-15",
+              "text": "待資料：Ch.2 的筆記、Quiz、工作紙",
+              "status": "pending"
+            }
+          ],
+          "id": "math-ch2"
+        },
+        {
+          "name": "Ch.3 Introduction to Algebra",
+          "items": [
+            {
+              "id": "math-ch3-01",
+              "text": "Ch.3 Introduction to Algebra",
+              "status": "pending"
+            }
+          ],
+          "id": "math-ch3"
+        },
+        {
+          "name": "Ch.4 Linear Equation in One Unknown",
+          "items": [
+            {
+              "id": "math-ch4-01",
+              "text": "Ch.4 Linear Equation in One Unknown",
+              "status": "pending"
+            }
+          ],
+          "id": "math-ch4"
+        },
+        {
+          "name": "Ch.5 Introduction to Geometry",
+          "items": [
+            {
+              "id": "math-ch5-01",
+              "text": "Ch.5 Introduction to Geometry",
+              "status": "pending"
+            }
+          ],
+          "id": "math-ch5"
+        },
+        {
+          "name": "Ch.10 Manipulation of Simple Polynomials",
+          "items": [
+            {
+              "id": "math-ch10-01",
+              "text": "Ch.10 Manipulation of Simple Polynomials",
+              "status": "pending"
+            }
+          ],
+          "id": "math-ch10"
+        },
+        {
+          "name": "全範圍綜合",
+          "items": [
+            {
+              "id": "math-all-01",
+              "text": "全範圍模擬卷 1＋訂正",
+              "status": "ok"
+            },
+            {
+              "id": "math-all-02",
+              "text": "全範圍模擬卷 2＋訂正",
+              "status": "ok"
+            },
+            {
+              "id": "math-all-03",
+              "text": "錯題重溫",
+              "status": "ok"
+            },
+            {
+              "id": "math-all-04",
+              "text": "檢查計算機、間尺、量角器",
+              "status": "ok"
+            }
+          ],
+          "id": "math-all"
+        }
+      ]
+    },
+    {
+      "id": "sci",
+      "name": "科學",
+      "papers": [
+        {
+          "id": "sci-main",
+          "name": "Science",
+          "start": "2027-01-14T08:20:00+08:00",
+          "end": "2027-01-14T09:30:00+08:00"
+        }
+      ],
+      "groups": [
+        {
+          "name": "Unit 1｜1.1 Learning about science",
+          "items": [
+            {
+              "id": "sci-1-1-01",
+              "text": "1.1 科學的定義（觀察與實驗）",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-1-02",
+              "text": "1.1 科學六大分支及研究對象",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-1-03",
+              "text": "1.1 發現與發明及其利弊",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-1-04",
+              "text": "1.1 可再生與不可再生資源",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-1-05",
+              "text": "1.1 科技與 STEM",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-1-06",
+              "text": "1.1 科學的局限",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-1-07",
+              "text": "1.1 英文術語拼寫（默書詞）",
+              "status": "ok"
+            }
+          ],
+          "id": "sci-1-1"
+        },
+        {
+          "name": "Unit 1｜1.2 Practice of science",
+          "items": [
+            {
+              "id": "sci-1-2-01",
+              "text": "1.2 科學探究的步驟",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-2-02",
+              "text": "1.2 四種科學探究方法",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-2-03",
+              "text": "1.2 假說 hypothesis 的意思",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-2-04",
+              "text": "1.2 公平測試的原則",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-2-05",
+              "text": "1.2 自變項、因變項、控制變項",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-2-06",
+              "text": "1.2 變項表：土壤實驗",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-2-07",
+              "text": "1.2 英文術語拼寫（默書詞）",
+              "status": "ok"
+            }
+          ],
+          "id": "sci-1-2"
+        },
+        {
+          "name": "Unit 1｜1.3 Laboratory safety",
+          "items": [
+            {
+              "id": "sci-1-3-01",
+              "text": "1.3 實驗室規則與危險警告標籤",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-3-02",
+              "text": "1.3 火三角的三個條件",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-3-03",
+              "text": "1.3 遇火及玻璃碎的處理",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-3-04",
+              "text": "1.3 安全英文詞彙拼寫",
+              "status": "ok"
+            }
+          ],
+          "id": "sci-1-3"
+        },
+        {
+          "name": "Unit 1｜1.4 Laboratory apparatus",
+          "items": [
+            {
+              "id": "sci-1-4-01",
+              "text": "1.4 加熱儀器及用途",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-4-02",
+              "text": "1.4 其他常用儀器及用途",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-4-03",
+              "text": "1.4 容器類儀器名稱",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-4-04",
+              "text": "1.4 儀器名稱與用途配對",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-4-05",
+              "text": "1.4 縱切面圖繪圖規則",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-4-06",
+              "text": "1.4 畫縱切面圖練習",
+              "status": "ok"
+            }
+          ],
+          "id": "sci-1-4"
+        },
+        {
+          "name": "Unit 1｜1.5 Using measuring instruments",
+          "items": [
+            {
+              "id": "sci-1-5-01",
+              "text": "1.5 長度：工具、單位、換算、讀數",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-5-02",
+              "text": "1.5 量筒讀數與彎液面",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-5-03",
+              "text": "1.5 體積單位及換算",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-5-04",
+              "text": "1.5 排水法：不規則物體體積",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-5-05",
+              "text": "1.5 排水罐量大型物體體積",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-5-06",
+              "text": "1.5 質量：天平種類、單位、換算",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-5-07",
+              "text": "1.5 電子天平量液體（re-zero）",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-5-08",
+              "text": "1.5 溫度計種類、讀數及使用",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-5-09",
+              "text": "1.5 時間量度、反應時間與平均值",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-5-10",
+              "text": "1.5 作業簿 01 量度練習",
+              "status": "ok"
+            }
+          ],
+          "id": "sci-1-5"
+        },
+        {
+          "name": "Unit 1｜1.6 Basic practical skills",
+          "items": [
+            {
+              "id": "sci-1-6-01",
+              "text": "1.6 轉移溶液：傾倒與滴管",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-6-02",
+              "text": "1.6 混合方法與觀察現象",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-6-03",
+              "text": "1.6 本生燈結構標示",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-6-04",
+              "text": "1.6 本生燈點火步驟",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-6-05",
+              "text": "1.6 發光焰與無光焰比較",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-6-06",
+              "text": "1.6 畫本生燈兩種火焰",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-6-07",
+              "text": "1.6 回火 strike back 的處理",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-6-08",
+              "text": "1.6 煮沸管加熱液體的方法",
+              "status": "ok"
+            },
+            {
+              "id": "sci-1-6-09",
+              "text": "1.6 本生燈英文詞彙拼寫",
+              "status": "ok"
+            }
+          ],
+          "id": "sci-1-6"
+        },
+        {
+          "name": "Unit 2｜2.1 The water cycle",
+          "items": [
+            {
+              "id": "sci-2-1-01",
+              "text": "2.1 水的三態及狀態變化名稱",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-1-02",
+              "text": "2.1 狀態變化吸收或釋放能量",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-1-03",
+              "text": "2.1 蒸發與沸騰的分別",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-1-04",
+              "text": "2.1 水循環的過程及太陽能量",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-1-05",
+              "text": "2.1 水循環保持水量不變",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-1-06",
+              "text": "2.1 模擬降雨實驗（冷凝）",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-1-07",
+              "text": "2.1 影響蒸發速率的因素",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-1-08",
+              "text": "2.1 〔待資料〕課本 p.79–95 概念",
+              "status": "pending"
+            },
+            {
+              "id": "sci-2-1-09",
+              "text": "2.1 作業簿 02 第 10–13 頁練習",
+              "status": "ok"
+            }
+          ],
+          "id": "sci-2-1"
+        },
+        {
+          "name": "Unit 2｜2.2 Dissolving",
+          "items": [
+            {
+              "id": "sci-2-2-01",
+              "text": "2.2 溶質、溶劑、溶液",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-2-02",
+              "text": "2.2 水是通用溶劑；可溶與不可溶",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-2-03",
+              "text": "2.2 影響溶解速率的因素",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-2-04",
+              "text": "2.2 溶解速率與溶解度的分別",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-2-05",
+              "text": "2.2 溶解度與溫度的關係",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-2-06",
+              "text": "2.2 讀溶解度曲線圖",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-2-07",
+              "text": "2.2 畫溶解度曲線圖（繪圖）",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-2-08",
+              "text": "2.2 由溶解度計算未溶質量",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-2-09",
+              "text": "2.2 〔待資料〕課本 p.96–107 概念",
+              "status": "pending"
+            },
+            {
+              "id": "sci-2-2-10",
+              "text": "2.2 作業簿 02 第 14–17 頁練習",
+              "status": "ok"
+            }
+          ],
+          "id": "sci-2-2"
+        },
+        {
+          "name": "Unit 2｜2.3 Water purification",
+          "items": [
+            {
+              "id": "sci-2-3-01",
+              "text": "2.3 天然水的雜質及微生物",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-3-02",
+              "text": "2.3 沉澱法及明礬的作用",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-3-03",
+              "text": "2.3 過濾：殘留物與濾液",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-3-04",
+              "text": "2.3 正確過濾操作（玻璃棒）",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-3-05",
+              "text": "2.3 蒸餾：蒸發、沸騰與冷凝",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-3-06",
+              "text": "2.3 蒸餾裝置圖：冷凝管及水流",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-3-07",
+              "text": "2.3 找蒸餾裝置的錯誤",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-3-08",
+              "text": "2.3 三種淨水法去除雜質比較表",
+              "status": "ok"
+            },
+            {
+              "id": "sci-2-3-09",
+              "text": "2.3 〔待資料〕課本 p.108–124 概念",
+              "status": "pending"
+            },
+            {
+              "id": "sci-2-3-10",
+              "text": "2.3 作業簿 02、03 相關練習",
+              "status": "ok"
+            }
+          ],
+          "id": "sci-2-3"
+        },
+        {
+          "name": "Unit 3｜3.1 Living things",
+          "items": [
+            {
+              "id": "sci-3-1-01",
+              "text": "3.1 生物與非生物的分別",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-1-02",
+              "text": "3.1 生物的生命功能",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-1-03",
+              "text": "3.1 動物與植物生命功能比較",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-1-04",
+              "text": "3.1 由活動判斷生命功能",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-1-05",
+              "text": "3.1 機械人不是生物的原因",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-1-06",
+              "text": "3.1 其他生物：黴菌、酵母菌",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-1-07",
+              "text": "3.1 〔待資料〕課本 p.151–158 概念",
+              "status": "pending"
+            },
+            {
+              "id": "sci-3-1-08",
+              "text": "3.1 作業簿 03 第 17–20 頁練習",
+              "status": "ok"
+            }
+          ],
+          "id": "sci-3-1"
+        },
+        {
+          "name": "Unit 3｜3.2 Grouping of living things",
+          "items": [
+            {
+              "id": "sci-3-2-01",
+              "text": "3.2 分類的作用；按特徵分類",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-2-02",
+              "text": "3.2 無脊椎動物與脊椎動物",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-2-03",
+              "text": "3.2 脊椎動物五類及特徵",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-2-04",
+              "text": "3.2 易混淆例子：龜、企鵝、鯨",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-2-05",
+              "text": "3.2 維管與非維管植物",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-2-06",
+              "text": "3.2 種子植物與無種子植物",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-2-07",
+              "text": "3.2 開花與不開花植物；繁殖方式",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-2-08",
+              "text": "3.2 植物比較表：蕨與松",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-2-09",
+              "text": "3.2 分類檢索表辨認植物（葉）",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-2-10",
+              "text": "3.2 分類檢索表辨認動物",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-2-11",
+              "text": "3.2 〔待資料〕課本 p.159–176 概念",
+              "status": "pending"
+            },
+            {
+              "id": "sci-3-2-12",
+              "text": "3.2 作業簿 04 第 1–5 頁練習",
+              "status": "ok"
+            }
+          ],
+          "id": "sci-3-2"
+        },
+        {
+          "name": "Unit 3｜3.3 Living things and habitats",
+          "items": [
+            {
+              "id": "sci-3-3-01",
+              "text": "3.3 生境 habitat 的意思",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-3-02",
+              "text": "3.3 生物與生境配對",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-3-03",
+              "text": "3.3 適應 adapt 的意思",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-3-04",
+              "text": "3.3 極地動物的適應特徵",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-3-05",
+              "text": "3.3 沙漠生物的適應特徵",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-3-06",
+              "text": "3.3 濕地生物（白鷺）的適應",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-3-07",
+              "text": "3.3 脊椎動物類別與生境配對",
+              "status": "ok"
+            },
+            {
+              "id": "sci-3-3-08",
+              "text": "3.3 〔待資料〕課本 p.177–180 概念",
+              "status": "pending"
+            },
+            {
+              "id": "sci-3-3-09",
+              "text": "3.3 作業簿 04 第 6–8 頁練習",
+              "status": "ok"
+            }
+          ],
+          "id": "sci-3-3"
+        },
+        {
+          "name": "綜合溫習與練習",
+          "items": [
+            {
+              "id": "sci-all-01",
+              "text": "Unit 1 作業簿 01、02 部分練習",
+              "status": "ok"
+            },
+            {
+              "id": "sci-all-02",
+              "text": "Unit 1 模擬測驗（已備）",
+              "status": "ok"
+            },
+            {
+              "id": "sci-all-03",
+              "text": "Unit 1 模擬測驗對答案、訂正",
+              "status": "ok"
+            },
+            {
+              "id": "sci-all-04",
+              "text": "Unit 1 綜合練習 Integrated",
+              "status": "ok"
+            },
+            {
+              "id": "sci-all-05",
+              "text": "Unit 1 Spelling Corner",
+              "status": "ok"
+            },
+            {
+              "id": "sci-all-06",
+              "text": "Unit 2 綜合練習 Integrated",
+              "status": "ok"
+            },
+            {
+              "id": "sci-all-07",
+              "text": "Unit 2 Spelling Corner",
+              "status": "ok"
+            },
+            {
+              "id": "sci-all-08",
+              "text": "Unit 3 綜合練習 Integrated",
+              "status": "ok"
+            },
+            {
+              "id": "sci-all-09",
+              "text": "Unit 3 Spelling Corner",
+              "status": "ok"
+            },
+            {
+              "id": "sci-all-10",
+              "text": "〔待資料〕Unit 2 小測（老師稍後製作）",
+              "status": "pending"
+            },
+            {
+              "id": "sci-all-11",
+              "text": "〔待資料〕Unit 1–3 綜合模擬測驗（老師稍後製作）",
+              "status": "pending"
+            },
+            {
+              "id": "sci-all-12",
+              "text": "錯題重溫（全範圍）",
+              "status": "ok"
+            }
+          ],
+          "id": "sci-all"
+        }
+      ]
+    },
+    {
+      "id": "hg",
+      "name": "歷史及地理科",
+      "papers": [
+        {
+          "id": "hg-main",
+          "name": "歷史及地理科",
+          "start": "2027-01-15T09:30:00+08:00",
+          "end": "2027-01-15T10:15:00+08:00"
+        }
+      ],
+      "groups": [
+        {
+          "id": "hg-c1",
+          "name": "C1 善用城市空間",
+          "items": [
+            {
+              "id": "hg-c1-01",
+              "text": "（無教材，每節一項）",
+              "status": "ok"
+            },
+            {
+              "id": "hg-c1-02",
+              "text": "溫習 C1 第 1.1 節（待資料）",
+              "status": "pending"
+            },
+            {
+              "id": "hg-c1-03",
+              "text": "溫習 C1 第 1.2 節（待資料）",
+              "status": "pending"
+            },
+            {
+              "id": "hg-c1-04",
+              "text": "溫習 C1 第 1.3 節（待資料）",
+              "status": "pending"
+            },
+            {
+              "id": "hg-c1-05",
+              "text": "溫習 C1 第 1.4 節（待資料）",
+              "status": "pending"
+            },
+            {
+              "id": "hg-c1-06",
+              "text": "溫習 C1 第 1.5 節（待資料）",
+              "status": "pending"
+            },
+            {
+              "id": "hg-c1-07",
+              "text": "溫習 C1 第 1.6 節（待資料）",
+              "status": "pending"
+            },
+            {
+              "id": "hg-c1-08",
+              "text": "完成 C1 工作紙 WS1、WS2（待資料）",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "id": "hg-c2",
+          "name": "C2 能源爭奪",
+          "items": [
+            {
+              "id": "hg-c2-01",
+              "text": "分辨能源的類別",
+              "status": "ok"
+            },
+            {
+              "id": "hg-c2-02",
+              "text": "說出最廣泛使用的能源",
+              "status": "ok"
+            },
+            {
+              "id": "hg-c2-03",
+              "text": "說出該能源的優點",
+              "status": "ok"
+            },
+            {
+              "id": "hg-c2-04",
+              "text": "描述化石燃料的分布",
+              "status": "ok"
+            },
+            {
+              "id": "hg-c2-05",
+              "text": "完成 C2.1–2.2 溫習工作紙（10 分鐘）",
+              "status": "ok"
+            },
+            {
+              "id": "hg-c2-06",
+              "text": "C2 其餘各節（待資料）",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "id": "hg-map",
+          "name": "MAP 地圖閱讀技巧",
+          "items": [
+            {
+              "id": "hg-map-01",
+              "text": "認識平面圖",
+              "status": "ok"
+            },
+            {
+              "id": "hg-map-02",
+              "text": "分辨地圖與航空照片",
+              "status": "ok"
+            },
+            {
+              "id": "hg-map-03",
+              "text": "認識地圖慣用符號",
+              "status": "ok"
+            },
+            {
+              "id": "hg-map-04",
+              "text": "完成課本練習 1.7",
+              "status": "ok"
+            },
+            {
+              "id": "hg-map-05",
+              "text": "完成課本練習 1.8",
+              "status": "ok"
+            },
+            {
+              "id": "hg-map-06",
+              "text": "認識比例尺的表示方法",
+              "status": "ok"
+            },
+            {
+              "id": "hg-map-07",
+              "text": "完成課本練習 1.5",
+              "status": "ok"
+            },
+            {
+              "id": "hg-map-08",
+              "text": "完成課本練習 1.6",
+              "status": "ok"
+            },
+            {
+              "id": "hg-map-09",
+              "text": "用比例尺計算直線距離（待資料）",
+              "status": "pending"
+            },
+            {
+              "id": "hg-map-10",
+              "text": "從指北針辨認北方",
+              "status": "ok"
+            },
+            {
+              "id": "hg-map-11",
+              "text": "4 位格網方格（待資料）",
+              "status": "pending"
+            },
+            {
+              "id": "hg-map-12",
+              "text": "6 位格網座標（待資料）",
+              "status": "pending"
+            },
+            {
+              "id": "hg-map-13",
+              "text": "方位判斷（待資料）",
+              "status": "pending"
+            },
+            {
+              "id": "hg-map-14",
+              "text": "世界地圖填圖（待資料）",
+              "status": "pending"
+            },
+            {
+              "id": "hg-map-15",
+              "text": "香港 18 區填圖（待資料）",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "id": "hg-eap",
+          "name": "EAP 英文詞彙",
+          "items": [
+            {
+              "id": "hg-eap-01",
+              "text": "EAP 詞彙（待資料）",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "id": "hg-all",
+          "name": "綜合",
+          "items": [
+            {
+              "id": "hg-all-01",
+              "text": "完成一份歷史及地理科模擬測驗",
+              "status": "ok"
+            },
+            {
+              "id": "hg-all-02",
+              "text": "整理錯題並重做",
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chist",
+      "name": "中國歷史",
+      "papers": [
+        {
+          "id": "chist-main",
+          "name": "中國歷史",
+          "start": "2027-01-15T08:20:00+08:00",
+          "end": "2027-01-15T08:50:00+08:00"
+        }
+      ],
+      "groups": [
+        {
+          "name": "中國歷史導論",
+          "items": [
+            {
+              "id": "chist-g01-01",
+              "text": "歷史定義：辨別史實與神話、劇集或未來事件",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g01-02",
+              "text": "中國歷史三大要素：時間、人物、地點",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g01-03",
+              "text": "背誦中國歷史朝代歌及朝代先後順序",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g01-04",
+              "text": "古人名與字的由來、禮俗及孔子例子",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g01-05",
+              "text": "四大古都古今地名配對（成周、大都、建康、長安）",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g01-06",
+              "text": "兩大河流（黃河、長江）與中華文化起源",
+              "status": "ok"
+            }
+          ],
+          "id": "chist-g01"
+        },
+        {
+          "name": "單元一｜課題一 第一節：中國多元一體文化的起源",
+          "items": [
+            {
+              "id": "chist-g02-01",
+              "text": "舊石器與新石器時代比較（技術、食物、住處）",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g02-02",
+              "text": "早期國家出現與「多元一體」格局形成",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g02-03",
+              "text": "新石器文化分佈地圖（仰韶、紅山、龍山、良渚）",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g02-04",
+              "text": "仰韶文化特色與彩陶生活",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g02-05",
+              "text": "良渚文化特色、古城水利與五千年文明",
+              "status": "ok"
+            }
+          ],
+          "id": "chist-g02"
+        },
+        {
+          "name": "單元一｜課題一 第二節：中華民族早期的演進歷程",
+          "items": [
+            {
+              "id": "chist-g03-01",
+              "text": "炎黃聯盟、擊敗蚩尤與華夏族形成",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g03-02",
+              "text": "黃帝發明與「人文初祖」尊稱",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g03-03",
+              "text": "堯舜事蹟、大禹治水與禪讓傳位",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g03-04",
+              "text": "夏朝興亡與早期制度（待資料：缺清晰工作紙第7頁）",
+              "status": "pending"
+            },
+            {
+              "id": "chist-g03-05",
+              "text": "商朝興亡：商湯建國、盤庚遷殷與商紂滅亡",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g03-06",
+              "text": "周朝興亡：武王伐商、平王東遷與東周滅亡",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g03-07",
+              "text": "世襲制的優點與缺點分析",
+              "status": "ok"
+            }
+          ],
+          "id": "chist-g03"
+        },
+        {
+          "name": "單元一｜課題二 第一節：封建制度的內容和作用",
+          "items": [
+            {
+              "id": "chist-g04-01",
+              "text": "封建制度「封土建國」及五等爵位、分層階級",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g04-02",
+              "text": "第一次封建概況（待資料：工作紙第11頁有裁切）",
+              "status": "pending"
+            },
+            {
+              "id": "chist-g04-03",
+              "text": "第二次封建背景、周公東征與營建東都洛邑",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g04-04",
+              "text": "封建制度規定：天子與諸侯的權利和義務",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g04-05",
+              "text": "宗法、禮樂、井田三大配套制度內容與作用",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g04-06",
+              "text": "封建制度三大作用：鞏固統治、拓土、壯大華夏",
+              "status": "ok"
+            }
+          ],
+          "id": "chist-g04"
+        },
+        {
+          "name": "單元一｜課題二 第二節：封建制度與春秋戰國形成的關係",
+          "items": [
+            {
+              "id": "chist-g05-01",
+              "text": "周室衰落原因：天子地位下降與實力減弱",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g05-02",
+              "text": "諸侯崛起：禮崩樂壞與諸侯坐大",
+              "status": "ok"
+            }
+          ],
+          "id": "chist-g05"
+        },
+        {
+          "name": "單元一｜課題三 第一節：春秋戰國時期的兼併戰爭",
+          "items": [
+            {
+              "id": "chist-g06-01",
+              "text": "東周時間軸：平王東遷、三家分晉、秦統一天下",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g06-02",
+              "text": "春秋霸政與尊王攘夷（待資料：第13頁右側被擋）",
+              "status": "pending"
+            },
+            {
+              "id": "chist-g06-03",
+              "text": "春秋霸主地圖定位（待資料：缺清晰地圖）",
+              "status": "pending"
+            },
+            {
+              "id": "chist-g06-04",
+              "text": "戰國爭雄：三家分晉與戰國七雄",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g06-05",
+              "text": "戰國形勢地圖定位（秦、魏、韓、燕等國）",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g06-06",
+              "text": "春秋與戰國兼併戰爭轉變比較（目的、戰況、規模）",
+              "status": "ok"
+            }
+          ],
+          "id": "chist-g06"
+        },
+        {
+          "name": "單元一｜課題三 第二節：商鞅變法",
+          "items": [
+            {
+              "id": "chist-g07-01",
+              "text": "商鞅變法背景與政治、經濟、軍事措施",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g07-02",
+              "text": "商鞅變法對秦國及舊貴族的影響（資料回應題）",
+              "status": "ok"
+            }
+          ],
+          "id": "chist-g07"
+        },
+        {
+          "name": "單元一｜課題三 第三節：百家爭鳴",
+          "items": [
+            {
+              "id": "chist-g08-01",
+              "text": "百家爭鳴三大背景（封建解體、平民教育、延攬人才）",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g08-02",
+              "text": "儒、墨、道、法四家代表學者與核心思想配對",
+              "status": "ok"
+            }
+          ],
+          "id": "chist-g08"
+        },
+        {
+          "name": "單元二｜秦漢",
+          "items": [
+            {
+              "id": "chist-g09-01",
+              "text": "單元二秦漢全部課題（待資料：缺課本P.45–95）",
+              "status": "pending"
+            },
+            {
+              "id": "chist-g09-02",
+              "text": "秦漢時期地圖題重點（待資料：缺單元二地圖）",
+              "status": "pending"
+            },
+            {
+              "id": "chist-g09-03",
+              "text": "單元二工作紙與課堂筆記溫習（待資料：未上傳）",
+              "status": "pending"
+            }
+          ],
+          "id": "chist-g09"
+        },
+        {
+          "name": "考前綜合練習與測驗",
+          "items": [
+            {
+              "id": "chist-g10-01",
+              "text": "導論至單元一模擬測驗（已備妥題目卷與答案）",
+              "status": "ok"
+            },
+            {
+              "id": "chist-g10-02",
+              "text": "校內級測卷錯題重溫（待資料：未上傳級測卷）",
+              "status": "pending"
+            },
+            {
+              "id": "chist-g10-03",
+              "text": "全範圍30分鐘計時模擬卷（待單元二資料齊備）",
+              "status": "ok"
+            }
+          ],
+          "id": "chist-g10"
+        }
+      ]
+    },
+    {
+      "id": "pth",
+      "name": "普通話",
+      "papers": [
+        {
+          "id": "pth-main",
+          "name": "普通話：聆聽及語音知識",
+          "start": "2027-01-11T09:30:00+08:00",
+          "end": "2027-01-11T09:55:00+08:00",
+          "endApprox": true
+        }
+      ],
+      "groups": [
+        {
+          "id": "pth-1-1",
+          "name": "按課次",
+          "items": [
+            {
+              "id": "pth-l1-all",
+              "text": "溫習《新編生活普通話》第一課",
+              "status": "pending"
+            },
+            {
+              "id": "pth-l2-all",
+              "text": "溫習《新編生活普通話》第二課",
+              "status": "pending"
+            },
+            {
+              "id": "pth-l4-all",
+              "text": "溫習《新編生活普通話》第四課",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "id": "pth-1-2",
+          "name": "評核重點",
+          "items": [
+            {
+              "id": "pth-py-tone",
+              "text": "漢語拼音：聲調",
+              "status": "ok"
+            },
+            {
+              "id": "pth-py-initial",
+              "text": "漢語拼音：聲母",
+              "status": "ok"
+            },
+            {
+              "id": "pth-py-final",
+              "text": "漢語拼音：韻母",
+              "status": "ok"
+            },
+            {
+              "id": "pth-ct-pth",
+              "text": "廣普對譯（廣東話與普通話對譯）",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "id": "pth-1-3",
+          "name": "題型練習",
+          "items": [
+            {
+              "id": "pth-fmt-listen",
+              "text": "題型：聆聽判斷及理解",
+              "status": "pending"
+            },
+            {
+              "id": "pth-fmt-pinyin",
+              "text": "題型：漢語拼音之辨認及拼寫",
+              "status": "ok"
+            },
+            {
+              "id": "pth-fmt-trans",
+              "text": "題型：廣普對譯",
+              "status": "ok"
+            },
+            {
+              "id": "pth-fmt-dict",
+              "text": "題型：詞語及拼音默寫",
+              "status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ces",
+      "name": "公民、經濟與社會科",
+      "papers": [
+        {
+          "id": "ces-main",
+          "name": "公民、經濟與社會科",
+          "start": "2027-01-19T09:35:00+08:00",
+          "end": "2027-01-19T10:05:00+08:00"
+        }
+      ],
+      "groups": [
+        {
+          "id": "ces-2-1",
+          "name": "單元",
+          "items": [
+            {
+              "id": "ces-u11-all",
+              "text": "溫習單元 1.1 自我理解與生活技能",
+              "status": "pending"
+            },
+            {
+              "id": "ces-u12-all",
+              "text": "溫習單元 1.2 人際關係與社會共融",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "id": "ces-2-2",
+          "name": "題型練習",
+          "items": [
+            {
+              "id": "ces-fmt-mc",
+              "text": "題型：多項選擇題",
+              "status": "ok"
+            },
+            {
+              "id": "ces-fmt-fill",
+              "text": "題型：填充題",
+              "status": "ok"
+            },
+            {
+              "id": "ces-fmt-table",
+              "text": "題型：填表題",
+              "status": "ok"
+            },
+            {
+              "id": "ces-fmt-dbq",
+              "text": "題型：資料回應題",
+              "status": "ok"
+            },
+            {
+              "id": "ces-fmt-bonus",
+              "text": "題型：加分題",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "id": "ces-2-3",
+          "name": "溫習材料",
+          "items": [
+            {
+              "id": "ces-mat-note",
+              "text": "重溫課堂筆記",
+              "status": "pending"
+            },
+            {
+              "id": "ces-mat-ws",
+              "text": "完成工作紙並訂正",
+              "status": "pending"
+            },
+            {
+              "id": "ces-mat-quiz",
+              "text": "重溫小測錯題",
+              "status": "pending"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+(function(){
+"use strict";
+var STORE_KEY = "s1-exam-checklist-v1";
+var HK_OFFSET = 8 * 3600 * 1000;
+var MIN = 60000, HOUR = 3600000, DAY = 86400000;
+var WEEK = ["日","一","二","三","四","五","六"];
+
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
+function pct(x){ return Math.round(x * 100); }
+
+/* ---------- 數據 ---------- */
+var DATA;
+try { DATA = JSON.parse($("checklist-data").textContent); }
+catch (e) { console.error("數據區 JSON 解析失敗", e); DATA = { subjects: [] }; }
+var RULES = DATA.statusRules || {};
+function counts(it){
+  var st = it.status || "ok";
+  var r = RULES[st];
+  if (r && typeof r.countsTowardProgress === "boolean") return r.countsTowardProgress;
+  return st === "ok";
+}
+function statusLabel(st){
+  var r = RULES[st];
+  if (r && r.label) return r.label;
+  return st === "pending" ? "待資料" : st === "confirm" ? "待確認" : "";
+}
+var REVIEW_START = Date.parse(DATA.reviewStart || "2026-12-18T00:00:00+08:00");
+var TOL = typeof DATA.behindTolerance === "number" ? DATA.behindTolerance : 0.10;
+var DAILY = typeof DATA.dailySuggest === "number" && DATA.dailySuggest > 0 ? DATA.dailySuggest : 2;
+
+var SUBJECTS = [];
+var ITEM_IDS = {};
+(function prep(){
+  var seen = {};
+  (DATA.subjects || []).forEach(function(s, idx){
+    var papers = (s.papers || []).map(function(p){
+      return { raw: p, start: p.start ? Date.parse(p.start) : NaN, end: p.end ? Date.parse(p.end) : NaN };
+    });
+    var timed = papers.filter(function(p){ return !isNaN(p.start); }).sort(function(a, b){ return a.start - b.start; });
+    var first = timed.length ? timed[0].start : NaN;
+    var ends = papers.filter(function(p){ return !isNaN(p.end); }).map(function(p){ return p.end; });
+    var lastEnd = ends.length ? Math.max.apply(null, ends) : first;
+    var tba = papers.some(function(p){ return p.raw.startTBA || !p.raw.start; });
+    var groups = (s.groups || []).map(function(g){
+      var items = (g.items || []).map(function(it){
+        if (seen[it.id]) console.error("細項 id 重複：" + it.id);
+        seen[it.id] = true; ITEM_IDS[it.id] = true;
+        return it;
+      });
+      return { id: g.id, name: g.name, items: items };
+    });
+    SUBJECTS.push({ id: s.id, name: s.name, idx: idx, papers: papers, timed: timed, first: first, lastEnd: lastEnd, tba: tba, groups: groups });
+  });
+})();
+
+/* ---------- 香港時間 ---------- */
+function hk(t){ return new Date(t + HK_OFFSET); }
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function hkDate(t){ var d = hk(t); return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); }
+function hkHM(t){ var d = hk(t); return d.getUTCHours() + ":" + pad(d.getUTCMinutes()); }
+function hkDayKey(t){ return Math.floor((t + HK_OFFSET) / DAY); }
+function fmtMD(t){ var d = hk(t); return (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + "（" + WEEK[d.getUTCDay()] + "）"; }
+function fmtMDHM(t){ return fmtMD(t) + " " + hkHM(t); }
+function hkStamp(t){ var d = hk(t); return hkDate(t) + "T" + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + ":" + pad(d.getUTCSeconds()) + "+08:00"; }
+
+/* ---------- 保存 ---------- */
+var storageOK = true;
+var state = { v: 1, checked: {}, open: {} };
+function isObj(x){ return x && typeof x === "object" && !Array.isArray(x); }
+function cleanBoolMap(m){
+  var o = {};
+  if (!isObj(m)) return o;
+  Object.keys(m).forEach(function(k){ if (typeof m[k] === "boolean") o[k] = m[k]; });
+  return o;
+}
+function loadState(){
+  var raw = null;
+  try { raw = localStorage.getItem(STORE_KEY); }
+  catch (e) { storageOK = false; return; }
+  if (!raw) return;
+  try {
+    var d = JSON.parse(raw);
+    if (!isObj(d)) throw new Error("bad");
+    state.checked = cleanBoolMap(d.checked);
+    state.open = cleanBoolMap(d.open);
+  } catch (e) { state.checked = {}; state.open = {}; }
+}
+function saveState(){
+  if (!storageOK) return;
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, checked: state.checked, open: state.open, savedAt: hkStamp(Date.now()) }));
+  } catch (e) {
+    storageOK = false;
+    $("storage-warn").hidden = false;
+  }
+}
+loadState();
+
+/* ---------- 計算 ---------- */
+function isChecked(id){ return state.checked[id] === true; }
+function groupStats(g){
+  var total = 0, done = 0, pend = 0, conf = 0;
+  g.items.forEach(function(it){
+    var st = it.status || "ok";
+    if (counts(it)) { total++; if (isChecked(it.id)) done++; }
+    else if (st === "pending") pend++;
+    else if (st === "confirm") conf++;
+  });
+  return { total: total, done: done, pend: pend, conf: conf };
+}
+function subjectStats(s){
+  var total = 0, done = 0, firstOpenGroup = null;
+  s.groups.forEach(function(g){
+    var st = groupStats(g);
+    total += st.total; done += st.done;
+    if (!firstOpenGroup && st.total - st.done > 0) firstOpenGroup = g;
+  });
+  return { total: total, done: done, ratio: total ? done / total : null, firstOpenGroup: firstOpenGroup };
+}
+function timeInfo(s, now){
+  var phase;
+  if (isNaN(s.first) || now < s.first) phase = "before";
+  else if (now < s.lastEnd) phase = "during";
+  else phase = "done";
+  var tp = isNaN(s.first) ? 0 : clamp((now - REVIEW_START) / (s.first - REVIEW_START), 0, 1);
+  return { phase: phase, time: tp };
+}
+function countdownText(target, now){
+  var left = Math.max(0, target - now);
+  var mins = Math.floor(left / MIN);
+  var d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
+  var within24 = left < DAY;
+  var txt = within24 ? (Math.floor(mins / 60) + " 小時 " + m + " 分") : (d + " 日 " + h + " 小時 " + m + " 分");
+  var tag = "";
+  if (within24) tag = hkDayKey(target) === hkDayKey(now) ? "今天考試" : "明天考試";
+  return { text: txt, tag: tag };
+}
+
+/* ---------- 建立卡片（只建一次，之後只更新文字與狀態） ---------- */
+var cardsEl = $("cards");
+var ui = {};
+function buildCard(s){
+  var card = el("article", "card");
+  card.dataset.subject = s.id;
+  var head = el("div", "card-head");
+  var title = el("div", "card-title");
+  title.appendChild(el("h2", "", s.name));
+  if (!isNaN(s.first)) title.appendChild(el("span", "card-when", "｜" + fmtMDHM(s.first) + (s.timed.length > 1 ? "（第一張卷）" : "")));
+  head.appendChild(title);
+  var badges = el("div", "badges");
+  var bPush = el("span", "badge push", "要加把勁"); bPush.hidden = true;
+  var bState = el("span", "badge"); bState.hidden = true;
+  badges.appendChild(bPush); badges.appendChild(bState);
+  head.appendChild(badges);
+  card.appendChild(head);
+
+  var cd = el("div", "cd");
+  card.appendChild(cd);
+
+  var bars = el("div", "bars");
+  function barRow(kind, icon, label){
+    var row = el("div", "bar-row " + kind);
+    var bh = el("div", "bar-head");
+    var lb = el("span", "bar-label");
+    lb.appendChild(el("span", "ico", icon));
+    lb.appendChild(document.createTextNode(label));
+    var val = el("span", "bar-val");
+    bh.appendChild(lb); bh.appendChild(val);
+    var bar = el("div", "bar " + kind);
+    bar.setAttribute("role", "progressbar");
+    bar.setAttribute("aria-label", s.name + " " + label);
+    bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", "100");
+    var fill = el("span");
+    bar.appendChild(fill);
+    row.appendChild(bh); row.appendChild(bar);
+    bars.appendChild(row);
+    return { val: val, bar: bar, fill: fill };
+  }
+  var timeBar = barRow("time", "⏳", "時間已過");
+  var studyBar = barRow("study", "✅", "溫習進度");
+  card.appendChild(bars);
+
+  var tip = el("p", "tip");
+  card.appendChild(tip);
+
+  if (s.tba) card.appendChild(el("p", "note", "說話考試時間待公布，完成狀態以其餘各卷計算。"));
+
+  if (s.papers.length > 1) {
+    var ul = el("ul", "papers");
+    var paperEls = [];
+    s.papers.forEach(function(p){
+      var li = el("li");
+      li.appendChild(el("span", "", p.raw.name));
+      var when;
+      if (isNaN(p.start)) when = "時間待公布";
+      else {
+        when = fmtMDHM(p.start);
+        if (!isNaN(p.end)) when += "–" + (p.raw.endApprox ? "約 " : "") + hkHM(p.end);
+      }
+      li.appendChild(el("span", "", when));
+      var st = el("span", "pst");
+      li.appendChild(st);
+      ul.appendChild(li);
+      paperEls.push({ p: p, st: st });
+    });
+    card.appendChild(paperEls._ul = ul);
+    s._paperEls = paperEls;
+  }
+
+  var det = el("details", "subj-details");
+  det.dataset.openKey = s.id;
+  var sum = el("summary", "subj-toggle");
+  var sumTxt = el("span", "sum-txt", "打卡清單");
+  sum.appendChild(sumTxt);
+  sum.appendChild(el("span", "arrow"));
+  det.appendChild(sum);
+
+  var groupsEl = el("div", "groups");
+  var groupUIs = [];
+  s.groups.forEach(function(g){
+    var gd = el("details", "group");
+    gd.dataset.openKey = g.id;
+    var gs = el("summary");
+    gs.appendChild(el("span", "garrow"));
+    gs.appendChild(el("span", "gname", g.name));
+    var gc = el("span", "gcount");
+    gs.appendChild(gc);
+    var gx = el("span", "gextra");
+    gs.appendChild(gx);
+    gd.appendChild(gs);
+    var ul = el("ul", "items");
+    g.items.forEach(function(it){
+      var li = el("li", "item");
+      var lab = el("label");
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.dataset.id = it.id;
+      lab.appendChild(cb);
+      var tx = el("span", "txt", it.text);
+      var st = it.status || "ok";
+      if (st === "pending" || st === "confirm") tx.appendChild(el("span", "tag grey", statusLabel(st)));
+      (it.tags || []).forEach(function(t){ tx.appendChild(el("span", "tag ext", t)); });
+      lab.appendChild(tx);
+      li.appendChild(lab);
+      ul.appendChild(li);
+    });
+    gd.appendChild(ul);
+    groupsEl.appendChild(gd);
+    groupUIs.push({ g: g, det: gd, count: gc, extra: gx });
+  });
+  det.appendChild(groupsEl);
+  card.appendChild(det);
+  cardsEl.appendChild(card);
+  ui[s.id] = { card: card, bPush: bPush, bState: bState, cd: cd, timeBar: timeBar, studyBar: studyBar, tip: tip, det: det, sumTxt: sumTxt, groups: groupUIs };
+}
+
+SUBJECTS.forEach(buildCard);
+
+/* ---------- 展開狀態 ---------- */
+var finishedApplied = {};
+function applyOpen(){
+  document.querySelectorAll("details[data-open-key]").forEach(function(d){
+    var k = d.dataset.openKey;
+    var want = state.open[k] === true;
+    if (d.open !== want) d.open = want;
+  });
+}
+/* 點擊 summary 時同步切換並保存（toggle 事件是非同步派發，若緊接着關閉頁面可能來不及保存） */
+cardsEl.addEventListener("click", function(e){
+  if (!(e.target instanceof Element)) return;
+  var sum = e.target.closest("summary");
+  if (!sum) return;
+  var d = sum.parentElement;
+  if (!(d instanceof HTMLDetailsElement) || !d.dataset.openKey) return;
+  e.preventDefault();
+  d.open = !d.open;
+  state.open[d.dataset.openKey] = d.open;
+  saveState();
+});
+cardsEl.addEventListener("toggle", function(e){
+  var d = e.target;
+  if (!(d instanceof HTMLDetailsElement) || !d.dataset.openKey) return;
+  if (state.open[d.dataset.openKey] === d.open) return;
+  if (!d.open && state.open[d.dataset.openKey] === undefined) return;
+  state.open[d.dataset.openKey] = d.open;
+  saveState();
+}, true);
+
+/* ---------- 更新 ---------- */
+function setBar(b, ratio){
+  var p = ratio == null ? 0 : pct(ratio);
+  b.fill.style.width = p + "%";
+  b.bar.setAttribute("aria-valuenow", String(p));
+}
+function updateChecks(){
+  cardsEl.querySelectorAll("input[type=checkbox][data-id]").forEach(function(cb){
+    var on = isChecked(cb.dataset.id);
+    cb.checked = on;
+    cb.closest(".item").classList.toggle("checked", on);
+  });
+}
+function updateProgress(){
+  var allTotal = 0, allDone = 0;
+  SUBJECTS.forEach(function(s){
+    var u = ui[s.id], st = subjectStats(s);
+    allTotal += st.total; allDone += st.done;
+    u.groups.forEach(function(gu){
+      var gs = groupStats(gu.g);
+      gu.count.textContent = gs.total ? (gs.done + " / " + gs.total) : "清單待補";
+      var ex = [];
+      if (gs.pend) ex.push("另有 " + gs.pend + " 項待資料");
+      if (gs.conf) ex.push("另有 " + gs.conf + " 項待確認");
+      gu.extra.textContent = ex.join("、");
+    });
+    u.sumTxt.textContent = "打卡清單（已完成 " + st.done + " / " + st.total + " 項）";
+    s._stats = st;
+  });
+  var r = allTotal ? allDone / allTotal : 0;
+  $("ov-pct").textContent = allTotal ? pct(r) + "%" : "清單待補";
+  $("ov-bar").style.width = pct(r) + "%";
+  $("ov-bar-wrap").setAttribute("aria-valuenow", String(pct(r)));
+  $("ov-count").textContent = "已完成 " + allDone + " / " + allTotal + " 項";
+  updateChecks();
+  updateTime();
+}
+function updateTime(){
+  var now = Date.now();
+  $("now").textContent = "現在時間：" + hkDate(now) + " " + pad(hk(now).getUTCHours()) + ":" + pad(hk(now).getUTCMinutes()) + "（香港時間）";
+
+  SUBJECTS.forEach(function(s){
+    var u = ui[s.id], ti = timeInfo(s, now), st = s._stats;
+    s._phase = ti.phase;
+    u.card.classList.toggle("done", ti.phase === "done");
+
+    /* 倒數 */
+    u.cd.className = "cd";
+    u.cd.textContent = "";
+    u.bState.hidden = true;
+    if (ti.phase === "before") {
+      var c = countdownText(s.first, now);
+      if (c.tag) u.cd.appendChild(el("small", "", c.tag));
+      u.cd.appendChild(document.createTextNode("還有 " + c.text));
+    } else if (ti.phase === "during") {
+      u.cd.textContent = "考試進行中"; u.cd.classList.add("live");
+    } else {
+      u.cd.textContent = "已考完"; u.cd.classList.add("done");
+      u.bState.hidden = false; u.bState.className = "badge done"; u.bState.textContent = "已考完";
+    }
+
+    /* 時間進度 */
+    setBar(u.timeBar, ti.time);
+    u.timeBar.val.textContent = pct(ti.time) + "%";
+
+    /* 溫習進度 */
+    setBar(u.studyBar, st.ratio);
+    u.studyBar.val.textContent = st.ratio == null ? "清單待補" : (pct(st.ratio) + "%｜已完成 " + st.done + " / " + st.total + " 項");
+
+    /* 提示 */
+    var behind = ti.phase !== "done" && st.ratio != null && (st.ratio + TOL < ti.time - 1e-9);
+    u.card.classList.toggle("behind", behind);
+    u.bPush.hidden = !behind;
+    u.tip.className = "tip";
+    var remaining = st.total - st.done;
+    if (st.ratio == null) {
+      u.tip.textContent = "清單待補";
+    } else if (remaining === 0) {
+      u.tip.textContent = "全部完成！可以做一次總重溫。"; u.tip.classList.add("done");
+    } else if (behind) {
+      u.tip.classList.add("push");
+      if (ti.time >= 0.8 && st.ratio < 0.5 && st.firstOpenGroup) {
+        u.tip.textContent = "考試快到了，先挑「" + st.firstOpenGroup.name + "」的 " + Math.min(DAILY, remaining) + " 項開始！";
+      } else {
+        u.tip.textContent = "還有 " + remaining + " 項，今天先完成 " + Math.min(DAILY, remaining) + " 項吧！";
+      }
+    } else if (ti.phase === "done") {
+      u.tip.textContent = "還有 " + remaining + " 項未勾選，可以繼續溫習。";
+    } else {
+      u.tip.textContent = st.done * 2 === st.total ? "已完成一半，繼續保持！" : "進度不錯，繼續保持！";
+    }
+
+    /* 卷別狀態 */
+    if (s._paperEls) s._paperEls.forEach(function(pe){
+      if (isNaN(pe.p.start)) { pe.st.textContent = ""; return; }
+      if (!isNaN(pe.p.end) && now >= pe.p.end) pe.st.textContent = "已考完";
+      else if (now >= pe.p.start) pe.st.textContent = "已開考";
+      else pe.st.textContent = "";
+    });
+
+    /* 已考完：移到最底並收起清單（每次轉為已考完時收起一次，之後仍可自行打開） */
+
+  });
+
+  /* 排序：按第一張卷開考時間，已考完移到最底 */
+  var order = SUBJECTS.slice().sort(function(a, b){
+    var da = a._phase === "done" ? 1 : 0, db = b._phase === "done" ? 1 : 0;
+    if (da !== db) return da - db;
+    var fa = isNaN(a.first) ? Infinity : a.first, fb = isNaN(b.first) ? Infinity : b.first;
+    if (fa !== fb) return fa - fb;
+    return a.idx - b.idx;
+  });
+  var cur = Array.prototype.map.call(cardsEl.children, function(c){ return c.dataset.subject; }).join(",");
+  if (order.map(function(s){ return s.id; }).join(",") !== cur) {
+    order.forEach(function(s){ cardsEl.appendChild(ui[s.id].card); });
+  }
+
+  /* 總覽：最近一科 */
+  var nx = $("ov-next");
+  nx.textContent = "";
+  var upcoming = SUBJECTS.filter(function(s){ return s._phase === "before"; }).sort(function(a, b){ return a.first - b.first; });
+  if (upcoming.length) {
+    var s0 = upcoming[0], c0 = countdownText(s0.first, now);
+    nx.appendChild(document.createTextNode(s0.name + "｜" + fmtMDHM(s0.first)));
+    var big = el("span", "big", (c0.tag ? c0.tag + "，" : "") + "還有 " + c0.text);
+    nx.appendChild(big);
+  } else if (SUBJECTS.some(function(s){ return s._phase === "during"; })) {
+    nx.appendChild(el("span", "big", "考試進行中"));
+  } else {
+    nx.appendChild(el("span", "big", "全部考試已考完"));
+  }
+}
+
+/* ---------- 勾選 ---------- */
+cardsEl.addEventListener("change", function(e){
+  var cb = e.target;
+  if (!(cb instanceof HTMLInputElement) || !cb.dataset.id) return;
+  if (cb.checked) state.checked[cb.dataset.id] = true; else delete state.checked[cb.dataset.id];
+  saveState();
+  updateProgress();
+});
+
+/* ---------- 展開全部／收起全部 ---------- */
+function setAllOpen(v){
+  document.querySelectorAll("details[data-open-key]").forEach(function(d){
+    state.open[d.dataset.openKey] = v;
+    d.open = v;
+  });
+  saveState();
+}
+$("btn-expand-all").addEventListener("click", function(){ setAllOpen(true); });
+$("btn-collapse-all").addEventListener("click", function(){ setAllOpen(false); });
+
+/* ---------- 匯出／匯入 ---------- */
+function msg(text, kind){ var m = $("io-msg"); m.textContent = text; m.className = "msg" + (kind ? " " + kind : ""); }
+function exportName(t){ return "exam-checklist-progress-" + hkDate(t).replace(/-/g, "") + ".json"; }
+$("btn-export").addEventListener("click", function(){
+  var now = Date.now();
+  var out = { v: 1, checked: state.checked, open: state.open, savedAt: hkStamp(now), exportedAt: hkStamp(now) };
+  var text = JSON.stringify(out, null, 2);
+  var ok = false;
+  try {
+    var blob = new Blob([text], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = exportName(now);
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    ok = true;
+  } catch (e) { ok = false; }
+  var framed = false;
+  try { framed = window.parent !== window; } catch (e) { framed = true; }
+  if (!ok || framed) {
+    $("export-fallback").hidden = false;
+    $("export-text").value = text;
+  }
+  msg(ok && !framed ? "已匯出進度。" : "已準備匯出內容。", "ok");
+});
+
+var pendingImport = null;
+function validateImport(text){
+  var d;
+  try { d = JSON.parse(text); } catch (e) { return null; }
+  if (!isObj(d)) return null;
+  if (d.v !== undefined && d.v !== 1) return null;
+  if (!isObj(d.checked)) return null;
+  var keys = Object.keys(d.checked);
+  for (var i = 0; i < keys.length; i++) { if (typeof d.checked[keys[i]] !== "boolean") return null; }
+  if (d.open !== undefined && !isObj(d.open)) return null;
+  if (isObj(d.open)) {
+    var ok2 = Object.keys(d.open);
+    for (var j = 0; j < ok2.length; j++) { if (typeof d.open[ok2[j]] !== "boolean") return null; }
+  }
+  return { checked: cleanBoolMap(d.checked), open: isObj(d.open) ? cleanBoolMap(d.open) : null };
+}
+$("btn-import").addEventListener("click", function(){ $("import-file").value = ""; $("import-file").click(); });
+$("import-file").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  if (!f) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var parsed = validateImport(String(reader.result || ""));
+    if (!parsed) {
+      pendingImport = null;
+      $("import-panel").hidden = true;
+      msg("檔案格式不正確，現有進度沒有改動。", "err");
+      return;
+    }
+    pendingImport = parsed;
+    var n = Object.keys(parsed.checked).filter(function(k){ return parsed.checked[k]; }).length;
+    $("import-info").textContent = "已讀取匯入檔（" + n + " 項已勾選）。請選擇匯入方式：";
+    document.querySelector("input[name=import-mode][value=merge]").checked = true;
+    $("import-panel").hidden = false;
+    msg("");
+  };
+  reader.onerror = function(){ pendingImport = null; msg("檔案格式不正確，現有進度沒有改動。", "err"); };
+  reader.readAsText(f);
+});
+$("btn-import-ok").addEventListener("click", function(){
+  if (!pendingImport) { $("import-panel").hidden = true; return; }
+  var modeEl = document.querySelector("input[name=import-mode]:checked");
+  var mode = modeEl ? modeEl.value : "merge";
+  if (mode === "replace") {
+    state.checked = {};
+    Object.keys(pendingImport.checked).forEach(function(k){ if (pendingImport.checked[k]) state.checked[k] = true; });
+    if (pendingImport.open) state.open = Object.assign({}, pendingImport.open);
+  } else {
+    Object.keys(pendingImport.checked).forEach(function(k){ if (pendingImport.checked[k]) state.checked[k] = true; });
+  }
+  pendingImport = null;
+  $("import-panel").hidden = true;
+  saveState();
+  applyOpen();
+  updateProgress();
+  msg(mode === "replace" ? "已用匯入檔取代進度。" : "已合併匯入進度。", "ok");
+});
+$("btn-import-cancel").addEventListener("click", function(){ pendingImport = null; $("import-panel").hidden = true; msg("已取消匯入。"); });
+
+/* ---------- 清除 ---------- */
+$("btn-clear").addEventListener("click", function(){ $("clear-panel").hidden = false; });
+$("btn-clear-cancel").addEventListener("click", function(){ $("clear-panel").hidden = true; });
+$("btn-clear-ok").addEventListener("click", function(){
+  state.checked = {};
+  $("clear-panel").hidden = true;
+  saveState();
+  updateProgress();
+  msg("已清除全部勾選記錄。", "ok");
+});
+
+/* ---------- 啟動 ---------- */
+if (!storageOK) $("storage-warn").hidden = false;
+applyOpen();
+updateProgress();
+setInterval(updateTime, 20000);
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) updateTime(); });
+})();
+</script>
+</body>
+</html>
