@@ -1,0 +1,14 @@
+{
+  "id": "s1-exam-countdown-checklist",
+  "student": "son",
+  "subject": "other",
+  "stage": "s1-1a-term1",
+  "type": "review",
+  "title": "中一上學期考試溫習打卡",
+  "unit": "中一上學期考試",
+  "tags": [],
+  "minutes": 5,
+  "version": 1,
+  "date": "2026-12-17",
+  "description": "中一上學期考試八科溫習打卡：各科開考倒數、「時間已過」與「溫習進度」兩條進度條對比，逐項勾選計算進度，進度存於本機瀏覽器並可匯出／匯入。跨八科總覽工具，無作答題目。"
+}
