@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>女兒第一次總結性評估分析</title>
+<style>
+:root{color-scheme:light;--bg:#fbfaf5;--ink:#1b2520;--mute:#5b6660;--board:#1d4535;--chalk:#f4f1e6;--acc:#e8553d;--sun:#f2c14e;--ok:#2f7a52;--card:#ffffff;--line:#e3e0d4;--alt:#f1eee2}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",sans-serif;font-size:clamp(1rem,2.4vmin,3.6rem);line-height:1.6;touch-action:manipulation}
+button{font:inherit;touch-action:manipulation;cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:4px solid #ad5400;outline-offset:2px}
+h1,h2,h3{line-height:1.2;margin:0}
+p{margin:.6em 0}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.app{height:100%;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);min-height:0}
+.side{min-height:0;overflow:auto;background:var(--board);color:var(--chalk);padding:1.6vmin 2.2vmin;display:flex;flex-direction:column;gap:1.1vmin}
+.side small.who{color:#b9cfc2;font-size:clamp(.85rem,1.9vmin,2.8rem)}
+.side h1{font-size:clamp(1.35rem,3.4vmin,5.2rem);font-weight:900}
+.side .lead{color:#dfe8e2;margin:0;font-size:clamp(.95rem,2.2vmin,3.3rem)}
+.kpis{display:flex;flex-wrap:wrap;gap:1vmin 2.2vmin}
+.kpis div{font-size:clamp(.8rem,1.8vmin,2.7rem);color:#b9cfc2}
+.kpis b{display:block;font-size:clamp(1.4rem,3.6vmin,5.4rem);color:#fff;font-weight:900;line-height:1.1}
+.bars{background:rgba(255,255,255,.06);border-radius:1.2vmin;padding:1.4vmin 1.6vmin 1vmin}
+.bars h3{font-size:clamp(.9rem,2vmin,3rem);font-weight:500;color:#cfe0d6;margin-bottom:1vmin}
+.row{display:grid;grid-template-columns:6.2em minmax(0,1fr) 3.4em;gap:.8vmin;align-items:center;font-size:clamp(.85rem,1.9vmin,2.9rem);margin-bottom:.6vmin}
+.row .t{height:1.5vmin;min-height:10px;background:rgba(255,255,255,.1);border-radius:.4vmin;overflow:hidden}
+.row .f{height:100%;background:var(--chalk);border-radius:.4vmin}
+.row.low .f{background:var(--acc)}
+.row.top .f{background:var(--sun)}
+.row span:last-child{text-align:right;font-weight:700}
+.sub{color:#9fb8aa;font-size:clamp(.75rem,1.6vmin,2.4rem);margin-top:.4vmin}
+nav.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vmin}
+nav.toc button{min-height:max(3rem,7vmin);padding:.4vmin 1vmin;border:2px solid rgba(255,255,255,.35);border-radius:1vmin;background:rgba(255,255,255,.06);color:var(--chalk);font-size:clamp(1rem,2.4vmin,3.6rem);font-weight:600}
+nav.toc button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#1b2520}
+
+.main{min-height:0;display:flex;flex-direction:column}
+.content{flex:1 1 auto;min-height:0;overflow:auto;padding:2vmin 2.6vmin 3vmin;scroll-behavior:smooth}
+.pager{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1vmin;padding:1vmin 2.6vmin;border-bottom:2px solid var(--line);background:var(--bg)}
+.pager button{min-height:max(3rem,7vmin);min-width:max(8rem,18vmin);padding:.4vmin 1.6vmin;border:2px solid #536788;border-radius:1vmin;background:#fff;color:var(--ink);font-size:clamp(1rem,2.6vmin,3.9rem);font-weight:600}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .pos{font-size:clamp(.95rem,2.2vmin,3.3rem);color:var(--mute);text-align:center}
+
+section.page{display:none}
+section.page.on{display:block}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6vmin 1.8vmin;margin-bottom:1.6vmin}
+.head h2,.band h2{font-size:clamp(1.6rem,4.4vmin,6.6rem);font-weight:900}
+.head .sc{font-size:clamp(1rem,2.5vmin,3.8rem);color:var(--mute)}
+.head .sc b{color:var(--ink)}
+.pts{display:flex;flex-wrap:wrap;gap:.8vmin;margin-bottom:2vmin}
+.pts span{background:var(--card);border:1px solid var(--line);border-radius:.8vmin;padding:.4vmin 1vmin;font-size:clamp(.85rem,2vmin,3rem)}
+.pts span.bad{border-color:var(--acc);color:var(--acc);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.8vmin}
+.box{background:var(--card);border:1px solid var(--line);border-radius:1.2vmin;padding:1.8vmin 2vmin}
+.box h3{font-size:clamp(1.1rem,2.8vmin,4.2rem);margin-bottom:1vmin;font-weight:700}
+.box.s h3{color:var(--ok)}
+.box.w h3{color:var(--acc)}
+.box ul{margin:0;padding-left:1.2em}
+.box li{margin-bottom:.8vmin}
+.box li em{font-style:normal;color:var(--mute);font-size:.88em}
+.adv{margin-top:2vmin}
+.adv h3{font-size:clamp(1.1rem,2.8vmin,4.2rem);margin-bottom:1vmin}
+.adv ol{margin:0;padding-left:1.4em}
+.adv li{margin-bottom:1vmin}
+.full{margin:2vmin 0 1vmin;background:var(--board);color:var(--chalk);border-radius:1.2vmin;padding:2vmin}
+.full h3{font-size:clamp(1.1rem,2.8vmin,4.2rem);margin-bottom:.6vmin;color:var(--sun)}
+.full p{margin:0 0 1vmin;color:#cfe0d6;font-size:clamp(.9rem,2.1vmin,3.1rem)}
+.full label{display:flex;gap:1.2vmin;align-items:center;padding:.6vmin 0;border-top:1px solid rgba(255,255,255,.12);cursor:pointer;min-height:max(3rem,6.5vmin)}
+.full input{width:max(1.6rem,3.2vmin);height:max(1.6rem,3.2vmin);flex:none;accent-color:var(--sun);touch-action:manipulation}
+.full input:checked+span{opacity:.55;text-decoration:line-through}
+.band h2{margin-bottom:1.8vmin}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:1.6vmin}
+.grid3 .box h3{color:var(--ink)}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:1.2vmin;overflow:hidden}
+th,td{text-align:left;padding:1.2vmin 1.4vmin;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--board);color:var(--chalk);font-weight:500}
+.note{color:var(--mute);font-size:clamp(.85rem,2vmin,3rem);margin-top:1.6vmin}
+img,svg{max-width:100%;height:auto}
+
+@media(max-width:899px),(orientation:portrait){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .side{overflow:visible;padding:1.2vmin 2vmin;gap:1vmin}
+  .side h1,.side .lead,.side .kpis,.side .bars{display:none}
+  nav.toc{grid-template-columns:repeat(6,minmax(0,1fr));gap:.6vmin}
+  nav.toc button{padding:.3vmin .4vmin;font-size:clamp(.85rem,3.4vw,1.3rem)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .pager{padding:.8vmin 2vmin}
+  .pager button{min-width:max(6rem,22vw)}
+}
+@media(max-width:600px){
+  table.stack thead{display:none}
+  table.stack tr{display:grid;padding:.8vmin 1vmin}
+  table.stack td{display:flow-root;border:0;padding:.3vmin 0 .3vmin 5.5em}
+  table.stack td::before{content:attr(data-l);float:left;width:5em;margin-left:-5.5em;color:var(--mute)}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="side" aria-label="總覽">
+  <small class="who">3D 班 · 女兒 · 2026–27 年度第一次總結性評估</small>
+  <h1>英文最穩，中文聆聽和普通話是下次最該補的兩塊</h1>
+  <nav class="toc" aria-label="章節">
+   <button type="button" data-go="zh">中文</button><button type="button" data-go="en">英文</button><button type="button" data-go="ma">數學</button><button type="button" data-go="gs">常識</button><button type="button" data-go="all">跨科共通</button><button type="button" data-go="plan">每週計劃</button>
+  </nav>
+  <p class="lead">十份試卷平均得分率約 85%。大部分失分不是「不懂」，而是審題、錯別字和個別概念未穩。把下面每科的滿分清單逐項做好，下次每科都有機會再進一步。</p>
+  <div class="kpis">
+   <div><b>95%</b>最高：英文聆聽</div>
+   <div><b>72%</b>最低：中文聆聽</div>
+   <div><b>4 科</b>都有錯別字扣分</div>
+  </div>
+  <div class="bars">
+   <h3>各卷得分率</h3>
+   <div id="bars"></div>
+   <div class="sub">黃色為最高分卷，紅色為低於 80% 的卷</div>
+  </div>
+
+ </aside>
+ <div class="main">
+  <div class="pager">
+   <button type="button" id="prev">上一節</button>
+   <span class="pos" id="pos" aria-live="polite"></span>
+   <button type="button" id="next">下一節</button>
+  </div>
+  <main class="content" id="content" tabindex="0" aria-label="分析內容">
+<section class="subj" id="zh"><div class="wrap">
+ <div class="head"><h2>中文</h2><div class="sc">語文 <b>84</b> · 寫作 <b>85</b> · 聆聽 <b>36/50</b> · 說話 <b>42/50</b></div></div>
+ <div class="pts">
+  <span>供詞填充 8/9</span><span>配詞完句 8/8</span><span class="bad">普通話 2/6</span><span>部首 6/6</span><span class="bad">標點 5/8</span><span>關聯詞 8/8</span><span>重組 3/3</span><span>改寫 6/6</span><span>排句成段 8/8</span><span>修辭 6/6</span><span>閱讀甲 10/14</span><span>閱讀乙 10/14</span><span>閱讀丙 4/4</span><span>實用文 28/30</span><span>短文 57/70</span><span class="bad">聆聽一 14/25</span><span>聆聽二 22/25</span>
+ </div>
+ <div class="two">
+  <div class="box s"><h3>強項</h3><ul>
+   <li><b>句子和語法題全對</b>：配詞完句、關聯詞、重組句子、改寫句子（感歎句、祈使句）、排句成段、修辭（擬人／比喻）全部滿分。</li>
+   <li><b>詞彙基礎好</b>：供詞填充 9 題只錯一個字；辨認部首全對。</li>
+   <li><b>實用文格式熟練</b>：賀卡格式 16/16、內容 12/12，稱謂、祝頌語、上款、日期都齊全。</li>
+   <li><b>說話發音滿分</b>（10/10），其餘四項都在 8/10，表現平均。</li>
+   <li><b>閱讀抓得到事實資料</b>：記敘四要素、選擇題、應用文閱讀（賀卡）全對。</li>
+  </ul></div>
+  <div class="box w"><h3>弱項</h3><ul>
+   <li><b>普通話拼音</b>：「過」選了 guà（應為 guò）、「望」選了 wāng（應為 wàng）；韻母「畫」填 wa（應為 ua）、「換」填 wan（應為 uan）。<em>問題在聲調和韻母 ua／uo／uan 的拼寫規則。</em></li>
+   <li><b>聆聽詞義題</b>：第 3、4、5、7 題共失 11 分，都圍繞「同理心、將心比心、為他人設想、不尊重他人」等品德詞語。另第 11 題（「不符合」的題型）失 3 分。<em>多選題和「不是／不符合」題特別容易中伏。</em></li>
+   <li><b>錯別字</b>：喪、齒、康、候、全、適、恭、替、厲 等，語文卷、寫作、閱讀、常識都有扣分。</li>
+   <li><b>標點符號</b>：段落標點扣 3 分，主要在引號、感歎號和句號的位置。</li>
+   <li><b>閱讀推斷</b>：把「放鬆」填成「整潔」；排序題把 B、C 次序倒轉；「意外發生時」的反應答成事後的「懊悔」，應為「嚇得不知所措」。<em>題目問的時間點沒看清。</em></li>
+   <li><b>短文內容和用字</b>：內容 23/28、文句字詞 13/17，感受和領悟寫得不夠深入。</li>
+  </ul></div>
+ </div>
+ <div class="adv"><h3>學習建議</h3><ol>
+  <li><b>普通話每天 10 分鐘</b>：專練韻母 ua（花、畫、瓜）、uo（過、國、說）、uan（換、關、短）三組，以及第四聲。每天讀 10 個字並寫拼音，週末小測。</li>
+  <li><b>建立「錯字簿」</b>：把今次所有錯字（喪、齒、康、候、全、適、恭、替、厲）每字寫 5 次並造句，以後每次默書、作文的錯字都加入，每週重溫一次。</li>
+  <li><b>品德詞語卡</b>：同理心、公德心、責任心、將心比心、換位思考、設身處地、感同身受、為他人設想。每張卡寫意思和一個生活例子，聆聽卷很多題都考這類詞。</li>
+  <li><b>聆聽審題訓練</b>：聽題前先圈出「不是」「不符合」「最」「兩個答案」等字眼；多選題每個選項都要對照錄音判斷，不要只挑一個就停。</li>
+  <li><b>閱讀「時間點」練習</b>：做問答題前先問自己「題目問的是事情發生時，還是之後？」答案要從原文找到對應句子，再完整抄寫並檢查錯字。</li>
+  <li><b>作文加「感受」一段</b>：用「當時我覺得……」「這件事令我明白……」兩個句式，寫出具體心情變化和領悟，作文內容分可再提高。</li>
+ </ol></div>
+ <div class="full"><h3>下次中文拿滿分要做到的事</h3><p>每做到一項就勾選。</p>
+  <label><input type="checkbox" id="zh1"><span>ua／uo／uan／un 四個韻母和四個聲調全部分得清，拼音題零失分</span></label>
+  <label><input type="checkbox" id="zh2"><span>錯字簿裏每個字都能默寫正確，交卷前逐字檢查答案有沒有錯別字</span></label>
+  <label><input type="checkbox" id="zh3"><span>引號、感歎號、句號、逗號、頓號的用法能講出規則，標點題全對</span></label>
+  <label><input type="checkbox" id="zh4"><span>品德詞語卡上每個詞都能說出意思和例子</span></label>
+  <label><input type="checkbox" id="zh5"><span>聆聽時先圈關鍵字，多選題確認選夠兩個答案</span></label>
+  <label><input type="checkbox" id="zh6"><span>閱讀問答題先確定時間點，答案用完整句子並與原文對照</span></label>
+  <label><input type="checkbox" id="zh7"><span>作文寫足六要素、加對話、過渡語，並有一整段寫感受和領悟</span></label>
+  <label><input type="checkbox" id="zh8"><span>說話時用較多變化的詞語，說故事和報告時按「起因、經過、結果」講清楚</span></label>
+ </div>
+</div></section>
+
+<section class="subj" id="en"><div class="wrap">
+ <div class="head"><h2>英文</h2><div class="sc">General English <b>90</b> · Listening <b>38/40</b> · Oral <b>47/60</b> · Writing <b>90</b></div></div>
+ <div class="pts">
+  <span>A 連接詞 6/8</span><span>B 科目 5/5</span><span>C 介詞 6/7</span><span>D 疑問詞 14/14</span><span>E 活動 12/14</span><span class="bad">F 動詞形式 7/10</span><span>G 問答 12/12</span><span>H 改錯 10/10</span><span>I 完整句 8/10</span><span>J 閱讀 10/10</span><span class="bad">Oral B 10/15</span><span>Writing 內容 46/50</span><span>文法 24/30</span><span>組織 20/20</span>
+ </div>
+ <div class="two">
+  <div class="box s"><h3>強項</h3><ul>
+   <li><b>聆聽很強</b>：38/40，全卷只錯一題，是十份卷中最高分。</li>
+   <li><b>疑問詞全對</b>：How old、Where、How、When、How many、Who、What 運用準確。</li>
+   <li><b>文法改錯和表格問答全對</b>：知道 does／do、likes／like doing 的配合。</li>
+   <li><b>閱讀理解全對</b>（10/10）。</li>
+   <li><b>寫作組織滿分</b>（20/20），兩段結構清楚；老師在「kind」和結尾問句旁畫星號表示欣賞。</li>
+   <li>口語個人問答表現好（12/15），能回答生日、喜歡的科目等問題。</li>
+  </ul></div>
+  <div class="box w"><h3>弱項</h3><ul>
+   <li><b>按意思選動詞</b>：「Do you ___ too?」應填 swim，女兒填 like；「What do you like ___?」應填 doing，女兒填 it；「Do you ___ trees too?」應填 climb，女兒填 like。<em>看到句型就套用 like，沒先讀懂句意。</em></li>
+   <li><b>連接詞 and／or</b>：「cheesecake ___ fruit cake?」應填 or；「What ___ children do」應用 do 而不是 does。</li>
+   <li><b>介詞</b>：「good luck ___ us」應填 to。</li>
+   <li><b>寫作文法</b>：漏字（in his free <u>time</u>、for <u>the</u> test、help <u>him</u> study）、動詞錯（he study → he starts to study；Do you has → have；His likes → He likes）。</li>
+   <li><b>完整句回答</b>：「goes to swimming」多了 to；「swims likes a fish」應為 swims like a fish；parents 拼寫。</li>
+   <li><b>口語看圖答問</b>：答不出 Mum 的感受，Dad 煮什麼、說什麼的答案不夠詳細；朗讀時 cousins 的 s、of 讀錯。</li>
+   <li>聆聽 A 部分第 7 題多選組合題答錯。</li>
+  </ul></div>
+ </div>
+ <div class="adv"><h3>學習建議</h3><ol>
+  <li><b>動詞填充三步法</b>：先讀完整句，問「這裏是做什麼動作？」，再選動詞，最後決定形式（原形、-s、-ing）。每週做一頁 verb form 練習。</li>
+  <li><b>like + -ing／be good at + -ing 規則表</b>：貼在書桌上，例句：I like swimming. He is good at climbing. Do you swim too?</li>
+  <li><b>寫作自我檢查清單</b>：每句檢查主語和動詞是否配合（he likes／do you have）、名詞前有沒有 the／a、有沒有漏掉 him／her／time 等字。</li>
+  <li><b>口語看圖練習</b>：每週看一幅圖，用「Who、What、Where、How does … feel、Why」五個問題各答一句，再加一個 because 句延伸。感受詞要熟：happy、sad、angry、worried、surprised、tired。</li>
+  <li><b>朗讀錄音</b>：每天讀一段課文並錄音，自己聽有沒有漏讀字尾 s、ed 和小字（of、the）。</li>
+  <li>連接詞練習：and（加上）、but（相反）、or（選擇，常用在問句）。</li>
+ </ol></div>
+ <div class="full"><h3>下次英文拿滿分要做到的事</h3><p>每做到一項就勾選。</p>
+  <label><input type="checkbox" id="en1"><span>動詞填充先理解句意再選字，原形、-s、-ing 形式全對</span></label>
+  <label><input type="checkbox" id="en2"><span>分得清 and／but／or，和 do／does 的用法</span></label>
+  <label><input type="checkbox" id="en3"><span>常用介詞 in／on／from／to 配時間、地點、對象都能用對</span></label>
+  <label><input type="checkbox" id="en4"><span>填寫活動名稱時抄足整個詞組（The talent show）</span></label>
+  <label><input type="checkbox" id="en5"><span>完整句回答時，主語、動詞和拼寫逐字檢查</span></label>
+  <label><input type="checkbox" id="en6"><span>寫作交卷前用自我檢查清單，零漏字、零動詞錯</span></label>
+  <label><input type="checkbox" id="en7"><span>朗讀時讀清楚每個字尾 s 和小字</span></label>
+  <label><input type="checkbox" id="en8"><span>看圖答問能說出人物感受，並用 because 加一句解釋</span></label>
+  <label><input type="checkbox" id="en9"><span>聆聽多選組合題逐個數字核對錄音內容</span></label>
+ </div>
+</div></section>
+
+<section class="subj" id="ma"><div class="wrap">
+ <div class="head"><h2>數學</h2><div class="sc">成績 <b>88</b> · 甲部 <b>76/80</b> · 乙部 <b>12/20</b></div></div>
+ <div class="pts">
+  <span>計算 15/15 題</span><span>度量 6/6 題</span><span class="bad">看鐘 1 題錯</span><span>選擇題 5/5 題</span><span>路線題 2/2 題</span><span>應用題 31–39 全對</span><span class="bad">位值 1 題錯</span><span class="bad">列式 3/5 題</span>
+ </div>
+ <div class="two">
+  <div class="box s"><h3>強項</h3><ul>
+   <li><b>計算非常準確</b>：加、減、乘、除、直式進位、填空求未知數全部正確。</li>
+   <li><b>單位換算熟練</b>：米與厘米、公里與米、厘米與毫米都對，路線題懂得先把公里化成米再相加。</li>
+   <li><b>五位數概念好</b>：算柱、單雙數、排列大小、組成最大的數、數字「7」的數值都對。</li>
+   <li><b>經過時間計算對</b>：35 分鐘、1 小時 35 分、下午 4 時 15 分、上午 9 時 30 分都算對。</li>
+   <li><b>列式格式完整</b>：橫式、直式、答案、答題句齊全；第 43 題懂得先找出 6 級 × 5 班。</li>
+  </ul></div>
+  <div class="box w"><h3>弱項</h3><ul>
+   <li><b>看鐘（時針）</b>：時針在 7 和 8 之間，應為 7 時 35 分，女兒寫 8 時。<em>分針過了 30 分時，時針仍未到下一個數字，要讀較小的數。</em></li>
+   <li><b>位值的數值差</b>：46 362 中兩個「6」分別是 6 000 和 60，相差 5 940，女兒答 60。<em>題目要「相差」，要先寫出各自的數值再相減。</em></li>
+   <li><b>審題（多做一步）</b>：第 42 題只問「買 4 盒共需付多少」，答案是 272 元，女兒用 500 再減，答了 228 元。</li>
+   <li><b>生活常識（一年有幾天）</b>：第 45 題用 335 天，應為 365 天，答案 2 920 元。</li>
+  </ul></div>
+ </div>
+ <div class="adv"><h3>學習建議</h3><ol>
+  <li><b>看鐘練習</b>：每天用實物時鐘或練習紙讀 5 個時間，特別練習分針在 30 分以後的情況，先說「時針剛過幾」。</li>
+  <li><b>位值表</b>：遇到「數值」題，先在數字下面寫出萬、千、百、十、個，再寫每個數字的實際數值，最後才計算。</li>
+  <li><b>應用題圈問題</b>：做列式題前，先用筆圈出題目最後一句問什麼，答題句要直接回答這句。答完後問自己：「我的答案回答了題目的問題嗎？」</li>
+  <li><b>常用生活數字表</b>：一年 365 天（閏年 366 天）、一星期 7 天、一小時 60 分、一日 24 小時、1 公里 = 1 000 米。每週溫習。</li>
+  <li><b>估算檢查</b>：每盒 68 元買 4 盒，大約 70 × 4 = 280，用估算判斷答案是否合理。</li>
+ </ol></div>
+ <div class="full"><h3>下次數學拿滿分要做到的事</h3><p>每做到一項就勾選。</p>
+  <label><input type="checkbox" id="ma1"><span>能準確讀出任何時鐘的時間，尤其是分針過 30 分的情況</span></label>
+  <label><input type="checkbox" id="ma2"><span>「數值」和「相差」題先寫出每個數字的位值再計算</span></label>
+  <label><input type="checkbox" id="ma3"><span>列式題先圈出問題，只計算題目要求的部分</span></label>
+  <label><input type="checkbox" id="ma4"><span>熟記一年 365 天等常用生活數字</span></label>
+  <label><input type="checkbox" id="ma5"><span>每題用估算檢查答案是否合理</span></label>
+  <label><input type="checkbox" id="ma6"><span>預留 10 分鐘覆核全卷，特別是時間題和應用題</span></label>
+ </div>
+</div></section>
+
+<section class="subj" id="gs"><div class="wrap">
+ <div class="head"><h2>常識</h2><div class="sc">成績 <b>85</b></div></div>
+ <div class="pts">
+  <span>供詞填充 16/16</span><span>填圖 6/6</span><span>選擇 12/12</span><span>看圖分類 12/12</span><span>配對 8/11</span><span>看圖判斷 12/12</span><span>排序 3/3</span><span class="bad">生活情境 2/8</span><span class="bad">時事 6/10</span><span>簡答 8/10</span>
+ </div>
+ <div class="two">
+  <div class="box s"><h3>強項</h3><ul>
+   <li><b>課本知識牢固</b>：供詞填充、填圖（鰭、鱗片、鰓）、選擇題、看圖分類、看圖判斷、排序六大題全部滿分。</li>
+   <li><b>健康與人際</b>：知道生病照顧自己的方法、喝酒的禍害、與朋友相處的正確行為、生氣時的處理次序。</li>
+   <li><b>動物知識</b>：哺乳類特徵、海洋和濕地動物分類、鳥類身體部位的用途都對。</li>
+   <li><b>簡答題表達清楚</b>，能舉出合適例子。</li>
+   <li>時事題 5 題答對 3 題（國慶週年、亞運會、綵燈匯地點）。</li>
+  </ul></div>
+  <div class="box w"><h3>弱項</h3><ul>
+   <li><b>昆蟲的特徵</b>：誤以為蜘蛛屬於昆蟲，也選了「身體有三部分」。<em>正確：蜘蛛有四對（8 隻）腳、身體分兩部分，不屬於昆蟲；昆蟲有三對腳、身體分頭胸腹三部分。</em></li>
+   <li><b>處理受傷動物</b>：應選「不要胡亂為動物施救」，女兒選了「向別人傾訴」。</li>
+   <li><b>藥物後果配對</b>：不按時吃藥會減低療效、延緩痊癒；吃雙倍分量會危害健康；用果汁送藥會影響藥效。三題配錯。</li>
+   <li><b>時事</b>：酷熱天氣的警告是「工作暑熱警告」；未來重點發展的是「北部都會區」。</li>
+   <li>簡答題「適量」的「適」寫錯，扣 2 分。</li>
+  </ul></div>
+ </div>
+ <div class="adv"><h3>學習建議</h3><ol>
+  <li><b>比較表</b>：昆蟲和蜘蛛並排畫出來，標明腳的數目、身體分幾部分、有沒有觸角、翅膀。再加入其他常見例子（螞蟻、蝴蝶是昆蟲；蜘蛛、蜈蚣不是）。</li>
+  <li><b>藥物安全「行為→後果」卡</b>：每張卡一面寫行為，一面寫後果，讓女兒自己配對，直至能說出原因。</li>
+  <li><b>每週時事 15 分鐘</b>：和女兒一起看一則香港新聞（天氣警告、政府政策、節日活動），請女兒用一句話說出「什麼事、在哪裏、為什麼重要」。天文台各種警告信號可以做成一張圖表。</li>
+  <li><b>情境題多問「最安全、最恰當」</b>：做題時想想做法會不會令自己或別人受傷，再選答案。</li>
+ </ol></div>
+ <div class="full"><h3>下次常識拿滿分要做到的事</h3><p>每做到一項就勾選。</p>
+  <label><input type="checkbox" id="gs1"><span>能說出昆蟲的三個特徵，並判斷蜘蛛等動物是否昆蟲</span></label>
+  <label><input type="checkbox" id="gs2"><span>藥物安全的行為和後果全部配對正確，並能解釋原因</span></label>
+  <label><input type="checkbox" id="gs3"><span>情境題選最安全、最恰當的做法</span></label>
+  <label><input type="checkbox" id="gs4"><span>每週追一則時事，考前溫習本學期的重要新聞</span></label>
+  <label><input type="checkbox" id="gs5"><span>認識天文台主要警告信號的名稱和用途</span></label>
+  <label><input type="checkbox" id="gs6"><span>簡答題寫完後逐字檢查錯別字</span></label>
+ </div>
+</div></section>
+
+<section class="band alt" id="all"><div class="wrap">
+ <h2>三個跨科共通問題</h2>
+ <div class="grid3">
+  <div class="box"><h3>1. 錯別字</h3><p>中文語文卷、寫作、閱讀、常識都因錯字扣分，合計至少 8 分。建議用同一本錯字簿管理所有科目的錯字，交卷前預留時間專門檢查字。</p></div>
+  <div class="box"><h3>2. 審題</h3><p>數學多減一次、英文看到句型就填 like、中文閱讀弄錯時間點、聆聽的「不是」題，都是沒讀清題目。做題前圈出關鍵字是最划算的習慣。</p></div>
+  <div class="box"><h3>3. 多選題</h3><p>中文聆聽要選兩個答案的題、英文聆聽的組合題都失分。逐個選項對照原文判斷，選完再數一次答案數目。</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+ <h2>建議每週溫習計劃</h2>
+ <table class="stack">
+  <thead><tr><th>日子</th><th>內容</th><th>時間</th></tr></thead>
+  <tbody>
+   <tr><td>星期一</td><td>普通話韻母和聲調 10 字＋錯字簿重溫</td><td>20 分鐘</td></tr>
+   <tr><td>星期二</td><td>英文動詞形式練習一頁＋朗讀錄音</td><td>25 分鐘</td></tr>
+   <tr><td>星期三</td><td>數學看鐘 5 題＋位值和應用題審題練習</td><td>20 分鐘</td></tr>
+   <tr><td>星期四</td><td>中文品德詞語卡＋聆聽練習一篇（先圈關鍵字）</td><td>25 分鐘</td></tr>
+   <tr><td>星期五</td><td>英文看圖說話一幅（Who／What／How … feel／Why）</td><td>15 分鐘</td></tr>
+   <tr><td>星期六</td><td>常識比較表或藥物安全卡＋時事一則</td><td>20 分鐘</td></tr>
+   <tr><td>星期日</td><td>中文或英文寫作一篇，用自我檢查清單修改；本週小測</td><td>40 分鐘</td></tr>
+  </tbody>
+ </table>
+ <p class="note">以上分析根據試卷照片上的批改整理。部分手寫批注較潦草，個別題目的扣分原因屬推斷，如有出入請以原卷及老師說明為準。</p>
+</div></section>
+  </main>
+ </div>
+</div>
+<script>
+(function(){
+ var d=[["中文語文",84],["中文寫作",85],["中文聆聽",72],["中文說話",84],["英文 GE",90],["英文聆聽",95],["英文口語",78],["英文寫作",90],["數學",88],["常識",85]];
+ var max=Math.max.apply(null,d.map(function(x){return x[1];}));
+ var bars=document.getElementById("bars");
+ d.forEach(function(x){
+  var row=document.createElement("div");
+  row.className="row"+(x[1]===max?" top":x[1]<80?" low":"");
+  var n=document.createElement("span"); n.textContent=x[0];
+  var t=document.createElement("div"); t.className="t";
+  var f=document.createElement("div"); f.className="f"; f.style.width=x[1]+"%";
+  t.appendChild(f);
+  var v=document.createElement("span"); v.textContent=x[1]+"%";
+  row.appendChild(n); row.appendChild(t); row.appendChild(v);
+  bars.appendChild(row);
+ });
+
+ var order=["overview","zh","en","ma","gs","all","plan"];
+ var names={overview:"總覽",zh:"中文",en:"英文",ma:"數學",gs:"常識",all:"跨科共通",plan:"每週計劃"};
+ var pages={};
+ order.slice(1).forEach(function(id){ var el=document.getElementById(id); if(el){ el.classList.add("page"); pages[id]=el; } });
+ var overview=document.createElement("section");
+ overview.id="overview"; overview.className="page";
+ overview.innerHTML='<div class="head"><h2>總覽</h2></div>'+
+  '<h1 style="font-size:clamp(1.35rem,3.6vmin,5.4rem);font-weight:900;margin-bottom:1.2vmin">英文最穩，中文聆聽和普通話是下次最該補的兩塊</h1>'+
+  '<p>十份試卷平均得分率約 85%。大部分失分不是「不懂」，而是審題、錯別字和個別概念未穩。把下面每科的滿分清單逐項做好，下次每科都有機會再進一步。</p>'+
+  '<div class="kpis" style="margin:1.6vmin 0"><div style="color:var(--mute)"><b style="color:var(--ink)">95%</b>最高：英文聆聽</div><div style="color:var(--mute)"><b style="color:var(--ink)">72%</b>最低：中文聆聽</div><div style="color:var(--mute)"><b style="color:var(--ink)">4 科</b>都有錯別字扣分</div></div>'+
+  '<div class="bars" style="background:var(--board);color:var(--chalk)"><h3>各卷得分率</h3><div id="bars2"></div><div class="sub">黃色為最高分卷，紅色為低於 80% 的卷</div></div>';
+ var content=document.getElementById("content");
+ content.insertBefore(overview, content.firstChild);
+ document.getElementById("bars2").innerHTML=bars.innerHTML;
+ pages.overview=overview;
+
+ // 手機表格標籤
+ document.querySelectorAll("table.stack").forEach(function(tb){
+  var heads=Array.prototype.map.call(tb.rows[0].cells,function(c){return c.textContent;});
+  Array.prototype.forEach.call(tb.tBodies[0].rows,function(r){
+   Array.prototype.forEach.call(r.cells,function(c,i){ c.setAttribute("data-l",heads[i]||""); });
+  });
+ });
+
+ var narrow=window.matchMedia("(max-width:899px), (orientation:portrait)");
+ var cur="zh";
+ function show(id){
+  if(order.indexOf(id)<0) return;
+  cur=id;
+  var visible = narrow.matches ? id : (id==="overview" ? "zh" : id);
+  if(!narrow.matches && id==="overview") cur="zh";
+  order.forEach(function(k){ if(pages[k]) pages[k].classList.toggle("on", k===visible); });
+  document.querySelectorAll("nav.toc button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.go===visible)); });
+  var list = narrow.matches ? order : order.slice(1);
+  var i=list.indexOf(cur);
+  document.getElementById("prev").disabled = i<=0;
+  document.getElementById("next").disabled = i>=list.length-1;
+  document.getElementById("pos").textContent = names[cur] + "（" + (i+1) + " / " + list.length + "）";
+  content.scrollTop=0;
+ }
+ function step(dir){
+  var list = narrow.matches ? order : order.slice(1);
+  var i=list.indexOf(cur)+dir;
+  if(i>=0 && i<list.length) show(list[i]);
+ }
+ document.addEventListener("click",function(e){
+  var b=e.target instanceof Element ? e.target.closest("button") : null;
+  if(!b) return;
+  if(b.dataset.go) show(b.dataset.go);
+  else if(b.id==="prev") step(-1);
+  else if(b.id==="next") step(1);
+ });
+ if(narrow.addEventListener) narrow.addEventListener("change",function(){ show(cur==="overview"&&!narrow.matches?"zh":cur); });
+ else if(narrow.addListener) narrow.addListener(function(){ show(cur); });
+ show(narrow.matches ? "overview" : "zh");
+})();
+</script>
+</body>
+</html>
