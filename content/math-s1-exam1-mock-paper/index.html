@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>中一數學 第一次考試模擬卷（Ch0–5、Ch10）</title>
+<style>
+html,body{height:100%;margin:0}
+body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;touch-action:manipulation;background:#f6f7fb;color:#1a1a1a}
+button{font-family:inherit;touch-action:manipulation}
+.stage{position:relative;height:100%;display:grid;grid-template-columns:57% 43%;min-height:0}
+.pane{min-height:0;overflow:auto;padding:2.2vmin 3vmin;box-sizing:border-box}
+.pane+.pane{border-left:1px solid #d9dde8;background:#fff}
+.meta{font-size:clamp(1rem,2.6vmin,6rem);color:#5a6482;display:flex;gap:2vmin;flex-wrap:wrap;align-items:center}
+.tag{border-radius:2vmin;padding:.2em .9em;background:#3a4a6b;color:#fff;font-size:.95em}
+.timer{margin-left:auto;font-weight:700;color:#1f3a7a}.timer.low{color:#c0392b}
+.stem{font-size:clamp(1.2rem,4.2vmin,8rem);line-height:1.45;margin:1.6vmin 0}
+.fig svg{width:100%;max-height:36vh;background:#fff;border:1px solid #d9dde8;border-radius:1.2vmin}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}
+.fr i{font-style:normal;border-bottom:.08em solid currentColor;padding:0 .2em}.fr b{font-weight:400;padding:0 .2em}
+.explain{font-size:clamp(1rem,2.8vmin,5rem);line-height:1.5;background:#fff8e1;border-radius:1.2vmin;padding:1.6vmin 2vmin;margin-top:1.6vmin}
+.res{font-size:clamp(1rem,3vmin,5rem);margin:1vmin 0}
+.btn{min-height:max(3rem,7vmin);font-size:clamp(1rem,3vmin,6rem);border-radius:1.2vmin;border:2px solid #3a4a6b;background:#fff;color:#1a1a1a;padding:0 2vmin;cursor:pointer}
+.btn.pri{background:#3a4a6b;color:#fff}.btn[disabled]{opacity:.35}
+.navrow{display:flex;gap:1.2vmin;margin-bottom:1.4vmin}.navrow .btn{flex:1}
+.display{min-height:max(3rem,8vmin);font-size:clamp(1.4rem,5vmin,9rem);border:3px solid #3a4a6b;border-radius:1.2vmin;padding:0 2vmin;display:flex;align-items:center;justify-content:flex-end;background:#f6f9ff;margin-bottom:1.2vmin;overflow:hidden}
+.display.empty{color:#9aa3bd;font-size:clamp(1rem,3vmin,6rem);justify-content:flex-start}
+.display.ok{background:#d6f5dd;border-color:#1f8a3b}.display.bad{background:#fde0e0;border-color:#c0392b}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:1vmin}
+.key{min-height:max(3rem,8vmin);font-size:clamp(1.2rem,4vmin,7rem);border-radius:1.2vmin;border:2px solid #3a4a6b;background:#fff}
+.key.w2{grid-column:span 2}
+.choice{display:block;width:100%;text-align:left;min-height:max(3rem,8vmin);font-size:clamp(1rem,3.4vmin,6rem);margin:.9vmin 0;padding:1vmin 2vmin;border-radius:1.2vmin;border:2px solid #3a4a6b;background:#fff}
+.choice.sel{background:#dce6ff}.choice.ok{background:#d6f5dd;border-color:#1f8a3b}.choice.bad{background:#fde0e0;border-color:#c0392b}
+.hint{font-size:clamp(.9rem,2.3vmin,4rem);color:#5a6482;margin:1vmin 0}
+.overlay{position:absolute;inset:0;background:#fff;overflow:auto;padding:2.4vmin 4vmin;box-sizing:border-box;z-index:5}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:1vmin;margin:1.4vmin 0}
+.cell{min-height:max(3rem,7vmin);font-size:clamp(1rem,3vmin,5rem);border-radius:1vmin;border:2px solid #3a4a6b;background:#fff}
+.cell.done{background:#dce6ff}.cell.ok{background:#d6f5dd;border-color:#1f8a3b}.cell.bad{background:#fde0e0;border-color:#c0392b}.cell.cur{outline:4px solid #e0971b}
+table.sum{border-collapse:collapse;font-size:clamp(1rem,2.8vmin,5rem);margin:1vmin 0}.sum td,.sum th{border:1px solid #c9cfe0;padding:.5vmin 2vmin;text-align:center}
+h2{font-size:clamp(1.3rem,4vmin,7rem);margin:.6vmin 0}
+@media (max-width:900px),(orientation:portrait){.stage{grid-template-columns:1fr;grid-template-rows:auto 1fr}.pane+.pane{border-left:0;border-top:1px solid #d9dde8}.grid{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <section class="pane" id="left"></section>
+  <section class="pane" id="right"></section>
+</div>
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+var QUESTIONS=[{"id": "q1", "ch": 0, "m": 1, "t": "n", "p": "Calculate <span class=\"fr\"><i>1</i><b>2</b></span> + <span class=\"fr\"><i>1</i><b>3</b></span>.", "fig": "", "ex": "通分：3/6 + 2/6 = 5/6。", "kp": "分數加法（通分）", "a": "5/6"}, {"id": "q2", "ch": 0, "m": 1, "t": "n", "p": "Calculate (7 + 5) × [18 ÷ (5 − 2)].", "fig": "", "ex": "先做括號：7+5=12，5−2=3；18÷3=6；12×6=72。", "kp": "四則運算次序與括號", "a": "72"}, {"id": "q3", "ch": 0, "m": 2, "t": "n", "p": "Calculate <span class=\"fr\"><i>3</i><b>4</b></span> × (<span class=\"fr\"><i>5</i><b>6</b></span> − <span class=\"fr\"><i>1</i><b>3</b></span>) ÷ <span class=\"fr\"><i>9</i><b>16</b></span>.", "fig": "", "ex": "5/6−1/3=1/2；3/4×1/2=3/8；3/8÷9/16=3/8×16/9=2/3。", "kp": "分數乘除與括號運算", "a": "2/3"}, {"id": "q4", "ch": 0, "m": 1, "t": "n", "p": "Calculate 18 − 6 ÷ 3 + 2.", "fig": "", "ex": "先除後加減：6÷3=2；18−2+2=18。", "kp": "四則運算次序", "a": "18"}, {"id": "q5", "ch": 0, "m": 2, "t": "n", "p": "Calculate <span class=\"fr\"><i>5</i><b>6</b></span> − <span class=\"fr\"><i>1</i><b>4</b></span> ÷ <span class=\"fr\"><i>3</i><b>2</b></span>.", "fig": "", "ex": "先除：1/4 ÷ 3/2 = 1/4 × 2/3 = 1/6；5/6 − 1/6 = 4/6 = 2/3。", "kp": "分數四則運算次序", "a": "2/3"}, {"id": "q6", "ch": 1, "m": 1, "t": "n", "p": "Find the H.C.F. of 18 and 30.", "fig": "", "ex": "18=2×3²，30=2×3×5，公因數取 2×3=6。", "kp": "求 H.C.F.（最大公因數）", "a": "6"}, {"id": "q7", "ch": 1, "m": 1, "t": "n", "p": "Find the L.C.M. of 6, 8 and 12.", "fig": "", "ex": "6=2×3，8=2³，12=2²×3；取 2³×3=24。", "kp": "求 L.C.M.（最小公倍數）", "a": "24"}, {"id": "q8", "ch": 1, "m": 1, "t": "m", "p": "Which of the following numbers is divisible by 9?", "fig": "", "ex": "數字和是 9 的倍數才可被 9 整除：4+7+5+2=18 ✓；其餘 12、11、11 都不是。", "kp": "整除性測試（9 的倍數）", "o": ["3126", "4752", "5231", "6104"], "a": 1}, {"id": "q9", "ch": 1, "m": 2, "t": "n", "p": "Find the H.C.F. of 2<sup>2</sup> × 3<sup>3</sup> × 5 and 2 × 3<sup>2</sup> × 5<sup>2</sup>.", "fig": "", "ex": "各質因數取較小指數：2¹×3²×5¹ = 90。", "kp": "用質因數分解求 H.C.F.", "a": "90"}, {"id": "q10", "ch": 1, "m": 2, "t": "n", "p": "Find the L.C.M. of 2<sup>2</sup> × 3 × 7 and 2 × 3<sup>2</sup> × 5.", "fig": "", "ex": "各質因數取較大指數：2²×3²×5×7 = 1260。", "kp": "用質因數分解求 L.C.M.", "a": "1260"}, {"id": "q11", "ch": 1, "m": 3, "t": "n", "p": "Find the smallest positive integer <i>k</i> such that 360<i>k</i> is a perfect square.", "fig": "", "ex": "360=2³×3²×5。完全平方數每個質因數的指數都要是偶數，所以還要乘 2×5=10，得 3600=60²。", "kp": "完全平方數與質因數指數", "a": "10"}, {"id": "q12", "ch": 1, "m": 1, "t": "n", "p": "How many positive factors does 12 have?", "fig": "", "ex": "12 的正因數：1, 2, 3, 4, 6, 12，共 6 個。", "kp": "因數與倍數", "a": "6"}, {"id": "q13", "ch": 1, "m": 2, "t": "n", "p": "Two bells ring every 12 minutes and every 18 minutes respectively. They ring together at 9:00 a.m. After how many minutes will they next ring together?", "fig": "", "ex": "求 12 和 18 的 L.C.M.：12=2²×3，18=2×3²，L.C.M.=2²×3²=36 分鐘。", "kp": "L.C.M. 應用題", "a": "36"}, {"id": "q14", "ch": 1, "m": 3, "t": "n", "p": "The 4-digit number 3<i>a</i>56 is divisible by 9, where <i>a</i> is a digit. Find <i>a</i>.", "fig": "", "ex": "數字和 3 + a + 5 + 6 = 14 + a 必須是 9 的倍數；a 是數字，只有 a = 4（和為 18）。", "kp": "整除性測試（9）的逆向應用", "a": "4"}, {"id": "q15", "ch": 2, "m": 1, "t": "n", "p": "Calculate (−12) + (+5).", "fig": "", "ex": "−12 + 5 = −7。", "kp": "有向數加法", "a": "-7"}, {"id": "q16", "ch": 2, "m": 1, "t": "m", "p": "Which of the following numbers is the smallest?", "fig": "", "ex": "負數越負越小：−2.5 < −2.05 < −0.5 < 0。", "kp": "有向數大小比較", "o": ["−0.5", "−2.5", "−2.05", "0"], "a": 1}, {"id": "q17", "ch": 2, "m": 1, "t": "n", "p": "Calculate (−6) × (−7).", "fig": "", "ex": "負負得正：6×7=42。", "kp": "有向數乘法（負負得正）", "a": "42"}, {"id": "q18", "ch": 2, "m": 2, "t": "n", "p": "Calculate 15 − (−4) × 3.", "fig": "", "ex": "先乘後減：(−4)×3=−12；15−(−12)=15+12=27。", "kp": "有向數混合運算（先乘後減）", "a": "27"}, {"id": "q19", "ch": 2, "m": 2, "t": "n", "p": "Calculate [(−24) ÷ (+6)] − (−9).", "fig": "", "ex": "(−24)÷6=−4；−4−(−9)=−4+9=5。", "kp": "有向數除法與減負數", "a": "5"}, {"id": "q20", "ch": 2, "m": 2, "t": "n", "p": "The temperature is −6°C in the morning. It rises by 15°C at noon and then drops by 11°C at night. Find the temperature at night (in °C).", "fig": "", "ex": "−6+15−11 = 9−11 = −2。", "kp": "有向數應用題（溫度變化）", "a": "-2"}, {"id": "q21", "ch": 2, "m": 3, "t": "n", "p": "Calculate [(−18) + (−6)(−4)] ÷ (−3) − (−5) × 2.", "fig": "", "ex": "括號內：(−6)(−4)=24，−18+24=6；6÷(−3)=−2；(−5)×2=−10；−2−(−10)=−2+10=8。", "kp": "有向數四則混合運算", "a": "8"}, {"id": "q22", "ch": 2, "m": 1, "t": "n", "p": "Calculate (−15) − (−8).", "fig": "", "ex": "減去負數等於加上正數：−15 + 8 = −7。", "kp": "有向數減法", "a": "-7"}, {"id": "q23", "ch": 2, "m": 2, "t": "n", "p": "Calculate (−3) × (+8) + (−20) ÷ (−5).", "fig": "", "ex": "先乘除：−24 與 +4；−24 + 4 = −20。", "kp": "有向數乘除與加法混合運算", "a": "-20"}, {"id": "q24", "ch": 3, "m": 1, "t": "m", "p": "Express “subtract 5 from the product of <i>a</i> and <i>b</i>” as an algebraic expression.", "fig": "", "ex": "product of a and b = ab；subtract 5 from it = ab − 5。", "kp": "把文字描述寫成代數式", "o": ["5 − <i>ab</i>", "<i>ab</i> − 5", "<i>a</i> + <i>b</i> − 5", "(<i>a</i> − 5)<i>b</i>"], "a": 1}, {"id": "q25", "ch": 3, "m": 1, "t": "n", "p": "Find the value of 2<i>a</i> + 7 when <i>a</i> = −3.", "fig": "", "ex": "2(−3)+7 = −6+7 = 1。", "kp": "代入求值", "a": "1"}, {"id": "q26", "ch": 3, "m": 1, "t": "n", "p": "Write down the next term of the sequence 4, 9, 14, 19, …", "fig": "", "ex": "每項加 5，19+5=24。", "kp": "數列規律（找下一項）", "a": "24"}, {"id": "q27", "ch": 3, "m": 2, "t": "n", "p": "The general term of a sequence is <i>T<sub>n</sub></i> = 3<i>n</i><sup>2</sup> − 5. Find the 4th term.", "fig": "", "ex": "T₄ = 3(4²) − 5 = 48 − 5 = 43。", "kp": "由通項 Tₙ 求某一項", "a": "43"}, {"id": "q28", "ch": 3, "m": 2, "t": "m", "p": "Which of the following statements about the polynomial 7<i>x</i><sup>3</sup> − 4<i>x</i><sup>2</sup> + <i>x</i> − 9 is correct?", "fig": "", "ex": "x² 的係數是 −4；常數項是 −9；共 4 項；x 的係數是 1。", "kp": "多項式的項數、係數、常數項", "o": ["The constant term is 9.", "The coefficient of <i>x</i><sup>2</sup> is −4.", "The number of terms is 3.", "The coefficient of <i>x</i> is 0."], "a": 1}, {"id": "q29", "ch": 3, "m": 3, "t": "n", "p": "Given <i>P</i> = <span class=\"fr\"><i><i>a</i><sup>2</sup> − <i>b</i></i><b><i>c</i></b></span>. Find <i>P</i> when <i>a</i> = −4, <i>b</i> = −8 and <i>c</i> = −3.", "fig": "", "ex": "a² = 16；a² − b = 16 − (−8) = 24；P = 24 ÷ (−3) = −8。", "kp": "公式代入求值（含負數與平方）", "a": "-8"}, {"id": "q30", "ch": 3, "m": 2, "t": "n", "p": "The general term of a sequence is <i>T<sub>n</sub></i> = 5<i>n</i> − 2. Which term of the sequence is 43? (Find <i>n</i>.)", "fig": "", "ex": "5n − 2 = 43；5n = 45；n = 9。", "kp": "由通項求項數", "a": "9"}, {"id": "q31", "ch": 4, "m": 1, "t": "n", "p": "Solve <i>x</i> + 9 = 4.", "fig": "", "ex": "x = 4 − 9 = −5。", "kp": "一步方程（加減）", "a": "-5"}, {"id": "q32", "ch": 4, "m": 1, "t": "n", "p": "Solve 5<i>x</i> = −35.", "fig": "", "ex": "x = −35 ÷ 5 = −7。", "kp": "一步方程（乘除）", "a": "-7"}, {"id": "q33", "ch": 4, "m": 1, "t": "n", "p": "Solve 3<i>x</i> − 7 = 11.", "fig": "", "ex": "3x = 18，x = 6。", "kp": "兩步方程", "a": "6"}, {"id": "q34", "ch": 4, "m": 2, "t": "n", "p": "Solve 4(<i>x</i> − 3) = 2<i>x</i> + 6.", "fig": "", "ex": "4x − 12 = 2x + 6；2x = 18；x = 9。", "kp": "含括號的一元一次方程", "a": "9"}, {"id": "q35", "ch": 4, "m": 2, "t": "n", "p": "Solve <span class=\"fr\"><i><i>x</i> + 5</i><b>3</b></span> = <span class=\"fr\"><i>2<i>x</i> − 4</i><b>4</b></span>.", "fig": "", "ex": "交叉相乘：4(x+5)=3(2x−4)；4x+20=6x−12；32=2x；x=16。", "kp": "含分數的一元一次方程", "a": "16"}, {"id": "q36", "ch": 4, "m": 2, "t": "n", "p": "Peter has $<i>x</i>. Mary has $15 more than twice of Peter’s money. They have $99 in total. Find <i>x</i>.", "fig": "", "ex": "x + (2x + 15) = 99；3x = 84；x = 28。", "kp": "列方程解應用題", "a": "28"}, {"id": "q37", "ch": 4, "m": 3, "t": "n", "p": "Solve <span class=\"fr\"><i>2<i>x</i> − 1</i><b>3</b></span> − <span class=\"fr\"><i><i>x</i> + 2</i><b>4</b></span> = 1.", "fig": "", "ex": "兩邊乘 12：4(2x−1) − 3(x+2) = 12；8x−4−3x−6=12；5x=22；x=22/5（=4.4）。", "kp": "複雜分數方程", "a": "22/5"}, {"id": "q38", "ch": 4, "m": 1, "t": "n", "p": "Solve <span class=\"fr\"><i><i>x</i></i><b>4</b></span> = −3.", "fig": "", "ex": "x = −3 × 4 = −12。", "kp": "一步方程（乘除）", "a": "-12"}, {"id": "q39", "ch": 4, "m": 2, "t": "n", "p": "Solve 7 − 2(<i>x</i> + 1) = 3<i>x</i> − 10.", "fig": "", "ex": "7 − 2x − 2 = 3x − 10；5 − 2x = 3x − 10；15 = 5x；x = 3。", "kp": "含括號的方程（移項）", "a": "3"}, {"id": "q40", "ch": 4, "m": 3, "t": "n", "p": "Ben is 4 times as old as his son. In 6 years’ time, the sum of their ages will be 62. Find Ben’s present age.", "fig": "", "ex": "設兒子現在 s 歲，Ben 4s 歲：(4s+6)+(s+6)=62；5s=50；s=10；Ben = 40 歲。", "kp": "年齡應用題（列方程）", "a": "40"}, {"id": "q41", "ch": 5, "m": 1, "t": "m", "p": "An angle of 135° is a/an ＿＿＿＿.", "fig": "", "ex": "90° < 135° < 180°，是鈍角（obtuse angle）。", "kp": "角的分類（銳角、直角、鈍角、優角）", "o": ["obtuse angle", "acute angle", "right angle", "reflex angle"], "a": 0}, {"id": "q42", "ch": 5, "m": 1, "t": "n", "p": "In the figure, <i>AOB</i> is a straight line. Find <i>x</i>.", "fig": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"16\" role=\"img\"><line x1=\"20\" y1=\"130\" x2=\"300\" y2=\"130\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"160\" y1=\"130\" x2=\"100\" y2=\"30\" stroke=\"#222\" stroke-width=\"3\"/><circle cx=\"160\" cy=\"130\" r=\"4\"/><text x=\"8\" y=\"152\">A</text><text x=\"296\" y=\"152\">B</text><text x=\"156\" y=\"152\">O</text><text x=\"88\" y=\"24\">C</text><path d=\"M130 130 A30 30 0 0 1 138 110\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"98\" y=\"118\" fill=\"#c0392b\">65°</text><path d=\"M190 130 A30 30 0 0 0 175 104\" fill=\"none\" stroke=\"#1f6fd0\" stroke-width=\"2\"/><text x=\"196\" y=\"116\" fill=\"#1f6fd0\">x°</text><text x=\"190\" y=\"165\" font-size=\"12\" fill=\"#777\">(not drawn to scale)</text></svg>", "ex": "直線上的角和為 180°：x = 180 − 65 = 115。", "kp": "直線上的角（和為 180°）", "a": "115"}, {"id": "q43", "ch": 5, "m": 2, "t": "n", "p": "Find the value of <i>x</i> in the figure.", "fig": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"16\" role=\"img\"><polygon points=\"40,140 280,140 130,25\" fill=\"#eef3ff\" stroke=\"#222\" stroke-width=\"3\"/><text x=\"22\" y=\"158\">A</text><text x=\"276\" y=\"158\">B</text><text x=\"126\" y=\"18\">C</text><text x=\"58\" y=\"132\" fill=\"#c0392b\">(x+10)°</text><text x=\"212\" y=\"132\" fill=\"#1f6fd0\">2x°</text><text x=\"112\" y=\"58\" fill=\"#2a7a2a\">50°</text><text x=\"200\" y=\"166\" font-size=\"12\" fill=\"#777\">(not drawn to scale)</text></svg>", "ex": "三角形內角和 180°：(x+10) + 2x + 50 = 180；3x + 60 = 180；x = 40。", "kp": "三角形內角和", "a": "40"}, {"id": "q44", "ch": 5, "m": 2, "t": "n", "p": "Express <span class=\"fr\"><i>3</i><b>8</b></span> of a straight angle in degrees.", "fig": "", "ex": "180° × 3/8 = 67.5°。", "kp": "用平角的分數求角度", "a": "135/2"}, {"id": "q45", "ch": 5, "m": 3, "t": "n", "p": "In the figure, <i>BCF</i> is a straight line. Find ∠<i>BAC</i> (in degrees).", "fig": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"16\" role=\"img\"><line x1=\"20\" y1=\"140\" x2=\"305\" y2=\"140\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"20\" y1=\"140\" x2=\"120\" y2=\"25\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"120\" y1=\"25\" x2=\"200\" y2=\"140\" stroke=\"#222\" stroke-width=\"3\"/><text x=\"6\" y=\"160\">B</text><text x=\"112\" y=\"18\">A</text><text x=\"196\" y=\"160\">C</text><text x=\"296\" y=\"160\">F</text><text x=\"46\" y=\"132\" fill=\"#c0392b\">70°</text><text x=\"212\" y=\"128\" fill=\"#1f6fd0\">125°</text><text x=\"108\" y=\"62\" fill=\"#2a7a2a\">?</text><text x=\"230\" y=\"30\" font-size=\"12\" fill=\"#777\">(not drawn to scale)</text></svg>", "ex": "∠ACB = 180° − 125° = 55°（直線上的角）；∠BAC = 180° − 70° − 55° = 55°（三角形內角和）。", "kp": "三角形內角和與直線上的角（綜合）", "a": "55"}, {"id": "q46", "ch": 5, "m": 2, "t": "m", "p": "Which of the following solids has a uniform cross section?", "fig": "", "ex": "棱柱沿長度方向切出的截面處處相同（uniform cross section）；圓錐、棱錐、球體的截面大小會變。", "kp": "棱柱與均勻截面", "o": ["Cone", "Square pyramid", "Sphere", "Triangular prism"], "a": 3}, {"id": "q47", "ch": 5, "m": 2, "t": "n", "p": "In the figure, <i>AOB</i> is a straight line. Find <i>x</i>.", "fig": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"16\" role=\"img\"><line x1=\"20\" y1=\"130\" x2=\"300\" y2=\"130\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"160\" y1=\"130\" x2=\"85\" y2=\"45\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"160\" y1=\"130\" x2=\"235\" y2=\"40\" stroke=\"#222\" stroke-width=\"3\"/><circle cx=\"160\" cy=\"130\" r=\"4\"/><text x=\"8\" y=\"152\">A</text><text x=\"296\" y=\"152\">B</text><text x=\"156\" y=\"152\">O</text><text x=\"72\" y=\"40\">C</text><text x=\"236\" y=\"34\">D</text><text x=\"104\" y=\"112\" fill=\"#c0392b\">2x°</text><text x=\"150\" y=\"86\" fill=\"#1f6fd0\">(x+10)°</text><text x=\"212\" y=\"118\" fill=\"#2a7a2a\">20°</text><text x=\"190\" y=\"165\" font-size=\"12\" fill=\"#777\">(not drawn to scale)</text></svg>", "ex": "直線上的角和為 180°：2x + (x+10) + 20 = 180；3x + 30 = 180；x = 50。", "kp": "直線上的角（含代數）", "a": "50"}, {"id": "q48", "ch": 10, "m": 2, "t": "m", "p": "Simplify (5<i>x</i><sup>2</sup> − 3<i>x</i> + 4) − (2<i>x</i><sup>2</sup> − 7<i>x</i> − 1).", "fig": "", "ex": "去括號時整個括號變號：5x²−3x+4−2x²+7x+1 = 3x²+4x+5。", "kp": "多項式的加減（去括號變號）", "o": ["3<i>x</i><sup>2</sup> − 10<i>x</i> + 3", "3<i>x</i><sup>2</sup> + 4<i>x</i> + 5", "3<i>x</i><sup>2</sup> + 4<i>x</i> + 3", "7<i>x</i><sup>2</sup> − 10<i>x</i> + 3"], "a": 1}, {"id": "q49", "ch": 10, "m": 2, "t": "m", "p": "Expand (<i>x</i> + 4)(<i>x</i> − 3).", "fig": "", "ex": "x² − 3x + 4x − 12 = x² + x − 12。", "kp": "兩項式乘法展開", "o": ["<i>x</i><sup>2</sup> + <i>x</i> − 12", "<i>x</i><sup>2</sup> − <i>x</i> − 12", "<i>x</i><sup>2</sup> + 7<i>x</i> − 12", "<i>x</i><sup>2</sup> + <i>x</i> + 12"], "a": 0}, {"id": "q50", "ch": 10, "m": 3, "t": "m", "p": "Simplify (2<i>a</i><sup>2</sup><i>b</i>)<sup>3</sup> ÷ (4<i>a</i><sup>4</sup><i>b</i>).", "fig": "", "ex": "(2a²b)³ = 8a⁶b³；8a⁶b³ ÷ 4a⁴b = 2a²b²。", "kp": "指數定律（積、商、冪）", "o": ["2<i>a</i><sup>3</sup><i>b</i><sup>2</sup>", "4<i>a</i><sup>2</sup><i>b</i><sup>2</sup>", "2<i>a</i><sup>2</sup><i>b</i>", "2<i>a</i><sup>2</sup><i>b</i><sup>2</sup>"], "a": 3}, {"id": "q51", "ch": 10, "m": 3, "t": "m", "p": "Expand and simplify (2<i>x</i> + 3)(<i>x</i> − 4) − (<i>x</i> − 1)<sup>2</sup>.", "fig": "", "ex": "(2x+3)(x−4)=2x²−5x−12；(x−1)²=x²−2x+1；相減：x²−3x−13。", "kp": "展開並化簡（含完全平方）", "o": ["<i>x</i><sup>2</sup> − 7<i>x</i> − 11", "<i>x</i><sup>2</sup> − 3<i>x</i> − 11", "<i>x</i><sup>2</sup> − 3<i>x</i> − 13", "3<i>x</i><sup>2</sup> − 7<i>x</i> − 11"], "a": 2}, {"id": "q52", "ch": 10, "m": 3, "t": "n", "p": "Find the coefficient of <i>x</i><sup>2</sup> in the expansion of (<i>x</i><sup>2</sup> − 3<i>x</i> + 2)(2<i>x</i> + 5).", "fig": "", "ex": "x² 項來自 x²×5 = 5x² 和 (−3x)(2x) = −6x²，係數 5 − 6 = −1。", "kp": "展開式中某項的係數", "a": "-1"}, {"id": "q53", "ch": 10, "m": 1, "t": "m", "p": "Simplify 6<i>y</i> − 2<i>y</i> + 3<i>y</i>.", "fig": "", "ex": "同類項相加減：(6−2+3)y = 7y。", "kp": "合併同類項", "o": ["7<i>y</i>", "11<i>y</i>", "5<i>y</i>", "7<i>y</i><sup>2</sup>"], "a": 0}, {"id": "q54", "ch": 10, "m": 2, "t": "m", "p": "Simplify (3<i>a</i><sup>2</sup><i>b</i>)(−2<i>ab</i><sup>3</sup>).", "fig": "", "ex": "係數 3×(−2)=−6；a²×a=a³；b×b³=b⁴。", "kp": "單項式乘法與指數定律", "o": ["−6<i>a</i><sup>2</sup><i>b</i><sup>3</sup>", "6<i>a</i><sup>3</sup><i>b</i><sup>4</sup>", "−5<i>a</i><sup>3</sup><i>b</i><sup>4</sup>", "−6<i>a</i><sup>3</sup><i>b</i><sup>4</sup>"], "a": 3}, {"id": "q55", "ch": 10, "m": 3, "t": "n", "p": "Find the coefficient of <i>x</i> in the expansion of (2<i>x</i> − 3)(<i>x</i> + 4) − (<i>x</i> − 2)(<i>x</i> + 5).", "fig": "", "ex": "(2x−3)(x+4)=2x²+5x−12；(x−2)(x+5)=x²+3x−10；相減得 x²+2x−2，x 的係數是 2。", "kp": "多項式展開與相減（找某項係數）", "a": "2"}];
+var N=QUESTIONS.length, TOTAL_SEC=3600;
+var CH={0:"Ch0 基本算術",1:"Ch1 基本數學",2:"Ch2 有向數",3:"Ch3 代數入門",4:"Ch4 一元一次方程",5:"Ch5 幾何入門",10:"Ch10 多項式"};
+var i=-1, ans=[], remain=TOTAL_SEC, submitted=false, overlay=false, confirming=false, timer=null;
+for(var z=0;z<N;z++)ans.push(null);
+function $(id){return document.getElementById(id);}
+function plain(h){return elhText(String(h).replace(/<span class="fr"><i>(.*?)<\/i><b>(.*?)<\/b><\/span>/g,"($1)/($2)"));}
+function val(s){
+  s=String(s).replace(/−/g,"-").replace(/\s/g,"");
+  if(s===""||s==="-")return NaN;
+  if(s.indexOf("/")>=0){var p=s.split("/");if(p.length!==2||p[1]===""||p[1]==="-")return NaN;var a=parseFloat(p[0]),b=parseFloat(p[1]);return (isNaN(a)||isNaN(b)||b===0)?NaN:a/b;}
+  return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?parseFloat(s):NaN;
+}
+function isRight(k){
+  var q=QUESTIONS[k],v=ans[k];
+  if(v==null||v==="")return false;
+  if(q.t==="m")return v===q.a;
+  var x=val(v),y=val(q.a);
+  return !isNaN(x)&&Math.abs(x-y)<1e-6;
+}
+function answered(k){return ans[k]!=null&&ans[k]!=="";}
+function fmt(s){return String(s).replace(/-/g,"−");}
+function mmss(t){t=Math.abs(t);var m=Math.floor(t/60),s=t%60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+function timerText(){return remain>=0?"⏱ 剩餘 "+mmss(remain):"⏱ 已超時 "+mmss(remain);}
+function elhState(){ if(i<0||submitted)return; elhReport({type:"state",data:{i:i,a:ans,t:remain}}); }
+
+function startTimer(){
+  if(timer||submitted)return;
+  timer=setInterval(function(){
+    remain--; var el=$("timer"); if(el){el.textContent=timerText();el.className="timer"+(remain<300?" low":"");}
+  },1000);
+}
+function submit(){
+  if(submitted)return;
+  submitted=true; clearInterval(timer); timer=null; overlay=true; confirming=false;
+  for(var k=0;k<N;k++){
+    var q=QUESTIONS[k],v=ans[k],has=answered(k);
+    elhReport({type:"answer",q:q.id,choice:has?v:null,correct:isRight(k),text:plain(q.p),
+      picked:has?(q.t==="m"?plain(q.o[v]):String(v)):null,answer:q.t==="m"?plain(q.o[q.a]):String(q.a)});
+  }
+  render();
+}
+
+function renderCover(){
+  $("left").innerHTML='<h2>中一數學 第一次考試模擬卷</h2>'+
+   '<table class="sum"><tr><th>範圍</th><td style="text-align:left">Ch0 基本算術、Ch1 基本數學、Ch2 有向數、Ch3 代數入門、Ch4 一元一次方程、Ch5 幾何入門、Ch10 多項式運算</td></tr>'+
+   '<tr><th>時間</th><td style="text-align:left">1 小時（開始後倒數；超時不會自動交卷，只會顯示超出的時間）</td></tr>'+
+   '<tr><th>題數</th><td style="text-align:left">共 '+N+' 題：選擇題與填答題（用頁內數字鍵盤輸入答案）</td></tr>'+
+   '<tr><th>計分</th><td style="text-align:left">全卷 100 分，每題的分數顯示在題目上方</td></tr></table>'+
+   '<div class="hint">過程中不顯示對錯；可隨時用「題目表」跳題，交卷後才會看到分數、答案和講解。計算可使用草稿紙。</div>';
+  $("right").innerHTML='<button class="btn pri" id="startBtn" type="button" style="width:100%;margin-top:2vmin">開始作答</button><div class="hint">按下後開始倒數 60 分鐘。</div>';
+}
+function renderOverlay(){
+  var h='<div class="navrow"><button class="btn" data-act="closeov" type="button">'+(i<0?"返回":"返回題目")+'</button>';
+  if(submitted)h+='<button class="btn pri" data-act="restart" type="button">重新考試（回到首頁）</button>';
+  if(!submitted)h+='<button class="btn pri" data-act="submit" type="button">'+(confirming?("還有 "+ans.filter(function(v,k){return !answered(k);}).length+" 題未答，再按一次確定交卷"):"交卷")+'</button>';
+  h+='</div>';
+  if(submitted){
+    var sc=0,tot=0,byC={};
+    QUESTIONS.forEach(function(q,k){var ok=isRight(k);tot+=q.m;(byC[q.ch]=byC[q.ch]||[0,0])[1]++;if(ok){sc+=q.m;byC[q.ch][0]++;}});
+    h+='<h2>成績：'+sc+' / '+tot+'（'+Math.round(sc/tot*100)+'%）</h2><div class="res">答對 '+QUESTIONS.filter(function(q,k){return isRight(k);}).length+' / '+N+' 題</div>';
+    h+='<table class="sum"><tr><th>章節</th><th>答對題數</th></tr>';
+    Object.keys(byC).forEach(function(c){h+='<tr><td>'+CH[c]+'</td><td>'+byC[c][0]+' / '+byC[c][1]+'</td></tr>';});
+    h+='</table><div class="hint">下面按題號逐題檢討：綠＝答對、紅＝答錯或未答。</div>';
+  }else{
+    h+='<h2>題目表</h2><div class="hint">藍色＝已作答；橙框＝目前題目。（'+timerText().replace("⏱ ","")+'）。</div>';
+  }
+  h+='<div class="grid">';
+  for(var k=0;k<N;k++){
+    var c="cell"+(submitted?(isRight(k)?" ok":" bad"):(answered(k)?" done":""))+(k===i?" cur":"");
+    h+='<button type="button" class="'+c+'" data-go="'+k+'">'+(k+1)+'</button>';
+  }
+  h+='</div>';
+  var ov=$("ov"); if(!ov){ov=document.createElement("div");ov.id="ov";ov.className="overlay";$("stage").appendChild(ov);}
+  ov.innerHTML=h;
+}
+function render(){
+  var ov=$("ov"); if(!overlay&&ov)ov.remove();
+  if(i<0&&!submitted){renderCover(); if(overlay)renderOverlay(); return;}
+  if(i<0)i=0;
+  var q=QUESTIONS[i],has=answered(i),v=ans[i];
+  var L='<div class="meta"><span>第 '+(i+1)+' / '+N+' 題</span><span class="tag">'+q.m+' 分</span>'+(submitted?'':'<span class="timer'+(remain<300?" low":"")+'" id="timer">'+timerText()+'</span>')+'</div>';
+  L+='<div class="stem">'+q.p+'</div>'+(q.fig?'<div class="fig">'+q.fig+'</div>':'');
+  var R='<div class="navrow"><button class="btn" data-act="prev" type="button"'+(i===0?" disabled":"")+'>◀ 上一題</button><button class="btn" data-act="grid" type="button">題目表</button><button class="btn" data-act="next" type="button"'+(i===N-1?" disabled":"")+'>下一題 ▶</button></div>';
+  if(q.t==="m"){
+    q.o.forEach(function(o,n){
+      var c="choice";
+      if(submitted){if(n===q.a)c+=" ok";else if(n===v)c+=" bad";}else if(n===v)c+=" sel";
+      R+='<button type="button" class="'+c+'" data-opt="'+n+'"><b>'+"ABCD".charAt(n)+".</b> "+o+'</button>';
+    });
+  }else{
+    var cls="display"+(has?"":" empty")+(submitted?(isRight(i)?" ok":" bad"):"");
+    R+='<div class="'+cls+'" id="disp">'+(has?fmt(v):"在此輸入答案")+'</div>';
+    if(!submitted){
+      R+='<div class="pad">';
+      ["7","8","9","⌫","4","5","6","−","1","2","3","/","0","."].forEach(function(k){R+='<button type="button" class="key" data-key="'+k+'">'+k+'</button>';});
+      R+='<button type="button" class="key w2" data-key="C">清除</button></div><div class="hint">答案可用整數、小數或分數（例如 −3、2.5、7/10）。</div>';
+    }
+  }
+  if(submitted){
+    L+='<div class="res">'+(isRight(i)?"✅ 答對":(has?"❌ 答錯":"⬜ 未作答"))+'　你的答案：'+(has?(q.t==="m"?plain(q.o[v]):fmt(v)):"（未答）")+'　正確答案：'+(q.t==="m"?q.o[q.a]:fmt(q.a))+'</div><div class="explain"><b>章節：</b>'+CH[q.ch]+'<br><b>考點：</b>'+q.kp+'<br><br>'+q.ex+'</div>';
+  }
+  $("left").innerHTML=L; $("right").innerHTML=R;
+  if(overlay)renderOverlay();
+  elhState();
+}
+document.addEventListener("click",function(e){
+  var t=e.target; if(t.closest)t=t.closest("button")||t;
+  if(!t||!t.getAttribute)return;
+  if(t.id==="startBtn"){i=0;startTimer();render();return;}
+  var act=t.getAttribute("data-act"),go=t.getAttribute("data-go"),opt=t.getAttribute("data-opt"),key=t.getAttribute("data-key");
+  if(go!=null){i=+go;overlay=false;confirming=false;render();return;}
+  if(act==="restart"){for(var z=0;z<N;z++)ans[z]=null;i=-1;remain=TOTAL_SEC;submitted=false;overlay=false;confirming=false;clearInterval(timer);timer=null;render();return;}
+  if(act==="grid"){overlay=true;confirming=false;render();return;}
+  if(act==="closeov"){overlay=false;confirming=false;render();return;}
+  if(act==="prev"&&i>0){i--;render();return;}
+  if(act==="next"&&i<N-1){i++;render();return;}
+  if(act==="submit"){if(!confirming){confirming=true;render();}else submit();return;}
+  if(opt!=null&&!submitted){ans[i]=(ans[i]===+opt?null:+opt);render();return;}
+  if(key!=null&&!submitted){
+    var cur=(typeof ans[i]==="string")?ans[i]:"";
+    if(key==="C")cur="";
+    else if(key==="⌫")cur=cur.slice(0,-1);
+    else if(key==="−"){cur=cur.charAt(0)==="-"?cur.slice(1):"-"+cur;}
+    else if(key==="."){if(cur.split("/").pop().indexOf(".")<0&&cur.length<14)cur+=".";}
+    else if(key==="/"){if(cur.indexOf("/")<0&&cur!==""&&cur!=="-"&&cur.length<14)cur+="/";}
+    else if(cur.length<14)cur+=key;
+    ans[i]=cur===""?null:cur;
+    $("disp").className="display"+(cur===""?" empty":""); $("disp").textContent=cur===""?"在此輸入答案":fmt(cur);
+    elhState();
+  }
+});
+elhReport({type:"init",total:N});
+render();
+window.addEventListener("message",function(e){
+  var m=e.data;
+  if(!m||m.elh!==1||m.type!=="restore"||e.source!==window.parent)return;
+  var d=m.data||{};
+  if(typeof d.i!=="number"||d.i<0||d.i>=N||!Array.isArray(d.a)||d.a.length!==N)return;
+  i=d.i; ans=d.a.map(function(v,k){var q=QUESTIONS[k];return (q.t==="m"?(typeof v==="number"?v:null):(typeof v==="string"?v:null));});
+  if(typeof d.t==="number"&&d.t>=-86400&&d.t<=TOTAL_SEC)remain=d.t;
+  overlay=false; startTimer(); render();   // 還原時不重報 answer / init
+});
+</script>
+</body>
+</html>
