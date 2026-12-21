@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>中一英文 錯題訓練（分章挑戰）</title>
+<style>
+:root{--c:#2f7de1;--cs:#e8f1ff}
+html,body{height:100%;margin:0}
+body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;touch-action:manipulation;background:#f3f5fb;color:#1a1a1a}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+.stage{position:relative;height:100%;display:grid;grid-template-columns:55% 45%;min-height:0}
+.stage.hubv{grid-template-columns:36% 64%}
+.pane{min-height:0;overflow:auto;padding:2.2vmin 3vmin;box-sizing:border-box}
+#left{background:linear-gradient(160deg,var(--cs) 0%,#fff 60%)}
+.pane+.pane{border-left:1px solid #d9dde8;background:#fff}
+.meta{font-size:clamp(1rem,2.3vmin,6rem);color:#5a6482;display:flex;gap:1.2vmin;flex-wrap:wrap;align-items:center}
+.tag{border-radius:2vmin;padding:.2em .9em;background:var(--c);color:#fff;font-size:.95em}
+.badge{border-radius:2vmin;padding:.15em .8em;background:#fff;border:2px solid var(--c);color:var(--c);font-size:.9em;font-weight:700}
+.prev{border-radius:2vmin;padding:.15em .7em;background:#fff1d6;color:#a35f00;font-size:.85em}
+.streak{color:#e2541b;font-weight:700}
+.stem{font-size:clamp(1.2rem,4vmin,8rem);line-height:1.5;margin:1.6vmin 0;font-weight:600}
+.stem i{color:var(--c);font-style:normal;border-bottom:.12em solid var(--c)}
+.box{font-size:clamp(.95rem,2.3vmin,5rem);line-height:1.5;border-radius:1.2vmin;padding:1vmin 1.6vmin;margin-top:1vmin}
+.box h4{margin:0 0 .3vmin;font-size:1em}
+.box.kp{background:#e8f1ff}.box.ex{background:#e9f8ee}.box.tip{background:#fdeee6}.box.why{background:#fde0e0}.box.hint{background:#fff6cf}
+.banner{font-size:clamp(1.1rem,3vmin,6rem);font-weight:700;margin:.4vmin 0;animation:pop .35s ease-out}
+.banner.ok{color:#1f8a3b}.banner.bad{color:#c0392b}.banner.skip{color:#5a6482}
+@keyframes pop{0%{transform:scale(.8);opacity:.2}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.sub{font-size:clamp(1rem,2.5vmin,5rem);margin:.4vmin 0}
+.btn{min-height:max(3rem,7vmin);font-size:clamp(1rem,2.9vmin,6rem);border-radius:1.2vmin;border:2px solid var(--c);background:#fff;color:#1a1a1a;padding:0 1.6vmin;box-sizing:border-box}
+.btn.pri{background:var(--c);color:#fff}.btn[disabled]{opacity:.35}
+.navrow,.subrow{display:flex;gap:1.1vmin;margin-bottom:1.2vmin}.navrow .btn,.subrow .btn{flex:1;min-width:0}
+.choice{box-sizing:border-box;display:flex;align-items:center;gap:.5em;width:100%;text-align:left;min-height:max(3rem,7vmin);font-size:clamp(1rem,3vmin,6rem);margin:.7vmin 0;padding:1vmin 2vmin;border-radius:1.2vmin;border:2px solid var(--c);background:#fff;color:#1a1a1a}
+.choice.sel{background:var(--cs);box-shadow:inset 0 0 0 2px var(--c)}
+.choice.ok{background:#d6f5dd;border-color:#1f8a3b}.choice.bad{background:#fde0e0;border-color:#c0392b}.choice.miss{background:#fff3cd;border-color:#e0971b}
+.choice small{margin-left:auto;color:#5a6482;white-space:nowrap;font-size:.8em}
+.pool{display:grid;grid-template-columns:1fr 1fr;gap:1vmin;margin-top:.8vmin}.pool .choice{margin:0}
+.pool.letters{grid-template-columns:repeat(4,1fr)}.pool.letters .choice{justify-content:center;font-size:clamp(1.2rem,4vmin,7rem);padding:0}
+.hintline{font-size:clamp(.9rem,2.1vmin,4rem);color:#5a6482;margin:.8vmin 0}
+.bins{display:grid;gap:1.4vmin;margin-top:1.2vmin}
+.bin{box-sizing:border-box;border:3px dashed var(--c);border-radius:1.4vmin;background:#fff;min-height:max(8rem,17vmin);padding:1vmin 1.2vmin}
+.bin.tgt{border-style:solid;background:var(--cs);box-shadow:0 0 0 .5vmin #e0971b}
+.bh{font-weight:700;font-size:clamp(1rem,2.8vmin,6rem);color:var(--c);margin-bottom:.8vmin}
+.chip{box-sizing:border-box;display:inline-flex;align-items:center;margin:.4vmin .6vmin .4vmin 0;min-height:max(3rem,6.4vmin);padding:.6vmin 1.6vmin;font-size:clamp(1rem,2.8vmin,6rem);border-radius:1.2vmin;border:2px solid var(--c);background:#fff;color:#1a1a1a;line-height:1.4}
+.chip.ok{background:#d6f5dd;border-color:#1f8a3b}.chip.bad{background:#fde0e0;border-color:#c0392b}
+.toks{display:flex;flex-wrap:wrap;gap:.6vmin;margin-top:1vmin}
+.tok{box-sizing:border-box;min-height:max(3rem,7vmin);padding:.6vmin 1.4vmin;font-size:clamp(1.1rem,3.6vmin,7rem);border-radius:1.2vmin;border:2px solid transparent;background:#fff;color:#1a1a1a;box-shadow:0 .3vmin .8vmin #0002}
+.tok.sel{border-color:#c0392b;background:#fde0e0}.tok.fix{border-color:#1f8a3b;background:#d6f5dd}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:max(3rem,7vmin);min-height:max(3rem,7vmin);margin:.4vmin;border-radius:1.2vmin;border:3px dashed var(--c);background:#fff;font-size:clamp(1.2rem,4.2vmin,7rem);font-weight:700;color:var(--c);padding:0 1vmin;box-sizing:border-box}
+.slot.fill{border-style:solid}
+.slot.ok{background:#d6f5dd;border-color:#1f8a3b;color:#1f8a3b}.slot.bad{background:#fde0e0;border-color:#c0392b;color:#c0392b}
+.seq{display:flex;flex-wrap:wrap;margin-top:1vmin;min-height:max(4rem,12vmin);align-content:flex-start}
+.pairs{display:grid;gap:1vmin;margin-top:1vmin}
+.pi{box-sizing:border-box;width:100%;text-align:left;min-height:max(3rem,7vmin);font-size:clamp(1rem,3vmin,6rem);padding:1vmin 2vmin;border-radius:1.2vmin;border:2px solid var(--c);background:#fff;color:#1a1a1a}
+.pi.sel{background:var(--cs);box-shadow:inset 0 0 0 2px var(--c)}.pi.done{opacity:.95;border-color:#1f8a3b;background:#d6f5dd}.pi.flash{animation:shake .3s;border-color:#c0392b;background:#fde0e0}
+@keyframes shake{25%{transform:translateX(-.8vmin)}75%{transform:translateX(.8vmin)}}
+.say{min-height:max(3rem,9vmin);font-size:clamp(1.2rem,4vmin,7rem);border-radius:1.6vmin;border:3px solid var(--c);background:var(--cs);padding:0 3vmin}
+/* hub */
+.title{font-size:clamp(1.5rem,5.4vmin,10rem);font-weight:800;margin:.6vmin 0;color:#1a2a4a}
+.ring{width:22vmin;height:22vmin;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:1.2vmin 0;background:conic-gradient(#2e9e5b calc(var(--p)*1%),#e3e7f1 0)}
+.ring span{width:16vmin;height:16vmin;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(1rem,3.2vmin,6rem);font-weight:800}
+.ring small{font-size:.55em;font-weight:400;color:#5a6482}
+.chg{display:grid;grid-template-columns:1fr 1fr;gap:1.4vmin}
+.chb{box-sizing:border-box;text-align:left;border:0;border-radius:1.8vmin;padding:1.6vmin 2vmin;color:#fff;background:linear-gradient(135deg,var(--cc),color-mix(in srgb,var(--cc) 70%,#000));box-shadow:0 .6vmin 1.4vmin #0003;min-height:max(6rem,19vmin);position:relative}
+.chb .em{font-size:clamp(1.8rem,6vmin,10rem);line-height:1}
+.chb b{display:block;font-size:clamp(1.1rem,3.2vmin,6rem);margin-top:.4vmin}
+.chb small{display:block;font-size:clamp(.85rem,2vmin,4rem);opacity:.9}
+.chb .pg{height:1.1vmin;border-radius:1vmin;background:#fff4;margin-top:.8vmin;overflow:hidden}.chb .pg i{display:block;height:100%;background:#fff}
+.chb .st{position:absolute;right:2vmin;top:1.4vmin;font-size:clamp(1rem,3vmin,6rem);letter-spacing:.1em}
+.fcs{display:grid;grid-template-columns:1fr 1fr;gap:1.2vmin;margin-top:1vmin}
+.fc{border:0;background:none;padding:0;perspective:90vmin;min-height:max(5rem,15vmin)}
+.fci{display:grid;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;border-radius:1.6vmin;display:flex;align-items:center;justify-content:center;text-align:center;padding:1vmin 1.4vmin;box-sizing:border-box;font-size:clamp(.95rem,2.6vmin,5rem);line-height:1.4}
+.face.f{background:var(--c);color:#fff;font-weight:700;font-size:clamp(1.1rem,3.2vmin,6rem)}
+.face.b{background:#fff;border:3px solid var(--c);transform:rotateY(180deg)}
+.big{font-size:clamp(2.5rem,12vmin,20rem);line-height:1.15;margin-top:1vmin}
+.overlay{position:absolute;inset:0;background:#fff;overflow:auto;padding:2.4vmin 4vmin;box-sizing:border-box;z-index:5}
+.gt{font-size:clamp(1rem,2.8vmin,5rem);font-weight:700;margin:1.6vmin 0 .4vmin;color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:1vmin;margin:.6vmin 0}
+.cell{min-height:max(3rem,7vmin);font-size:clamp(1rem,3vmin,5rem);border-radius:1vmin;border:2px solid var(--c);background:#fff}
+.cell.ok{background:#d6f5dd;border-color:#1f8a3b}.cell.bad{background:#fde0e0;border-color:#c0392b}.cell.skip{background:#e9ebf2}.cell.cur{outline:4px solid #e0971b}
+h2{font-size:clamp(1.3rem,4vmin,7rem);margin:.6vmin 0}
+table.sum{border-collapse:collapse;font-size:clamp(1rem,2.5vmin,5rem);margin:1vmin 0}.sum td,.sum th{border:1px solid #c9cfe0;padding:.5vmin 1.6vmin;text-align:left;vertical-align:top}
+@media (max-width:900px),(orientation:portrait){.stage,.stage.hubv{grid-template-columns:1fr;grid-template-rows:auto 1fr}.pane+.pane{border-left:0;border-top:1px solid #d9dde8}.grid{grid-template-columns:repeat(6,1fr)}.pool{grid-template-columns:1fr}.pool.letters{grid-template-columns:repeat(4,1fr)}.chg{grid-template-columns:1fr}.fcs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <section class="pane" id="left"></section>
+  <section class="pane" id="right"></section>
+</div>
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+var CH=[{"n":"外貌詞彙","sub":"Looks","e":"👀","col":"#2f7de1","desc":"描述人的樣子：臉型、頭髮、身形，還有 fair／dark／pale 這三個膚色與髮色的字。","mist":"把 round、curly、lean 這些外貌詞當成性格詞亂猜；fair／dark／pale 描述哪些部位也常混淆。","tip":"看到 <b>hair／face／body<\/b> 就想外貌詞；看到「做事、對人」才想性格詞。<b>fair＝hair and skin；pale＝eyes and skin；dark＝eyes, hair and skin。<\/b>","cards":[["round face","圓臉（像圓圈）"],["lean","精瘦（瘦但健康）<br>比 skinny 更得體"],["plump","圓胖、豐滿"],["curly hair","捲髮"],["fair","形容 hair 和 skin<br>（淺色、白皙）"],["pale","形容 eyes 和 skin<br>（淺、蒼白）"],["dark","形容 eyes, hair 和 skin<br>（深色）"],["narrow","窄的、長而窄"]]},{"n":"性格詞彙","sub":"Personality","e":"🌟","col":"#f08c1a","desc":"描述人的性格：好勝、愛冒險、自信、慷慨、精力充沛、內向、外向。","mist":"題目說的是「做事、對人」，卻選了 curly、round、dark 這類外貌詞來猜。","tip":"先看句子在說<b>做了什麼<\/b>（行為），再配性格詞；性格詞不會是 curly、round、dark、narrow 這些外貌詞。","cards":[["competitive","好勝的<br>想在比賽中贏"],["adventurous","愛冒險的<br>愛嘗試新事物"],["confident","有自信的<br>相信自己"],["generous","慷慨的<br>樂於分享、幫助人"],["energetic","精力充沛的"],["introverted","內向的<br>喜歡安靜、獨處"],["outgoing","外向的<br>愛交朋友"],["fair","公平的（性格）<br>也可形容髮色、膚色"]]},{"n":"冠詞 a／an／the","sub":"Articles","e":"🅰️","col":"#2e9e5b","desc":"a、an、the 的用法：看<b>發音<\/b>決定 a 或 an；第二次提到或獨一無二用 the。","mist":"honest 和 unique 的 a／an 選錯；介紹人物時誤用 the；把 a 放在複數名詞前（a pale eyes）。","tip":"<b>看發音，不看字母<\/b>：honest、hour 以元音發音開頭 → an；unique、university 以 /juː/ 開頭 → a。第一次介紹用 a／an，再提到才用 the。","cards":[["a ＋ 輔音發音","a book, a unique style<br>a university"],["an ＋ 元音發音","an apple, an hour<br>an honest student"],["the：第二次提到","I see a dog.<br>The dog is big."],["the：獨一無二","the sun, the moon<br>the centre of attention"],["複數名詞","pale eyes（不加 a）"],["不可數名詞","dark hair（不加 a）"]]},{"n":"代詞與詞性","sub":"Pronouns & Parts of speech","e":"🔤","col":"#8a4fd6","desc":"人稱代詞（I／me／my／mine）與詞性（noun、verb、adjective、adverb、preposition、pronoun）。","mist":"I see <b>I<\/b> every day（應為 them）；She's 寫成 Hers；for 當成代詞、call 當成名詞。","tip":"<b>動詞後面用賓格<\/b>（me, him, her, them）；<b>做主語用主格<\/b>（I, she, they）。詞性要看它在句子裡<b>做什麼<\/b>，同一個字可以有兩種詞性。","cards":[["主格","I, you, he, she, it, we, they<br>（做主語）"],["賓格","me, you, him, her, it, us, them<br>（做賓語）"],["物主形容詞","my, your, his, her, our, their"],["物主代詞","mine, yours, his, hers, ours, theirs"],["preposition","in, on, from, with, for<br>（介詞）"],["verb／noun／adverb","play, call 可以是動詞<br>quickly, never 是副詞"]]},{"n":"動名詞與 to 不定詞","sub":"Gerund vs to-infinitive","e":"🏃","col":"#d94a4a","desc":"有些動詞後面接 -ing（gerund），有些接 to ＋原形（to-infinitive）。","mist":"avoid、suggest、finish、mind 誤接 to；want、decide、hope、promise 誤接 -ing；enjoy 誤寫成 to watching；good at 後面忘記用 -ing。","tip":"<b>口訣<\/b>：enjoy／avoid／finish／suggest／mind ＋ <b>-ing<\/b>；want／decide／hope／plan／promise ＋ <b>to + 原形<\/b>。<b>介詞後面<\/b>（good at）和 <b>go<\/b> 後面都用 -ing。","cards":[["+ -ing","enjoy, avoid, finish<br>suggest, mind"],["+ to + 動詞","want, decide, hope<br>plan, promise"],["介詞 + -ing","good at drawing<br>look forward to meeting"],["go + -ing","go swimming<br>go cycling"],["做主語","Reading is fun.<br>（-ing 當名詞）"],["拼寫","run → running（雙寫 n）<br>make → making（去 e）"]]},{"n":"可數／不可數與量詞","sub":"Countable & Quantifiers","e":"🍎","col":"#14a3a3","desc":"名詞的複數規則、可數與不可數、much／many、a bottle of 這類量詞。","mist":"potato、loaf、knife 的複數寫錯；ketchup 的量詞（a sachet of）；lots of 的用法；How many／How much 混淆；strawberry 的複數。","tip":"<b>可數<\/b>用 many；<b>不可數<\/b>用 much。名詞複數：<b>-o 結尾加 es（potatoes）<\/b>、<b>f／fe → ves（loaves, knives）<\/b>、<b>輔音＋y → ies（strawberries）<\/b>。","cards":[["不可數名詞","rice, milk, water<br>salt, flour, sugar"],["How many …?","問可數名詞的數量<br>How many apples?"],["How much …?","問不可數／價錢<br>How much milk?<br>How much did you pay?"],["複數 -es","potato → potatoes<br>box → boxes"],["f／fe → ves","loaf → loaves<br>knife → knives"],["輔音＋y → ies","strawberry → strawberries"],["量詞","a bottle of water<br>a sachet of ketchup"],["a lot of／lots of","可數、不可數都可用<br>lots of 較口語"]]},{"n":"字尾與構詞","sub":"Suffixes","e":"🧩","col":"#d6498f","desc":"字尾 -al、-le、-ness、-ful、-less 如何改變詞性和意思。","mist":"-al 的意思（related to）、-ness 要接形容詞、-al／-le 都讀 /l/；emotion、tradition 的形容詞拼寫（emotional, traditional）。","tip":"<b>名詞 + -al → 形容詞（related to）<\/b>；<b>形容詞 + -ness → 名詞<\/b>；-ful＝full of；-less＝without。拼寫是 <b>-al<\/b>，不是 -le。","cards":[["-al","related to（和…有關）<br>名詞 → 形容詞<br>tradition → traditional"],["-le","字尾 /l/ 音<br>table, little"],["-ness","形容詞 → 名詞<br>kind → kindness"],["-ful","full of<br>careful, helpful"],["-less","without<br>careless, useless"],["常見 -al 字","emotional, cultural<br>national, musical"]]},{"n":"將來式、頻率與節日","sub":"Will, Frequency & Festivals","e":"🎉","col":"#c28a00","desc":"will 和 be going to 的分別、頻率副詞，以及節日的食物與活動。","mist":"will 後面誤接 am／is；一般現在式頻率副詞的位置（often／usually）；春節與端午活動混淆。","tip":"<b>will ＋ 動詞原形<\/b>（即時決定、承諾）；<b>be going to<\/b> 用於計劃或有證據的預測。春節＝reunion dinner；端午＝dragon boat races；中秋＝mooncakes。","cards":[["will","will + 動詞原形<br>即時決定、承諾<br>I will get it."],["be going to","計劃或有證據<br>It is going to rain."],["頻率副詞","never → sometimes<br>→ often → always"],["Chinese New Year","reunion dinner<br>red packets"],["Dragon Boat Festival","dragon boat races"],["Mid-Autumn Festival","mooncakes, lanterns"]]}];
+var QS=[{"t":"m","p":"Her face is ______ , like a circle, not long and narrow.","o":["lean","pale","curly","round"],"a":3,"kb":"<b>round<\/b> 圓形的：a round face＝圓臉。","ex":"圓臉＝像圓圈，所以用 round。lean 說身形，curly 說頭髮，pale 說眼睛或皮膚。","hint":"想想「circle（圓圈）」的形狀。","prev":true,"wr":{"0":"lean 是形容<b>身形<\/b>（精瘦），不是臉型。","2":"curly 是形容<b>頭髮<\/b>（捲髮）。","1":"pale 形容眼睛或皮膚的顏色，不是形狀。"},"c":0,"id":"E1-01"},{"t":"m","p":"Listen and choose the correct spelling.","o":["carly","curly","curley","cruly"],"a":1,"kb":"<b>curly<\/b> 捲曲的：curly hair＝捲髮。","ex":"curly＝cur + ly。拼法要記住 u 在 c 後面，r 在 u 後面。","hint":"先聽，再比較四個拼法的字母次序。","prev":false,"wr":{},"say":"curly","c":0,"id":"E1-02"},{"t":"m","p":"He does sport every day and looks thin but healthy. Which word is better than <i>skinny<\/i>?","o":["pale","lean","plump","narrow"],"a":1,"kb":"<b>lean<\/b> ＝ thin but healthy（精瘦而健康）。比 skinny（瘦巴巴）更合適。","ex":"寫外貌時，想說「瘦但健康」用 lean，比 skinny 禮貌、正面。","hint":"題目說 thin but healthy。","prev":true,"wr":{"2":"plump 是圓胖，和「瘦」相反。","3":"narrow 是「窄」，不是描述健康的身形。","0":"pale 說的是眼睛或皮膚的顏色。"},"c":0,"id":"E1-03"},{"t":"m","p":"Her hair goes round and round in small spirals. It is ______ hair.","o":["fair","curly","dark","straight"],"a":1,"kb":"<b>curly hair<\/b>＝捲髮；straight hair＝直髮。","ex":"頭髮一圈一圈的＝curly。","hint":"spiral 是螺旋、一圈圈。","prev":false,"wr":{"3":"straight 是直髮，和一圈圈相反。","0":"fair 說頭髮的顏色（淺色），不是形狀。","2":"dark 說顏色（深色），不是形狀。"},"c":0,"id":"E1-04"},{"t":"x","p":"Which words can describe a person's <b>skin<\/b>? (選出所有正確答案)","o":["dark","fair","pale","curly"],"a":[0,1,2],"kb":"<b>fair<\/b>：hair and skin；<b>pale<\/b>：eyes and skin；<b>dark<\/b>：eyes, hair and skin。","ex":"fair、pale、dark 都可以形容皮膚；curly 只形容頭髮的形狀。","hint":"逐個想：這個字能不能形容皮膚？","prev":true,"c":0,"id":"E1-05"},{"t":"c","p":"Put the words in the right box.","bins":["hair","face shape","body type"],"cards":[["round",1],["plump",2],["curly",0],["narrow",1],["lean",2],["straight",0]],"kb":"<b>頭髮<\/b> curly, straight；<b>臉型<\/b> round, narrow；<b>身形<\/b> lean, plump。","ex":"先想：這個字說的是頭髮、臉，還是整個身體？","hint":"先點單詞，再點箱子。","prev":false,"c":0,"id":"E1-06"},{"t":"p","p":"Match each word to its meaning.","pairs":[["lean","精瘦（瘦而健康）"],["plump","圓胖的"],["round","圓形的"],["narrow","窄的"],["curly","捲曲的"]],"rp":[1,3,0,2,4],"kb":"lean 精瘦；plump 圓胖；round 圓形；narrow 窄；curly 捲曲。","ex":"五個外貌詞，各有一個中文意思。","hint":"先點左邊的英文，再點右邊的中文。","prev":false,"c":0,"id":"E1-07"},{"t":"e","p":"Find the mistake and fix it.","toks":["She","has","fair","eyes","and","dark","hair."],"w":2,"opts":["pale","round","curly"],"a":0,"fixed":"She has pale eyes and dark hair.","kb":"<b>fair<\/b> 形容 hair 和 skin；形容 <b>eyes<\/b> 要用 <b>pale<\/b>（或 dark）。","ex":"fair 不能形容眼睛，所以 fair eyes ✘，pale eyes ✔。","hint":"想想 fair 可以形容哪兩樣東西。","prev":true,"c":0,"id":"E1-08"},{"t":"m","p":"We use <b>fair<\/b> to describe ______.","o":["only eyes","eyes and skin","eyes, hair and skin","hair and skin"],"a":3,"kb":"<b>fair<\/b>：hair and skin（頭髮和皮膚的顏色淺）。","ex":"fair＝hair + skin。口訣：<b>fair → hair<\/b>（都有 air）。","hint":"口訣：fair 和 hair 都有 -air。","prev":true,"wr":{"1":"eyes and skin 是 <b>pale<\/b>。","0":"fair 不只說眼睛，也不說眼睛。","2":"eyes, hair and skin 是 <b>dark<\/b>。"},"c":0,"id":"E1-09"},{"t":"m","p":"Which sentence is correct?","o":["He has pale eyes and fair skin.","He has pale hair and curly skin.","He has fair eyes and round hair.","He has dark eyes and lean hair."],"a":0,"kb":"<b>pale<\/b>：eyes and skin；<b>fair<\/b>：hair and skin；<b>dark<\/b>：eyes, hair and skin。","ex":"每個句子逐個檢查：這個字能不能配這個部位？pale eyes ✔、fair skin ✔。","hint":"找出配搭全部合理的一句。","prev":false,"wr":{"1":"curly 是頭髮的形狀，不能形容 skin。","2":"fair 不形容 eyes；round 不形容 hair。","3":"lean 是身形，不能形容 hair。"},"c":0,"id":"E1-10"},{"t":"o","p":"排排看：她有淺色的眼睛和深色的頭髮。","words":["She","has","pale","eyes","and","dark","hair."],"pool":["eyes","pale","She","hair.","has","dark","and"],"s":"She has pale eyes and dark hair.","alts":[],"kb":"句型：She has + 形容詞 + 名詞。","ex":"注意 eyes 和 hair 前面<b>沒有 a<\/b>：pale eyes、dark hair。","hint":"主語 She 先，然後 has。","prev":false,"c":0,"id":"E1-11"},{"t":"l","p":"拼出「圓胖的」：","s":"plump","pool":["e","m","u","p","l","b","r","p"],"kb":"<b>plump<\/b> 圓胖的（發音裡的 p 要寫出來）。","ex":"plump＝p-l-u-m-p。","hint":"最後一個字母和第一個一樣。","prev":false,"c":0,"id":"E1-12"},{"t":"m","p":"He wants to win every game and hates losing. He is very ______.","o":["generous","competitive","outgoing","introverted"],"a":1,"kb":"<b>competitive<\/b> 好勝的：always wants to win。","ex":"「想贏每一場」＝好勝＝competitive。","hint":"關鍵：win every game。","prev":true,"wr":{"0":"generous 是慷慨、愛分享。","3":"introverted 是內向。","2":"outgoing 是外向、愛交朋友。"},"c":1,"id":"E2-01"},{"t":"m","p":"She loves trying new food and visiting new places. She is ______.","o":["adventurous","competitive","introverted","confident"],"a":0,"kb":"<b>adventurous<\/b> 愛冒險的：loves new things and new places。","ex":"「嘗試新事物、去新地方」＝愛冒險。","hint":"關鍵：new food, new places。","prev":true,"wr":{"2":"introverted 喜歡安靜獨處。","3":"confident 是有自信。","1":"competitive 是好勝。"},"c":1,"id":"E2-02"},{"t":"m","p":"She believes in herself and speaks clearly in front of the class. She is ______.","o":["generous","confident","adventurous","energetic"],"a":1,"kb":"<b>confident<\/b> 有自信的：believes in himself / herself。","ex":"相信自己、在全班面前清楚說話＝confident。","hint":"關鍵：believes in herself。","prev":true,"wr":{},"c":1,"id":"E2-03"},{"t":"m","p":"He shares his lunch and gives time to help his classmates. He is ______.","o":["competitive","energetic","generous","introverted"],"a":2,"kb":"<b>generous<\/b> 慷慨的：shares things and gives time to help others。","ex":"分享食物、花時間幫人＝generous。","hint":"關鍵：shares, help others。","prev":true,"wr":{},"c":1,"id":"E2-04"},{"t":"m","p":"The boy is full of energy and never sits still. He is ______.","o":["generous","introverted","energetic","confident"],"a":2,"kb":"<b>energetic<\/b> 精力充沛的：full of energy（energy 能量）。","ex":"full of energy＝energetic，字根都是 energy。","hint":"關鍵：full of energy。","prev":true,"wr":{},"c":1,"id":"E2-05"},{"t":"m","p":"Mia likes quiet time alone with her thoughts. She is more ______ than outgoing.","o":["adventurous","competitive","introverted","energetic"],"a":2,"kb":"<b>introverted<\/b> 內向的 ↔ <b>outgoing<\/b> 外向的。","ex":"喜歡獨處＝內向。outgoing 是相反詞。","hint":"題目已經提示對比詞 outgoing。","prev":true,"wr":{},"c":1,"id":"E2-06"},{"t":"m","p":"Listen and choose the correct spelling.","o":["adventures","adventerous","advanturous","adventurous"],"a":3,"kb":"<b>adventurous<\/b>：adventure + -ous，去掉 e 再加 ous。","ex":"adventure（冒險）→ adventurous（愛冒險的）。","hint":"注意 u 在 t 後面。","prev":false,"wr":{},"say":"adventurous","c":1,"id":"E2-07"},{"t":"p","p":"Match each word to its meaning.","pairs":[["competitive","好勝的"],["adventurous","愛冒險的"],["confident","有自信的"],["generous","慷慨的"],["energetic","精力充沛的"]],"rp":[1,0,2,4,3],"kb":"競爭 competitive；冒險 adventurous；自信 confident；慷慨 generous；精力 energetic。","ex":"五個性格詞是本章核心。","hint":"先點左邊的英文，再點右邊的中文。","prev":false,"c":1,"id":"E2-08"},{"t":"c","p":"Is it introverted or outgoing? Put each sentence in the right box.","bins":["introverted 內向","outgoing 外向"],"cards":[["loves big parties",1],["talks to everyone",1],["makes friends easily",1],["prefers reading alone",0],["thinks quietly",0],["likes quiet time alone",0]],"kb":"<b>introverted<\/b>：安靜、獨處；<b>outgoing<\/b>：愛社交、愛交朋友。","ex":"想像那個人在派對上會怎樣做？","hint":"先點句子，再點箱子。","prev":false,"c":1,"id":"E2-09"},{"t":"x","p":"Which words describe <b>personality<\/b>, not looks? (選出所有正確答案)","o":["plump","curly","confident","generous"],"a":[2,3],"kb":"性格詞：generous, confident…；外貌詞：curly, plump…","ex":"curly（捲髮）、plump（圓胖）說的是外貌。","hint":"問自己：這個字說的是「樣子」還是「為人」？","prev":true,"c":1,"id":"E2-10"},{"t":"e","p":"Find the mistake and fix it.","toks":["He","is","very","competitive,","so","he","often","shares","his","snacks","with","everyone."],"w":3,"opts":["generous","adventurous","energetic"],"a":0,"fixed":"He is very generous, so he often shares his snacks with everyone.","kb":"「常常和大家分享零食」是 <b>generous<\/b>，不是 competitive（好勝）。","ex":"competitive 是想贏；shares 是分享。","hint":"想想「分享」對應哪個性格詞。","prev":false,"c":1,"id":"E2-11"},{"t":"l","p":"拼出「有自信的」：","s":"confident","pool":["o","r","i","a","n","c","d","t","n","e","f","s"],"kb":"<b>confident<\/b> 有自信的：con-fi-dent。","ex":"confident＝c-o-n-f-i-d-e-n-t。","hint":"共有 9 個字母。","prev":true,"c":1,"id":"E2-12"},{"t":"m","p":"She is ______ honest girl.","o":["—（不加）","an","the","a"],"a":1,"kb":"<b>honest<\/b> 的 h 不發音，以元音 /ɒ/ 開頭 → 用 <b>an<\/b>。","ex":"an honest girl。看發音：honest ＝ /ˈɒnɪst/。","hint":"h 發不發音？","prev":true,"wr":{"3":"honest 的 h 不發音，不能用 a。"},"c":2,"id":"E3-01"},{"t":"m","p":"He studies at ______ university in Hong Kong.","o":["an","a","—（不加）","the"],"a":1,"kb":"<b>university<\/b> 以 /juː/ 開頭（像 you）→ 輔音發音 → 用 <b>a<\/b>。","ex":"a university：雖然字母 u 是元音，但發音是 /j/。","hint":"大聲讀：「you-ni-versity」。","prev":true,"wr":{"0":"字母是 u，但發音是 /juː/，要用 a。"},"c":2,"id":"E3-02"},{"t":"m","p":"I need ______ umbrella because it is raining.","o":["an","—（不加）","a","the"],"a":0,"kb":"<b>umbrella<\/b> 以元音 /ʌ/ 開頭 → <b>an<\/b>。","ex":"an umbrella。","hint":"umbrella 第一個音是 /ʌ/。","prev":false,"wr":{},"c":2,"id":"E3-03"},{"t":"m","p":"Choose the correct articles: ______ hour and ______ useful tool.","o":["a; an","an; a","an; an","a; a"],"a":1,"kb":"<b>hour<\/b>（h 不發音）→ an；<b>useful<\/b>（/juː/ 開頭）→ a。","ex":"an hour / a useful tool。","hint":"兩個字都看發音。","prev":true,"wr":{"0":"剛好顛倒：hour 用 an，useful 用 a。","2":"useful 以 /juː/ 開頭，要用 a。","3":"hour 的 h 不發音，要用 an。"},"c":2,"id":"E3-04"},{"t":"m","p":"Listen and choose the correct phrase.","o":["an honest student","the honest student","an onest student","a honest student"],"a":0,"kb":"<b>an honest student<\/b>：honest 的 h 不發音，所以前面是 an；拼寫仍有 h。","ex":"聽起來像 /ɒnɪst/，但寫的時候要有 h：honest。","hint":"聽到的是 an，拼寫要保留 h。","prev":false,"wr":{},"say":"an honest student","c":2,"id":"E3-05"},{"t":"m","p":"(First time I describe him.) Mr Lee is ______ tall, thin man.","o":["a","—（不加）","an","the"],"a":0,"kb":"第一次介紹人物或事物，用 <b>a／an<\/b>。tall 以輔音開頭 → <b>a<\/b>。","ex":"a tall, thin man（第一次介紹）。","hint":"是第一次提到，還是已經知道是哪一個？","prev":true,"wr":{"3":"the 用於已經提過或雙方都知道的人／物。","2":"tall 以輔音 /t/ 開頭，不是 an。"},"c":2,"id":"E3-06"},{"t":"m","p":"We saw a dog and a cat. ______ dog was very friendly.","o":["—（不加）","The","A","An"],"a":1,"kb":"<b>第二次提到<\/b>同一樣東西 → <b>the<\/b>。","ex":"前面已說過 a dog，再說就是 The dog。","hint":"dog 在前面出現過沒有？","prev":true,"wr":{},"c":2,"id":"E3-07"},{"t":"m","p":"We say <i>the sun<\/i> because ______.","o":["we saw it yesterday","sun starts with a vowel","the sun is a plural noun","there is only one sun"],"a":3,"kb":"<b>the<\/b> 用於<b>獨一無二<\/b>的東西：the sun, the moon, the sky。","ex":"太陽只有一個 → the sun。","hint":"世界上有幾個太陽？","prev":true,"wr":{"2":"sun 是單數，不是複數。","1":"sun 以輔音 /s/ 開頭。","0":"the 不是因為「昨天看見」，而是只有一個。"},"c":2,"id":"E3-08"},{"t":"e","p":"Find the mistake and fix it.","toks":["She","has","a","pale","eyes","and","dark","hair."],"w":2,"opts":["（刪去 a）","an","the"],"a":0,"fixed":"She has pale eyes and dark hair.","kb":"<b>複數名詞<\/b>（eyes）前面不加 a／an。","ex":"a 只能放在<b>單數可數名詞<\/b>前。eyes 是複數，所以不能 a pale eyes。","hint":"eyes 是一隻還是兩隻？","prev":true,"c":2,"id":"E3-09"},{"t":"e","p":"Find the mistake and fix it.","toks":["I","saw","an","unique","bird","in","the","park."],"w":2,"opts":["a","the","（刪去）"],"a":0,"fixed":"I saw a unique bird in the park.","kb":"<b>unique<\/b> 以 /juː/ 開頭 → <b>a<\/b> unique bird。","ex":"看發音不看字母：unique /juːˈniːk/。","hint":"unique 第一個音像 you。","prev":true,"c":2,"id":"E3-10"},{"t":"c","p":"a or an? Put each word in the right box.","bins":["a","an"],"cards":[["egg",1],["university",0],["hour",1],["uniform",0],["banana",0],["umbrella",1]],"kb":"看<b>發音<\/b>：元音發音 → an；輔音發音（包括 /juː/）→ a。","ex":"umbrella /ʌ/、hour /aʊ/、egg /e/ 是元音音；university、uniform 是 /juː/ 輔音音。","hint":"大聲讀出來，聽第一個音。","prev":false,"c":2,"id":"E3-11"},{"t":"x","p":"Which sentences are correct? (選出所有正確答案)","o":["He is a honest man.","I bought an umbrella.","It is a hour long.","She has an honest face."],"a":[1,3],"kb":"an honest、an umbrella、an hour ✔；a honest、a hour ✘。","ex":"honest 和 hour 的 h 不發音，所以要 an。","hint":"先找出 h 不發音的字。","prev":false,"c":2,"id":"E3-12"},{"t":"o","p":"排排看：周先生是一個矮矮的、頭髮短短的胖男人。","words":["Mr","Chow","is","a","short-haired","plump","man."],"pool":["Mr","man.","a","short-haired","Chow","is","plump"],"s":"Mr Chow is a short-haired plump man.","alts":[],"kb":"第一次介紹：<b>a<\/b> + 形容詞 + 單數名詞。","ex":"short-haired 以輔音 /ʃ/ 開頭，所以是 a。","hint":"主語 Mr Chow，然後 is a…","prev":true,"c":2,"id":"E3-13"},{"t":"m","p":"I always hang out with my mates, and I see ______ every day.","o":["them","I","their","they"],"a":0,"kb":"<b>them<\/b>（賓格）：see 之後要用賓格。","ex":"see them ✔；they 是主格，做主語。","hint":"see 是動詞，後面要用賓格。","prev":true,"wr":{"1":"I 是主格，而且主語已經有 I。","3":"they 是主格，要放在動詞前面。","2":"their 是物主形容詞，後面要接名詞。"},"c":3,"id":"E4-01"},{"t":"m","p":"Zoe is my sister. ______ tall and thin.","o":["She","Hers","She's","Her"],"a":2,"kb":"<b>She's<\/b> ＝ She is。句子需要主語＋動詞。","ex":"She's tall and thin.＝她又高又瘦。","hint":"需要「主語 + is」。","prev":true,"wr":{"1":"hers 是物主代詞（她的），不能做主語。","3":"Her 是物主形容詞或賓格。","0":"She 沒有動詞 is，句子不完整。"},"c":3,"id":"E4-02"},{"t":"m","p":"That bag isn't mine. It is ______.","o":["her","she","hers","herself"],"a":2,"kb":"<b>hers<\/b>＝her bag（物主代詞，後面不再接名詞）。","ex":"It is hers.＝它是她的。","hint":"後面沒有名詞，就用物主代詞。","prev":false,"wr":{},"c":3,"id":"E4-03"},{"t":"m","p":"Please help ______! I can't carry these boxes.","o":["I","me","my","mine"],"a":1,"kb":"<b>me<\/b>（賓格）：help 後面接賓格。","ex":"help me ✔。","hint":"help 是動詞，後面要用賓格。","prev":false,"wr":{},"c":3,"id":"E4-04"},{"t":"m","p":"Tom and I are good friends. ______ play football together every week.","o":["Our","Them","We","Us"],"a":2,"kb":"<b>We<\/b>（主格）：Tom and I ＝ we，做主語。","ex":"Tom and I → We。","hint":"這句的主語是誰？","prev":false,"wr":{},"c":3,"id":"E4-05"},{"t":"m","p":"Choose the correct word: This is ______ book. It belongs to him.","o":["himself","his","he","him"],"a":1,"kb":"<b>his<\/b>＝他的（物主形容詞），後面接名詞 book。","ex":"his book。","hint":"「他的」書。","prev":false,"wr":{},"c":3,"id":"E4-06"},{"t":"m","p":"In \"She lives <b>in<\/b> Hong Kong\", the word <i>in<\/i> is a ______.","o":["verb","preposition","noun","pronoun"],"a":1,"kb":"<b>in<\/b>、from、with、for 都是 <b>preposition<\/b>（介詞）。","ex":"in 表示地點，後面接名詞 → 介詞。","hint":"in 後面接地方名稱。","prev":true,"wr":{"3":"pronoun 是代替名詞的字，如 she、them。"},"c":3,"id":"E4-07"},{"t":"p","p":"Match the part of speech with an example.","pairs":[["noun","book"],["verb","think"],["adjective","confident"],["adverb","quickly"],["preposition","from"]],"rp":[4,2,1,3,0],"kb":"noun 名詞 book；verb 動詞 think；adjective 形容詞 confident；adverb 副詞 quickly；preposition 介詞 from。","ex":"五個詞性各配一個例字。","hint":"先點詞性，再點例字。","prev":true,"c":3,"id":"E4-08"},{"t":"m","p":"In \"We call it a barbecue\", the word <i>call<\/i> is a ______.","o":["noun","verb","adverb","adjective"],"a":1,"kb":"<b>call<\/b> 在這裡做動作（叫、稱呼）→ <b>verb<\/b>。","ex":"We + call：主語後面接動作 → 動詞。","hint":"call 是動作嗎？","prev":true,"wr":{"0":"如果是 a call（一個電話）才是名詞。"},"c":3,"id":"E4-09"},{"t":"e","p":"Find the mistake and fix it.","toks":["I","see","they","every","day","at","school."],"w":2,"opts":["them","their","theirs"],"a":0,"fixed":"I see them every day at school.","kb":"<b>賓格<\/b>：see 之後要用 them。","ex":"they 是主格，只能做主語。","hint":"see 後面要賓格。","prev":true,"c":3,"id":"E4-10"},{"t":"e","p":"Find the mistake and fix it.","toks":["He","runs","quick","to","school."],"w":2,"opts":["quickly","quicker","quickness"],"a":0,"fixed":"He runs quickly to school.","kb":"<b>adverb<\/b>（副詞）說明動詞怎樣做：runs <b>quickly<\/b>。","ex":"quick 是形容詞；修飾動詞要用副詞 quickly（形容詞＋ly）。","hint":"是在說明「怎樣跑」。","prev":false,"c":3,"id":"E4-11"},{"t":"c","p":"Noun, verb or adjective? Put each word in the right box.","bins":["noun","verb","adjective"],"cards":[["dark",2],["confident",2],["think",1],["appearance",0],["book",0],["call",1]],"kb":"noun 名詞：appearance, book；verb 動詞：think, call；adjective 形容詞：confident, dark。","ex":"形容詞說明人或物的樣子，如 confident、dark。","hint":"能說 a / the ＋ ？ 的是名詞。","prev":true,"c":3,"id":"E4-12"},{"t":"c","p":"Preposition, pronoun or adverb?","bins":["preposition","pronoun","adverb"],"cards":[["she",1],["from",0],["them",1],["quickly",2],["never",2],["with",0]],"kb":"preposition：from, with；pronoun：them, she；adverb：never, quickly。","ex":"介詞連接名詞；代詞代替名詞；副詞說明動作。","hint":"them、she 可以代替人。","prev":true,"c":3,"id":"E4-13"},{"t":"m","p":"A gerund is a verb + ______ that works like a noun.","o":["-s","-ing","to","-ed"],"a":1,"kb":"<b>gerund 動名詞<\/b>＝動詞 + <b>-ing<\/b>，像名詞一樣使用。","ex":"reading、swimming 都是動名詞。","hint":"你看過 running、swimming 吧？","prev":true,"wr":{},"c":4,"id":"E5-01"},{"t":"m","p":"Which verb is usually followed by <b>-ing<\/b>?","o":["hope","promise","avoid","want"],"a":2,"kb":"<b>avoid<\/b> + -ing；want／hope／promise + to 動詞。","ex":"avoid eating sweets ✔；want to eat ✔。","hint":"avoid 屬於「避免、完成、享受」那一族。","prev":true,"wr":{},"c":4,"id":"E5-02"},{"t":"m","p":"Please avoid ______ too many sweets before dinner.","o":["ate","to eat","eat","eating"],"a":3,"kb":"avoid ＋ <b>-ing<\/b>：avoid eating。","ex":"avoid 後面接動名詞。","hint":"avoid 是 -ing 一族。","prev":true,"wr":{"1":"avoid 後面不接 to。"},"c":4,"id":"E5-03"},{"t":"m","p":"We hope ______ the lantern show tonight.","o":["watching","to watch","watch","watched"],"a":1,"kb":"hope ＋ <b>to + 原形<\/b>：hope to watch。","ex":"hope 後面接 to 不定詞。","hint":"hope 是 to 一族。","prev":true,"wr":{"0":"hope 後面不接 -ing。"},"c":4,"id":"E5-04"},{"t":"o","p":"排排看：他們決定晚飯後提燈籠。","words":["They","decided","to","carry","lanterns","after","dinner."],"pool":["dinner.","decided","to","carry","after","lanterns","They"],"s":"They decided to carry lanterns after dinner.","alts":[],"kb":"decide ＋ <b>to + 原形<\/b>：decided to carry。","ex":"decided 後面接 to carry，不是 carried。","hint":"主語 They，然後是 decided to…","prev":true,"c":4,"id":"E5-05"},{"t":"m","p":"Many people enjoy ______ in the park at the weekend.","o":["to cycle","cycle","cycled","cycling"],"a":3,"kb":"enjoy ＋ <b>-ing<\/b>：enjoy cycling。","ex":"enjoy 後面不接 to，直接 -ing。","hint":"enjoy 是 -ing 一族。","prev":true,"wr":{"0":"enjoy 後面不接 to。"},"c":4,"id":"E5-06"},{"t":"m","p":"She promised ______ me tomorrow.","o":["to call","call","called","calling"],"a":0,"kb":"promise ＋ <b>to + 原形<\/b>：promise to call。","ex":"promise 是 to 一族。","hint":"promise 後面要 to。","prev":true,"wr":{},"c":4,"id":"E5-07"},{"t":"m","p":"He suggested ______ a new restaurant.","o":["trying","try","tried","to try"],"a":0,"kb":"suggest ＋ <b>-ing<\/b>：suggest trying。","ex":"suggest 後面接動名詞。","hint":"suggest 是 -ing 一族。","prev":true,"wr":{},"c":4,"id":"E5-08"},{"t":"m","p":"Amy is good at ______.","o":["draw","drawn","drawing","to draw"],"a":2,"kb":"<b>介詞（at）後面用 -ing<\/b>：good at drawing。","ex":"at 是介詞，後面的動詞要變成 -ing。","hint":"介詞後面用什麼？","prev":true,"wr":{},"c":4,"id":"E5-09"},{"t":"m","p":"At the weekend we often go ______ in the sea.","o":["to swimming","to swim","swimming","swim"],"a":2,"kb":"<b>go ＋ -ing<\/b>：go swimming, go cycling。","ex":"go swimming（不加 to）。","hint":"go + -ing 活動。","prev":true,"wr":{"0":"go swimming 中間不加 to。"},"c":4,"id":"E5-10"},{"t":"m","p":"______ books is my favourite hobby.","o":["Read","Reads","Reading","Readed"],"a":2,"kb":"動名詞可以<b>做主語<\/b>：Reading books is…","ex":"主語位置需要名詞性的詞 → Reading。","hint":"主語要用 -ing。","prev":true,"wr":{},"c":4,"id":"E5-11"},{"t":"l","p":"run + -ing →","s":"running","pool":["r","u","n","i","d","g","s","n","e","n"],"kb":"run 以「輔音＋元音＋輔音」結尾，要<b>雙寫最後的 n<\/b>：run → run<b>n<\/b>ing。","ex":"running＝r-u-n-n-i-n-g。","hint":"加 -ing 前 n 要寫兩次。","prev":true,"c":4,"id":"E5-12"},{"t":"l","p":"make + -ing →","s":"making","pool":["i","a","s","m","d","e","n","k","g"],"kb":"make 以不發音的 e 結尾，<b>去掉 e<\/b> 再加 -ing：making。","ex":"making＝m-a-k-i-n-g。","hint":"去掉 e，不是 makeing。","prev":false,"c":4,"id":"E5-13"},{"t":"c","p":"Which one follows? Put each verb in the right box.","bins":["+ -ing","+ to + 動詞"],"cards":[["avoid",0],["want",1],["decide",1],["suggest",0],["plan",1],["enjoy",0],["hope",1],["finish",0]],"kb":"<b>-ing<\/b>：enjoy, avoid, finish, suggest（還有 mind）；<b>to + 動詞<\/b>：want, decide, hope, plan（還有 promise）。","ex":"口訣：享受、避免、完成、建議 → -ing；想要、決定、希望、計劃 → to。","hint":"先想它們的意思，再放進箱子。","prev":true,"c":4,"id":"E5-14"},{"t":"e","p":"Find the mistake and fix it.","toks":["She","enjoys","to watch","fireworks","every","year."],"w":2,"opts":["watching","watched","watches"],"a":0,"fixed":"She enjoys watching fireworks every year.","kb":"enjoy ＋ <b>-ing<\/b>。","ex":"enjoys to watch ✘ → enjoys watching ✔。","hint":"enjoy 後面不接 to。","prev":true,"c":4,"id":"E5-15"},{"t":"e","p":"Find the mistake and fix it.","toks":["I","decided","going","to","the","market","early."],"w":2,"opts":["to go","go","went"],"a":0,"fixed":"I decided to go to the market early.","kb":"decide ＋ <b>to + 原形<\/b>：decided to go。","ex":"decided going ✘。","hint":"decide 是 to 一族。","prev":true,"c":4,"id":"E5-16"},{"t":"m","p":"Which noun is <b>uncountable<\/b>?","o":["party","strawberry","toy","rice"],"a":3,"kb":"<b>rice, milk, water, salt, flour, sugar<\/b> 都是不可數名詞，沒有複數形式。","ex":"不能說 rices。strawberry、party、toy 都可以加 s。","hint":"試試在後面加 s。","prev":true,"wr":{},"c":5,"id":"E6-01"},{"t":"m","p":"The plural of <i>strawberry<\/i> is ______.","o":["strawberries","strawberrys","strawberryes","strawberrees"],"a":0,"kb":"<b>輔音 ＋ y<\/b> 結尾：去 y 加 <b>ies<\/b> → strawberries。","ex":"straw-berr-<b>ies<\/b>。","hint":"y 前面是輔音 r。","prev":true,"wr":{},"c":5,"id":"E6-02"},{"t":"l","p":"potato → plural: ","s":"potatoes","pool":["p","x","o","r","t","a","t","o","e","s","h"],"kb":"-o 結尾的某些詞加 <b>es<\/b>：potato → potatoes（kilo 例外加 s：kilos）。","ex":"potatoes＝p-o-t-a-t-o-e-s。","hint":"不是 potatos。","prev":true,"c":5,"id":"E6-03"},{"t":"m","p":"Which row is correct?","o":["potatos, loafs, knifes","potatoes, loafs, knives","potatos, loaves, knifes","potatoes, loaves, knives"],"a":3,"kb":"potato → potatoes；loaf → loaves；knife → knives。","ex":"f／fe 結尾變 ves；-o 結尾（potato）加 es。","hint":"逐個檢查三個詞。","prev":true,"wr":{"0":"三個都錯。","1":"loaf 的複數是 loaves。","2":"potato 要加 es；knife 要變 knives。"},"c":5,"id":"E6-04"},{"t":"c","p":"Choose the plural ending.","bins":["+ s","+ es","f／fe → ves"],"cards":[["knife",2],["loaf",2],["toy",0],["kilo",0],["box",1],["potato",1]],"kb":"<b>+ s<\/b>：kilos, toys；<b>+ es<\/b>：potatoes, boxes；<b>f／fe → ves<\/b>：loaves, knives。","ex":"先看字尾：f／fe 先變 ves；o 或 x 結尾多數加 es。","hint":"注意 kilo 是例外，只加 s。","prev":true,"c":5,"id":"E6-05"},{"t":"m","p":"How ______ money do you have?","o":["a few","much","few","many"],"a":1,"kb":"<b>much<\/b> 用於不可數名詞（money）。","ex":"money 不可數 → How much。","hint":"money 能數個數嗎？","prev":false,"wr":{},"c":5,"id":"E6-06"},{"t":"m","p":"Which question is correct?","o":["How much apples are there?","How much time do you have?","How many water is there?","How many time do you have?"],"a":1,"kb":"time、water 不可數 → <b>How much<\/b>；apples 可數 → <b>How many<\/b>。","ex":"How much time ✔；How many apples ✔。","hint":"逐句檢查名詞可不可數。","prev":true,"wr":{"3":"time 不可數，要 How much。","0":"apples 可數，要 How many。","2":"water 不可數，要 How much。"},"c":5,"id":"E6-07"},{"t":"p","p":"Match the container phrase with its food.","pairs":[["a bottle of","water"],["a carton of","milk"],["a bag of","rice"],["a sachet of","ketchup"],["a tub of","ice cream"]],"rp":[0,3,4,1,2],"kb":"a bottle of water；a carton of milk；a bag of rice；<b>a sachet of ketchup<\/b>；a tub of ice cream。","ex":"ketchup 小包裝是 sachet，tub 是圓桶（冰淇淋）。","hint":"想想超市裡它們用什麼包裝。","prev":true,"c":5,"id":"E6-08"},{"t":"x","p":"Which statements are true? (選出所有正確答案)","o":["We can use <i>lots of<\/i> with uncountable nouns.","<i>Lots of<\/i> can only be used with uncountable nouns.","<i>Lots of<\/i> is more informal than <i>a lot of<\/i>.","We can use <i>a lot of<\/i> with countable nouns."],"a":[0,2,3],"kb":"<b>a lot of／lots of<\/b> 可以接可數也可以接不可數名詞；<i>lots of<\/i> 較口語。","ex":"第 4 項錯：lots of 並不只限不可數名詞。","hint":"四句裡有一句用了 only。","prev":true,"c":5,"id":"E6-09"},{"t":"e","p":"Find the mistake and fix it.","toks":["We","need","two","cartons","of","milks."],"w":5,"opts":["milk","milkes","the milk"],"a":0,"fixed":"We need two cartons of milk.","kb":"<b>milk<\/b> 是不可數名詞，沒有複數：two cartons of milk。","ex":"數的是 cartons，milk 不加 s。","hint":"milk 能加 s 嗎？","prev":false,"c":5,"id":"E6-10"},{"t":"c","p":"Countable or uncountable?","bins":["countable 可數","uncountable 不可數"],"cards":[["party",0],["flour",1],["toy",0],["strawberry",0],["rice",1],["milk",1],["sugar",1],["day",0]],"kb":"可數：strawberry, toy, day, party；不可數：rice, flour, sugar, milk。","ex":"能說 one, two, three… 的就是可數。","hint":"試試 two ___：two toys ✔、two rices ✘。","prev":true,"c":5,"id":"E6-11"},{"t":"m","p":"An uncountable noun does not have a ______ form.","o":["plural","past","future","short"],"a":0,"kb":"不可數名詞<b>沒有複數形式<\/b>（例如不能說 rices）。","ex":"uncountable ＝ 不能數 ＝ 沒有複數。","hint":"不能數，就沒有「多個」的形式。","prev":true,"wr":{},"c":5,"id":"E6-12"},{"t":"m","p":"As a suffix, <b>-al<\/b> means ______.","o":["not","without","full of","related to"],"a":3,"kb":"<b>-al<\/b> ＝ related to（和…有關）：musical＝related to music。","ex":"-ful＝full of；-less＝without；-al＝related to。","hint":"三個字尾意思不同。","prev":true,"wr":{},"c":6,"id":"E7-01"},{"t":"m","p":"We add <b>-al<\/b> to a ______ to make an adjective.","o":["verb","pronoun","adverb","noun"],"a":3,"kb":"<b>名詞 + -al → 形容詞<\/b>：tradition → traditional。","ex":"emotion（名詞）→ emotional（形容詞）。","hint":"tradition 是什麼詞性？","prev":true,"wr":{},"c":6,"id":"E7-02"},{"t":"l","p":"tradition + -al →","s":"traditional","pool":["t","o","s","r","a","e","d","i","n","i","a","l","t"],"kb":"tradition 加 <b>-al<\/b> → traditional（不是 traditionle）。","ex":"traditional＝t-r-a-d-i-t-i-o-n-a-l。","hint":"原字後面直接加 a-l。","prev":true,"c":6,"id":"E7-03"},{"t":"e","p":"Find the mistake and fix it.","toks":["She","felt","very","emotionle","when","she","said","goodbye."],"w":3,"opts":["emotional","emotionally","emotions"],"a":0,"fixed":"She felt very emotional when she said goodbye.","kb":"<b>emotion + -al → emotional<\/b>（形容詞）。","ex":"felt very ＋形容詞：emotional。字尾是 -al。","hint":"形容詞字尾用 -al。","prev":true,"c":6,"id":"E7-04"},{"t":"m","p":"The endings <b>-al<\/b> and <b>-le<\/b> both have the ______ sound.","o":["/n/","/s/","/l/","/t/"],"a":2,"kb":"-al 和 -le 的字尾都讀 <b>/l/<\/b>（如 final, little）。","ex":"字尾都是輕輕的 /l/ 音。","hint":"最後一個發音是什麼？","prev":true,"wr":{},"c":6,"id":"E7-05"},{"t":"m","p":"We add <b>-ness<\/b> to an ______ to make a noun.","o":["verb","pronoun","adjective","adverb"],"a":2,"kb":"<b>形容詞 + -ness → 名詞<\/b>：kind → kindness。","ex":"dark → darkness；happy → happiness（y → i）。","hint":"-ness 前面是形容詞。","prev":true,"wr":{"0":"動詞不加 -ness。"},"c":6,"id":"E7-06"},{"t":"m","p":"kind → ______","o":["kinder","kindal","kindness","kindful"],"a":2,"kb":"kind（形容詞）+ <b>-ness<\/b> → <b>kindness<\/b>（名詞）。","ex":"kindness＝善良。","hint":"形容詞變名詞。","prev":false,"wr":{},"c":6,"id":"E7-07"},{"t":"p","p":"Match the suffix with its job.","pairs":[["-al","related to"],["-ful","full of"],["-less","without"],["-ness","makes a noun"],["-le","/l/ ending"]],"rp":[2,3,0,1,4],"kb":"-al related to；-ful full of；-less without；-ness 變名詞；-le /l/ 字尾。","ex":"五個字尾，各有任務。","hint":"先點字尾，再點它的作用。","prev":false,"c":6,"id":"E7-08"},{"t":"c","p":"Which suffix?","bins":["-ful","-less","-ness"],"cards":[["helpful",0],["colourful",0],["useless",1],["homeless",1],["kindness",2],["darkness",2]],"kb":"<b>-ful<\/b> full of；<b>-less<\/b> without；<b>-ness<\/b> 名詞字尾。","ex":"先看字尾，再放進箱子。","hint":"helpful＝full of help。","prev":false,"c":6,"id":"E7-09"},{"t":"m","p":"The word <i>musical<\/i> means ______.","o":["making music","full of music","related to music","without music"],"a":2,"kb":"music + <b>-al<\/b> → musical：<b>related to music<\/b>。","ex":"-al ＝ related to。","hint":"-al 的意思是什麼？","prev":false,"wr":{},"c":6,"id":"E7-10"},{"t":"m","p":"Don't worry — I ______ the presents.","o":["will get","will getting","getting","am get"],"a":0,"kb":"<b>will + 動詞原形<\/b>：I will get… 表示即時決定或承諾。","ex":"will 後面接原形 get，不接 am。","hint":"will 後面的動詞要不要變形？","prev":true,"wr":{"3":"am 和 will 不能放在一起；will 後面直接用原形。"},"c":7,"id":"E8-01"},{"t":"m","p":"Look at those dark clouds! It ______ rain.","o":["is going to","going to","is going","will to"],"a":0,"kb":"有證據（烏雲）→ <b>be going to + 原形<\/b>：It is going to rain.","ex":"is going to rain。","hint":"有證據的預測用 be going to。","prev":false,"wr":{},"c":7,"id":"E8-02"},{"t":"e","p":"Find the mistake and fix it.","toks":["Wait","here,","I","am get","a taxi","for you."],"w":3,"opts":["will get","will getting","going get"],"a":0,"fixed":"Wait here, I will get a taxi for you.","kb":"即時決定：<b>will + 原形<\/b>。","ex":"am get 不是正確的時態。","hint":"即時決定用 will。","prev":true,"c":7,"id":"E8-03"},{"t":"m","p":"On the book's frequency scale, <i>often<\/i> and <i>usually<\/i> are ______.","o":["both equal to 0%","the same as always","the same as never","at the same place, between sometimes and always"],"a":3,"kb":"書中頻率尺：never → sometimes → <b>often／usually<\/b> → always。often 和 usually 在 sometimes 與 always 之間，位置相同。","ex":"often 和 usually 都在尺的中間偏上。","hint":"想像一條從 0% 到 100% 的尺。","prev":true,"wr":{},"c":7,"id":"E8-04"},{"t":"o","p":"按頻率由低到高排序（0% → 100%）：","words":["never","sometimes","often","always"],"pool":["sometimes","never","always","often"],"s":"never sometimes often always","alts":[],"kb":"<b>never → sometimes → often → always<\/b>（0% → 100%）。","ex":"頻率由低到高：never 最低，always 最高。","hint":"never 是 0%。","prev":false,"c":7,"id":"E8-05"},{"t":"m","p":"At grandma's house at Chinese New Year, families often ______.","o":["carry mooncakes","eat zongzi","watch dragon boat races","have a reunion dinner"],"a":3,"kb":"<b>Chinese New Year<\/b>：have a reunion dinner（團圓飯）、give red packets。","ex":"dragon boat races（端午）、mooncakes（中秋）、zongzi（端午）都不是春節。","hint":"哪個節日要和家人團圓？","prev":true,"wr":{},"c":7,"id":"E8-06"},{"t":"p","p":"Match the festival with its activity.","pairs":[["Chinese New Year","reunion dinner"],["Dragon Boat Festival","dragon boat races"],["Mid-Autumn Festival","mooncakes"],["Ching Ming Festival","visiting graves"]],"rp":[1,3,2,0],"kb":"春節 reunion dinner；端午 dragon boat races；中秋 mooncakes；清明 visiting graves。","ex":"四個節日各有典型活動。","hint":"先點節日，再點活動。","prev":false,"c":7,"id":"E8-07"},{"t":"l","p":"拼出「團圓」(reunion dinner)：","s":"reunion","pool":["u","n","s","e","a","i","r","n","o","t"],"kb":"<b>reunion<\/b> 團圓：re（再）+ union（聯合）。","ex":"reunion＝r-e-u-n-i-o-n。","hint":"re + union。","prev":false,"c":7,"id":"E8-08"}];
+var N=QS.length, CR=[];
+CH.forEach(function(c,ci){var s=-1,e=-1;QS.forEach(function(q,k){if(q.c===ci){if(s<0)s=k;e=k+1;}});CR.push([s,e]);});
+var view="hub", ch=0, i=0, ans=[], rev=[], skipped=[], overlay=false, confirming=false, streak=0, T={};
+for(var z=0;z<N;z++){ans.push(null);rev.push(false);skipped.push(false);}
+function $(id){return document.getElementById(id);}
+function plain(h){return elhText(h);}
+function newT(){T={pr:null,sel:null,hint:false,txt:false,flip:{},pl:null,pm:[],er:0,flash:null};}
+newT();
+var TN={m:"✅ 選擇題",x:"☑️ 多選題",c:"🗂️ 分類箱",e:"✏️ 圈選改錯",o:"🔀 排排看",l:"🧩 拼字積木",p:"🔗 配對連線"};
+function typeName(q){return q.say?"🎧 聽一聽":TN[q.t];}
+
+function pooled(q,v){var r=[];(v||[]).forEach(function(k){r.push(q.pool[k]);});return r;}
+function answered(k){
+  var q=QS[k],v=ans[k];
+  if(q.t==="m")return typeof v==="number";
+  if(q.t==="x")return Array.isArray(v)&&v.length>0;
+  if(q.t==="c")return Array.isArray(v)&&v.length===q.cards.length&&v.every(function(x){return x!==null;});
+  if(q.t==="e")return Array.isArray(v)&&v[0]!==null&&v[1]!==null;
+  if(q.t==="o")return Array.isArray(v)&&v.length===q.words.length;
+  if(q.t==="l")return Array.isArray(v)&&v.length>0;
+  if(q.t==="p")return v!=null;
+  return false;
+}
+function isRight(k){
+  var q=QS[k],v=ans[k];
+  if(!rev[k]||!answered(k))return false;
+  if(q.t==="m")return v===q.a;
+  if(q.t==="x")return v.slice().sort().join()===q.a.join();
+  if(q.t==="c")return q.cards.every(function(c,n){return v[n]===c[1];});
+  if(q.t==="e")return v[0]===q.w&&v[1]===q.a;
+  if(q.t==="o"){var s=pooled(q,v).join(" ");return s===q.s||q.alts.indexOf(s)>=0;}
+  if(q.t==="l")return pooled(q,v).join("")===q.s;
+  return v.er===0;
+}
+function ansText(q){
+  if(q.t==="m")return q.o[q.a];
+  if(q.t==="x")return q.a.map(function(j){return q.o[j];}).join("；");
+  if(q.t==="c")return q.bins.map(function(b,bi){return b+"："+q.cards.filter(function(c){return c[1]===bi;}).map(function(c){return c[0];}).join("、");}).join("；");
+  if(q.t==="e")return q.fixed;
+  if(q.t==="o"||q.t==="l")return q.s;
+  return q.pairs.map(function(p){return p[0]+"＝"+p[1];}).join("；");
+}
+function optTxt(q,n){return q.opts[n]===""?"（刪去）":q.opts[n];}
+function pickedText(k){
+  var q=QS[k],v=ans[k];
+  if(q.t==="m")return q.o[v];
+  if(q.t==="x")return v.slice().sort(function(a,b){return a-b;}).map(function(j){return q.o[j];}).join("；");
+  if(q.t==="c")return q.cards.map(function(c,n){return c[0]+"→"+q.bins[v[n]];}).join("；");
+  if(q.t==="e")return q.toks[v[0]]+" → "+optTxt(q,v[1]);
+  if(q.t==="o")return pooled(q,v).join(" ");
+  if(q.t==="l")return pooled(q,v).join("");
+  return "配對錯誤 "+v.er+" 次";
+}
+function choiceVal(k){
+  var q=QS[k],v=ans[k];
+  if(q.t==="m")return v;
+  if(q.t==="x")return v.slice().sort(function(a,b){return a-b;}).join("|");
+  if(q.t==="c")return v.join("|");
+  if(q.t==="e")return v[0]+":"+v[1];
+  if(q.t==="o"||q.t==="l")return pooled(q,v).join(q.t==="o"?" ":"");
+  return "er"+v.er;
+}
+function qtext(q){
+  if(q.t==="e")return plain(q.p)+" "+q.toks.join(" ");
+  if(q.say)return plain(q.p)+"（聽力）";
+  return plain(q.p);
+}
+function chStats(c){
+  var d=0,ok=0,t=CR[c][1]-CR[c][0];
+  for(var k=CR[c][0];k<CR[c][1];k++){if(rev[k]){d++;if(isRight(k))ok++;}}
+  return {d:d,ok:ok,t:t};
+}
+function starsFor(s){if(s.d<s.t)return "";var r=s.ok/s.t;return r>=.9?"★★★":r>=.7?"★★☆":"★☆☆";}
+function totals(){var d=0,ok=0;for(var k=0;k<N;k++)if(rev[k]){d++;if(isRight(k))ok++;}return {d:d,ok:ok};}
+function nWrongCh(c){var n=0;for(var k=CR[c][0];k<CR[c][1];k++)if(rev[k]&&!isRight(k))n++;return n;}
+
+function elhState(){
+  var r="";for(var k=0;k<N;k++)r+=rev[k]?(skipped[k]?"2":"1"):"0";
+  elhReport({type:"state",data:{v:view.charAt(0),c:ch,i:i,a:ans,r:r}});
+}
+function applyTheme(){
+  var c=view==="hub"?"#2f7de1":CH[ch].col;
+  document.documentElement.style.setProperty("--c",c);
+  document.documentElement.style.setProperty("--cs",c+"1f");
+  $("stage").className="stage"+(view==="hub"?" hubv":"");
+}
+function sayText(txt){
+  try{
+    var s=window.speechSynthesis; if(!s||typeof SpeechSynthesisUtterance==="undefined"){T.txt=true;render();return;}
+    s.cancel(); var u=new SpeechSynthesisUtterance(txt); u.lang="en-US"; u.rate=.85; s.speak(u);
+  }catch(e){T.txt=true;render();}
+}
+function reveal(k,skip){
+  if(rev[k])return;
+  var q=QS[k],has=!skip&&answered(k);
+  if(!skip&&!has)return;
+  rev[k]=true; skipped[k]=!has; if(!has)ans[k]=null;
+  var ok=has&&isRight(k);
+  if(ok)streak++;else streak=0;
+  elhReport({type:"answer",q:q.id,choice:has?choiceVal(k):null,correct:ok,text:qtext(q),
+    picked:has?plain(pickedText(k)):null,answer:plain(ansText(q))});
+  render();
+}
+function goQ(k){view="q";i=k;ch=QS[k].c;newT();overlay=false;confirming=false;render();}
+
+/* ---------- views ---------- */
+function renderHub(){
+  var t=totals(),pct=Math.round(t.d/N*100);
+  var L='<div class="big">🎒</div><div class="title">中一英文<br>錯題訓練</div>'+
+   '<div class="sub">根據之前練習中答錯的題目，分成 '+CH.length+' 個章節，每章不超過 20 題。先選一個章節，看一看重點卡片，再開始挑戰。</div>'+
+   '<div class="ring" style="--p:'+pct+'"><span>'+t.d+' / '+N+'<small>已做｜答對 '+t.ok+'</small></span></div>'+
+   '<div class="hintline">★★★＝答對 90% 以上　★★☆＝70% 以上　★☆☆＝再練一練</div>'+
+   '<button class="btn" data-act="resetall" type="button">'+(confirming?"再按一次：全部重新開始":"全部重新開始")+'</button>';
+  $("left").innerHTML=L;
+  var R='<div class="chg">';
+  CH.forEach(function(c,ci){
+    var s=chStats(ci);
+    R+='<button type="button" class="chb" style="--cc:'+c.col+'" data-ch="'+ci+'"><span class="st">'+starsFor(s)+'</span><span class="em">'+c.e+'</span><b>'+(ci+1)+'. '+c.n+'</b><small>'+c.sub+'｜'+s.t+' 題｜已做 '+s.d+'</small><div class="pg"><i style="width:'+Math.round(s.d/s.t*100)+'%"></i></div></button>';
+  });
+  $("right").innerHTML=R+'</div>';
+}
+function renderIntro(){
+  var c=CH[ch],s=chStats(ch);
+  var L='<div class="meta"><span class="tag">第 '+(ch+1)+' 章</span><span>'+c.sub+'｜共 '+s.t+' 題</span></div>'+
+   '<div class="big">'+c.e+'</div><div class="title">'+c.n+'</div><div class="sub">'+c.desc+'</div>'+
+   '<div class="box why"><h4>🔁 你曾經出錯的地方</h4>'+c.mist+'</div>'+
+   '<div class="box tip"><h4>⚠️ 記住這個</h4>'+c.tip+'</div>';
+  $("left").innerHTML=L;
+  var R='<div class="navrow"><button class="btn" data-act="tohub" type="button">◀ 章節選擇</button><button class="btn pri" data-act="startch" type="button">'+(s.d>0?"繼續練習 ▶":"開始練習 ▶")+'</button></div>'+
+   '<div class="hintline">📇 重點卡片：點一下翻面看意思</div><div class="fcs">';
+  c.cards.forEach(function(cd,n){R+='<button type="button" class="fc'+(T.flip[n]?" flip":"")+'" data-flip="'+n+'"><div class="fci"><div class="face f">'+cd[0]+'</div><div class="face b"><div><b>'+cd[0]+'</b><br>'+cd[1]+'</div></div></div></button>';});
+  $("right").innerHTML=R+'</div>';
+}
+function renderSum(){
+  var c=CH[ch],s=chStats(ch),nw=nWrongCh(ch);
+  var st=starsFor(s);
+  var L='<div class="meta"><span class="tag">'+c.e+' '+c.n+'</span><span>本章完成</span></div>'+
+   '<div class="big">'+(st==="★★★"?"🏆":st==="★★☆"?"🎉":"💪")+'</div><div class="title">答對 '+s.ok+' / '+s.t+'　'+st+'</div>'+
+   '<div class="sub">'+(nw?"還有 "+nw+" 題答錯，可以按右邊「重做答錯的題」再練一次。":"全部答對，太棒了！可以挑戰下一章。")+'</div><div class="grid" style="grid-template-columns:repeat(10,1fr)">';
+  for(var k=CR[ch][0];k<CR[ch][1];k++){
+    var cl="cell"+(rev[k]?(skipped[k]?" skip":(isRight(k)?" ok":" bad")):"");
+    L+='<button type="button" class="'+cl+'" data-go="'+k+'">'+(k-CR[ch][0]+1)+'</button>';
+  }
+  $("left").innerHTML=L+'</div><div class="hintline">綠＝答對　紅＝答錯　灰＝看了答案。點格子可回去看講解。</div>';
+  var R='<div class="navrow"><button class="btn" data-act="tohub" type="button">◀ 章節選擇</button></div>'+
+   '<button class="btn pri" style="width:100%;margin-bottom:1.2vmin" data-act="redo" type="button"'+(nw?"":" disabled")+'>重做答錯的題'+(nw?"（"+nw+"）":"")+'</button>'+
+   '<button class="btn" style="width:100%;margin-bottom:1.2vmin" data-act="nextch" type="button"'+(ch<CH.length-1?"":" disabled")+'>下一章 ▶</button>'+
+   '<button class="btn" style="width:100%" data-act="resetch" type="button">'+(confirming?"再按一次：重做本章全部":"本章全部重做")+'</button>';
+  $("right").innerHTML=R;
+}
+function renderOverlay(){
+  var s=chStats(ch),nw=nWrongCh(ch);
+  var h='<div class="navrow"><button class="btn" data-act="closeov" type="button">返回題目</button><button class="btn" data-act="redo" type="button"'+(nw?"":" disabled")+'>重做答錯的題'+(nw?"（"+nw+"）":"")+'</button><button class="btn" data-act="tohub" type="button">章節選擇</button></div>';
+  h+='<h2>'+CH[ch].e+' '+CH[ch].n+'　已做 '+s.d+' / '+s.t+'，答對 '+s.ok+'</h2><div class="grid">';
+  for(var k=CR[ch][0];k<CR[ch][1];k++){
+    var cl="cell"+(rev[k]?(skipped[k]?" skip":(isRight(k)?" ok":" bad")):"")+(k===i?" cur":"");
+    h+='<button type="button" class="'+cl+'" data-go="'+k+'">'+(k-CR[ch][0]+1)+'</button>';
+  }
+  h+='</div><div class="hintline">綠＝答對，紅＝答錯，灰＝看了答案沒作答，橙框＝目前題目。</div>';
+  var ov=$("ov"); if(!ov){ov=document.createElement("div");ov.id="ov";ov.className="overlay";$("stage").appendChild(ov);}
+  ov.innerHTML=h;
+}
+function binsHtml(q,rv,v){
+  v=v||[];var cols=q.bins.length===3?3:2;
+  var h='<div class="bins" style="grid-template-columns:repeat('+cols+',1fr)">';
+  q.bins.forEach(function(b,bi){
+    h+='<div class="bin'+((!rv&&T.sel!==null)?" tgt":"")+'" data-bin="'+bi+'"><div class="bh">'+b+'</div>';
+    q.cards.forEach(function(c,n){
+      if(v[n]!==bi)return;
+      if(rv)h+='<span class="chip '+(c[1]===bi?"ok":"bad")+'">'+c[0]+(c[1]===bi?" ✔":" ✘")+'</span>';
+      else h+='<button type="button" class="chip" data-unplace="'+n+'">'+c[0]+' ✕</button>';
+    });
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+function whyText(k){
+  var q=QS[k],v=ans[k];
+  if(q.t==="m")return q.wr[v]||"你選了「"+q.o[v]+"」，不是正確答案。";
+  if(q.t==="x"){
+    var b=[];q.o.forEach(function(o,j){var a=q.a.indexOf(j)>=0,s=v.indexOf(j)>=0;
+      if(a&&!s)b.push("<li>漏選「"+o+"」：它是對的。</li>");
+      if(!a&&s)b.push("<li>多選「"+o+"」：它是錯的。</li>");});
+    return "<ul>"+b.join("")+"</ul>";
+  }
+  if(q.t==="c"){
+    var w=q.cards.filter(function(c,n){return v[n]!==c[1];});
+    return "放錯了 "+w.length+" 張，正確分類是：<br>"+w.map(function(c){return "「"+c[0]+"」→"+q.bins[c[1]];}).join("　");
+  }
+  if(q.t==="e"){
+    if(v[0]!==q.w)return "你圈了「"+q.toks[v[0]]+"」，但它沒有錯；錯的是「"+q.toks[q.w]+"」。";
+    return "找對了錯誤，但改成「"+optTxt(q,v[1])+"」不對；應該改成「"+optTxt(q,q.a)+"」。";
+  }
+  if(q.t==="o")return "你排成：「"+pooled(q,v).join(" ")+"」；正確次序：「"+q.s+"」。";
+  if(q.t==="l")return "你拼成：「"+pooled(q,v).join("")+"」；正確拼法：「"+q.s+"」。";
+  return "配對時按錯了 "+v.er+" 次。再看看下面的重點。";
+}
+function renderQ(){
+  var q=QS[i],c=CH[ch],rv=rev[i],v=ans[i],has=answered(i),pos=i-CR[ch][0]+1,tot=CR[ch][1]-CR[ch][0];
+  var L='<div class="meta"><span class="tag">'+c.e+' '+c.n+'</span><span>第 '+pos+' / '+tot+' 題</span><span class="badge">'+typeName(q)+'</span>'+(q.prev?'<span class="prev">🔁 錯過的知識點</span>':'')+(streak>1?'<span class="streak">🔥 連續答對 '+streak+'</span>':'')+'</div>';
+  L+='<div class="stem">'+q.p+(q.t==="x"&&q.p.indexOf("選出所有")<0?"<br><small>（可選多項）</small>":"")+'</div>';
+  if(q.say){
+    L+='<button type="button" class="say" data-say="1">🔊 聽一聽（可以多聽幾次）</button>';
+    if(T.txt||rv)L+='<div class="sub">'+(rv?"":"（這部機器未能朗讀，請看文字）")+' 文字：<b>'+q.say+'</b></div>';
+    else L+='<div class="hintline"><button type="button" class="btn" data-act="showtxt">顯示文字</button></div>';
+  }
+  var R='<div class="navrow"><button class="btn" data-act="prev" type="button"'+(pos===1?" disabled":"")+'>◀ 上一題</button><button class="btn" data-act="grid" type="button">題目表</button>'+
+        '<button class="btn'+(rv?" pri":"")+'" data-act="next" type="button">'+(i===CR[ch][1]-1?"完成本章 ▶":"下一題 ▶")+'</button></div>';
+  if(!rv){
+    if(q.t!=="p")R+='<div class="subrow"><button class="btn pri" id="subBtn" data-act="submit" type="button"'+(has?"":" disabled")+'>提交答案</button><button class="btn" data-act="hint" type="button">💡 提示</button><button class="btn" data-act="skip" type="button">不會，看答案</button></div>';
+    else R+='<div class="subrow"><button class="btn" data-act="hint" type="button">💡 提示</button><button class="btn" data-act="skip" type="button">不會，看答案</button></div>';
+    if(T.hint)R+='<div class="box hint"><h4>💡 提示</h4>'+q.hint+'</div>';
+  }
+  if(q.t==="m"){
+    if(!rv)q.o.forEach(function(o,n){R+='<button type="button" class="choice'+(n===v?" sel":"")+'" data-opt="'+n+'"><b>'+"ABCD".charAt(n)+".</b> <span>"+o+'</span></button>';});
+    else q.o.forEach(function(o,n){var cl="choice";if(n===q.a)cl+=" ok";else if(n===v)cl+=" bad";L+='<div class="'+cl+'" style="cursor:default"><b>'+"ABCD".charAt(n)+".</b> <span>"+o+'</span></div>';});
+  }else if(q.t==="x"){
+    if(!rv){q.o.forEach(function(o,n){var on=Array.isArray(v)&&v.indexOf(n)>=0;R+='<button type="button" class="choice'+(on?" sel":"")+'" data-opt="'+n+'"><b>'+(on?"☑":"☐")+"</b> <span>"+o+'</span></button>';});R+='<div class="hintline">可以選多項；再點一次取消。</div>';}
+    else q.o.forEach(function(o,n){
+      var inA=q.a.indexOf(n)>=0,inV=Array.isArray(v)&&v.indexOf(n)>=0,cl="choice",m="";
+      if(inA&&inV){cl+=" ok";m="✔ 選對了";}else if(inA){cl+=" miss";m="漏選了";}else if(inV){cl+=" bad";m="✘ 多選了";}
+      L+='<div class="'+cl+'" style="cursor:default"><b>'+"ABCD".charAt(n)+".</b> <span>"+o+'</span><small>'+m+'</small></div>';});
+  }else if(q.t==="c"){
+    if(!rv)L+='<div class="hintline">先點右邊的卡片，再點它所屬的箱子；點箱子裡的卡片可放回去。</div>';
+    L+=binsHtml(q,rv,v);
+    if(!rv){var left=0;R+='<div class="pool">';q.cards.forEach(function(cd,n){if(!v||v[n]===null||v[n]===undefined){left++;R+='<button type="button" class="choice'+(T.sel===n?" sel":"")+'" data-card="'+n+'"><span>'+cd[0]+'</span></button>';}});R+='</div>';if(!left)R+='<div class="hintline">全部放好了，按「提交答案」。</div>';}
+  }else if(q.t==="e"){
+    var sv=v||[null,null];
+    L+='<div class="hintline">'+(rv?"":"① 點出錯的字詞　② 在右邊選正確的改法")+'</div><div class="toks">';
+    q.toks.forEach(function(t,n){
+      var cl="tok";
+      if(rv){if(n===q.w)cl+=" sel";}else if(sv[0]===n)cl+=" sel";
+      L+='<button type="button" class="'+cl+'" data-tok="'+n+'"'+(rv?" disabled":"")+'>'+t+'</button>';
+    });
+    L+='</div>';
+    if(rv)L+='<div class="sub">✔ 正確句子：<b>'+q.fixed+'</b></div>';
+    if(!rv){
+      if(sv[0]===null)R+='<div class="hintline">先在左邊點出錯的字詞。</div>';
+      else{R+='<div class="hintline">「'+q.toks[sv[0]]+'」應該改成：</div>';q.opts.forEach(function(o,n){R+='<button type="button" class="choice'+(sv[1]===n?" sel":"")+'" data-fix="'+n+'"><span>'+(o===""?"（刪去）":o)+'</span></button>';});}
+    }
+  }else if(q.t==="o"||q.t==="l"){
+    var sv2=v||[];
+    var isO=q.t==="o";
+    L+='<div class="seq">';
+    if(isO){
+      if(rv){var okk=isRight(i);L+=pooled(q,sv2).map(function(w){return '<span class="chip '+(okk?"ok":"bad")+'">'+w+'</span>';}).join("")||'<span class="hintline">（沒有作答）</span>';}
+      else L+=sv2.map(function(k,n){return '<button type="button" class="chip" data-un="'+n+'">'+q.pool[k]+'</button>';}).join("")||'<span class="hintline">點右邊的字，排成句子；點已放的字可以取消。</span>';
+    }else{
+      for(var s2=0;s2<q.s.length;s2++){
+        var ch2=sv2[s2]!==undefined?q.pool[sv2[s2]]:"";
+        var cl2="slot"+(ch2?" fill":"");
+        if(rv&&ch2)cl2+=(ch2===q.s.charAt(s2)?" ok":" bad");
+        L+=(rv?'<span class="'+cl2+'">':'<button type="button" class="'+cl2+'" data-un="'+s2+'">')+ch2+(rv?'</span>':'</button>');
+      }
+    }
+    L+='</div>';
+    if(rv)L+='<div class="sub">✔ 正確：<b>'+q.s+'</b></div>';
+    if(!rv){
+      R+='<div class="pool'+(isO?"":" letters")+'">';
+      q.pool.forEach(function(w,n){if(sv2.indexOf(n)<0)R+='<button type="button" class="choice" data-tile="'+n+'"><span>'+w+'</span></button>';});
+      R+='</div><div class="subrow" style="margin-top:1vmin"><button class="btn" data-act="undo" type="button">⌫ 退一格</button><button class="btn" data-act="clear" type="button">全部清除</button></div>';
+    }
+  }else if(q.t==="p"){
+    var pm=rv?q.pairs.map(function(p,n){return n;}):T.pm;
+    L+='<div class="hintline">'+(rv?"":"先點左邊的字，再點右邊相配的意思。配錯會搖一搖。")+'</div><div class="pairs">';
+    q.pairs.forEach(function(p,n){var done=pm.indexOf(n)>=0;L+='<button type="button" class="pi'+(done?" done":"")+(T.pl===n?" sel":"")+(T.flash==="l"+n?" flash":"")+'" data-pl="'+n+'"'+((done||rv)?" disabled":"")+'><b>'+p[0]+'</b>'+(done?'　＝　'+p[1]:'')+'</button>';});
+    L+='</div>';
+    if(!rv){R+='<div class="pairs">';q.rp.forEach(function(n){var done=T.pm.indexOf(n)>=0;if(done)return;R+='<button type="button" class="pi'+(T.flash==="r"+n?" flash":"")+'" data-pr="'+n+'">'+q.pairs[n][1]+'</button>';});R+='</div>';}
+  }
+  if(rv){
+    var ok=isRight(i);
+    if(skipped[i])R+='<div class="banner skip">👀 先看解法</div><div class="sub">正確答案：<b>'+ansText(q).replace(/；/g,"<br>")+'</b></div>';
+    else if(ok)R+='<div class="banner ok">✅ 答對了！'+(streak>1?" 🔥":"")+'</div>';
+    else R+='<div class="banner bad">❌ 答錯了</div><div class="box why"><h4>哪裡出錯？</h4>'+whyText(i)+'</div>';
+    R+='<div class="box kp"><h4>📘 知識點</h4>'+q.kb+'</div>';
+    R+='<div class="box ex"><h4>💬 為什麼</h4>'+q.ex+'</div>';
+    R+='<div class="box tip"><h4>⚠️ 易錯提醒</h4>'+CH[ch].tip+'</div>';
+  }
+  $("left").innerHTML=L; $("right").innerHTML=R;
+}
+function render(){
+  applyTheme();
+  var ov=$("ov"); if(!(overlay&&view==="q")&&ov)ov.remove();
+  if(view==="hub")renderHub();
+  else if(view==="intro")renderIntro();
+  else if(view==="sum")renderSum();
+  else{renderQ();if(overlay)renderOverlay();}
+  elhState();
+}
+
+/* ---------- events ---------- */
+function resetRange(a,b,onlyWrong){
+  var first=-1;
+  for(var k=a;k<b;k++){
+    if(onlyWrong?(rev[k]&&!isRight(k)):true){ans[k]=null;rev[k]=false;skipped[k]=false;if(first<0)first=k;}
+  }
+  return first;
+}
+function tryMatch(){
+  var q=QS[i];
+  if(T.pl===null||T.pr===null||T.pr===undefined)return;
+  var l=T.pl,r=T.pr;T.pl=null;T.pr=null;
+  if(l===r){T.pm.push(l);T.flash=null;if(T.pm.length===q.pairs.length){ans[i]={er:T.er};rev[i]=true;skipped[i]=false;var ok=T.er===0;if(ok)streak++;else streak=0;
+      elhReport({type:"answer",q:q.id,choice:"er"+T.er,correct:ok,text:qtext(q),picked:"配對錯誤 "+T.er+" 次",answer:plain(ansText(q))});}
+    render();
+  }else{T.er++;T.flash="l"+l;render();setTimeout(function(){T.flash=null;if(view==="q"&&!rev[i])render();},350);}
+}
+document.addEventListener("click",function(e){
+  var el=e.target; if(!el||!el.closest)return;
+  var un=el.closest("[data-unplace]");
+  if(un){
+    if(view==="q"&&!rev[i]){
+      if(T.sel!==null){var bx=un.closest("[data-bin]");if(bx){ans[i][T.sel]=+bx.getAttribute("data-bin");T.sel=null;render();}}
+      else if(Array.isArray(ans[i])){ans[i][+un.getAttribute("data-unplace")]=null;render();}
+    }
+    return;
+  }
+  var t=el.closest("button")||el.closest("[data-bin]")||el;
+  if(!t||!t.getAttribute)return;
+  var g=function(a){return t.getAttribute(a);};
+  var act=g("data-act"),go=g("data-go"),chn=g("data-ch"),opt=g("data-opt"),card=g("data-card"),bin=g("data-bin"),tok=g("data-tok"),fix=g("data-fix"),tile=g("data-tile"),un2=g("data-un"),pl=g("data-pl"),pr=g("data-pr"),fl=g("data-flip");
+  if(chn!=null){ch=+chn;view="intro";newT();confirming=false;render();return;}
+  if(fl!=null){T.flip[fl]=!T.flip[fl];render();return;}
+  if(go!=null){goQ(+go);return;}
+  if(act==="tohub"){view="hub";overlay=false;confirming=false;render();return;}
+  if(act==="startch"){var f=CR[ch][0];for(var k=CR[ch][0];k<CR[ch][1];k++)if(!rev[k]){f=k;break;}goQ(f);return;}
+  if(act==="resetall"){if(!confirming){confirming=true;render();return;}for(var z2=0;z2<N;z2++){ans[z2]=null;rev[z2]=false;skipped[z2]=false;}streak=0;confirming=false;render();return;}
+  if(act==="resetch"){if(!confirming){confirming=true;render();return;}var f2=resetRange(CR[ch][0],CR[ch][1],false);confirming=false;goQ(f2);return;}
+  if(act==="nextch"){if(ch<CH.length-1){ch++;view="intro";newT();render();}return;}
+  if(act==="redo"){var f3=resetRange(CR[ch][0],CR[ch][1],true);if(f3>=0)goQ(f3);return;}
+  if(act==="grid"){overlay=true;render();return;}
+  if(act==="closeov"){overlay=false;render();return;}
+  if(view!=="q")return;
+  var q=QS[i];
+  if(act==="prev"){if(i>CR[ch][0])goQ(i-1);return;}
+  if(act==="next"){if(i<CR[ch][1]-1)goQ(i+1);else{view="sum";overlay=false;confirming=false;render();}return;}
+  if(go==null&&t.getAttribute("data-say")){sayText(q.say);return;}
+  if(act==="showtxt"){T.txt=true;render();return;}
+  if(rev[i])return;
+  if(act==="submit"){reveal(i,false);return;}
+  if(act==="skip"){
+    if(q.t==="p"){ans[i]=null;rev[i]=true;skipped[i]=true;streak=0;elhReport({type:"answer",q:q.id,choice:null,correct:false,text:qtext(q),picked:null,answer:plain(ansText(q))});render();}
+    else reveal(i,true);
+    return;
+  }
+  if(act==="hint"){T.hint=!T.hint;render();return;}
+  if(opt!=null){
+    var n=+opt;
+    if(q.t==="m")ans[i]=(ans[i]===n?null:n);
+    else{var s=Array.isArray(ans[i])?ans[i].slice():[],p=s.indexOf(n);if(p>=0)s.splice(p,1);else s.push(n);s.sort(function(a,b){return a-b;});ans[i]=s.length?s:null;}
+    render();return;
+  }
+  if(card!=null&&q.t==="c"){T.sel=(T.sel===+card?null:+card);render();return;}
+  if(bin!=null&&q.t==="c"&&T.sel!==null){
+    if(!Array.isArray(ans[i])){ans[i]=[];for(var c2=0;c2<q.cards.length;c2++)ans[i].push(null);}
+    ans[i][T.sel]=+bin;T.sel=null;render();return;
+  }
+  if(tok!=null&&q.t==="e"){var a0=ans[i]||[null,null];if(a0[0]!==+tok)ans[i]=[+tok,null];render();return;}
+  if(fix!=null&&q.t==="e"){var a1=ans[i]||[null,null];ans[i]=[a1[0],+fix];render();return;}
+  if(tile!=null&&(q.t==="o"||q.t==="l")){var a2=Array.isArray(ans[i])?ans[i].slice():[];var lim=q.t==="o"?q.words.length:q.s.length;if(a2.length<lim){a2.push(+tile);ans[i]=a2;render();}return;}
+  if(un2!=null&&(q.t==="o"||q.t==="l")){var a3=ans[i].slice();a3.splice(+un2,1);ans[i]=a3.length?a3:null;render();return;}
+  if(act==="undo"&&(q.t==="o"||q.t==="l")){var a4=Array.isArray(ans[i])?ans[i].slice():[];a4.pop();ans[i]=a4.length?a4:null;render();return;}
+  if(act==="clear"&&(q.t==="o"||q.t==="l")){ans[i]=null;render();return;}
+  if(pl!=null&&q.t==="p"){T.pl=(T.pl===+pl?null:+pl);T.pr=null;render();return;}
+  if(pr!=null&&q.t==="p"){if(T.pl===null)return;T.pr=+pr;tryMatch();return;}
+});
+elhReport({type:"init",total:N});
+render();
+window.addEventListener("message",function(e){
+  var m=e.data;
+  if(!m||m.elh!==1||m.type!=="restore"||e.source!==window.parent)return;
+  var d=m.data||{};
+  if(typeof d.i!=="number"||d.i<0||d.i>=N||typeof d.c!=="number"||d.c<0||d.c>=CH.length||!Array.isArray(d.a)||d.a.length!==N||typeof d.r!=="string"||d.r.length!==N)return;
+  ans=d.a.map(function(v,k){
+    var q=QS[k];
+    if(q.t==="m")return (typeof v==="number"&&v>=0&&v<q.o.length)?v:null;
+    if(q.t==="x")return (Array.isArray(v)&&v.every(function(x){return typeof x==="number"&&x>=0&&x<q.o.length;}))?v:null;
+    if(q.t==="c")return (Array.isArray(v)&&v.length===q.cards.length&&v.every(function(x){return x===null||(typeof x==="number"&&x>=0&&x<q.bins.length);}))?v:null;
+    if(q.t==="e")return (Array.isArray(v)&&v.length===2&&(v[0]===null||(typeof v[0]==="number"&&v[0]<q.toks.length))&&(v[1]===null||(typeof v[1]==="number"&&v[1]<q.opts.length)))?v:null;
+    if(q.t==="o"||q.t==="l")return (Array.isArray(v)&&v.every(function(x){return typeof x==="number"&&x>=0&&x<q.pool.length;}))?v:null;
+    return (v&&typeof v==="object"&&typeof v.er==="number")?v:null;
+  });
+  rev=[];skipped=[];
+  for(var k=0;k<N;k++){var c=d.r.charAt(k);rev.push(c==="1"||c==="2");skipped.push(c==="2");if(c==="2")ans[k]=null;}
+  ch=d.c;i=d.i;streak=0;newT();overlay=false;confirming=false;
+  view=d.v==="q"?"q":d.v==="i"?"intro":d.v==="s"?"sum":"hub";
+  if(view==="q"&&QS[i].c!==ch)ch=QS[i].c;
+  render();   // 還原時不重報 answer / init
+});
+</script>
+</body>
+</html>
