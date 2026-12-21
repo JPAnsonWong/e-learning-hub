@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>中一科學 錯題訓練（分章挑戰）</title>
+<style>
+:root{--c:#2f7de1;--cs:#e8f1ff}
+html,body{height:100%;margin:0}
+body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;touch-action:manipulation;background:#f3f5fb;color:#1a1a1a}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+.stage{position:relative;height:100%;display:grid;grid-template-columns:55% 45%;min-height:0}
+.stage.hubv{grid-template-columns:36% 64%}
+.pane{min-height:0;overflow:auto;padding:2.2vmin 3vmin;box-sizing:border-box}
+#left{background:linear-gradient(160deg,var(--cs) 0%,#fff 60%)}
+.pane+.pane{border-left:1px solid #d9dde8;background:#fff}
+.meta{font-size:clamp(1rem,2.3vmin,6rem);color:#5a6482;display:flex;gap:1.2vmin;flex-wrap:wrap;align-items:center}
+.tag{border-radius:2vmin;padding:.2em .9em;background:var(--c);color:#fff;font-size:.95em}
+.badge{border-radius:2vmin;padding:.15em .8em;background:#fff;border:2px solid var(--c);color:var(--c);font-size:.9em;font-weight:700}
+.prev{border-radius:2vmin;padding:.15em .7em;background:#fff1d6;color:#a35f00;font-size:.85em}
+.streak{color:#e2541b;font-weight:700}
+.stem{font-size:clamp(1.2rem,4vmin,8rem);line-height:1.5;margin:1.6vmin 0;font-weight:600}
+.stem i{color:var(--c);font-style:normal;border-bottom:.12em solid var(--c)}
+.box{font-size:clamp(.95rem,2.3vmin,5rem);line-height:1.5;border-radius:1.2vmin;padding:1vmin 1.6vmin;margin-top:1vmin}
+.box h4{margin:0 0 .3vmin;font-size:1em}
+.box.kp{background:#e8f1ff}.box.ex{background:#e9f8ee}.box.tip{background:#fdeee6}.box.why{background:#fde0e0}.box.hint{background:#fff6cf}
+.banner{font-size:clamp(1.1rem,3vmin,6rem);font-weight:700;margin:.4vmin 0;animation:pop .35s ease-out}
+.banner.ok{color:#1f8a3b}.banner.bad{color:#c0392b}.banner.skip{color:#5a6482}
+@keyframes pop{0%{transform:scale(.8);opacity:.2}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.sub{font-size:clamp(1rem,2.5vmin,5rem);margin:.4vmin 0}
+.btn{min-height:max(3rem,7vmin);font-size:clamp(1rem,2.9vmin,6rem);border-radius:1.2vmin;border:2px solid var(--c);background:#fff;color:#1a1a1a;padding:0 1.6vmin;box-sizing:border-box}
+.btn.pri{background:var(--c);color:#fff}.btn[disabled]{opacity:.35}
+.navrow,.subrow{display:flex;gap:1.1vmin;margin-bottom:1.2vmin}.navrow .btn,.subrow .btn{flex:1;min-width:0}
+.choice{box-sizing:border-box;display:flex;align-items:center;gap:.5em;width:100%;text-align:left;min-height:max(3rem,7vmin);font-size:clamp(1rem,3vmin,6rem);margin:.7vmin 0;padding:1vmin 2vmin;border-radius:1.2vmin;border:2px solid var(--c);background:#fff;color:#1a1a1a}
+.choice.sel{background:var(--cs);box-shadow:inset 0 0 0 2px var(--c)}
+.choice.ok{background:#d6f5dd;border-color:#1f8a3b}.choice.bad{background:#fde0e0;border-color:#c0392b}.choice.miss{background:#fff3cd;border-color:#e0971b}
+.choice small{margin-left:auto;color:#5a6482;white-space:nowrap;font-size:.8em}
+.pool{display:grid;grid-template-columns:1fr 1fr;gap:1vmin;margin-top:.8vmin}.pool .choice{margin:0}
+.pool.letters{grid-template-columns:repeat(4,1fr)}.pool.letters .choice{justify-content:center;font-size:clamp(1.2rem,4vmin,7rem);padding:0}
+.hintline{font-size:clamp(.9rem,2.1vmin,4rem);color:#5a6482;margin:.8vmin 0}
+.bins{display:grid;gap:1.4vmin;margin-top:1.2vmin}
+.bin{box-sizing:border-box;border:3px dashed var(--c);border-radius:1.4vmin;background:#fff;min-height:max(8rem,17vmin);padding:1vmin 1.2vmin}
+.bin.tgt{border-style:solid;background:var(--cs);box-shadow:0 0 0 .5vmin #e0971b}
+.bh{font-weight:700;font-size:clamp(1rem,2.8vmin,6rem);color:var(--c);margin-bottom:.8vmin}
+.chip{box-sizing:border-box;display:inline-flex;align-items:center;margin:.4vmin .6vmin .4vmin 0;min-height:max(3rem,6.4vmin);padding:.6vmin 1.6vmin;font-size:clamp(1rem,2.8vmin,6rem);border-radius:1.2vmin;border:2px solid var(--c);background:#fff;color:#1a1a1a;line-height:1.4}
+.chip.ok{background:#d6f5dd;border-color:#1f8a3b}.chip.bad{background:#fde0e0;border-color:#c0392b}
+.toks{display:flex;flex-wrap:wrap;gap:.6vmin;margin-top:1vmin}
+.tok{box-sizing:border-box;min-height:max(3rem,7vmin);padding:.6vmin 1.4vmin;font-size:clamp(1.1rem,3.6vmin,7rem);border-radius:1.2vmin;border:2px solid transparent;background:#fff;color:#1a1a1a;box-shadow:0 .3vmin .8vmin #0002}
+.tok.sel{border-color:#c0392b;background:#fde0e0}.tok.fix{border-color:#1f8a3b;background:#d6f5dd}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:max(3rem,7vmin);min-height:max(3rem,7vmin);margin:.4vmin;border-radius:1.2vmin;border:3px dashed var(--c);background:#fff;font-size:clamp(1.2rem,4.2vmin,7rem);font-weight:700;color:var(--c);padding:0 1vmin;box-sizing:border-box}
+.slot.fill{border-style:solid}
+.slot.ok{background:#d6f5dd;border-color:#1f8a3b;color:#1f8a3b}.slot.bad{background:#fde0e0;border-color:#c0392b;color:#c0392b}
+.seq{display:flex;flex-wrap:wrap;margin-top:1vmin;min-height:max(4rem,12vmin);align-content:flex-start}
+.pairs{display:grid;gap:1vmin;margin-top:1vmin}
+.pi{box-sizing:border-box;width:100%;text-align:left;min-height:max(3rem,7vmin);font-size:clamp(1rem,3vmin,6rem);padding:1vmin 2vmin;border-radius:1.2vmin;border:2px solid var(--c);background:#fff;color:#1a1a1a}
+.pi.sel{background:var(--cs);box-shadow:inset 0 0 0 2px var(--c)}.pi.done{opacity:.95;border-color:#1f8a3b;background:#d6f5dd}.pi.flash{animation:shake .3s;border-color:#c0392b;background:#fde0e0}
+@keyframes shake{25%{transform:translateX(-.8vmin)}75%{transform:translateX(.8vmin)}}
+.say{min-height:max(3rem,9vmin);font-size:clamp(1.2rem,4vmin,7rem);border-radius:1.6vmin;border:3px solid var(--c);background:var(--cs);padding:0 3vmin}
+/* hub */
+.title{font-size:clamp(1.5rem,5.4vmin,10rem);font-weight:800;margin:.6vmin 0;color:#1a2a4a}
+.ring{width:22vmin;height:22vmin;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:1.2vmin 0;background:conic-gradient(#2e9e5b calc(var(--p)*1%),#e3e7f1 0)}
+.ring span{width:16vmin;height:16vmin;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(1rem,3.2vmin,6rem);font-weight:800}
+.ring small{font-size:.55em;font-weight:400;color:#5a6482}
+.chg{display:grid;grid-template-columns:1fr 1fr;gap:1.4vmin}
+.chb{box-sizing:border-box;text-align:left;border:0;border-radius:1.8vmin;padding:1.6vmin 2vmin;color:#fff;background:linear-gradient(135deg,var(--cc),color-mix(in srgb,var(--cc) 70%,#000));box-shadow:0 .6vmin 1.4vmin #0003;min-height:max(6rem,19vmin);position:relative}
+.chb .em{font-size:clamp(1.8rem,6vmin,10rem);line-height:1}
+.chb b{display:block;font-size:clamp(1.1rem,3.2vmin,6rem);margin-top:.4vmin}
+.chb small{display:block;font-size:clamp(.85rem,2vmin,4rem);opacity:.9}
+.chb .pg{height:1.1vmin;border-radius:1vmin;background:#fff4;margin-top:.8vmin;overflow:hidden}.chb .pg i{display:block;height:100%;background:#fff}
+.chb .st{position:absolute;right:2vmin;top:1.4vmin;font-size:clamp(1rem,3vmin,6rem);letter-spacing:.1em}
+.fcs{display:grid;grid-template-columns:1fr 1fr;gap:1.2vmin;margin-top:1vmin}
+.fc{border:0;background:none;padding:0;perspective:90vmin;min-height:max(5rem,15vmin)}
+.fci{display:grid;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;border-radius:1.6vmin;display:flex;align-items:center;justify-content:center;text-align:center;padding:1vmin 1.4vmin;box-sizing:border-box;font-size:clamp(.95rem,2.6vmin,5rem);line-height:1.4}
+.face.f{background:var(--c);color:#fff;font-weight:700;font-size:clamp(1.1rem,3.2vmin,6rem)}
+.face.b{background:#fff;border:3px solid var(--c);transform:rotateY(180deg)}
+.big{font-size:clamp(2.5rem,12vmin,20rem);line-height:1.15;margin-top:1vmin}
+.overlay{position:absolute;inset:0;background:#fff;overflow:auto;padding:2.4vmin 4vmin;box-sizing:border-box;z-index:5}
+.gt{font-size:clamp(1rem,2.8vmin,5rem);font-weight:700;margin:1.6vmin 0 .4vmin;color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:1vmin;margin:.6vmin 0}
+.cell{min-height:max(3rem,7vmin);font-size:clamp(1rem,3vmin,5rem);border-radius:1vmin;border:2px solid var(--c);background:#fff}
+.cell.ok{background:#d6f5dd;border-color:#1f8a3b}.cell.bad{background:#fde0e0;border-color:#c0392b}.cell.skip{background:#e9ebf2}.cell.cur{outline:4px solid #e0971b}
+h2{font-size:clamp(1.3rem,4vmin,7rem);margin:.6vmin 0}
+table.sum{border-collapse:collapse;font-size:clamp(1rem,2.5vmin,5rem);margin:1vmin 0}.sum td,.sum th{border:1px solid #c9cfe0;padding:.5vmin 1.6vmin;text-align:left;vertical-align:top}
+@media (max-width:900px),(orientation:portrait){.stage,.stage.hubv{grid-template-columns:1fr;grid-template-rows:auto 1fr}.pane+.pane{border-left:0;border-top:1px solid #d9dde8}.grid{grid-template-columns:repeat(6,1fr)}.pool{grid-template-columns:1fr}.pool.letters{grid-template-columns:repeat(4,1fr)}.chg{grid-template-columns:1fr}.fcs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <section class="pane" id="left"></section>
+  <section class="pane" id="right"></section>
+</div>
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+var CH=[{"n":"科學分支與科學家","sub":"Branches of science","e":"🔬","col":"#2f7de1","desc":"科學是透過有系統的觀察和實驗研究自然現象。認識物理、化學、生物、地質、天文、醫學各研究甚麼。","mist":"把物理（能量與力）、生物、化學、地質配錯；珊瑚、蘋果變褐、星星亮度、地球內部結構這些例子的分支混淆。","tip":"看問題的<b>研究對象<\/b>：能量和力＝physics；物質變化＝chemistry；生物＝biology；岩石、地球內部＝geology；星體＝astronomy；疾病和藥物＝medicine。","cards":[["Science","透過有系統的觀察和實驗<br>研究自然的現象和事件"],["physics","研究能量和力"],["chemistry","研究物質和物質的變化<br>（蘋果切開變褐）"],["biology","研究生物<br>（珊瑚是動物）"],["geology","研究地球和岩石<br>（地球內部結構）"],["astronomy","研究星體和宇宙<br>（星星的亮度）"],["medicine","研究疾病和如何醫治<br>（流感成因、新藥）"],["scientist","從事科學工作的人"]]},{"n":"發現、發明與自然資源","sub":"Discovery, invention & resources","e":"💡","col":"#f08c1a","desc":"發現（找出本來就有的）和發明（創造新東西）的分別；可再生與不可再生資源；科學的限制。","mist":"discovery 和 invention 混淆；renewable 當成 technology；以為科學永不改變、發明一定有益。","tip":"<b>discovery＝發現原本存在的事物；invention＝人創造的新東西<\/b>。renewable 可持續補充（風、陽光）；non-renewable 會用完（煤、石油）。科學知識<b>會改變<\/b>，發明<b>用得不當會造成傷害<\/b>。","cards":[["phenomena","自然現象<br>rain, snow, lightning"],["discovery","發現原本存在、<br>以前沒人知道的事物"],["invention","人創造的新東西<br>如電話"],["limitation","限制、不足之處"],["renewable","可持續補充<br>風、陽光、水"],["non-renewable","用完便沒有<br>煤、石油、天然氣"],["natural resources","地球提供、<br>人類用來滿足需要的物質"],["科學的限制","知識會改變<br>有些問題不能單靠科學解決"]]},{"n":"科學探究的步驟與類型","sub":"Scientific investigations","e":"🧪","col":"#2e9e5b","desc":"科學家如何找出答案：observe → hypothesis → experiments → analyse → conclusion；以及四種探究類型。","mist":"把探究步驟填錯（observe、hypothesis、experiments、conclusion）；分不清 classifying 和 pattern seeking；不知道結果不符假設時要修改假設。","tip":"步驟：<b>observe → hypothesis → experiments → analyse results → conclusion<\/b>。四種類型：<b>fair test、classifying、pattern seeking、model building<\/b>。結果不支持假設，應<b>修改假設<\/b>，不可改數據。","cards":[["Step 1","Observe carefully<br>and ask a question"],["Step 2","Form a hypothesis"],["Step 3","Design and do experiments"],["Step 4–5","Analyse results<br>Draw a conclusion"],["fair test","改變一個因素，<br>其他保持不變"],["classifying","比較物件，把相似的分組"],["pattern seeking","觀察和記錄事件，找出規律"],["model building","建立模型說明事物"]]},{"n":"公平測試與變項","sub":"Fair tests & variables","e":"⚖️","col":"#8a4fd6","desc":"fair test 只改變一個因素（自變項），量度結果（應變項），其他保持不變（控制變項）。","mist":"自變項、應變項、控制變項互相混淆；不懂分辨「改變的」「量度的」「保持相同的」；不會寫公平測試的結論。","tip":"<b>independent（自變項）＝我改變的；dependent（應變項）＝我量度的結果；control（控制變項）＝保持相同的<\/b>。控制變項確保只有自變項影響結果。重複測試取平均可減少誤差。","cards":[["independent variable","自變項：<br>唯一被改變的因素"],["dependent variable","應變項：<br>被量度的結果"],["control variables","控制變項：<br>必須保持相同的因素"],["fair test","一次只改變一個因素"],["unfair test","同時改變兩個因素<br>結果不可靠"],["conclusion","根據結果作結論，<br>要有比較"],["repeat & average","重複測試取平均<br>減少誤差"],["measure","要找影響，量度應變項"]]},{"n":"實驗室安全與火","sub":"Lab safety & fire","e":"🧯","col":"#d94a4a","desc":"實驗室的安全設備、化學品的危險標誌（toxic、flammable、explosive、corrosive），以及燃燒三要素。","mist":"護眼、護手、抽氣、洗眼、滅火的設備互相混淆；hazard 詞（toxic、explosive、corrosive、flammable）配錯；火的三個條件。","tip":"先看<b>用途<\/b>：護眼＝goggles；護手＝gloves；抽走氣體＝fume cupboard；沖洗眼睛＝eye wash bottle；小火隔絕空氣＝fire blanket。火三角：<b>fuel + oxygen + high temperature<\/b>。","cards":[["safety goggles","護目鏡：保護眼睛"],["protective gloves","保護手部和皮膚"],["fume cupboard","抽氣櫃：把氣體抽離面部"],["eye wash bottle","洗眼瓶：用清水沖洗眼睛"],["fire blanket","滅火氈：蓋住小火，隔絕空氣"],["fire extinguisher","滅火筒：噴水、氣體或粉末"],["hazard symbols","toxic 毒、flammable 易燃<br>explosive 爆炸、corrosive 腐蝕"],["fire triangle","fuel（燃料）<br>oxygen（氧氣）<br>high temperature（高溫）"]]},{"n":"本生燈","sub":"Bunsen burner","e":"🔥","col":"#c28a00","desc":"本生燈各部分的名稱、點火步驟、strike back，以及空氣孔關閉和打開時火焰的分別。","mist":"部件名稱（chimney、air hole、base、collar、rubber tubing）互相混淆；火焰顏色、形狀、聲音；strike back 發生的原因和現象。","tip":"<b>空氣孔關閉＝黃色、不規則、安靜、溫度較低（luminous）<\/b>；<b>空氣孔打開＝藍色、規則、嘈雜、溫度較高（non-luminous）<\/b>。點火前先<b>關閉<\/b>空氣孔，再<b>慢慢<\/b>打開。","cards":[["chimney","煙囪：氣體和空氣混合的管"],["air hole","空氣孔：控制空氣進入"],["collar","套環：旋轉來開關空氣孔"],["base","底座：穩固燈身"],["rubber tubing","橡膠喉管：連接煤氣"],["air hole closed","luminous (yellow) flame<br>irregular, quiet, 較低溫"],["air hole open","non-luminous (blue) flame<br>regular, noisy, 較高溫"],["strike back","點火時空氣孔全開<br>火焰縮回燈內"]]},{"n":"測量的儀器和單位","sub":"Measurement","e":"📏","col":"#14a3a3","desc":"長度、體積、質量、溫度、時間各用甚麼儀器和單位，以及怎樣正確讀數。","mist":"把質量、長度、體積的儀器和單位互相混淆（如用 balance 量長度）；不知道哪個儀器最精確。","tip":"<b>長度：measuring tape／ruler（m, cm, mm）<\/b>；<b>體積：measuring cylinder（mL, L）<\/b>；<b>質量：balance（g, kg）<\/b>；<b>溫度：thermometer（°C）<\/b>；<b>時間：stopwatch（s, min, h）<\/b>。電子儀器較精確；重複量度可減少誤差。","cards":[["Length","ruler, measuring tape<br>mm, cm, m, km"],["Volume","measuring cylinder<br>mL, cm³, L, m³"],["Mass","balance<br>mg, g, kg"],["Temperature","thermometer<br>°C"],["Time","stopwatch<br>s, min, h"],["讀尺","眼睛要在刻度正上方"],["precise","電子儀器較精確"],["error","重複量度減少誤差"]]}];
+var QS=[{"t":"m","p":"Which branch of science studies energy and forces?（哪一個科學分支研究能量和力？）","o":["Geology","Physics","Biology","Chemistry"],"a":1,"kb":"<b>Physics（物理）<\/b>研究能量和力（p.5：有不同的科學分支）。","ex":"你上次選了 Biology；biology 研究的是生物，不是能量和力。","hint":"energy and forces＝能量與力。","prev":true,"wr":{"2":"Biology 是研究生物（living things）。"},"c":0,"id":"S1-01"},{"t":"p","p":"把問題和科學分支配對。","pairs":[["地球內部的結構是怎樣？","geology"],["蘋果切開後為何變褐？","chemistry"],["為甚麼有些星星比較光亮？","astronomy"],["珊瑚是植物還是動物？","biology"],["能量和力","physics"],["流感的成因","medicine"]],"rp":[1,2,4,0,3,5],"kb":"geology 地質；chemistry 化學；astronomy 天文；biology 生物；physics 物理；medicine 醫學。","ex":"你上次把這幾題的分支互相選錯（例如把地球內部選成化學）。","hint":"先想研究的對象：岩石？物質？星星？生物？","prev":true,"c":0,"id":"S1-02"},{"t":"m","p":"What is the inside structure of the Earth? Which branch of science is this?","o":["Astronomy","Chemistry","Medicine","Geology"],"a":3,"kb":"<b>Geology（地質學）<\/b>研究地球和岩石，包括地球的內部結構。","ex":"地球的內部結構屬於地球科學，不是研究物質變化的化學。","hint":"「地球」是關鍵。","prev":true,"wr":{},"c":0,"id":"S1-03"},{"t":"m","p":"Why does an apple turn brown when it is cut open? Which branch of science?","o":["Chemistry","Geology","Physics","Biology"],"a":0,"kb":"<b>Chemistry（化學）<\/b>：蘋果接觸空氣後物質起變化，變成褐色。","ex":"你上次選了 geology；geology 研究的是地球和岩石。","hint":"物質變成另一種物質＝化學變化。","prev":true,"wr":{},"c":0,"id":"S1-04"},{"t":"m","p":"Why are some stars brighter than others? Which branch of science?","o":["Chemistry","Medicine","Geology","Astronomy"],"a":3,"kb":"<b>Astronomy（天文學）<\/b>研究星體和宇宙。","ex":"你上次選了 medicine（醫學）；醫學研究疾病，與星星無關。","hint":"star＝星星。","prev":true,"wr":{},"c":0,"id":"S1-05"},{"t":"m","p":"Are corals plants or animals? Which branch of science?","o":["Medicine","Biology","Geology","Physics"],"a":1,"kb":"<b>Biology（生物學）<\/b>研究生物，包括判斷珊瑚是動物還是植物。","ex":"你上次選了 physics，但這題問的是生物分類。","hint":"coral 是一種生物。","prev":true,"wr":{},"c":0,"id":"S1-06"},{"t":"m","p":"A doctor studies how a new medicine helps the body fight a disease. Which branch of science is this?","o":["Medicine","Astronomy","Biology","Physics"],"a":0,"kb":"<b>Medicine（醫學）<\/b>研究疾病和藥物如何幫助身體。","ex":"與疾病（disease）和藥物（medicine）有關。","hint":"疾病和藥物。","prev":false,"wr":{"2":"biology 研究生物本身；專門研究疾病和醫治的是 medicine。"},"c":0,"id":"S1-07"},{"t":"m","p":"A scientist studies how rocks form a mountain range. Which branch of science is this?","o":["Medicine","Geology","Astronomy","Chemistry"],"a":1,"kb":"<b>Geology（地質學）<\/b>：岩石和山脈的形成。","ex":"rocks（岩石）＝地質學。","hint":"rocks＝岩石。","prev":false,"wr":{},"c":0,"id":"S1-08"},{"t":"m","p":"The study of the cause of flu is related to ______.","o":["medicine","geology","physics","astronomy"],"a":0,"kb":"流感（flu）是疾病，研究成因屬於 <b>medicine（醫學）<\/b>。","ex":"p.5：不同科學分支研究不同的範疇。","hint":"flu 是一種病。","prev":false,"wr":{},"c":0,"id":"S1-09"},{"t":"m","p":"Science alone can solve the problem of war.（科學本身能解決戰爭的問題。）","o":["True（正確）","False（錯誤）"],"a":1,"kb":"<b>False<\/b>：有些問題不能單靠科學知識解決，例如戰爭（p.15）。","ex":"你上次選了 True；戰爭涉及人的價值觀和決定，科學無法單獨解決。","hint":"戰爭是科學問題還是人類社會問題？","prev":true,"wr":{},"c":0,"id":"S1-10"},{"t":"m","p":"What do we call people who work in science?","o":["engineers","scientists","observers","inventors"],"a":1,"kb":"<b>scientists（科學家）<\/b>：從事科學工作的人。","ex":"scientist＝科學家。","hint":"science ＋ -ist。","prev":false,"wr":{"3":"inventors 是發明家，不一定從事科學工作。"},"c":0,"id":"S1-11"},{"t":"m","p":"Which pair of activities is used to study Nature in science?（科學用哪兩種活動研究自然？）","o":["Voting and guessing","Drawing and singing","Buying and selling","Observation and experimentation"],"a":3,"kb":"<b>Observation and experimentation<\/b>：觀察和實驗（p.5）。","ex":"Science is the study of phenomena and events in Nature through systematic observation and experimentation.","hint":"key point 第一句。","prev":false,"wr":{},"c":0,"id":"S1-12"},{"t":"l","p":"拼出：研究地球內部和岩石的科學","s":"geology","pool":["g","l","m","y","p","x","g","e","o","o"],"kb":"<b>geology<\/b> 地質學（geo＝地球）。","ex":"geology＝g-e-o-l-o-g-y。","hint":"七個字母。","prev":true,"c":0,"id":"S1-13"},{"t":"l","p":"拼出：研究物質和變化的科學","s":"chemistry","pool":["m","b","c","y","s","u","t","i","a","r","l","h","e"],"kb":"<b>chemistry<\/b> 化學。","ex":"chemistry＝c-h-e-m-i-s-t-r-y。","hint":"九個字母。","prev":true,"c":0,"id":"S1-14"},{"t":"m","p":"Rain, snow and lightning are natural ______.","o":["discoveries","inventions","phenomena","experiments"],"a":2,"kb":"<b>phenomena（自然現象）<\/b>：雨、雪、閃電。","ex":"你上次選了 discovery；discovery 是「發現」，不是現象本身。","hint":"phenomenon 的複數是 phenomena。","prev":true,"wr":{},"c":1,"id":"S2-01"},{"t":"m","p":"Finding something that no one knew about before is a ______.","o":["resource","invention","limitation","discovery"],"a":3,"kb":"<b>discovery（發現）<\/b>：找出原本存在、以前沒人知道的事物。","ex":"如發現地球是球體（p.8）。","hint":"「找到」＝discover。","prev":false,"wr":{},"c":1,"id":"S2-02"},{"t":"m","p":"The telephone was a new ______, created by people to talk over long distances.","o":["phenomenon","invention","experiment","discovery"],"a":1,"kb":"<b>invention（發明）<\/b>：人創造出來的新東西。","ex":"你上次選了 experiment（實驗）；電話是創造出來的產品。","hint":"created by people＝人創造。","prev":true,"wr":{},"c":1,"id":"S2-03"},{"t":"c","p":"Discovery or invention?","bins":["discovery 發現","invention 發明"],"cards":[["A wireless system for sending data",1],["Finding a new kind of star",0],["A taste in food no one had named before",0],["The telephone",1],["A new kind of camera",1],["Finding that the Earth is a sphere",0]],"kb":"<b>discovery<\/b>：找到本來就存在的（地球是球體、未知的味道、新星）；<b>invention<\/b>：人創造的（無線系統、電話、相機）。","ex":"問自己：這東西是「本來就在那裏」，還是「人造出來的」？","hint":"找到＝discovery；做出來＝invention。","prev":false,"c":1,"id":"S2-04"},{"t":"m","p":"Which is a scientific discovery?","o":["Writing a computer program","Building a bridge","Finding that the Earth is a sphere","Making a new phone"],"a":2,"kb":"<b>Finding that the Earth is a sphere<\/b>：地球本來就是球體，只是被人發現。","ex":"其餘都是人創造的東西。","hint":"哪一個是「找出本來就存在的事實」？","prev":false,"wr":{},"c":1,"id":"S2-05"},{"t":"m","p":"A ______ of this camera is that it cannot take clear photos at night.","o":["limitation","resource","phenomenon","invention"],"a":0,"kb":"<b>limitation（限制、不足）<\/b>：事物做不到的地方。","ex":"你上次選了 invention；invention 指「發明」。","hint":"「cannot…」說的是不足之處。","prev":true,"wr":{},"c":1,"id":"S2-06"},{"t":"m","p":"Wind is a ______ energy source because nature keeps supplying it.","o":["limited","non-renewable","renewable","technology"],"a":2,"kb":"<b>renewable（可再生）<\/b>：自然不斷補充，用不完。","ex":"你上次選了 technology（科技），但題目問的是資源的類型（p.11）。","hint":"nature keeps supplying＝可持續補充。","prev":true,"wr":{},"c":1,"id":"S2-07"},{"t":"m","p":"Renewable resources can be replenished continuously in Nature.（可再生資源可以在自然中持續補充。）","o":["True（正確）","False（錯誤）"],"a":0,"kb":"<b>True<\/b>：renewable resources 會不斷補充（p.11）。","ex":"你上次選了 False；renewable 的意思就是可再生。","hint":"renew＝更新。","prev":true,"wr":{},"c":1,"id":"S2-08"},{"t":"m","p":"Which of the following is a non-renewable resource?","o":["Coal","Water flowing in a river","Wind","Sunlight"],"a":0,"kb":"<b>Coal（煤）<\/b>是 non-renewable：用完便沒有，不能短時間再生。","ex":"風、陽光、流水可持續補充，屬於 renewable。","hint":"煤要幾百萬年才形成。","prev":false,"wr":{},"c":1,"id":"S2-09"},{"t":"c","p":"Renewable or non-renewable?","bins":["renewable 可再生","non-renewable 不可再生"],"cards":[["flowing water",0],["coal",1],["natural gas",1],["sunlight",0],["oil",1],["wind",0]],"kb":"<b>renewable<\/b>：風、陽光、流水；<b>non-renewable<\/b>：煤、石油、天然氣。","ex":"p.11：自然資源分 renewable 和 non-renewable；科學知識有助資源管理。","hint":"會用完的就是 non-renewable。","prev":false,"c":1,"id":"S2-10"},{"t":"m","p":"What do we call materials or living things supplied by the Earth that people use to meet their needs?","o":["natural phenomena","scientific inventions","natural resources","scientific limitations"],"a":2,"kb":"<b>natural resources（自然資源）<\/b>。","ex":"p.11：自然資源分為可再生和不可再生兩類。","hint":"材料＋生物，由地球供應。","prev":false,"wr":{},"c":1,"id":"S2-11"},{"t":"m","p":"A student says: “Scientific inventions are always good for people.” Do you agree?","o":["No, they can cause harm if not used properly","No, because they are expensive","Yes, because they are new","Yes, they never cause harm"],"a":0,"kb":"<b>不同意<\/b>：發明可以改善生活，但用得不當會造成傷害（p.8）。","ex":"key point：discoveries and inventions have greatly improved our quality of life. However, they can also cause harm if not used properly.","hint":"always（總是）太絕對。","prev":false,"wr":{},"c":1,"id":"S2-12"},{"t":"m","p":"Scientific inventions can cause ______ if they are not used properly.","o":["evidence","data","energy","harm"],"a":3,"kb":"<b>harm（傷害）<\/b>。","ex":"p.8 key point。","hint":"不正確使用會怎樣？","prev":false,"wr":{},"c":1,"id":"S2-13"},{"t":"m","p":"Scientific knowledge never changes.（科學知識永不改變。）","o":["True（正確）","False（錯誤）"],"a":1,"kb":"<b>False<\/b>：科學知識會改變（subject to change）（p.15）。","ex":"有新證據時，科學理論可能被修訂。","hint":"新的發現會令舊的想法改變。","prev":true,"wr":{},"c":1,"id":"S2-14"},{"t":"e","p":"找出錯誤，把它改正。","toks":["Scientific","knowledge","is","never","subject","to","change."],"w":3,"opts":["","always","hardly"],"a":0,"fixed":"Scientific knowledge is subject to change.","kb":"p.15：Scientific knowledge <b>is subject to change<\/b>。","ex":"加了 never 就變成「永不改變」，意思相反。","hint":"刪去 never 句子才正確。","prev":true,"c":1,"id":"S2-15","tj":" "},{"t":"x","p":"下列哪些問題<b>不能單靠科學知識<\/b>解決？（選出所有正確答案）","o":["Problems in relationships","How to measure the length of a table","Wars between countries","What is right or wrong (ethics)"],"a":[0,2,3],"kb":"戰爭、道德判斷、人際關係涉及價值觀，不能單靠科學解決（p.15）。","ex":"量度桌子長度只需要測量工具，可以用科學方法完成。","hint":"涉及價值觀或感情的就不能單靠科學。","prev":false,"c":1,"id":"S2-16"},{"t":"l","p":"拼出：發現","s":"discovery","pool":["c","x","v","r","s","d","o","y","w","m","e","i"],"kb":"<b>discovery<\/b> 發現。","ex":"discovery＝d-i-s-c-o-v-e-r-y。","hint":"dis + cover + y。","prev":false,"c":1,"id":"S2-17"},{"t":"o","p":"排排看：科學探究的步驟（由先到後）","words":["Observe","Form a hypothesis","Do experiments","Analyse results","Draw a conclusion"],"pool":["Observe","Analyse results","Do experiments","Form a hypothesis","Draw a conclusion"],"j":" → ","s":"Observe → Form a hypothesis → Do experiments → Analyse results → Draw a conclusion","alts":[],"kb":"p.19：觀察 → 提出假設 → 設計和進行實驗 → 分析結果 → 作出結論。","ex":"先有觀察和問題，才有假設；有結果才能作結論。","hint":"第一步是 Observe。","prev":true,"c":2,"id":"S3-01"},{"t":"m","p":"Step 1: ______ carefully and ask a question.","o":["Conclude","Experiment","Classifying","Observe"],"a":3,"kb":"<b>Observe（觀察）<\/b>是第一步，然後提出問題。","ex":"你上次填了 classifying；那是探究的類型，不是步驟。","hint":"第一步是用眼睛看。","prev":true,"wr":{},"c":2,"id":"S3-02"},{"t":"m","p":"Step 2: Form a ______.","o":["data","theory","hypothesis","model"],"a":2,"kb":"<b>hypothesis（假設）<\/b>：對問題的可能答案，之後用實驗測試。","ex":"你上次填了 data（數據）；數據是做實驗後才有的。","hint":"form a ___＝提出假設。","prev":true,"wr":{},"c":2,"id":"S3-03"},{"t":"m","p":"Step 3: Design and do ______.","o":["experiments","conclusion","observation","classifying"],"a":0,"kb":"<b>experiments（實驗）<\/b>：設計並進行實驗來測試假設。","ex":"你上次填了 classifying。","hint":"設計＋進行＝實驗。","prev":true,"wr":{},"c":2,"id":"S3-04"},{"t":"m","p":"Step 5: Draw a ______.","o":["experiment","conclusion","hypothesis","pattern"],"a":1,"kb":"<b>conclusion（結論）<\/b>：分析結果後作出結論。","ex":"draw a conclusion＝作出結論。","hint":"最後一步。","prev":true,"wr":{},"c":2,"id":"S3-05"},{"t":"m","p":"______ involves comparing objects and sorting similar objects into groups.","o":["Classifying","Fair testing","Pattern seeking","Model building"],"a":0,"kb":"<b>Classifying（分類）<\/b>：比較物件，把相似的分組。","ex":"你上次選了 theory；課本四種探究類型沒有 theory。","hint":"sort into groups＝分組。","prev":true,"wr":{},"c":2,"id":"S3-06"},{"t":"m","p":"What type of investigation involves observing and recording events to find a pattern?","o":["fair test","model building","pattern seeking","classifying"],"a":2,"kb":"<b>pattern seeking（尋找規律）<\/b>：觀察和記錄事件，找出規律。","ex":"你上次選了 classifying；分類是把東西分組。","hint":"find a pattern＝pattern seeking。","prev":true,"wr":{},"c":2,"id":"S3-07"},{"t":"c","p":"What type of investigation is each of these?","bins":["fair test","classifying","pattern seeking","model building"],"cards":[["用黏土造火山模型，說明爆發的過程",3],["每天記錄潮汐高度，找出規律",2],["比較不同牌子紙巾能承受多少砝碼",0],["把動物按有沒有脊骨分組",1]],"kb":"p.24：四種探究類型：<b>fair tests、classifying、pattern seeking、model building<\/b>。","ex":"改變一個因素＝fair test；分組＝classifying；找規律＝pattern seeking；建模型＝model building。","hint":"先看活動的目的。","prev":false,"c":2,"id":"S3-08"},{"t":"m","p":"以下哪一種不是課本提到的科學探究類型？","o":["pattern seeking","voting（投票決定答案）","model building","fair test"],"a":1,"kb":"課本的四種類型：fair tests、classifying、pattern seeking、model building。<b>voting 不是<\/b>。","ex":"你上次選了 pattern seeking，但那是正確的類型之一。","hint":"科學靠證據，不靠投票。","prev":true,"wr":{},"c":2,"id":"S3-09"},{"t":"m","p":"以下哪項是科學探究中「證據」（evidence）的正確說明？","o":["自己的猜測","來自觀察和實驗的數據與結果","老師的意見","課本上寫的所有內容"],"a":1,"kb":"<b>evidence（證據）<\/b>＝來自觀察和實驗的數據和結果。","ex":"你上次選了「課本上寫的所有內容」。","hint":"evidence 要由觀察和實驗得到。","prev":true,"wr":{},"c":2,"id":"S3-10"},{"t":"m","p":"Evidence can include observations and data from experiments.","o":["True（正確）","False（錯誤）"],"a":0,"kb":"<b>True<\/b>：觀察和實驗數據都是證據。","ex":"你上次選了 False。","hint":"證據來自觀察和實驗。","prev":true,"wr":{},"c":2,"id":"S3-11"},{"t":"m","p":"Scientists should change their results to support their hypothesis.（科學家應改動結果去支持假設。）","o":["True（正確）","False（錯誤）"],"a":1,"kb":"<b>False<\/b>：結果要如實記錄，不能為了支持假設而改動。","ex":"你上次選了 True。","hint":"誠實記錄是科學精神。","prev":true,"wr":{},"c":2,"id":"S3-12"},{"t":"m","p":"After checking that there are no mistakes, the results still do not support the hypothesis. What should the scientist do?","o":["Change the results","Modify the hypothesis","Ignore the results","Stop doing science"],"a":1,"kb":"<b>Modify the hypothesis（修改假設）<\/b>：結果不支持假設，就修改假設，再測試。","ex":"改動結果或忽略結果都不是科學的做法。","hint":"結果沒有錯，錯的是假設。","prev":false,"wr":{},"c":2,"id":"S3-13"},{"t":"m","p":"Which statement is an observation?（哪一句是「觀察」？）","o":["The plant grows faster because of light.","The plant likes the sun.","The plant has five leaves.","The plant is happy."],"a":2,"kb":"<b>The plant has five leaves.<\/b> 是直接看到的事實＝observation。","ex":"你上次選了「因為光而長得更快」，那是推斷（解釋），不是直接看到的。","hint":"observation＝用感官直接得到的資料。","prev":true,"wr":{},"c":2,"id":"S3-14"},{"t":"m","p":"All scientific investigations involve designing and doing experiments.（所有科學探究都要設計和進行實驗。）","o":["True（正確）","False（錯誤）"],"a":1,"kb":"<b>False<\/b>：classifying、pattern seeking、model building 不一定要做實驗。","ex":"p.24：探究有不同類型。","hint":"只有 fair test 一定要做實驗。","prev":false,"wr":{},"c":2,"id":"S3-15"},{"t":"m","p":"Model building is a type of scientific investigation.","o":["True（正確）","False（錯誤）"],"a":0,"kb":"<b>True<\/b>：model building 是四種探究類型之一。","ex":"fair tests、classifying、pattern seeking、model building。","hint":"四種類型之一。","prev":false,"wr":{},"c":2,"id":"S3-16"},{"t":"l","p":"拼出：假設","s":"hypothesis","pool":["h","s","o","e","h","q","t","p","w","i","s","y","x"],"kb":"<b>hypothesis<\/b> 假設。","ex":"hypothesis＝h-y-p-o-t-h-e-s-i-s。","hint":"十個字母，有兩個 h、兩個 s。","prev":true,"c":2,"id":"S3-17"},{"t":"m","p":"公平測試（fair test）中，自變項（independent variable）是指？","o":["實驗中被測量的變項（結果）","必須保持相同的變項","與實驗無關的變項","實驗中唯一被改變的變項（要研究的因素）"],"a":3,"kb":"<b>independent variable<\/b>＝實驗中<b>唯一被改變<\/b>的因素。","ex":"你上次選了「被測量的變項」，那是應變項。","hint":"我改變甚麼？","prev":true,"wr":{},"c":3,"id":"S4-01"},{"t":"m","p":"公平測試中，應變項（dependent variable）是指？","o":["必須保持相同的因素","與實驗無關的變項","實驗中被測量的變項（結果）","實驗中被改變的因素"],"a":2,"kb":"<b>dependent variable<\/b>＝實驗中<b>被量度<\/b>的結果。","ex":"你上次選了「與實驗無關的變項」，但應變項正是結果。","hint":"我量度甚麼？","prev":true,"wr":{},"c":3,"id":"S4-02"},{"t":"m","p":"公平測試中，控制變項（control variables）的作用是什麼？","o":["讓實驗可以更快完成","確保只有自變項影響結果，使實驗公平可靠","讓結果看起來更好","增加實驗的難度"],"a":1,"kb":"控制變項保持不變，<b>確保只有自變項影響結果<\/b>，使實驗公平可靠。","ex":"你上次選了「讓實驗可以更快完成」。","hint":"為甚麼要保持不變？為了公平。","prev":true,"wr":{},"c":3,"id":"S4-03"},{"t":"c","p":"把下面的變項放進正確的位置。（Maya 測試小車在不同地面行駛的距離）","bins":["自變項 independent","應變項 dependent","控制變項 control"],"cards":[["force of the push",2],["distance the trolley travels",1],["height of the ramp",2],["the trolley used",2],["type of floor surface",0]],"kb":"<b>自變項<\/b>：地面種類；<b>應變項<\/b>：小車行駛的距離；<b>控制變項<\/b>：斜板高度、同一輛小車、推力。","ex":"改變的是地面，量度的是距離，其餘保持不變。","hint":"改變的、量度的、保持相同的。","prev":true,"c":3,"id":"S4-04"},{"t":"m","p":"What is the independent variable in Maya's test?（Maya 研究小車在不同地面行駛多遠）","o":["mass of the trolley","height of the ramp","distance the trolley travels","type of floor surface"],"a":3,"kb":"<b>type of floor surface（地面種類）<\/b>是被改變的因素。","ex":"你上次選了 mass of the trolley，那應保持不變。","hint":"她改變了甚麼？","prev":true,"wr":{},"c":3,"id":"S4-05"},{"t":"m","p":"What is the dependent variable in Maya's test?","o":["type of floor surface","distance the trolley travels","height of the ramp","the trolley used"],"a":1,"kb":"<b>distance the trolley travels（小車行駛的距離）<\/b>是被量度的結果。","ex":"她量度的是距離。","hint":"她量度甚麼？","prev":true,"wr":{},"c":3,"id":"S4-06"},{"t":"x","p":"Choose TWO control variables that Maya should keep the same.（選出兩項控制變項）","o":["Distance travelled","Type of floor surface","The trolley used (the same trolley)","Height of the ramp"],"a":[2,3],"kb":"<b>Height of the ramp<\/b> 和 <b>the trolley used<\/b>：需要保持相同。","ex":"你上次選了 type of floor surface，那是自變項，要改變。","hint":"哪些東西不應影響結果？","prev":true,"c":3,"id":"S4-07"},{"t":"m","p":"Another student pushes the trolley hard on the carpet and only gently on the tiles. Why is this test unfair?","o":["The push is not the same on each surface","The tiles are too smooth","The ramp is too long","The trolley is too small"],"a":0,"kb":"不公平，因為<b>每個地面的推力不同<\/b>；推力是控制變項，必須相同。","ex":"同時改變了地面和推力，不知道是哪個因素影響結果。","hint":"推力有沒有保持相同？","prev":true,"wr":{},"c":3,"id":"S4-08"},{"t":"m","p":"Maya's results (average distance): carpet 45 cm, wood 120 cm, tiles 150 cm. Which is the best conclusion?","o":["The trolley travels furthest on carpet.","The results do not show anything.","The trolley travels the shortest distance on carpet and the longest on tiles; the rougher the surface, the shorter the distance.","The tiles are the best floor."],"a":2,"kb":"結論要<b>比較數據<\/b>：carpet 最短，tiles 最長；表面愈粗糙，距離愈短。","ex":"你上次沒有作答這題。結論要根據數據作比較。","hint":"比較三個數字。","prev":true,"wr":{},"c":3,"id":"S4-09"},{"t":"m","p":"Why should Maya repeat the test and find the average?","o":["To reduce errors and give a more reliable result","To change the independent variable","To make the test take longer","To avoid using a ramp"],"a":0,"kb":"重複測試並取平均值，可以<b>減少誤差<\/b>，使結果更可靠（p.58）。","ex":"一次測量可能出錯；多次取平均較可靠。","hint":"更可靠＝減少誤差。","prev":true,"wr":{},"c":3,"id":"S4-10"},{"t":"m","p":"Joe 想比較不同牌子紙巾的韌度。他把紙巾夾住，逐一加砝碼，直到紙巾斷裂。哪個是「自變項」？","o":["紙巾的牌子","砝碼的數量（紙巾斷裂前能承受的）","夾子的種類","紙巾的大小"],"a":0,"kb":"自變項＝<b>紙巾的牌子<\/b>（被改變的）；應變項＝紙巾斷裂前能承受的砝碼數量（被量度的）。","ex":"你上次選了砝碼數量，那是應變項。","hint":"他改變甚麼？量度甚麼？","prev":true,"wr":{},"c":3,"id":"S4-11"},{"t":"m","p":"A student tests whether different brands of tissue paper can hold different numbers of weights before breaking. What is the dependent variable?","o":["Brand of tissue paper","Size of the tissue paper","Type of clip","Number of weights held"],"a":3,"kb":"<b>Number of weights held<\/b> 是被量度的結果＝應變項。","ex":"brand 是自變項。","hint":"量度的是砝碼數量。","prev":false,"wr":{},"c":3,"id":"S4-12"},{"t":"m","p":"A student compares paper and foam cups. He puts 100 mL of hot water in the paper cup and 50 mL in the foam cup. Why is this test unfair?","o":["The volumes of water are not the same","The cups are different colours","The water is hot","The cups are different shapes"],"a":0,"kb":"不公平，因為<b>水的體積不同<\/b>（100 mL 和 50 mL）；水量是控制變項。","ex":"要比較杯子，水量和起始溫度都要相同。","hint":"哪個條件沒有保持相同？","prev":false,"wr":{},"c":3,"id":"S4-13"},{"t":"m","p":"A student tests how the amount of water affects plant growth. What should she measure to find the effect?","o":["The size of the room","The amount of water","The increase in plant height","The colour of the pot"],"a":2,"kb":"應量度<b>植物增高了多少<\/b>（應變項）。","ex":"自變項是水量，要量度的是結果。","hint":"結果是甚麼？","prev":false,"wr":{},"c":3,"id":"S4-14"},{"t":"e","p":"找出錯誤，把它改正。","toks":["The","independent","variable","is","the","variable","we","measure."],"w":7,"opts":["change.","control.","ignore."],"a":0,"fixed":"The independent variable is the variable we change.","kb":"<b>independent variable＝我們改變的變項<\/b>；measure 的是 dependent variable。","ex":"改變＝independent；量度＝dependent。","hint":"自變項是「改變」的。","prev":true,"c":3,"id":"S4-15","tj":" "},{"t":"p","p":"變項名稱配對。","pairs":[["independent variable","被改變的因素"],["dependent variable","被量度的結果"],["control variable","保持相同的因素"]],"rp":[1,0,2],"kb":"自變項＝改變；應變項＝量度；控制變項＝保持相同。","ex":"三種變項各有任務。","hint":"先配最簡單的。","prev":true,"c":3,"id":"S4-16"},{"t":"m","p":"The fan in a ______ draws gases away from our faces during experiments.","o":["laboratory coat","thermometer","fume cupboard","first-aid box"],"a":2,"kb":"<b>fume cupboard（抽氣櫃）<\/b>：把氣體抽走，避免吸入。","ex":"你上次選了 temperature，那不是設備。","hint":"fan＋gases away＝抽氣。","prev":true,"wr":{},"c":4,"id":"S5-01"},{"t":"m","p":"We wear ______ over our eyes to keep chemicals out.","o":["a fire blanket","safety goggles","protective gloves","a laboratory coat"],"a":1,"kb":"<b>safety goggles（護目鏡）<\/b>保護眼睛。","ex":"你上次選了 protective gloves（保護手）。","hint":"over our eyes＝護眼。","prev":true,"wr":{"2":"gloves 是保護手部。"},"c":4,"id":"S5-02"},{"t":"m","p":"We wear ______ to cover our hands and help protect our skin from chemicals.","o":["safety goggles","a laboratory coat","a mask","protective gloves"],"a":3,"kb":"<b>protective gloves（保護手套）<\/b>保護手部和皮膚。","ex":"你上次選了 laboratory coat（實驗袍，保護衣服和身體）。","hint":"hands＝手套。","prev":true,"wr":{},"c":4,"id":"S5-03"},{"t":"m","p":"An ______ holds clean water for washing chemicals out of the eyes.","o":["eye wash bottle","fume cupboard","fire blanket","fire extinguisher"],"a":0,"kb":"<b>eye wash bottle（洗眼瓶）<\/b>。","ex":"wash＋eye＝洗眼。","hint":"用清水洗眼睛。","prev":false,"wr":{},"c":4,"id":"S5-04"},{"t":"m","p":"A ______ holds things for helping someone with a small cut.","o":["first-aid box","gas tap","fume cupboard","fire blanket"],"a":0,"kb":"<b>first-aid box（急救箱）<\/b>：處理小傷口。","ex":"first aid＝急救。","hint":"小傷口。","prev":false,"wr":{},"c":4,"id":"S5-05"},{"t":"m","p":"A ______ is a special sheet that covers a small fire and keeps air away.","o":["fire blanket","laboratory coat","fire extinguisher","eye wash bottle"],"a":0,"kb":"<b>fire blanket（滅火氈）<\/b>：蓋住小火，隔絕空氣（氧氣）。","ex":"你上次選了 fire extinguisher（滅火筒），但題目說的是一張「毯子」。","hint":"sheet（薄片）＋blanket（毯）。","prev":true,"wr":{},"c":4,"id":"S5-06"},{"t":"m","p":"A ______ sprays water, gas or powder to put out some types of fire.","o":["fire extinguisher","fire blanket","first-aid box","gas lighter"],"a":0,"kb":"<b>fire extinguisher（滅火筒）<\/b>：噴出水、氣體或粉末滅火。","ex":"你上次選了 oxygen；氧氣會令火燒得更旺。","hint":"spray＝噴。","prev":true,"wr":{},"c":4,"id":"S5-07"},{"t":"p","p":"安全設備和用途配對。","pairs":[["safety goggles","保護眼睛"],["protective gloves","保護手和皮膚"],["fume cupboard","把氣體抽離面部"],["eye wash bottle","沖洗眼睛"],["fire blanket","蓋住小火"],["fire extinguisher","噴出水、氣體或粉末"]],"rp":[1,4,5,0,2,3],"kb":"p.29：實驗室要遵守安全規則，使用合適的安全設備。","ex":"六件設備各有特定用途。","hint":"先配出最熟悉的。","prev":true,"c":4,"id":"S5-08"},{"t":"c","p":"Which hazard word? 把描述配對到危險標誌（hazard symbol）。","bins":["toxic 有毒","flammable 易燃","explosive 爆炸性","corrosive 腐蝕性"],"cards":[["會灼傷皮膚、腐蝕金屬",3],["吸入或吞下會令身體中毒",0],["很容易着火",1],["加熱或受撞擊時會突然猛烈爆發",2]],"kb":"p.31：使用化學品前要留意容器上的 <b>hazard warning symbol<\/b>。<br>toxic＝毒；flammable＝易燃；explosive＝爆炸；corrosive＝腐蝕。","ex":"你上次把 explosive、toxic、corrosive 等詞互相搞混。","hint":"先找關鍵：中毒／着火／爆發／腐蝕。","prev":true,"c":4,"id":"S5-09"},{"t":"m","p":"A ______ chemical can poison the body if it is breathed in or swallowed.","o":["corrosive","toxic","explosive","flammable"],"a":1,"kb":"<b>toxic（有毒）<\/b>：吸入或吞下會中毒。","ex":"poison＝毒。","hint":"tox＝毒。","prev":false,"wr":{},"c":4,"id":"S5-10"},{"t":"m","p":"An ______ chemical can burst suddenly with great force when heated or hit.","o":["flammable","irritant","corrosive","explosive"],"a":3,"kb":"<b>explosive（爆炸性）<\/b>：加熱或受撞擊時突然猛烈爆發。","ex":"burst suddenly＝突然爆開。","hint":"explode＝爆炸。","prev":false,"wr":{},"c":4,"id":"S5-11"},{"t":"m","p":"A ______ chemical can burn skin and eat away metal.","o":["toxic","flammable","explosive","corrosive"],"a":3,"kb":"<b>corrosive（腐蝕性）<\/b>：灼傷皮膚、腐蝕金屬。","ex":"corrode＝腐蝕。","hint":"eat away metal＝腐蝕。","prev":false,"wr":{},"c":4,"id":"S5-12"},{"t":"m","p":"A chemical is ______ if it catches fire easily.","o":["toxic","flammable","harmless","corrosive"],"a":1,"kb":"<b>flammable（易燃）<\/b>：容易着火。","ex":"flame＝火焰。","hint":"catch fire＝着火。","prev":false,"wr":{},"c":4,"id":"S5-13"},{"t":"m","p":"Wood is a ______ because it is burned to give heat.","o":["irritant","fuel","oxygen","gas"],"a":1,"kb":"<b>fuel（燃料）<\/b>：燃燒時提供熱的物質（p.34）。","ex":"你上次選了 irritant（刺激性物質）。","hint":"burned to give heat＝燃料。","prev":true,"wr":{},"c":4,"id":"S5-14"},{"t":"m","p":"About one fifth of the air is ______, a gas that supports burning.","o":["fuel","water","oxygen","nitrogen"],"a":2,"kb":"<b>oxygen（氧氣）<\/b>：約佔空氣的五分之一，能助燃。","ex":"你上次選了 harmful。","hint":"supports burning＝助燃。","prev":true,"wr":{},"c":4,"id":"S5-15"},{"t":"x","p":"Which THREE conditions make up the fire triangle?（火三角：選出三項）","o":["water","high temperature","oxygen","fuel","low temperature"],"a":[1,2,3],"kb":"p.34：火要開始，需要 <b>fuel（燃料）、oxygen（氧氣）、high temperature（高溫）<\/b>。","ex":"你上次沒有答這題；三項缺一不可，除去任何一項火就會熄滅。","hint":"三者合起來叫 fire triangle。","prev":true,"c":4,"id":"S5-16"},{"t":"e","p":"找出錯誤，把它改正。","toks":["A","fire","needs","fuel,","oxygen","and","a","low","temperature."],"w":7,"opts":["high","cold","some"],"a":0,"fixed":"A fire needs fuel, oxygen and a high temperature.","kb":"火需要 <b>high temperature（高溫）<\/b>。","ex":"低溫無法令物質燃燒。","hint":"火是熱的。","prev":false,"c":4,"id":"S5-17","tj":" "},{"t":"m","p":"Very loud noise is ______ to our ears and can damage our hearing.","o":["harmful","fuel","oxygen","corrosive"],"a":0,"kb":"<b>harmful（有害）<\/b>：很大的噪音會損害聽力。","ex":"你上次選了 fuel。","hint":"damage＝損害。","prev":true,"wr":{},"c":4,"id":"S5-18"},{"t":"l","p":"拼出：易燃的","s":"flammable","pool":["x","z","a","e","l","q","f","m","m","b","l","a"],"kb":"<b>flammable<\/b> 易燃。","ex":"flammable＝f-l-a-m-m-a-b-l-e。","hint":"注意有兩個 m。","prev":false,"c":4,"id":"S5-19"},{"t":"p","p":"Bunsen burner 部件配對。","pairs":[["chimney","氣體和空氣混合的管"],["air hole","控制空氣進入"],["collar","旋轉來開關空氣孔"],["base","穩固燈身"],["rubber tubing","連接煤氣喉"]],"rp":[2,0,1,4,3],"kb":"p.63：本生燈用來加熱；了解各部分有助安全使用。","ex":"你上次把這五個部件的名稱互相混淆。","hint":"先配 chimney 和 base。","prev":true,"c":5,"id":"S6-01"},{"t":"m","p":"Which part of a Bunsen burner is opened or closed to control the amount of air?","o":["chimney","rubber tubing","air hole","base"],"a":2,"kb":"<b>air hole（空氣孔）<\/b>決定進入燈內的空氣量。","ex":"你上次把空氣孔和其他部件混淆。","hint":"控制空氣。","prev":true,"wr":{},"c":5,"id":"S6-02"},{"t":"m","p":"Which part connects the Bunsen burner to the gas supply?","o":["air hole","collar","rubber tubing","chimney"],"a":2,"kb":"<b>rubber tubing（橡膠喉管）<\/b>連接煤氣。","ex":"橡膠管＝rubber tubing。","hint":"連接＝tubing。","prev":true,"wr":{},"c":5,"id":"S6-03"},{"t":"o","p":"排排看：點燃本生燈的步驟（由先到後）","words":["Put on a heat-proof mat","Close the air hole","Gas lighter above the chimney","Press lighter, turn on gas","Open air hole slowly"],"pool":["Press lighter, turn on gas","Open air hole slowly","Gas lighter above the chimney","Put on a heat-proof mat","Close the air hole"],"j":" → ","s":"Put on a heat-proof mat → Close the air hole → Gas lighter above the chimney → Press lighter, turn on gas → Open air hole slowly","alts":[],"kb":"p.66：① 放在耐熱墊上 ② 關閉空氣孔 ③ 打火機放在煙囪頂上方 ④ 按打火機並開煤氣 ⑤ 慢慢打開空氣孔。","ex":"先關空氣孔再點火；最後才慢慢打開。","hint":"第一步：耐熱墊。","prev":true,"c":5,"id":"S6-04"},{"t":"m","p":"When lighting a Bunsen burner, sometimes it may ______ if the air hole is fully open.","o":["strike out","cool down","burn up","strike back"],"a":3,"kb":"<b>strike back<\/b>：空氣孔全開時點火，火焰可能縮回燈內（p.66）。","ex":"你上次填了 base。","hint":"點火時要先關空氣孔。","prev":true,"wr":{},"c":5,"id":"S6-05"},{"t":"m","p":"When strike back happens, you observe a ______ and hear a ______ sound.","o":["green flame; hissing","yellow flame; silent","red flame; noisy","blue flame; quiet"],"a":0,"kb":"strike back 時，會看到<b>綠色火焰（green flame）<\/b>，並聽到<b>嘶嘶聲（hissing）<\/b>。","ex":"你上次把 green flame 和 hissing 的位置放錯了。","hint":"strike back 是危險情況。","prev":true,"wr":{},"c":5,"id":"S6-06"},{"t":"m","p":"Why must the air hole be closed before lighting a Bunsen burner?","o":["To avoid strike back","To make the flame hotter","To save gas","To make the flame blue"],"a":0,"kb":"關閉空氣孔再點火，可避免 <b>strike back<\/b>。","ex":"p.66：先關閉，再慢慢打開。","hint":"空氣太多會怎樣？","prev":false,"wr":{},"c":5,"id":"S6-07"},{"t":"c","p":"Air hole closed or open? 把火焰特徵分類。","bins":["air hole closed 關閉","air hole open 打開"],"cards":[["non-luminous (blue) flame",1],["higher temperature",1],["lower temperature",0],["regular in shape",1],["irregular in shape",0],["quiet",0],["noisy",1],["luminous (yellow) flame",0]],"kb":"p.68：<b>關閉<\/b>＝luminous、yellow、irregular、quiet、lower temperature；<b>打開<\/b>＝non-luminous、blue、regular、noisy、higher temperature。","ex":"你上次把整個表格的特徵互相配錯。","hint":"空氣多，火焰更熱、更藍、更嘈雜。","prev":true,"c":5,"id":"S6-08"},{"t":"m","p":"When the air hole is closed, the flame is ______.","o":["colourless","green","luminous (yellow)","non-luminous (blue)"],"a":2,"kb":"空氣孔關閉：<b>luminous (yellow) flame<\/b>（黃色）。","ex":"你上次選了 orange。","hint":"缺氧的火焰是黃色的。","prev":true,"wr":{},"c":5,"id":"S6-09"},{"t":"m","p":"When the air hole is open, the colour of the flame is ______.","o":["yellow","blue","red","orange"],"a":1,"kb":"空氣孔打開：<b>blue（藍色）<\/b>。","ex":"non-luminous＝不發光的藍色火焰。","hint":"打開＝藍色。","prev":false,"wr":{},"c":5,"id":"S6-10"},{"t":"m","p":"When the air hole is closed, the shape of the flame is ______.","o":["roaring","silent","irregular","regular"],"a":2,"kb":"空氣孔關閉：形狀 <b>irregular（不規則）<\/b>。","ex":"你上次選了 roaring；roaring 不是形狀。","hint":"closed＝不規則。","prev":true,"wr":{},"c":5,"id":"S6-11"},{"t":"m","p":"When the air hole is open, the flame makes a ______ sound.","o":["quiet","yellow","irregular","noisy"],"a":3,"kb":"打開空氣孔：<b>noisy（嘈雜）<\/b>；關閉：<b>quiet（安靜）<\/b>。","ex":"你上次把 quiet 和 noisy 配反了。","hint":"打開＝噪音大。","prev":true,"wr":{"0":"quiet 是空氣孔關閉的聲音。"},"c":5,"id":"S6-12"},{"t":"m","p":"Which flame has the higher temperature?","o":["yellow flame (air hole closed)","blue flame (air hole open)","Neither can heat things","They are the same"],"a":1,"kb":"<b>blue flame（空氣孔打開）<\/b>溫度較高，所以適合加熱。","ex":"yellow flame 溫度較低，會留下黑色煙炱。","hint":"打開＝更熱。","prev":false,"wr":{},"c":5,"id":"S6-13"},{"t":"e","p":"找出錯誤，把它改正。","toks":["When","the","air","hole","is","open,","the","flame","is","yellow."],"w":9,"opts":["blue.","orange.","green."],"a":0,"fixed":"When the air hole is open, the flame is blue.","kb":"空氣孔打開時火焰是 <b>blue<\/b>。","ex":"黃色是空氣孔關閉的火焰。","hint":"打開＝藍色。","prev":true,"c":5,"id":"S6-14","tj":" "},{"t":"l","p":"拼出：煙囪","s":"chimney","pool":["n","c","e","i","q","x","y","m","z","h"],"kb":"<b>chimney<\/b> 煙囪：氣體和空氣在這管內混合。","ex":"chimney＝c-h-i-m-n-e-y。","hint":"七個字母。","prev":true,"c":5,"id":"S6-15"},{"t":"p","p":"量度對象和儀器、單位配對。","pairs":[["運動場的長度","measuring tape；m"],["硬幣的質量","balance；g"],["冰水的溫度","thermometer；°C"],["50 mL 水的體積","measuring cylinder；mL"]],"rp":[0,2,3,1],"kb":"p.58 量度表：長度－measuring tape（m）；質量－balance（g）；溫度－thermometer（°C）；體積－measuring cylinder（mL）。","ex":"你上次把儀器和單位選成 balance／g、measuring cylinder／kg 等，與量度對象不符。","hint":"先決定量度甚麼，再選儀器。","prev":true,"c":6,"id":"S7-01"},{"t":"m","p":"The ______ of water tells us how hot or cold it is.","o":["length","temperature","mass","volume"],"a":1,"kb":"<b>temperature（溫度）<\/b>：冷熱程度，用 thermometer 量度。","ex":"你上次選了 nitrogen（氮氣）。","hint":"hot or cold＝溫度。","prev":true,"wr":{},"c":6,"id":"S7-02"},{"t":"c","p":"下面的單位屬於哪一種量度？","bins":["長度","體積","質量"],"cards":[["L",1],["mL",1],["kg",2],["mg",2],["km",0],["mm",0]],"kb":"長度：mm, cm, m, km；體積：mL, cm³, L, m³；質量：mg, g, kg。","ex":"注意 m 是 metre（長度），mL 是 millilitre（體積），mg 是 milligram（質量）。","hint":"字母前綴相同，後面不同。","prev":false,"c":6,"id":"S7-03"},{"t":"m","p":"Which instrument is used to measure the length of a sports field?","o":["thermometer","measuring cylinder","measuring tape","balance"],"a":2,"kb":"<b>measuring tape（捲尺）<\/b>量長度；單位 m。","ex":"你上次選了 balance，那是量質量。","hint":"長距離用捲尺。","prev":true,"wr":{},"c":6,"id":"S7-04"},{"t":"m","p":"A student needs to measure 40 mL of water as accurately as possible. Which instrument is more suitable?","o":["Measuring cylinder","Beaker","Gas jar","Test tube"],"a":0,"kb":"<b>measuring cylinder（量筒）<\/b>有精確的刻度，適合量度液體體積（p.58）。","ex":"燒杯、試管的刻度只是大約。","hint":"要精確讀數。","prev":false,"wr":{},"c":6,"id":"S7-05"},{"t":"m","p":"Which of the following is the most precise instrument for measuring mass?","o":["Bathroom scale","Top-pan balance (reads to 10 g)","Electronic balance","Spring balance"],"a":2,"kb":"<b>Electronic balance（電子天平）<\/b>最精確（p.58：電子儀器可作精確量度）。","ex":"你上次選了只讀到 10 g 的 top-pan balance。","hint":"精確＝最小讀數最小。","prev":true,"wr":{},"c":6,"id":"S7-06"},{"t":"m","p":"To read the scale of a ruler accurately, you should look:","o":["from vertically above the mark","from far away","from the side at an angle","with one eye closed from below"],"a":0,"kb":"要從<b>刻度正上方<\/b>垂直地看，避免視差。","ex":"斜看會令讀數偏大或偏小。","hint":"眼睛要和刻度成直線。","prev":false,"wr":{},"c":6,"id":"S7-07"},{"t":"m","p":"A rod is placed with one end at the 0 cm mark of a ruler and the other end at 7.4 cm. What is its length in mm?","o":["740 mm","74 mm","0.74 mm","7.4 mm"],"a":1,"kb":"7.4 cm ＝ 7.4 × 10 ＝ <b>74 mm<\/b>（1 cm＝10 mm）。","ex":"長度是 7.4 cm。","hint":"1 cm＝10 mm。","prev":false,"wr":{},"c":6,"id":"S7-08"},{"t":"m","p":"Why do we make repeated measurements?","o":["To change the variable","To make the experiment longer","To reduce errors","To avoid using instruments"],"a":2,"kb":"重複量度並取平均，可以<b>減少誤差（errors）<\/b>（p.58）。","ex":"一次量度可能出錯。","hint":"多次量度更可靠。","prev":false,"wr":{},"c":6,"id":"S7-09"},{"t":"m","p":"Which instrument can measure time?","o":["thermometer","stopwatch","measuring cylinder","balance"],"a":1,"kb":"<b>stopwatch（停表）<\/b>量度時間，單位 s、min、h。","ex":"watch、clock 也可以。","hint":"time＝時間。","prev":false,"wr":{},"c":6,"id":"S7-10"},{"t":"e","p":"找出錯誤，把它改正。","toks":["We","measure","the","volume","of","a","liquid","with","a","thermometer."],"w":9,"opts":["measuring cylinder.","stopwatch.","balance."],"a":0,"fixed":"We measure the volume of a liquid with a measuring cylinder.","kb":"液體體積用 <b>measuring cylinder<\/b>；thermometer 量溫度。","ex":"儀器要配對正確的量度對象。","hint":"量體積的是量筒。","prev":true,"c":6,"id":"S7-11","tj":" "},{"t":"l","p":"拼出：溫度計","s":"thermometer","pool":["t","z","r","m","e","h","m","t","e","r","e","q","o","x"],"kb":"<b>thermometer<\/b> 溫度計（thermo＝熱）。","ex":"thermometer＝t-h-e-r-m-o-m-e-t-e-r。","hint":"十一個字母。","prev":false,"c":6,"id":"S7-12"},{"t":"m","p":"What is the unit symbol of temperature?","o":["cm","mL","kg","°C"],"a":3,"kb":"<b>°C（攝氏度）<\/b>。","ex":"其餘分別是體積、質量、長度的單位。","hint":"溫度計上的單位。","prev":false,"wr":{},"c":6,"id":"S7-13"}];
+var N=QS.length, CR=[];
+CH.forEach(function(c,ci){var s=-1,e=-1;QS.forEach(function(q,k){if(q.c===ci){if(s<0)s=k;e=k+1;}});CR.push([s,e]);});
+var view="hub", ch=0, i=0, ans=[], rev=[], skipped=[], overlay=false, confirming=false, streak=0, T={};
+for(var z=0;z<N;z++){ans.push(null);rev.push(false);skipped.push(false);}
+function $(id){return document.getElementById(id);}
+function plain(h){return elhText(h);}
+function newT(){T={pr:null,sel:null,hint:false,txt:false,flip:{},pl:null,pm:[],er:0,flash:null};}
+newT();
+var TN={m:"✅ 選擇題",x:"☑️ 多選題",c:"🗂️ 分類箱",e:"✏️ 圈選改錯",o:"🔀 排排看",l:"🧩 拼字積木",p:"🔗 配對連線"};
+function typeName(q){return q.say?"🎧 聽一聽":TN[q.t];}
+
+function pooled(q,v){var r=[];(v||[]).forEach(function(k){r.push(q.pool[k]);});return r;}
+function answered(k){
+  var q=QS[k],v=ans[k];
+  if(q.t==="m")return typeof v==="number";
+  if(q.t==="x")return Array.isArray(v)&&v.length>0;
+  if(q.t==="c")return Array.isArray(v)&&v.length===q.cards.length&&v.every(function(x){return x!==null;});
+  if(q.t==="e")return Array.isArray(v)&&v[0]!==null&&v[1]!==null;
+  if(q.t==="o")return Array.isArray(v)&&v.length===q.words.length;
+  if(q.t==="l")return Array.isArray(v)&&v.length>0;
+  if(q.t==="p")return v!=null;
+  return false;
+}
+function isRight(k){
+  var q=QS[k],v=ans[k];
+  if(!rev[k]||!answered(k))return false;
+  if(q.t==="m")return v===q.a;
+  if(q.t==="x")return v.slice().sort().join()===q.a.join();
+  if(q.t==="c")return q.cards.every(function(c,n){return v[n]===c[1];});
+  if(q.t==="e")return v[0]===q.w&&v[1]===q.a;
+  if(q.t==="o"){var s=pooled(q,v).join(J(q));return s===q.s||q.alts.indexOf(s)>=0;}
+  if(q.t==="l")return pooled(q,v).join("")===q.s;
+  return v.er===0;
+}
+function J(q){return q.j==null?" ":q.j;}
+function ansText(q){
+  if(q.t==="m")return q.o[q.a];
+  if(q.t==="x")return q.a.map(function(j){return q.o[j];}).join("；");
+  if(q.t==="c")return q.bins.map(function(b,bi){return b+"："+q.cards.filter(function(c){return c[1]===bi;}).map(function(c){return c[0];}).join("、");}).join("；");
+  if(q.t==="e")return q.fixed;
+  if(q.t==="o"||q.t==="l")return q.s;
+  return q.pairs.map(function(p){return p[0]+"＝"+p[1];}).join("；");
+}
+function optTxt(q,n){return q.opts[n]===""?"（刪去）":q.opts[n];}
+function pickedText(k){
+  var q=QS[k],v=ans[k];
+  if(q.t==="m")return q.o[v];
+  if(q.t==="x")return v.slice().sort(function(a,b){return a-b;}).map(function(j){return q.o[j];}).join("；");
+  if(q.t==="c")return q.cards.map(function(c,n){return c[0]+"→"+q.bins[v[n]];}).join("；");
+  if(q.t==="e")return q.toks[v[0]]+" → "+optTxt(q,v[1]);
+  if(q.t==="o")return pooled(q,v).join(J(q));
+  if(q.t==="l")return pooled(q,v).join("");
+  return "配對錯誤 "+v.er+" 次";
+}
+function choiceVal(k){
+  var q=QS[k],v=ans[k];
+  if(q.t==="m")return v;
+  if(q.t==="x")return v.slice().sort(function(a,b){return a-b;}).join("|");
+  if(q.t==="c")return v.join("|");
+  if(q.t==="e")return v[0]+":"+v[1];
+  if(q.t==="o"||q.t==="l")return pooled(q,v).join(q.t==="o"?J(q):"");
+  return "er"+v.er;
+}
+function qtext(q){
+  if(q.t==="e")return plain(q.p)+" "+q.toks.join(q.tj==null?"":q.tj);
+  if(q.say)return plain(q.p)+"（聽力）";
+  return plain(q.p);
+}
+function chStats(c){
+  var d=0,ok=0,t=CR[c][1]-CR[c][0];
+  for(var k=CR[c][0];k<CR[c][1];k++){if(rev[k]){d++;if(isRight(k))ok++;}}
+  return {d:d,ok:ok,t:t};
+}
+function starsFor(s){if(s.d<s.t)return "";var r=s.ok/s.t;return r>=.9?"★★★":r>=.7?"★★☆":"★☆☆";}
+function totals(){var d=0,ok=0;for(var k=0;k<N;k++)if(rev[k]){d++;if(isRight(k))ok++;}return {d:d,ok:ok};}
+function nWrongCh(c){var n=0;for(var k=CR[c][0];k<CR[c][1];k++)if(rev[k]&&!isRight(k))n++;return n;}
+
+function elhState(){
+  var r="";for(var k=0;k<N;k++)r+=rev[k]?(skipped[k]?"2":"1"):"0";
+  elhReport({type:"state",data:{v:view.charAt(0),c:ch,i:i,a:ans,r:r}});
+}
+function applyTheme(){
+  var c=view==="hub"?"#2f7de1":CH[ch].col;
+  document.documentElement.style.setProperty("--c",c);
+  document.documentElement.style.setProperty("--cs",c+"1f");
+  $("stage").className="stage"+(view==="hub"?" hubv":"");
+}
+function sayText(txt){
+  try{
+    var s=window.speechSynthesis; if(!s||typeof SpeechSynthesisUtterance==="undefined"){T.txt=true;render();return;}
+    s.cancel(); var u=new SpeechSynthesisUtterance(txt); u.lang="en-US"; u.rate=.85; s.speak(u);
+  }catch(e){T.txt=true;render();}
+}
+function reveal(k,skip){
+  if(rev[k])return;
+  var q=QS[k],has=!skip&&answered(k);
+  if(!skip&&!has)return;
+  rev[k]=true; skipped[k]=!has; if(!has)ans[k]=null;
+  var ok=has&&isRight(k);
+  if(ok)streak++;else streak=0;
+  elhReport({type:"answer",q:q.id,choice:has?choiceVal(k):null,correct:ok,text:qtext(q),
+    picked:has?plain(pickedText(k)):null,answer:plain(ansText(q))});
+  render();
+}
+function goQ(k){view="q";i=k;ch=QS[k].c;newT();overlay=false;confirming=false;render();}
+
+/* ---------- views ---------- */
+function renderHub(){
+  var t=totals(),pct=Math.round(t.d/N*100);
+  var L='<div class="big">🎒</div><div class="title">中一科學<br>錯題訓練</div>'+
+   '<div class="sub">根據之前練習中答錯的題目，分成 '+CH.length+' 個章節，每章不超過 20 題。先選一個章節，看一看重點卡片，再開始挑戰。</div>'+
+   '<div class="ring" style="--p:'+pct+'"><span>'+t.d+' / '+N+'<small>已做｜答對 '+t.ok+'</small></span></div>'+
+   '<div class="hintline">★★★＝答對 90% 以上　★★☆＝70% 以上　★☆☆＝再練一練</div>'+
+   '<button class="btn" data-act="resetall" type="button">'+(confirming?"再按一次：全部重新開始":"全部重新開始")+'</button>';
+  $("left").innerHTML=L;
+  var R='<div class="chg">';
+  CH.forEach(function(c,ci){
+    var s=chStats(ci);
+    R+='<button type="button" class="chb" style="--cc:'+c.col+'" data-ch="'+ci+'"><span class="st">'+starsFor(s)+'</span><span class="em">'+c.e+'</span><b>'+(ci+1)+'. '+c.n+'</b><small>'+c.sub+'｜'+s.t+' 題｜已做 '+s.d+'</small><div class="pg"><i style="width:'+Math.round(s.d/s.t*100)+'%"></i></div></button>';
+  });
+  $("right").innerHTML=R+'</div>';
+}
+function renderIntro(){
+  var c=CH[ch],s=chStats(ch);
+  var L='<div class="meta"><span class="tag">第 '+(ch+1)+' 章</span><span>'+c.sub+'｜共 '+s.t+' 題</span></div>'+
+   '<div class="big">'+c.e+'</div><div class="title">'+c.n+'</div><div class="sub">'+c.desc+'</div>'+
+   '<div class="box why"><h4>🔁 你曾經出錯的地方</h4>'+c.mist+'</div>'+
+   '<div class="box tip"><h4>⚠️ 記住這個</h4>'+c.tip+'</div>';
+  $("left").innerHTML=L;
+  var R='<div class="navrow"><button class="btn" data-act="tohub" type="button">◀ 章節選擇</button><button class="btn pri" data-act="startch" type="button">'+(s.d>0?"繼續練習 ▶":"開始練習 ▶")+'</button></div>'+
+   '<div class="hintline">📇 重點卡片：點一下翻面看意思</div><div class="fcs">';
+  c.cards.forEach(function(cd,n){R+='<button type="button" class="fc'+(T.flip[n]?" flip":"")+'" data-flip="'+n+'"><div class="fci"><div class="face f">'+cd[0]+'</div><div class="face b"><div><b>'+cd[0]+'</b><br>'+cd[1]+'</div></div></div></button>';});
+  $("right").innerHTML=R+'</div>';
+}
+function renderSum(){
+  var c=CH[ch],s=chStats(ch),nw=nWrongCh(ch);
+  var st=starsFor(s);
+  var L='<div class="meta"><span class="tag">'+c.e+' '+c.n+'</span><span>本章完成</span></div>'+
+   '<div class="big">'+(st==="★★★"?"🏆":st==="★★☆"?"🎉":"💪")+'</div><div class="title">答對 '+s.ok+' / '+s.t+'　'+st+'</div>'+
+   '<div class="sub">'+(nw?"還有 "+nw+" 題答錯，可以按右邊「重做答錯的題」再練一次。":"全部答對，太棒了！可以挑戰下一章。")+'</div><div class="grid" style="grid-template-columns:repeat(10,1fr)">';
+  for(var k=CR[ch][0];k<CR[ch][1];k++){
+    var cl="cell"+(rev[k]?(skipped[k]?" skip":(isRight(k)?" ok":" bad")):"");
+    L+='<button type="button" class="'+cl+'" data-go="'+k+'">'+(k-CR[ch][0]+1)+'</button>';
+  }
+  $("left").innerHTML=L+'</div><div class="hintline">綠＝答對　紅＝答錯　灰＝看了答案。點格子可回去看講解。</div>';
+  var R='<div class="navrow"><button class="btn" data-act="tohub" type="button">◀ 章節選擇</button></div>'+
+   '<button class="btn pri" style="width:100%;margin-bottom:1.2vmin" data-act="redo" type="button"'+(nw?"":" disabled")+'>重做答錯的題'+(nw?"（"+nw+"）":"")+'</button>'+
+   '<button class="btn" style="width:100%;margin-bottom:1.2vmin" data-act="nextch" type="button"'+(ch<CH.length-1?"":" disabled")+'>下一章 ▶</button>'+
+   '<button class="btn" style="width:100%" data-act="resetch" type="button">'+(confirming?"再按一次：重做本章全部":"本章全部重做")+'</button>';
+  $("right").innerHTML=R;
+}
+function renderOverlay(){
+  var s=chStats(ch),nw=nWrongCh(ch);
+  var h='<div class="navrow"><button class="btn" data-act="closeov" type="button">返回題目</button><button class="btn" data-act="redo" type="button"'+(nw?"":" disabled")+'>重做答錯的題'+(nw?"（"+nw+"）":"")+'</button><button class="btn" data-act="tohub" type="button">章節選擇</button></div>';
+  h+='<h2>'+CH[ch].e+' '+CH[ch].n+'　已做 '+s.d+' / '+s.t+'，答對 '+s.ok+'</h2><div class="grid">';
+  for(var k=CR[ch][0];k<CR[ch][1];k++){
+    var cl="cell"+(rev[k]?(skipped[k]?" skip":(isRight(k)?" ok":" bad")):"")+(k===i?" cur":"");
+    h+='<button type="button" class="'+cl+'" data-go="'+k+'">'+(k-CR[ch][0]+1)+'</button>';
+  }
+  h+='</div><div class="hintline">綠＝答對，紅＝答錯，灰＝看了答案沒作答，橙框＝目前題目。</div>';
+  var ov=$("ov"); if(!ov){ov=document.createElement("div");ov.id="ov";ov.className="overlay";$("stage").appendChild(ov);}
+  ov.innerHTML=h;
+}
+function binsHtml(q,rv,v){
+  v=v||[];var cols=q.bins.length===3?3:2;
+  var h='<div class="bins" style="grid-template-columns:repeat('+cols+',1fr)">';
+  q.bins.forEach(function(b,bi){
+    h+='<div class="bin'+((!rv&&T.sel!==null)?" tgt":"")+'" data-bin="'+bi+'"><div class="bh">'+b+'</div>';
+    q.cards.forEach(function(c,n){
+      if(v[n]!==bi)return;
+      if(rv)h+='<span class="chip '+(c[1]===bi?"ok":"bad")+'">'+c[0]+(c[1]===bi?" ✔":" ✘")+'</span>';
+      else h+='<button type="button" class="chip" data-unplace="'+n+'">'+c[0]+' ✕</button>';
+    });
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+function whyText(k){
+  var q=QS[k],v=ans[k];
+  if(q.t==="m")return q.wr[v]||"你選了「"+q.o[v]+"」，不是正確答案。";
+  if(q.t==="x"){
+    var b=[];q.o.forEach(function(o,j){var a=q.a.indexOf(j)>=0,s=v.indexOf(j)>=0;
+      if(a&&!s)b.push("<li>漏選「"+o+"」：它是對的。</li>");
+      if(!a&&s)b.push("<li>多選「"+o+"」：它是錯的。</li>");});
+    return "<ul>"+b.join("")+"</ul>";
+  }
+  if(q.t==="c"){
+    var w=q.cards.filter(function(c,n){return v[n]!==c[1];});
+    return "放錯了 "+w.length+" 張，正確分類是：<br>"+w.map(function(c){return "「"+c[0]+"」→"+q.bins[c[1]];}).join("　");
+  }
+  if(q.t==="e"){
+    if(v[0]!==q.w)return "你圈了「"+q.toks[v[0]]+"」，但它沒有錯；錯的是「"+q.toks[q.w]+"」。";
+    return "找對了錯誤，但改成「"+optTxt(q,v[1])+"」不對；應該改成「"+optTxt(q,q.a)+"」。";
+  }
+  if(q.t==="o")return "你排成：「"+pooled(q,v).join(J(q))+"」；正確次序：「"+q.s+"」。";
+  if(q.t==="l")return "你拼成：「"+pooled(q,v).join("")+"」；正確拼法：「"+q.s+"」。";
+  return "配對時按錯了 "+v.er+" 次。再看看下面的重點。";
+}
+function renderQ(){
+  var q=QS[i],c=CH[ch],rv=rev[i],v=ans[i],has=answered(i),pos=i-CR[ch][0]+1,tot=CR[ch][1]-CR[ch][0];
+  var L='<div class="meta"><span class="tag">'+c.e+' '+c.n+'</span><span>第 '+pos+' / '+tot+' 題</span><span class="badge">'+typeName(q)+'</span>'+(q.prev?'<span class="prev">🔁 錯過的知識點</span>':'')+(streak>1?'<span class="streak">🔥 連續答對 '+streak+'</span>':'')+'</div>';
+  L+='<div class="stem">'+q.p+(q.t==="x"&&q.p.indexOf("選出所有")<0?"<br><small>（可選多項）</small>":"")+'</div>';
+  if(q.say){
+    L+='<button type="button" class="say" data-say="1">🔊 聽一聽（可以多聽幾次）</button>';
+    if(T.txt||rv)L+='<div class="sub">'+(rv?"":"（這部機器未能朗讀，請看文字）")+' 文字：<b>'+q.say+'</b></div>';
+    else L+='<div class="hintline"><button type="button" class="btn" data-act="showtxt">顯示文字</button></div>';
+  }
+  var R='<div class="navrow"><button class="btn" data-act="prev" type="button"'+(pos===1?" disabled":"")+'>◀ 上一題</button><button class="btn" data-act="grid" type="button">題目表</button>'+
+        '<button class="btn'+(rv?" pri":"")+'" data-act="next" type="button">'+(i===CR[ch][1]-1?"完成本章 ▶":"下一題 ▶")+'</button></div>';
+  if(!rv){
+    if(q.t!=="p")R+='<div class="subrow"><button class="btn pri" id="subBtn" data-act="submit" type="button"'+(has?"":" disabled")+'>提交答案</button><button class="btn" data-act="hint" type="button">💡 提示</button><button class="btn" data-act="skip" type="button">不會，看答案</button></div>';
+    else R+='<div class="subrow"><button class="btn" data-act="hint" type="button">💡 提示</button><button class="btn" data-act="skip" type="button">不會，看答案</button></div>';
+    if(T.hint)R+='<div class="box hint"><h4>💡 提示</h4>'+q.hint+'</div>';
+  }
+  if(q.t==="m"){
+    if(!rv)q.o.forEach(function(o,n){R+='<button type="button" class="choice'+(n===v?" sel":"")+'" data-opt="'+n+'"><b>'+"ABCD".charAt(n)+".</b> <span>"+o+'</span></button>';});
+    else q.o.forEach(function(o,n){var cl="choice";if(n===q.a)cl+=" ok";else if(n===v)cl+=" bad";L+='<div class="'+cl+'" style="cursor:default"><b>'+"ABCD".charAt(n)+".</b> <span>"+o+'</span></div>';});
+  }else if(q.t==="x"){
+    if(!rv){q.o.forEach(function(o,n){var on=Array.isArray(v)&&v.indexOf(n)>=0;R+='<button type="button" class="choice'+(on?" sel":"")+'" data-opt="'+n+'"><b>'+(on?"☑":"☐")+"</b> <span>"+o+'</span></button>';});R+='<div class="hintline">可以選多項；再點一次取消。</div>';}
+    else q.o.forEach(function(o,n){
+      var inA=q.a.indexOf(n)>=0,inV=Array.isArray(v)&&v.indexOf(n)>=0,cl="choice",m="";
+      if(inA&&inV){cl+=" ok";m="✔ 選對了";}else if(inA){cl+=" miss";m="漏選了";}else if(inV){cl+=" bad";m="✘ 多選了";}
+      L+='<div class="'+cl+'" style="cursor:default"><b>'+"ABCD".charAt(n)+".</b> <span>"+o+'</span><small>'+m+'</small></div>';});
+  }else if(q.t==="c"){
+    if(!rv)L+='<div class="hintline">先點右邊的卡片，再點它所屬的箱子；點箱子裡的卡片可放回去。</div>';
+    L+=binsHtml(q,rv,v);
+    if(!rv){var left=0;R+='<div class="pool">';q.cards.forEach(function(cd,n){if(!v||v[n]===null||v[n]===undefined){left++;R+='<button type="button" class="choice'+(T.sel===n?" sel":"")+'" data-card="'+n+'"><span>'+cd[0]+'</span></button>';}});R+='</div>';if(!left)R+='<div class="hintline">全部放好了，按「提交答案」。</div>';}
+  }else if(q.t==="e"){
+    var sv=v||[null,null];
+    L+='<div class="hintline">'+(rv?"":"① 點出錯的字詞　② 在右邊選正確的改法")+'</div><div class="toks">';
+    q.toks.forEach(function(t,n){
+      var cl="tok";
+      if(rv){if(n===q.w)cl+=" sel";}else if(sv[0]===n)cl+=" sel";
+      L+='<button type="button" class="'+cl+'" data-tok="'+n+'"'+(rv?" disabled":"")+'>'+t+'</button>';
+    });
+    L+='</div>';
+    if(rv)L+='<div class="sub">✔ 正確句子：<b>'+q.fixed+'</b></div>';
+    if(!rv){
+      if(sv[0]===null)R+='<div class="hintline">先在左邊點出錯的字詞。</div>';
+      else{R+='<div class="hintline">「'+q.toks[sv[0]]+'」應該改成：</div>';q.opts.forEach(function(o,n){R+='<button type="button" class="choice'+(sv[1]===n?" sel":"")+'" data-fix="'+n+'"><span>'+(o===""?"（刪去）":o)+'</span></button>';});}
+    }
+  }else if(q.t==="o"||q.t==="l"){
+    var sv2=v||[];
+    var isO=q.t==="o";
+    L+='<div class="seq">';
+    if(isO){
+      if(rv){var okk=isRight(i);L+=pooled(q,sv2).map(function(w){return '<span class="chip '+(okk?"ok":"bad")+'">'+w+'</span>';}).join("")||'<span class="hintline">（沒有作答）</span>';}
+      else L+=sv2.map(function(k,n){return '<button type="button" class="chip" data-un="'+n+'">'+q.pool[k]+'</button>';}).join("")||'<span class="hintline">點右邊的字，排成句子；點已放的字可以取消。</span>';
+    }else{
+      for(var s2=0;s2<q.s.length;s2++){
+        var ch2=sv2[s2]!==undefined?q.pool[sv2[s2]]:"";
+        var cl2="slot"+(ch2?" fill":"");
+        if(rv&&ch2)cl2+=(ch2===q.s.charAt(s2)?" ok":" bad");
+        L+=(rv?'<span class="'+cl2+'">':'<button type="button" class="'+cl2+'" data-un="'+s2+'">')+ch2+(rv?'</span>':'</button>');
+      }
+    }
+    L+='</div>';
+    if(rv)L+='<div class="sub">✔ 正確：<b>'+q.s+'</b></div>';
+    if(!rv){
+      R+='<div class="pool'+(isO?"":" letters")+'">';
+      q.pool.forEach(function(w,n){if(sv2.indexOf(n)<0)R+='<button type="button" class="choice" data-tile="'+n+'"><span>'+w+'</span></button>';});
+      R+='</div><div class="subrow" style="margin-top:1vmin"><button class="btn" data-act="undo" type="button">⌫ 退一格</button><button class="btn" data-act="clear" type="button">全部清除</button></div>';
+    }
+  }else if(q.t==="p"){
+    var pm=rv?q.pairs.map(function(p,n){return n;}):T.pm;
+    L+='<div class="hintline">'+(rv?"":"先點左邊的字，再點右邊相配的意思。配錯會搖一搖。")+'</div><div class="pairs">';
+    q.pairs.forEach(function(p,n){var done=pm.indexOf(n)>=0;L+='<button type="button" class="pi'+(done?" done":"")+(T.pl===n?" sel":"")+(T.flash==="l"+n?" flash":"")+'" data-pl="'+n+'"'+((done||rv)?" disabled":"")+'><b>'+p[0]+'</b>'+(done?'　＝　'+p[1]:'')+'</button>';});
+    L+='</div>';
+    if(!rv){R+='<div class="pairs">';q.rp.forEach(function(n){var done=T.pm.indexOf(n)>=0;if(done)return;R+='<button type="button" class="pi'+(T.flash==="r"+n?" flash":"")+'" data-pr="'+n+'">'+q.pairs[n][1]+'</button>';});R+='</div>';}
+  }
+  if(rv){
+    var ok=isRight(i);
+    if(skipped[i])R+='<div class="banner skip">👀 先看解法</div><div class="sub">正確答案：<b>'+ansText(q).replace(/；/g,"<br>")+'</b></div>';
+    else if(ok)R+='<div class="banner ok">✅ 答對了！'+(streak>1?" 🔥":"")+'</div>';
+    else R+='<div class="banner bad">❌ 答錯了</div><div class="box why"><h4>哪裡出錯？</h4>'+whyText(i)+'</div>';
+    R+='<div class="box kp"><h4>📘 知識點</h4>'+q.kb+'</div>';
+    R+='<div class="box ex"><h4>💬 為什麼</h4>'+q.ex+'</div>';
+    R+='<div class="box tip"><h4>⚠️ 易錯提醒</h4>'+CH[ch].tip+'</div>';
+  }
+  $("left").innerHTML=L; $("right").innerHTML=R;
+}
+function render(){
+  applyTheme();
+  var ov=$("ov"); if(!(overlay&&view==="q")&&ov)ov.remove();
+  if(view==="hub")renderHub();
+  else if(view==="intro")renderIntro();
+  else if(view==="sum")renderSum();
+  else{renderQ();if(overlay)renderOverlay();}
+  elhState();
+}
+
+/* ---------- events ---------- */
+function resetRange(a,b,onlyWrong){
+  var first=-1;
+  for(var k=a;k<b;k++){
+    if(onlyWrong?(rev[k]&&!isRight(k)):true){ans[k]=null;rev[k]=false;skipped[k]=false;if(first<0)first=k;}
+  }
+  return first;
+}
+function tryMatch(){
+  var q=QS[i];
+  if(T.pl===null||T.pr===null||T.pr===undefined)return;
+  var l=T.pl,r=T.pr;T.pl=null;T.pr=null;
+  if(l===r){T.pm.push(l);T.flash=null;if(T.pm.length===q.pairs.length){ans[i]={er:T.er};rev[i]=true;skipped[i]=false;var ok=T.er===0;if(ok)streak++;else streak=0;
+      elhReport({type:"answer",q:q.id,choice:"er"+T.er,correct:ok,text:qtext(q),picked:"配對錯誤 "+T.er+" 次",answer:plain(ansText(q))});}
+    render();
+  }else{T.er++;T.flash="l"+l;render();setTimeout(function(){T.flash=null;if(view==="q"&&!rev[i])render();},350);}
+}
+document.addEventListener("click",function(e){
+  var el=e.target; if(!el||!el.closest)return;
+  var un=el.closest("[data-unplace]");
+  if(un){
+    if(view==="q"&&!rev[i]){
+      if(T.sel!==null){var bx=un.closest("[data-bin]");if(bx){ans[i][T.sel]=+bx.getAttribute("data-bin");T.sel=null;render();}}
+      else if(Array.isArray(ans[i])){ans[i][+un.getAttribute("data-unplace")]=null;render();}
+    }
+    return;
+  }
+  var t=el.closest("button")||el.closest("[data-bin]")||el;
+  if(!t||!t.getAttribute)return;
+  var g=function(a){return t.getAttribute(a);};
+  var act=g("data-act"),go=g("data-go"),chn=g("data-ch"),opt=g("data-opt"),card=g("data-card"),bin=g("data-bin"),tok=g("data-tok"),fix=g("data-fix"),tile=g("data-tile"),un2=g("data-un"),pl=g("data-pl"),pr=g("data-pr"),fl=g("data-flip");
+  if(chn!=null){ch=+chn;view="intro";newT();confirming=false;render();return;}
+  if(fl!=null){T.flip[fl]=!T.flip[fl];render();return;}
+  if(go!=null){goQ(+go);return;}
+  if(act==="tohub"){view="hub";overlay=false;confirming=false;render();return;}
+  if(act==="startch"){var f=CR[ch][0];for(var k=CR[ch][0];k<CR[ch][1];k++)if(!rev[k]){f=k;break;}goQ(f);return;}
+  if(act==="resetall"){if(!confirming){confirming=true;render();return;}for(var z2=0;z2<N;z2++){ans[z2]=null;rev[z2]=false;skipped[z2]=false;}streak=0;confirming=false;render();return;}
+  if(act==="resetch"){if(!confirming){confirming=true;render();return;}var f2=resetRange(CR[ch][0],CR[ch][1],false);confirming=false;goQ(f2);return;}
+  if(act==="nextch"){if(ch<CH.length-1){ch++;view="intro";newT();render();}return;}
+  if(act==="redo"){var f3=resetRange(CR[ch][0],CR[ch][1],true);if(f3>=0)goQ(f3);return;}
+  if(act==="grid"){overlay=true;render();return;}
+  if(act==="closeov"){overlay=false;render();return;}
+  if(view!=="q")return;
+  var q=QS[i];
+  if(act==="prev"){if(i>CR[ch][0])goQ(i-1);return;}
+  if(act==="next"){if(i<CR[ch][1]-1)goQ(i+1);else{view="sum";overlay=false;confirming=false;render();}return;}
+  if(go==null&&t.getAttribute("data-say")){sayText(q.say);return;}
+  if(act==="showtxt"){T.txt=true;render();return;}
+  if(rev[i])return;
+  if(act==="submit"){reveal(i,false);return;}
+  if(act==="skip"){
+    if(q.t==="p"){ans[i]=null;rev[i]=true;skipped[i]=true;streak=0;elhReport({type:"answer",q:q.id,choice:null,correct:false,text:qtext(q),picked:null,answer:plain(ansText(q))});render();}
+    else reveal(i,true);
+    return;
+  }
+  if(act==="hint"){T.hint=!T.hint;render();return;}
+  if(opt!=null){
+    var n=+opt;
+    if(q.t==="m")ans[i]=(ans[i]===n?null:n);
+    else{var s=Array.isArray(ans[i])?ans[i].slice():[],p=s.indexOf(n);if(p>=0)s.splice(p,1);else s.push(n);s.sort(function(a,b){return a-b;});ans[i]=s.length?s:null;}
+    render();return;
+  }
+  if(card!=null&&q.t==="c"){T.sel=(T.sel===+card?null:+card);render();return;}
+  if(bin!=null&&q.t==="c"&&T.sel!==null){
+    if(!Array.isArray(ans[i])){ans[i]=[];for(var c2=0;c2<q.cards.length;c2++)ans[i].push(null);}
+    ans[i][T.sel]=+bin;T.sel=null;render();return;
+  }
+  if(tok!=null&&q.t==="e"){var a0=ans[i]||[null,null];if(a0[0]!==+tok)ans[i]=[+tok,null];render();return;}
+  if(fix!=null&&q.t==="e"){var a1=ans[i]||[null,null];ans[i]=[a1[0],+fix];render();return;}
+  if(tile!=null&&(q.t==="o"||q.t==="l")){var a2=Array.isArray(ans[i])?ans[i].slice():[];var lim=q.t==="o"?q.words.length:q.s.length;if(a2.length<lim){a2.push(+tile);ans[i]=a2;render();}return;}
+  if(un2!=null&&(q.t==="o"||q.t==="l")){var a3=ans[i].slice();a3.splice(+un2,1);ans[i]=a3.length?a3:null;render();return;}
+  if(act==="undo"&&(q.t==="o"||q.t==="l")){var a4=Array.isArray(ans[i])?ans[i].slice():[];a4.pop();ans[i]=a4.length?a4:null;render();return;}
+  if(act==="clear"&&(q.t==="o"||q.t==="l")){ans[i]=null;render();return;}
+  if(pl!=null&&q.t==="p"){T.pl=(T.pl===+pl?null:+pl);T.pr=null;render();return;}
+  if(pr!=null&&q.t==="p"){if(T.pl===null)return;T.pr=+pr;tryMatch();return;}
+});
+elhReport({type:"init",total:N});
+render();
+window.addEventListener("message",function(e){
+  var m=e.data;
+  if(!m||m.elh!==1||m.type!=="restore"||e.source!==window.parent)return;
+  var d=m.data||{};
+  if(typeof d.i!=="number"||d.i<0||d.i>=N||typeof d.c!=="number"||d.c<0||d.c>=CH.length||!Array.isArray(d.a)||d.a.length!==N||typeof d.r!=="string"||d.r.length!==N)return;
+  ans=d.a.map(function(v,k){
+    var q=QS[k];
+    if(q.t==="m")return (typeof v==="number"&&v>=0&&v<q.o.length)?v:null;
+    if(q.t==="x")return (Array.isArray(v)&&v.every(function(x){return typeof x==="number"&&x>=0&&x<q.o.length;}))?v:null;
+    if(q.t==="c")return (Array.isArray(v)&&v.length===q.cards.length&&v.every(function(x){return x===null||(typeof x==="number"&&x>=0&&x<q.bins.length);}))?v:null;
+    if(q.t==="e")return (Array.isArray(v)&&v.length===2&&(v[0]===null||(typeof v[0]==="number"&&v[0]<q.toks.length))&&(v[1]===null||(typeof v[1]==="number"&&v[1]<q.opts.length)))?v:null;
+    if(q.t==="o"||q.t==="l")return (Array.isArray(v)&&v.every(function(x){return typeof x==="number"&&x>=0&&x<q.pool.length;}))?v:null;
+    return (v&&typeof v==="object"&&typeof v.er==="number")?v:null;
+  });
+  rev=[];skipped=[];
+  for(var k=0;k<N;k++){var c=d.r.charAt(k);rev.push(c==="1"||c==="2");skipped.push(c==="2");if(c==="2")ans[k]=null;}
+  ch=d.c;i=d.i;streak=0;newT();overlay=false;confirming=false;
+  view=d.v==="q"?"q":d.v==="i"?"intro":d.v==="s"?"sum":"hub";
+  if(view==="q"&&QS[i].c!==ch)ch=QS[i].c;
+  render();   // 還原時不重報 answer / init
+});
+</script>
+</body>
+</html>
