@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>中一數學 錯題訓練（第一次考試模擬卷後）</title>
+<style>
+html,body{height:100%;margin:0}
+body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;touch-action:manipulation;background:#f6f7fb;color:#1a1a1a}
+button{font-family:inherit;touch-action:manipulation}
+.stage{position:relative;height:100%;display:grid;grid-template-columns:55% 45%;min-height:0}
+.pane{min-height:0;overflow:auto;padding:2.2vmin 3vmin;box-sizing:border-box}
+.pane+.pane{border-left:1px solid #d9dde8;background:#fff}
+.meta{font-size:clamp(1rem,2.4vmin,6rem);color:#5a6482;display:flex;gap:1.6vmin;flex-wrap:wrap;align-items:center}
+.tag{border-radius:2vmin;padding:.2em .9em;background:#3a4a6b;color:#fff;font-size:.95em}
+.star{color:#e0971b;letter-spacing:.1em}
+.stem{font-size:clamp(1.2rem,4.2vmin,8rem);line-height:1.5;margin:1.8vmin 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}
+.fr i{font-style:normal;border-bottom:.08em solid currentColor;padding:0 .2em}.fr b{font-weight:400;padding:0 .2em}
+.box{font-size:clamp(.95rem,2.35vmin,5rem);line-height:1.5;border-radius:1.2vmin;padding:1vmin 1.6vmin;margin-top:1vmin}
+.box h4{margin:0 0 .3vmin;font-size:1em}
+.box.kp{background:#e8f1ff}.box.st{background:#fff8e1}.box.tip{background:#fdeee6}.box.why{background:#fde0e0}
+.box ol{margin:.2vmin 0 0;padding-left:1.6em}.box li{margin:.15vmin 0}
+.banner{font-size:clamp(1.1rem,3vmin,6rem);font-weight:700;margin:.4vmin 0}
+.banner.ok{color:#1f8a3b}.banner.bad{color:#c0392b}.banner.skip{color:#5a6482}
+.sub{font-size:clamp(1rem,2.6vmin,5rem);margin:.4vmin 0}
+.btn{min-height:max(3rem,7vmin);font-size:clamp(1rem,3vmin,6rem);border-radius:1.2vmin;border:2px solid #3a4a6b;background:#fff;color:#1a1a1a;padding:0 2vmin;cursor:pointer}
+.btn.pri{background:#3a4a6b;color:#fff}.btn[disabled]{opacity:.35}
+.navrow{display:flex;gap:1.2vmin;margin-bottom:1.4vmin}.navrow .btn{flex:1}
+.subrow{display:flex;gap:1.2vmin;margin-bottom:1.2vmin}.subrow .btn{flex:1}
+.display{min-height:max(3rem,8vmin);font-size:clamp(1.4rem,5vmin,9rem);border:3px solid #3a4a6b;border-radius:1.2vmin;padding:0 2vmin;display:flex;align-items:center;justify-content:flex-end;background:#f6f9ff;margin-bottom:1.2vmin;overflow:hidden}
+.display.empty{color:#9aa3bd;font-size:clamp(1rem,3vmin,6rem);justify-content:flex-start}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:1vmin}
+.key{min-height:max(3rem,8vmin);font-size:clamp(1.2rem,4vmin,7rem);border-radius:1.2vmin;border:2px solid #3a4a6b;background:#fff}
+.key.w2{grid-column:span 2}
+.choice{box-sizing:border-box;display:flex;align-items:center;gap:.5em;width:100%;text-align:left;min-height:max(3rem,8vmin);font-size:clamp(1rem,3.4vmin,6rem);margin:.9vmin 0;padding:1vmin 2vmin;border-radius:1.2vmin;border:2px solid #3a4a6b;background:#fff}
+.choice.sel{background:#dce6ff}.choice.ok{background:#d6f5dd;border-color:#1f8a3b}.choice.bad{background:#fde0e0;border-color:#c0392b}
+.hint{font-size:clamp(.9rem,2.2vmin,4rem);color:#5a6482;margin:.8vmin 0}
+.overlay{position:absolute;inset:0;background:#fff;overflow:auto;padding:2.4vmin 4vmin;box-sizing:border-box;z-index:5}
+.gt{font-size:clamp(1rem,2.8vmin,5rem);font-weight:700;margin:1.6vmin 0 .4vmin;color:#3a4a6b}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:1vmin;margin:.6vmin 0}
+.cell{min-height:max(3rem,7vmin);font-size:clamp(1rem,3vmin,5rem);border-radius:1vmin;border:2px solid #3a4a6b;background:#fff}
+.cell.ok{background:#d6f5dd;border-color:#1f8a3b}.cell.bad{background:#fde0e0;border-color:#c0392b}.cell.skip{background:#e9ebf2}.cell.cur{outline:4px solid #e0971b}
+table.sum{border-collapse:collapse;font-size:clamp(1rem,2.6vmin,5rem);margin:1vmin 0}.sum td,.sum th{border:1px solid #c9cfe0;padding:.5vmin 1.6vmin;text-align:left;vertical-align:top}
+h2{font-size:clamp(1.3rem,4vmin,7rem);margin:.6vmin 0}
+.glist{display:grid;grid-template-columns:1fr 1fr;gap:1vmin;margin-top:1vmin}
+.gbtn{min-height:max(3rem,7vmin);font-size:clamp(.95rem,2.4vmin,5rem);border-radius:1.2vmin;border:2px solid #3a4a6b;background:#fff;text-align:left;padding:.8vmin 1.6vmin;line-height:1.3}
+.gbtn small{display:block;color:#5a6482;font-size:.8em}
+@media (max-width:900px),(orientation:portrait){.stage{grid-template-columns:1fr;grid-template-rows:auto 1fr}.pane+.pane{border-left:0;border-top:1px solid #d9dde8}.grid{grid-template-columns:repeat(6,1fr)}.glist{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <section class="pane" id="left"></section>
+  <section class="pane" id="right"></section>
+</div>
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+var QS=[{"id": 1, "g": 0, "lv": 1, "t": "m", "p": "Simplify 7<i>x</i> − (3<i>x</i> − 5).", "a": 0, "kt": "括號前是「−」：每項變號", "kb": "去括號時，括號內每一項都要變號（+ 變 −、− 變 +）。括號前是「+」則全部不變。例：−(3x − 5) = −3x + 5。", "st": ["括號前是「−」，括號內每項變號：7<i>x</i> − (3<i>x</i> − 5) = 7<i>x</i> − 3<i>x</i> + 5", "合併 x 項：7<i>x</i> − 3<i>x</i> = 4<i>x</i>", "答案：4<i>x</i> + 5"], "tr": [], "o": ["4<i>x</i> + 5", "4<i>x</i> − 5", "10<i>x</i> − 5", "10<i>x</i> + 5"], "wr": [null, "括號內的 −5 也要變號：−(−5) = +5。", "括號前是「−」，3x 也要變成 −3x：7x − 3x = 4x。", "3x 沒有變號：−(3x) = −3x，所以 7x − 3x = 4x。"]}, {"id": 2, "g": 0, "lv": 1, "t": "m", "p": "Simplify (2<i>a</i> + 5) − (<i>a</i> − 3).", "a": 3, "kt": "括號前是「−」：每項變號", "kb": "去括號時，括號內每一項都要變號（+ 變 −、− 變 +）。括號前是「+」則全部不變。例：−(3x − 5) = −3x + 5。", "st": ["第二個括號前是「−」：(2<i>a</i> + 5) − (<i>a</i> − 3) = 2<i>a</i> + 5 − <i>a</i> + 3", "a 項：2<i>a</i> − <i>a</i> = <i>a</i>；常數：5 + 3 = 8", "答案：<i>a</i> + 8"], "tr": [], "o": ["<i>a</i> + 2", "3<i>a</i> + 8", "3<i>a</i> + 2", "<i>a</i> + 8"], "wr": ["−(a − 3) 裡的 −3 要變成 +3：5 + 3 = 8。", "−(a) 要變成 −a：2a − a = a，不是 3a。", "兩項都沒有變號，等於把減號當成加號了。", null]}, {"id": 3, "g": 0, "lv": 2, "t": "m", "p": "Simplify (6<i>x</i><sup>2</sup> − 2<i>x</i> + 5) − (3<i>x</i><sup>2</sup> − 8<i>x</i> − 4).", "a": 2, "kt": "括號前是「−」：每項變號", "kb": "去括號時，括號內每一項都要變號（+ 變 −、− 變 +）。括號前是「+」則全部不變。例：−(3x − 5) = −3x + 5。", "st": ["第二個括號前是「−」，三項全部變號：6<i>x</i><sup>2</sup> − 2<i>x</i> + 5 − 3<i>x</i><sup>2</sup> + 8<i>x</i> + 4", "<i>x</i><sup>2</sup> 項：6<i>x</i><sup>2</sup> − 3<i>x</i><sup>2</sup> = 3<i>x</i><sup>2</sup>", "<i>x</i> 項：−2<i>x</i> + 8<i>x</i> = 6<i>x</i>", "常數項：5 + 4 = 9", "答案：3<i>x</i><sup>2</sup> + 6<i>x</i> + 9"], "tr": [], "o": ["3<i>x</i><sup>2</sup> − 10<i>x</i> + 1", "3<i>x</i><sup>2</sup> + 6<i>x</i> + 1", "3<i>x</i><sup>2</sup> + 6<i>x</i> + 9", "9<i>x</i><sup>2</sup> − 10<i>x</i> + 1"], "wr": ["只改了第一項 3x² 的符號；−8x 和 −4 也要變號。", "最後一項沒變號：−(−4) = +4，所以 5 + 4 = 9。", null, "把相減當成相加了。"]}, {"id": 4, "g": 0, "lv": 2, "t": "m", "p": "Expand and simplify 3(2<i>x</i> − 1) − 2(<i>x</i> − 4).", "a": 1, "kt": "括號前有數字：乘每一項", "kb": "括號前的數要乘括號內的每一項，連符號一起乘。例：−2(x − 3) = −2x + 6。", "st": ["先乘開：3(2<i>x</i> − 1) = 6<i>x</i> − 3；−2(<i>x</i> − 4) = −2<i>x</i> + 8（−2 要乘括號內每一項）", "合併：6<i>x</i> − 3 − 2<i>x</i> + 8", "<i>x</i> 項：6<i>x</i> − 2<i>x</i> = 4<i>x</i>；常數：−3 + 8 = 5", "答案：4<i>x</i> + 5"], "tr": [], "o": ["4<i>x</i> − 11", "4<i>x</i> + 5", "8<i>x</i> + 5", "4<i>x</i> + 11"], "wr": ["−2 × (−4) = +8，不是 −8。", null, "−2 × x = −2x，不是 +2x。", "3 × (−1) = −3，不是 +3。"]}, {"id": 5, "g": 0, "lv": 3, "t": "m", "p": "Simplify 5 − 2(3<i>x</i> − 4) + <i>x</i>.", "a": 0, "kt": "括號前有數字：乘每一項", "kb": "括號前的數要乘括號內的每一項，連符號一起乘。例：−2(x − 3) = −2x + 6。", "st": ["先乘開：−2(3<i>x</i> − 4) = −6<i>x</i> + 8", "整個式子：5 − 6<i>x</i> + 8 + <i>x</i>", "<i>x</i> 項：−6<i>x</i> + <i>x</i> = −5<i>x</i>；常數：5 + 8 = 13", "答案：13 − 5<i>x</i>（也可寫成 −5<i>x</i> + 13）"], "tr": [], "o": ["13 − 5<i>x</i>", "−5<i>x</i> − 3", "13 − 7<i>x</i>", "7<i>x</i> + 13"], "wr": [null, "−2 × (−4) = +8，所以是 5 + 8 = 13，不是 5 − 8。", "最後是「+x」：−6x + x = −5x，不是 −7x。", "−2 × 3x = −6x，不是 +6x。"]}, {"id": 6, "g": 0, "lv": 3, "t": "m", "p": "Subtract (4<i>x</i><sup>2</sup> − <i>x</i> + 3) from (7<i>x</i><sup>2</sup> + 2<i>x</i> − 5).", "a": 3, "kt": "subtract A from B ＝ B − A", "kb": "“subtract A from B” 要把 B 寫在前面：B − A。若 A、B 是多項式，都要加括號，再去括號變號。", "st": ["“subtract A from B” = B − A：(7<i>x</i><sup>2</sup> + 2<i>x</i> − 5) − (4<i>x</i><sup>2</sup> − <i>x</i> + 3)", "去括號（後面的括號全部變號）：7<i>x</i><sup>2</sup> + 2<i>x</i> − 5 − 4<i>x</i><sup>2</sup> + <i>x</i> − 3", "<i>x</i><sup>2</sup>：7<i>x</i><sup>2</sup> − 4<i>x</i><sup>2</sup> = 3<i>x</i><sup>2</sup>；<i>x</i>：2<i>x</i> + <i>x</i> = 3<i>x</i>；常數：−5 − 3 = −8", "答案：3<i>x</i><sup>2</sup> + 3<i>x</i> − 8"], "tr": [], "o": ["−3<i>x</i><sup>2</sup> − 3<i>x</i> + 8", "3<i>x</i><sup>2</sup> + <i>x</i> − 2", "11<i>x</i><sup>2</sup> + <i>x</i> − 2", "3<i>x</i><sup>2</sup> + 3<i>x</i> − 8"], "wr": ["順序反了：subtract A from B 是 B − A（B 在前），不是 A − B。", "括號內的 −x、+3 沒有變號。", "把相減當成相加了。", null]}, {"id": 7, "g": 1, "lv": 1, "t": "m", "p": "Simplify (4<i>a</i><sup>3</sup>)(2<i>a</i><sup>4</sup>).", "a": 2, "kt": "同底相乘：指數相加", "kb": "aᵐ × aⁿ = aᵐ⁺ⁿ；係數另外相乘。沒寫指數的字母，指數是 1（x = x¹）。", "st": ["係數相乘：4 × 2 = 8", "同底相乘，指數相加：<i>a</i><sup>3</sup> × <i>a</i><sup>4</sup> = <i>a</i><sup>3 + 4</sup> = <i>a</i><sup>7</sup>", "答案：8<i>a</i><sup>7</sup>"], "tr": [], "o": ["8<i>a</i><sup>12</sup>", "6<i>a</i><sup>7</sup>", "8<i>a</i><sup>7</sup>", "6<i>a</i><sup>12</sup>"], "wr": ["同底相乘，指數要相加（3 + 4 = 7），不是相乘。", "係數要相乘：4 × 2 = 8，不是相加。", null, "係數相乘（4 × 2 = 8）、指數相加（3 + 4 = 7），兩處都要改。"]}, {"id": 8, "g": 1, "lv": 1, "t": "m", "p": "Simplify (3<i>x</i><sup>2</sup><i>y</i>)(−5<i>x</i><i>y</i><sup>3</sup>).", "a": 1, "kt": "同底相乘：指數相加", "kb": "aᵐ × aⁿ = aᵐ⁺ⁿ；係數另外相乘。沒寫指數的字母，指數是 1（x = x¹）。", "st": ["係數：3 × (−5) = −15", "<i>x</i>：<i>x</i><sup>2</sup> × <i>x</i><sup>1</sup> = <i>x</i><sup>3</sup>（x 沒寫指數 = 1）", "<i>y</i>：<i>y</i><sup>1</sup> × <i>y</i><sup>3</sup> = <i>y</i><sup>4</sup>", "答案：−15<i>x</i><sup>3</sup><i>y</i><sup>4</sup>"], "tr": [], "o": ["−15<i>x</i><sup>2</sup><i>y</i><sup>3</sup>", "−15<i>x</i><sup>3</sup><i>y</i><sup>4</sup>", "−2<i>x</i><sup>3</sup><i>y</i><sup>4</sup>", "15<i>x</i><sup>3</sup><i>y</i><sup>4</sup>"], "wr": ["沒寫指數就是 1：x² × x¹ = x³；y¹ × y³ = y⁴。", null, "係數要相乘：3 × (−5) = −15，不是相加。", "3 × (−5)：正數乘負數得負數，所以是 −15。"]}, {"id": 9, "g": 1, "lv": 2, "t": "m", "p": "Simplify 12<i>a</i><sup>5</sup><i>b</i><sup>2</sup> ÷ 4<i>a</i><sup>2</sup><i>b</i>.", "a": 0, "kt": "同底相除：指數相減", "kb": "aᵐ ÷ aⁿ = aᵐ⁻ⁿ；係數另外相除。只出現在其中一邊的字母照寫。", "st": ["係數：12 ÷ 4 = 3", "<i>a</i>：<i>a</i><sup>5</sup> ÷ <i>a</i><sup>2</sup> = <i>a</i><sup>5 − 2</sup> = <i>a</i><sup>3</sup>", "<i>b</i>：<i>b</i><sup>2</sup> ÷ <i>b</i><sup>1</sup> = <i>b</i><sup>2 − 1</sup> = <i>b</i>", "答案：3<i>a</i><sup>3</sup><i>b</i>"], "tr": [], "o": ["3<i>a</i><sup>3</sup><i>b</i>", "3<i>a</i><sup>7</sup><i>b</i><sup>3</sup>", "8<i>a</i><sup>3</sup><i>b</i>", "3<i>a</i><sup>3</sup><i>b</i><sup>2</sup>"], "wr": [null, "同底相除，指數要相減，不是相加。", "係數要相除：12 ÷ 4 = 3，不是相減。", "b² ÷ b¹ = b^(2−1) = b；b 的指數也要相減。"]}, {"id": 10, "g": 1, "lv": 2, "t": "m", "p": "Simplify (2<i>x</i><sup>2</sup><i>y</i>)<sup>3</sup>.", "a": 3, "kt": "冪的乘方：指數相乘、係數也要乘方", "kb": "(aᵐ)ⁿ = aᵐⁿ；(ab)ⁿ = aⁿbⁿ。括號內的係數也要乘方：(2a)³ = 8a³。", "st": ["括號內每個因數都乘方：(2<i>x</i><sup>2</sup><i>y</i>)<sup>3</sup> = 2<sup>3</sup> × (<i>x</i><sup>2</sup>)<sup>3</sup> × <i>y</i><sup>3</sup>", "2<sup>3</sup> = 8；(<i>x</i><sup>2</sup>)<sup>3</sup> = <i>x</i><sup>2×3</sup> = <i>x</i><sup>6</sup>；<i>y</i><sup>3</sup>", "答案：8<i>x</i><sup>6</sup><i>y</i><sup>3</sup>"], "tr": [], "o": ["2<i>x</i><sup>6</sup><i>y</i><sup>3</sup>", "6<i>x</i><sup>6</sup><i>y</i><sup>3</sup>", "8<i>x</i><sup>5</sup><i>y</i><sup>3</sup>", "8<i>x</i><sup>6</sup><i>y</i><sup>3</sup>"], "wr": ["括號外的 3 也要作用在係數：2³ = 8。", "係數是 2³ = 2 × 2 × 2 = 8，不是 2 × 3。", "(x²)³ = x^(2×3) = x⁶；冪的乘方，指數要相乘。", null]}, {"id": 11, "g": 1, "lv": 3, "t": "m", "p": "Simplify (3<i>a</i><sup>2</sup><i>b</i>)<sup>3</sup> ÷ (9<i>a</i><sup>4</sup><i>b</i><sup>2</sup>).", "a": 2, "kt": "冪的乘方：指數相乘、係數也要乘方", "kb": "(aᵐ)ⁿ = aᵐⁿ；(ab)ⁿ = aⁿbⁿ。括號內的係數也要乘方：(2a)³ = 8a³。", "st": ["先處理分子：(3<i>a</i><sup>2</sup><i>b</i>)<sup>3</sup> = 27<i>a</i><sup>6</sup><i>b</i><sup>3</sup>", "係數：27 ÷ 9 = 3", "<i>a</i>：<i>a</i><sup>6</sup> ÷ <i>a</i><sup>4</sup> = <i>a</i><sup>2</sup>；<i>b</i>：<i>b</i><sup>3</sup> ÷ <i>b</i><sup>2</sup> = <i>b</i>", "答案：3<i>a</i><sup>2</sup><i>b</i>"], "tr": [], "o": ["<i>a</i><sup>2</sup><i>b</i>", "3<i>a</i><sup>2</sup><i>b</i><sup>2</sup>", "3<i>a</i><sup>2</sup><i>b</i>", "27<i>a</i><sup>2</sup><i>b</i>"], "wr": ["3³ = 27（不是 9）；27 ÷ 9 = 3。", "b³ ÷ b² = b^(3−2) = b¹，指數相減。", null, "係數還要除以 9：27 ÷ 9 = 3。"]}, {"id": 12, "g": 1, "lv": 3, "t": "n", "p": "If (2<i>x</i><sup><i>a</i></sup> <i>y</i><sup>3</sup>)(3<i>x</i><sup>4</sup> <i>y</i><sup><i>b</i></sup>) = 6<i>x</i><sup>7</sup><i>y</i><sup>5</sup>, find <i>a</i> + <i>b</i>.", "a": "5", "kt": "同底相乘：指數相加", "kb": "aᵐ × aⁿ = aᵐ⁺ⁿ；係數另外相乘。沒寫指數的字母，指數是 1（x = x¹）。", "st": ["係數：2 × 3 = 6 ✓", "<i>x</i>：指數相加 <i>a</i> + 4 = 7，所以 <i>a</i> = 3", "<i>y</i>：指數相加 3 + <i>b</i> = 5，所以 <i>b</i> = 2", "<i>a</i> + <i>b</i> = 3 + 2 = 5"], "tr": [["7", "7 是 x 的總指數；題目問的是 a + b。"]]}, {"id": 13, "g": 2, "lv": 1, "t": "m", "p": "Expand (<i>x</i> + 5)(<i>x</i> − 2).", "a": 0, "kt": "兩項式相乘：每項乘每項", "kb": "(a + b)(c + d) = ac + ad + bc + bd（共 4 個積），再合併同類項。", "st": ["每項乘每項：(<i>x</i> + 5)(<i>x</i> − 2) = <i>x</i><sup>2</sup> − 2<i>x</i> + 5<i>x</i> − 10", "合併 <i>x</i> 項：−2<i>x</i> + 5<i>x</i> = 3<i>x</i>", "答案：<i>x</i><sup>2</sup> + 3<i>x</i> − 10"], "tr": [], "o": ["<i>x</i><sup>2</sup> + 3<i>x</i> − 10", "<i>x</i><sup>2</sup> − 3<i>x</i> − 10", "<i>x</i><sup>2</sup> + 7<i>x</i> − 10", "<i>x</i><sup>2</sup> + 3<i>x</i> + 10"], "wr": [null, "x 項：+5x 和 −2x 合併是 +3x。", "(+5) × x = 5x；x × (−2) = −2x；5x − 2x = 3x。", "常數項：5 × (−2) = −10，正乘負得負。"]}, {"id": 14, "g": 2, "lv": 2, "t": "m", "p": "Expand (2<i>x</i> − 3)(<i>x</i> + 4).", "a": 3, "kt": "兩項式相乘：每項乘每項", "kb": "(a + b)(c + d) = ac + ad + bc + bd（共 4 個積），再合併同類項。", "st": ["四個積：2<i>x</i>×<i>x</i> = 2<i>x</i><sup>2</sup>；2<i>x</i>×4 = 8<i>x</i>；−3×<i>x</i> = −3<i>x</i>；−3×4 = −12", "合併 <i>x</i> 項：8<i>x</i> − 3<i>x</i> = 5<i>x</i>", "答案：2<i>x</i><sup>2</sup> + 5<i>x</i> − 12"], "tr": [], "o": ["2<i>x</i><sup>2</sup> + 11<i>x</i> − 12", "2<i>x</i><sup>2</sup> + 5<i>x</i> + 12", "2<i>x</i><sup>2</sup> + 8<i>x</i> − 12", "2<i>x</i><sup>2</sup> + 5<i>x</i> − 12"], "wr": ["(−3) × x = −3x，所以 8x − 3x = 5x。", "常數項：(−3) × 4 = −12。", "漏了 (−3) × x = −3x：4 個積都要寫出來。", null]}, {"id": 15, "g": 2, "lv": 2, "t": "n", "p": "Find the coefficient of <i>x</i> in the expansion of (<i>x</i> − 4)(3<i>x</i> + 2).", "a": "-10", "kt": "找某項的係數：先展開再合併", "kb": "x 的項常常來自兩個以上的積，要全部找出來再合併；常數項不是係數。", "st": ["展開：(<i>x</i> − 4)(3<i>x</i> + 2) = 3<i>x</i><sup>2</sup> + 2<i>x</i> − 12<i>x</i> − 8", "合併 <i>x</i> 項：2<i>x</i> − 12<i>x</i> = −10<i>x</i>", "展開式是 3<i>x</i><sup>2</sup> − 10<i>x</i> − 8，<i>x</i> 的係數是 −10"], "tr": [["-12", "−12 只是 (−4) × 3x 那一項；還有 x × 2 = 2x，合併後是 −10。"], ["-8", "−8 是常數項，不是 x 的係數。"], ["2", "2 只是 x × 2 那一項；還要加上 (−4) × 3x = −12。"]]}, {"id": 16, "g": 2, "lv": 3, "t": "n", "p": "Find the coefficient of <i>x</i><sup>2</sup> in the expansion of (<i>x</i><sup>2</sup> − 2<i>x</i> + 3)(<i>x</i> + 4).", "a": "2", "kt": "找某項的係數：先展開再合併", "kb": "x 的項常常來自兩個以上的積，要全部找出來再合併；常數項不是係數。", "st": ["只找 <i>x</i><sup>2</sup> 的項（不必全部展開）：<i>x</i><sup>2</sup> × 4 = 4<i>x</i><sup>2</sup>；(−2<i>x</i>) × <i>x</i> = −2<i>x</i><sup>2</sup>", "合併：4<i>x</i><sup>2</sup> − 2<i>x</i><sup>2</sup> = 2<i>x</i><sup>2</sup>", "（完整展開：<i>x</i><sup>3</sup> + 2<i>x</i><sup>2</sup> − 5<i>x</i> + 12）", "<i>x</i><sup>2</sup> 的係數是 2"], "tr": [["4", "4 只是 x² × 4 那一項；(−2x) × x = −2x² 也是 x² 的項。"], ["-2", "−2 只是 (−2x) × x 那一項；還有 x² × 4 = 4x²。"], ["-5", "−5 是 x 的係數，不是 x² 的係數。"]]}, {"id": 17, "g": 2, "lv": 3, "t": "m", "p": "Expand and simplify (<i>x</i> + 3)<sup>2</sup> − (<i>x</i> − 2)(<i>x</i> + 1).", "a": 0, "kt": "完全平方：中間有 2ab", "kb": "(a + b)² = a² + 2ab + b²；(a − b)² = a² − 2ab + b²。不是 a² + b²。", "st": ["(<i>x</i> + 3)<sup>2</sup> = <i>x</i><sup>2</sup> + 6<i>x</i> + 9", "(<i>x</i> − 2)(<i>x</i> + 1) = <i>x</i><sup>2</sup> + <i>x</i> − 2<i>x</i> − 2 = <i>x</i><sup>2</sup> − <i>x</i> − 2", "相減（後面整組變號）：<i>x</i><sup>2</sup> + 6<i>x</i> + 9 − <i>x</i><sup>2</sup> + <i>x</i> + 2", "<i>x</i><sup>2</sup> 抵消；6<i>x</i> + <i>x</i> = 7<i>x</i>；9 + 2 = 11", "答案：7<i>x</i> + 11"], "tr": [], "o": ["7<i>x</i> + 11", "<i>x</i> + 11", "7<i>x</i> + 7", "5<i>x</i> + 11"], "wr": [null, "(x + 3)² = x² + 6x + 9，中間的 6x 不能漏。", "−(x² − x − 2) 全部變號：−(−2) = +2，所以 9 + 2 = 11。", "(x − 2)(x + 1) = x² + x − 2x − 2 = x² − x − 2；x 項是 −x。"]}, {"id": 18, "g": 2, "lv": 3, "t": "n", "p": "Find the coefficient of <i>x</i> in the expansion of (3<i>x</i> − 2)(<i>x</i> + 5) − (<i>x</i> − 1)(<i>x</i> + 4).", "a": "10", "kt": "找某項的係數：先展開再合併", "kb": "x 的項常常來自兩個以上的積，要全部找出來再合併；常數項不是係數。", "st": ["(3<i>x</i> − 2)(<i>x</i> + 5) = 3<i>x</i><sup>2</sup> + 15<i>x</i> − 2<i>x</i> − 10 = 3<i>x</i><sup>2</sup> + 13<i>x</i> − 10", "(<i>x</i> − 1)(<i>x</i> + 4) = <i>x</i><sup>2</sup> + 4<i>x</i> − <i>x</i> − 4 = <i>x</i><sup>2</sup> + 3<i>x</i> − 4", "相減（第二組全部變號）：3<i>x</i><sup>2</sup> + 13<i>x</i> − 10 − <i>x</i><sup>2</sup> − 3<i>x</i> + 4 = 2<i>x</i><sup>2</sup> + 10<i>x</i> − 6", "<i>x</i> 的係數：13 − 3 = 10"], "tr": [["16", "第二組要「減」：13 − 3 = 10，不是 13 + 3。"], ["13", "13 只是第一組的 x 係數；還要減去第二組的 3。"]]}, {"id": 19, "g": 3, "lv": 1, "t": "n", "p": "Solve 4<i>x</i> − 7 = 2<i>x</i> + 9.", "a": "8", "kt": "解方程的步驟", "kb": "去括號 → 合併同類項 → 移項（過等號要變號）→ 兩邊除以 x 的係數 → 把 x 代回原方程檢查。", "st": ["移項（過等號變號）：4<i>x</i> − 2<i>x</i> = 9 + 7", "2<i>x</i> = 16", "<i>x</i> = 8", "檢查：把 <i>x</i> = 8 代回原方程，左邊 = 25，右邊 = 25，相等 ✓"], "tr": []}, {"id": 20, "g": 3, "lv": 1, "t": "n", "p": "Solve 5(<i>x</i> + 2) = 3<i>x</i> + 20.", "a": "5", "kt": "括號前有數字：乘每一項", "kb": "括號前的數要乘括號內的每一項，連符號一起乘。例：−2(x − 3) = −2x + 6。", "st": ["去括號：5<i>x</i> + 10 = 3<i>x</i> + 20", "移項：5<i>x</i> − 3<i>x</i> = 20 − 10", "2<i>x</i> = 10，<i>x</i> = 5", "檢查：把 <i>x</i> = 5 代回原方程，左邊 = 35，右邊 = 35，相等 ✓"], "tr": []}, {"id": 21, "g": 3, "lv": 2, "t": "n", "p": "Solve 3(2<i>x</i> − 5) = 4<i>x</i> + 9.", "a": "12", "kt": "括號前有數字：乘每一項", "kb": "括號前的數要乘括號內的每一項，連符號一起乘。例：−2(x − 3) = −2x + 6。", "st": ["去括號：6<i>x</i> − 15 = 4<i>x</i> + 9", "移項：6<i>x</i> − 4<i>x</i> = 9 + 15", "2<i>x</i> = 24，<i>x</i> = 12", "檢查：把 <i>x</i> = 12 代回原方程，左邊 = 57，右邊 = 57，相等 ✓"], "tr": []}, {"id": 22, "g": 3, "lv": 2, "t": "n", "p": "Solve 10 − 3(<i>x</i> − 2) = 2<i>x</i> + 1.", "a": "3", "kt": "括號前是「−」：每項變號", "kb": "去括號時，括號內每一項都要變號（+ 變 −、− 變 +）。括號前是「+」則全部不變。例：−(3x − 5) = −3x + 5。", "st": ["去括號：10 − 3<i>x</i> + 6 = 2<i>x</i> + 1（−3 × (−2) = +6）", "合併：16 − 3<i>x</i> = 2<i>x</i> + 1", "移項：16 − 1 = 2<i>x</i> + 3<i>x</i>，15 = 5<i>x</i>", "<i>x</i> = 3", "檢查：把 <i>x</i> = 3 代回原方程，左邊 = 7，右邊 = 7，相等 ✓"], "tr": [["3/5", "−3 × (−2) = +6，不是 −6。"]]}, {"id": 23, "g": 3, "lv": 2, "t": "n", "p": "Solve 2(<i>x</i> − 1) − 3(<i>x</i> − 4) = 5.", "a": "5", "kt": "括號前是「−」：每項變號", "kb": "去括號時，括號內每一項都要變號（+ 變 −、− 變 +）。括號前是「+」則全部不變。例：−(3x − 5) = −3x + 5。", "st": ["去括號：2<i>x</i> − 2 − 3<i>x</i> + 12 = 5（−3 × (−4) = +12）", "合併：−<i>x</i> + 10 = 5", "−<i>x</i> = −5，<i>x</i> = 5", "檢查：把 <i>x</i> = 5 代回原方程，左邊 = 5，右邊 = 5，相等 ✓"], "tr": [["-19", "−3 × (−4) = +12，不是 −12。"]]}, {"id": 24, "g": 3, "lv": 3, "t": "n", "p": "Solve 4(2<i>x</i> − 3) − 5(<i>x</i> + 1) = 2(<i>x</i> − 7) + 10.", "a": "13", "kt": "括號前有數字：乘每一項", "kb": "括號前的數要乘括號內的每一項，連符號一起乘。例：−2(x − 3) = −2x + 6。", "st": ["左邊去括號：8<i>x</i> − 12 − 5<i>x</i> − 5 = 3<i>x</i> − 17", "右邊去括號：2<i>x</i> − 14 + 10 = 2<i>x</i> − 4", "3<i>x</i> − 17 = 2<i>x</i> − 4，移項：3<i>x</i> − 2<i>x</i> = −4 + 17", "<i>x</i> = 13", "檢查：把 <i>x</i> = 13 代回原方程，左邊 = 22，右邊 = 22，相等 ✓"], "tr": []}, {"id": 25, "g": 3, "lv": 3, "t": "n", "p": "Solve 7 − 2(3 − <i>x</i>) = 4<i>x</i> − 9.", "a": "5", "kt": "括號前是「−」：每項變號", "kb": "去括號時，括號內每一項都要變號（+ 變 −、− 變 +）。括號前是「+」則全部不變。例：−(3x − 5) = −3x + 5。", "st": ["去括號：7 − 6 + 2<i>x</i> = 4<i>x</i> − 9（−2 × (−x) = +2x）", "合併：1 + 2<i>x</i> = 4<i>x</i> − 9", "移項：1 + 9 = 4<i>x</i> − 2<i>x</i>，10 = 2<i>x</i>", "<i>x</i> = 5", "檢查：把 <i>x</i> = 5 代回原方程，左邊 = 11，右邊 = 11，相等 ✓"], "tr": [["5/3", "−2 × (−x) = +2x，不是 −2x。"]]}, {"id": 26, "g": 4, "lv": 1, "t": "n", "p": "Solve <span class=\"fr\"><i><i>x</i></i><b>3</b></span> + 2 = 5.", "a": "9", "kt": "含分數的方程：乘 L.C.M. 去分母", "kb": "兩邊同乘各分母的 L.C.M.；每一項都要乘，包括沒有分母的項。分子有兩項要先加括號再乘。", "st": ["移項：<span class=\"fr\"><i><i>x</i></i><b>3</b></span> = 5 − 2 = 3", "兩邊乘 3：<i>x</i> = 9", "檢查：把 <i>x</i> = 9 代回原方程，左邊 = 5，右邊 = 5，相等 ✓"], "tr": []}, {"id": 27, "g": 4, "lv": 2, "t": "n", "p": "Solve <span class=\"fr\"><i><i>x</i> + 3</i><b>4</b></span> = <span class=\"fr\"><i>2<i>x</i> − 3</i><b>6</b></span>.", "a": "15", "kt": "含分數的方程：乘 L.C.M. 去分母", "kb": "兩邊同乘各分母的 L.C.M.；每一項都要乘，包括沒有分母的項。分子有兩項要先加括號再乘。", "st": ["兩邊乘 12（4 和 6 的 L.C.M.）：3(<i>x</i> + 3) = 2(2<i>x</i> − 3)", "去括號：3<i>x</i> + 9 = 4<i>x</i> − 6", "移項：9 + 6 = 4<i>x</i> − 3<i>x</i>", "<i>x</i> = 15", "檢查：把 <i>x</i> = 15 代回原方程，左邊 = 9/2，右邊 = 9/2，相等 ✓"], "tr": []}, {"id": 28, "g": 4, "lv": 2, "t": "n", "p": "Solve <span class=\"fr\"><i><i>x</i></i><b>2</b></span> − <span class=\"fr\"><i><i>x</i></i><b>3</b></span> = 4.", "a": "24", "kt": "含分數的方程：乘 L.C.M. 去分母", "kb": "兩邊同乘各分母的 L.C.M.；每一項都要乘，包括沒有分母的項。分子有兩項要先加括號再乘。", "st": ["兩邊乘 6（2 和 3 的 L.C.M.）：3<i>x</i> − 2<i>x</i> = 24（右邊的 4 也要乘 6）", "<i>x</i> = 24", "檢查：把 <i>x</i> = 24 代回原方程，左邊 = 4，右邊 = 4，相等 ✓"], "tr": [["4", "右邊的 4 也要乘 6，得 24。"]]}, {"id": 29, "g": 4, "lv": 3, "t": "n", "p": "Solve <span class=\"fr\"><i>3<i>x</i> − 1</i><b>4</b></span> − <span class=\"fr\"><i><i>x</i> + 2</i><b>3</b></span> = 1.", "a": "23/5", "kt": "含分數的方程：乘 L.C.M. 去分母", "kb": "兩邊同乘各分母的 L.C.M.；每一項都要乘，包括沒有分母的項。分子有兩項要先加括號再乘。", "st": ["兩邊乘 12：3(3<i>x</i> − 1) − 4(<i>x</i> + 2) = 12（右邊的 1 也要乘 12）", "去括號：9<i>x</i> − 3 − 4<i>x</i> − 8 = 12（−4 × 2 = −8）", "合併：5<i>x</i> − 11 = 12", "5<i>x</i> = 23，<i>x</i> = 23/5（＝ 4.6）", "檢查：把 <i>x</i> = 23/5 代回原方程，左邊 = 1，右邊 = 1，相等 ✓"], "tr": [["7/5", "−4(x + 2) = −4x − 8：−4 要乘括號內兩項，得 −8，不是 +8。"], ["12/5", "右邊的 1 也要乘 12，得 12。"]]}, {"id": 30, "g": 4, "lv": 3, "t": "n", "p": "Solve <span class=\"fr\"><i><i>x</i> + 2</i><b>2</b></span> − <span class=\"fr\"><i><i>x</i> − 1</i><b>5</b></span> = 3.", "a": "6", "kt": "含分數的方程：乘 L.C.M. 去分母", "kb": "兩邊同乘各分母的 L.C.M.；每一項都要乘，包括沒有分母的項。分子有兩項要先加括號再乘。", "st": ["兩邊乘 10：5(<i>x</i> + 2) − 2(<i>x</i> − 1) = 30", "去括號：5<i>x</i> + 10 − 2<i>x</i> + 2 = 30（−2 × (−1) = +2）", "合併：3<i>x</i> + 12 = 30", "3<i>x</i> = 18，<i>x</i> = 6", "檢查：把 <i>x</i> = 6 代回原方程，左邊 = 3，右邊 = 3，相等 ✓"], "tr": [["22/3", "−2(x − 1) = −2x + 2：−2 × (−1) 是 +2，不是 −2。"]]}, {"id": 31, "g": 5, "lv": 1, "t": "n", "p": "A number is multiplied by 4, and then 7 is subtracted. The result is 29. Find the number.", "a": "9", "kt": "列方程解應用題", "kb": "設未知數 → 用題目的關係寫出各量 → 列方程 → 解 → 看清楚題目問的是誰（不一定是 x）→ 代回題目檢查。", "st": ["設這個數是 <i>x</i>", "列方程：4<i>x</i> − 7 = 29", "4<i>x</i> = 36，<i>x</i> = 9", "檢查：4 × 9 − 7 = 36 − 7 = 29 ✓"], "tr": []}, {"id": 32, "g": 5, "lv": 2, "t": "n", "p": "Sam has $<i>x</i>. Tom has $20 more than Sam. They have $90 in total. How much money does Tom have?", "a": "55", "kt": "列方程解應用題", "kb": "設未知數 → 用題目的關係寫出各量 → 列方程 → 解 → 看清楚題目問的是誰（不一定是 x）→ 代回題目檢查。", "st": ["設 Sam 有 $<i>x</i>，則 Tom 有 $(<i>x</i> + 20)", "列方程：<i>x</i> + (<i>x</i> + 20) = 90", "2<i>x</i> + 20 = 90，2<i>x</i> = 70，<i>x</i> = 35（這是 Sam 的錢）", "Tom 有 35 + 20 = 55（題目問的是 Tom）", "檢查：35 + 55 = 90 ✓"], "tr": [["35", "35 是 Sam 的錢；題目問的是 Tom：35 + 20 = 55。"]]}, {"id": 33, "g": 5, "lv": 2, "t": "n", "p": "Amy is 3 times as old as her brother. In 4 years’ time, the sum of their ages will be 40. Find Amy’s present age.", "a": "24", "kt": "列方程解應用題", "kb": "設未知數 → 用題目的關係寫出各量 → 列方程 → 解 → 看清楚題目問的是誰（不一定是 x）→ 代回題目檢查。", "st": ["設弟弟現在 <i>b</i> 歲，Amy 現在 3<i>b</i> 歲", "4 年後：弟弟 <i>b</i> + 4，Amy 3<i>b</i> + 4", "列方程：(3<i>b</i> + 4) + (<i>b</i> + 4) = 40", "4<i>b</i> + 8 = 40，4<i>b</i> = 32，<i>b</i> = 8", "Amy 現在 3 × 8 = 24 歲（題目問現在，不是 4 年後）", "檢查：4 年後 28 + 12 = 40 ✓"], "tr": [["8", "8 是弟弟現在的歲數；題目問的是 Amy。"], ["28", "28 是 Amy 4 年後的歲數；題目問的是現在。"]]}, {"id": 34, "g": 5, "lv": 2, "t": "n", "p": "The sum of three consecutive integers is 72. Find the largest of them.", "a": "25", "kt": "列方程解應用題", "kb": "設未知數 → 用題目的關係寫出各量 → 列方程 → 解 → 看清楚題目問的是誰（不一定是 x）→ 代回題目檢查。", "st": ["設最小的整數是 <i>n</i>，三個連續整數是 <i>n</i>、<i>n</i> + 1、<i>n</i> + 2", "列方程：<i>n</i> + (<i>n</i> + 1) + (<i>n</i> + 2) = 72，3<i>n</i> + 3 = 72", "3<i>n</i> = 69，<i>n</i> = 23", "最大的是 <i>n</i> + 2 = 25", "檢查：23 + 24 + 25 = 72 ✓"], "tr": [["23", "23 是最小的；題目問最大的：23 + 2 = 25。"]]}, {"id": 35, "g": 5, "lv": 3, "t": "n", "p": "Mr Lee is 4 years older than 3 times the age of his son. In 5 years’ time, the sum of their ages will be 66. Find Mr Lee’s present age.", "a": "43", "kt": "列方程解應用題", "kb": "設未知數 → 用題目的關係寫出各量 → 列方程 → 解 → 看清楚題目問的是誰（不一定是 x）→ 代回題目檢查。", "st": ["設兒子現在 <i>s</i> 歲，Mr Lee 現在 3<i>s</i> + 4 歲", "5 年後：兒子 <i>s</i> + 5，Mr Lee 3<i>s</i> + 9", "列方程：(3<i>s</i> + 9) + (<i>s</i> + 5) = 66", "4<i>s</i> + 14 = 66，4<i>s</i> = 52，<i>s</i> = 13", "Mr Lee 現在 3 × 13 + 4 = 43 歲", "檢查：5 年後 48 + 18 = 66 ✓"], "tr": [["13", "13 是兒子現在的歲數；題目問的是 Mr Lee。"], ["48", "48 是 Mr Lee 5 年後的歲數；題目問的是現在。"]]}, {"id": 36, "g": 5, "lv": 3, "t": "n", "p": "An adult ticket costs $<i>x</i>. A child ticket costs $12 less than an adult ticket. Buying 3 adult tickets and 4 child tickets costs $288 in total. Find the price of an adult ticket.", "a": "48", "kt": "列方程解應用題", "kb": "設未知數 → 用題目的關係寫出各量 → 列方程 → 解 → 看清楚題目問的是誰（不一定是 x）→ 代回題目檢查。", "st": ["設成人票 $<i>x</i>，兒童票 $(<i>x</i> − 12)", "列方程：3<i>x</i> + 4(<i>x</i> − 12) = 288", "去括號：3<i>x</i> + 4<i>x</i> − 48 = 288（4 × (−12) = −48）", "7<i>x</i> = 336，<i>x</i> = 48", "檢查：3 × 48 + 4 × 36 = 144 + 144 = 288 ✓"], "tr": [["36", "36 是兒童票的價錢（48 − 12）；題目問的是成人票。"]]}, {"id": 37, "g": 6, "lv": 1, "t": "m", "p": "Express “subtract 4 from 3 times <i>t</i>” as an algebraic expression.", "a": 0, "kt": "把文字寫成代數式", "kb": "sum 加、difference 減、product 乘；“A times B” 是倍數；“subtract A from B” 是 B − A。整體要用括號。", "st": ["“3 times <i>t</i>” → 3<i>t</i>", "“subtract 4 from …” 是從 3<i>t</i> 減去 4 → 3<i>t</i> − 4"], "tr": [], "o": ["3<i>t</i> − 4", "4 − 3<i>t</i>", "3(<i>t</i> − 4)", "4<i>t</i> − 3"], "wr": [null, "subtract A from B 是 B − A：從 3t 減去 4，要把 3t 放前面。", "被減去 4 的是「3 times t」這個整體，不是 t。", "3 是倍數（3 times t），4 是被減去的數，不要弄反。"]}, {"id": 38, "g": 6, "lv": 1, "t": "m", "p": "Express “the product of 6 and the sum of <i>a</i> and <i>b</i>” as an algebraic expression.", "a": 3, "kt": "把文字寫成代數式", "kb": "sum 加、difference 減、product 乘；“A times B” 是倍數；“subtract A from B” 是 B − A。整體要用括號。", "st": ["“the sum of <i>a</i> and <i>b</i>” → <i>a</i> + <i>b</i>（是一個整體，要用括號）", "“the product of 6 and …” → 6(<i>a</i> + <i>b</i>)"], "tr": [], "o": ["6<i>a</i> + <i>b</i>", "6 + <i>a</i> + <i>b</i>", "6<i>a</i><i>b</i>", "6(<i>a</i> + <i>b</i>)"], "wr": ["“sum of a and b” 是一個整體，要放進括號：(a + b)。", "product 是乘，不是加。", "sum 是加：a + b；不是 a × b。", null]}, {"id": 39, "g": 6, "lv": 2, "t": "n", "p": "Find the value of 3<i>a</i><sup>2</sup> − 2<i>b</i> when <i>a</i> = −2 and <i>b</i> = −5.", "a": "22", "kt": "代入求值", "kb": "代入時負數要加括號；運算次序：括號 → 乘方 → 乘除 → 加減。(−3)² = +9；負負得正；除以負數答案變號。", "st": ["代入（負數加括號）：3(−2)<sup>2</sup> − 2(−5)", "先乘方：(−2)<sup>2</sup> = 4", "再乘：3 × 4 = 12；−2 × (−5) = +10", "12 + 10 = 22"], "tr": [["-2", "(−2)² = (−2) × (−2) = +4，不是 −4。"], ["2", "−2 × (−5) = +10，不是 −10。"]]}, {"id": 40, "g": 6, "lv": 2, "t": "n", "p": "Given <i>Q</i> = <span class=\"fr\"><i><i>m</i><sup>2</sup> − <i>n</i></i><b><i>p</i></b></span>. Find <i>Q</i> when <i>m</i> = −5, <i>n</i> = −5 and <i>p</i> = −6.", "a": "-5", "kt": "代入求值", "kb": "代入時負數要加括號；運算次序：括號 → 乘方 → 乘除 → 加減。(−3)² = +9；負負得正；除以負數答案變號。", "st": ["代入：<i>Q</i> = ((−5)<sup>2</sup> − (−5))/(−6)", "分子：(−5)<sup>2</sup> = 25；25 − (−5) = 25 + 5 = 30", "<i>Q</i> = 30 ÷ (−6) = −5"], "tr": [["5", "30 ÷ (−6)：正數除以負數，答案是負數 −5。"], ["-10/3", "分子：−(−5) = +5，所以 25 + 5 = 30，不是 25 − 5。"]]}, {"id": 41, "g": 6, "lv": 3, "t": "n", "p": "Find the value of 2<i>x</i><sup>2</sup> − 3<i>x</i> + 1 when <i>x</i> = −3.", "a": "28", "kt": "代入求值", "kb": "代入時負數要加括號；運算次序：括號 → 乘方 → 乘除 → 加減。(−3)² = +9；負負得正；除以負數答案變號。", "st": ["代入：2(−3)<sup>2</sup> − 3(−3) + 1", "(−3)<sup>2</sup> = 9，所以 2 × 9 = 18", "−3 × (−3) = +9", "18 + 9 + 1 = 28"], "tr": [["-8", "(−3)² = +9（負負得正），不是 −9。"], ["10", "−3 × (−3) = +9，不是 −9。"]]}, {"id": 42, "g": 7, "lv": 1, "t": "m", "p": "Consider the polynomial 2<i>x</i><sup>3</sup> − 5<i>x</i><sup>2</sup> + <i>x</i> − 8. Which of the following statements is correct?", "a": 3, "kt": "多項式的項、係數與常數項", "kb": "項由 + 或 − 隔開；係數是字母前面的數，連符號（−x² 的係數是 −1，x 的係數是 1）；常數項是沒有字母的項，也連符號。", "st": ["4 項：2<i>x</i><sup>3</sup>、−5<i>x</i><sup>2</sup>、<i>x</i>、−8", "<i>x</i><sup>2</sup> 的係數是 −5；<i>x</i> 的係數是 1（<i>x</i> = 1<i>x</i>）", "常數項（沒有字母的項）是 −8，所以正確的是「The constant term is −8.」"], "tr": [], "o": ["The constant term is 8.", "The coefficient of <i>x</i><sup>2</sup> is 5.", "The coefficient of <i>x</i> is 0.", "The constant term is −8."], "wr": ["常數項連符號一起算：是 −8。", "x² 的係數是 −5（符號屬於這一項）。", "x 就是 1·x，係數是 1。", null]}, {"id": 43, "g": 7, "lv": 2, "t": "n", "p": "In the polynomial 4<i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> + 6<i>x</i> − 3, what is the coefficient of <i>x</i><sup>2</sup>?", "a": "-1", "kt": "多項式的項、係數與常數項", "kb": "項由 + 或 − 隔開；係數是字母前面的數，連符號（−x² 的係數是 −1，x 的係數是 1）；常數項是沒有字母的項，也連符號。", "st": ["−<i>x</i><sup>2</sup> 就是 (−1) × <i>x</i><sup>2</sup>", "所以 <i>x</i><sup>2</sup> 的係數是 −1"], "tr": [["1", "−x² 前面有負號，係數是 −1。"]]}, {"id": 44, "g": 7, "lv": 2, "t": "n", "p": "Find the 10th term of the sequence 7, 12, 17, 22, …", "a": "52", "kt": "數列與通項 Tₙ", "kb": "Tₙ 把 n 代入就是第 n 項；等差數列 Tₙ = 首項 + (n − 1)d。求「第幾項」就解方程 Tₙ = 該數。", "st": ["每項加 5，公差 <i>d</i> = 5，首項 7", "通項：<i>T</i><sub><i>n</i></sub> = 7 + (<i>n</i> − 1) × 5 = 5<i>n</i> + 2", "<i>T</i><sub>10</sub> = 5 × 10 + 2 = 52", "檢查：7 + 9 × 5 = 52 ✓（第 1 項到第 10 項只加了 9 次 5）"], "tr": [["57", "從第 1 項到第 10 項只加了 9 次 5，不是 10 次。"], ["50", "通項是 5n + 2，別漏了 +2。"]]}, {"id": 45, "g": 7, "lv": 2, "t": "n", "p": "The general term of a sequence is <i>T</i><sub><i>n</i></sub> = 4<i>n</i> − 3. Which term of the sequence is 41? (Find <i>n</i>.)", "a": "11", "kt": "數列與通項 Tₙ", "kb": "Tₙ 把 n 代入就是第 n 項；等差數列 Tₙ = 首項 + (n − 1)d。求「第幾項」就解方程 Tₙ = 該數。", "st": ["令 <i>T</i><sub><i>n</i></sub> = 41：4<i>n</i> − 3 = 41", "4<i>n</i> = 44", "<i>n</i> = 11", "檢查：<i>T</i><sub>11</sub> = 4 × 11 − 3 = 41 ✓"], "tr": [["44", "44 是 4n 的值，還要除以 4：n = 11。"]]}, {"id": 46, "g": 7, "lv": 3, "t": "n", "p": "The general term of a sequence is <i>T</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup> − 3<i>n</i>. Find the value of <i>T</i><sub>3</sub> + <i>T</i><sub>5</sub>.", "a": "10", "kt": "數列與通項 Tₙ", "kb": "Tₙ 把 n 代入就是第 n 項；等差數列 Tₙ = 首項 + (n − 1)d。求「第幾項」就解方程 Tₙ = 該數。", "st": ["<i>T</i><sub>3</sub> = 3<sup>2</sup> − 3(3) = 9 − 9 = 0", "<i>T</i><sub>5</sub> = 5<sup>2</sup> − 3(5) = 25 − 15 = 10", "<i>T</i><sub>3</sub> + <i>T</i><sub>5</sub> = 0 + 10 = 10"], "tr": []}, {"id": 47, "g": 8, "lv": 1, "t": "m", "p": "An angle of 250° is a/an ＿＿＿＿.", "a": 2, "kt": "角的分類", "kb": "銳角 < 90°；直角 = 90°；鈍角 90° ~ 180°；平角 = 180°；優角 180° ~ 360°。", "st": ["180° < 250° < 360°", "大於 180° 而小於 360° 的角是優角（reflex angle）"], "tr": [], "o": ["obtuse angle", "straight angle", "reflex angle", "acute angle"], "wr": ["鈍角在 90° 到 180° 之間；250° 大於 180°。", "平角剛好是 180°。", null, "銳角小於 90°。"]}, {"id": 48, "g": 8, "lv": 1, "t": "m", "p": "Which of the following angles is an obtuse angle?", "a": 1, "kt": "角的分類", "kb": "銳角 < 90°；直角 = 90°；鈍角 90° ~ 180°；平角 = 180°；優角 180° ~ 360°。", "st": ["鈍角的範圍：90° < 角 < 180°", "120° 在這個範圍內；75° 是銳角，180° 是平角，210° 是優角"], "tr": [], "o": ["75°", "120°", "180°", "210°"], "wr": ["75° 小於 90°，是銳角（acute angle）。", null, "180° 是平角（straight angle）。", "210° 大於 180°，是優角（reflex angle）。"]}, {"id": 49, "g": 8, "lv": 2, "t": "m", "p": "Which of the following solids has a uniform cross section?", "a": 0, "kt": "棱柱與均勻截面", "kb": "棱柱沿長度切開，截面處處相同（uniform cross section）；棱錐、圓錐、球的截面大小會變。棱柱的面數 = 底面邊數 + 2。", "st": ["均勻截面：沿長度切開，每個截面的形狀、大小都一樣", "棱柱（prism）符合；圓錐、棱錐、球體的截面大小會變", "所以答案是 Pentagonal prism（五邊形棱柱）"], "tr": [], "o": ["Pentagonal prism", "Cone", "Square pyramid", "Sphere"], "wr": [null, "圓錐的截面由底到尖頂越來越小。", "棱錐的截面越接近頂點越小，不是處處相同。", "球體的截面大小會隨位置改變。"]}, {"id": 50, "g": 8, "lv": 2, "t": "n", "p": "A prism has a regular hexagon as its cross section. How many faces does the prism have?", "a": "8", "kt": "棱柱與均勻截面", "kb": "棱柱沿長度切開，截面處處相同（uniform cross section）；棱錐、圓錐、球的截面大小會變。棱柱的面數 = 底面邊數 + 2。", "st": ["底面：上、下 2 個六邊形", "側面：六邊形有 6 條邊，所以有 6 個長方形側面", "面數：6 + 2 = 8"], "tr": [["6", "上、下兩個六邊形底面也算面：6 + 2 = 8。"]]}, {"id": 51, "g": 8, "lv": 2, "t": "n", "p": "Three angles (3<i>x</i> + 10)°, (2<i>x</i> − 20)° and 40° lie on a straight line AB at point O. Find <i>x</i>.", "a": "30", "kt": "直線上的角", "kb": "直線上的角和 = 180°，列方程時要把每個角都加進去。", "st": ["直線上的角和 = 180°", "列方程：(3<i>x</i> + 10) + (2<i>x</i> − 20) + 40 = 180", "5<i>x</i> + 30 = 180，5<i>x</i> = 150", "<i>x</i> = 30", "檢查：100° + 40° + 40° = 180° ✓"], "tr": [["150", "150 是 5x 的值，還要除以 5。"]]}, {"id": 52, "g": 9, "lv": 1, "t": "n", "p": "Find the L.C.M. of 9 and 15.", "a": "45", "kt": "L.C.M.（最小公倍數）", "kb": "質因數分解後，每個質因數取較大指數。關鍵詞：再次同時、最少、每隔…。", "st": ["質因數分解：9 = 3²；15 = 3 × 5", "每個質因數取較大指數：3² × 5 = 45"], "tr": [["135", "9 × 15 = 135 只是一個公倍數，不是最小的。"], ["3", "3 是 H.C.F.；題目問的是 L.C.M.。"]]}, {"id": 53, "g": 9, "lv": 2, "t": "n", "p": "Bus A leaves the terminal every 15 minutes and Bus B every 20 minutes. Both buses leave at 7:00 a.m. After how many minutes will they next leave together?", "a": "60", "kt": "L.C.M.（最小公倍數）", "kb": "質因數分解後，每個質因數取較大指數。關鍵詞：再次同時、最少、每隔…。", "st": ["「下一次同時出發」→ 求 L.C.M.", "15 = 3 × 5；20 = 2² × 5", "L.C.M. = 2² × 3 × 5 = 60", "60 分鐘後（8:00 a.m.）兩輛車再次同時出發"], "tr": [["5", "5 是 H.C.F.；「再次同時」要求 L.C.M.。"], ["300", "15 × 20 = 300 是公倍數，但不是最小的；L.C.M. = 60。"]]}, {"id": 54, "g": 9, "lv": 2, "t": "n", "p": "A rectangular board is 48 cm long and 72 cm wide. It is cut into identical squares with no waste. Find the greatest possible side length of each square (in cm).", "a": "24", "kt": "H.C.F.（最大公因數）", "kb": "質因數分解後，取共有質因數的較小指數。關鍵詞：最大、平均分、剪成相同大小。", "st": ["「最大」「相同大小、沒有剩餘」→ 求 H.C.F.", "48 = 2⁴ × 3；72 = 2³ × 3²", "H.C.F. = 2³ × 3 = 24（cm）"], "tr": [["144", "144 是 L.C.M.；切成最大的正方形要求 H.C.F.。"]]}, {"id": 55, "g": 9, "lv": 3, "t": "n", "p": "Find the smallest positive integer <i>k</i> such that 150<i>k</i> is a perfect square.", "a": "6", "kt": "完全平方數", "kb": "質因數分解後，每個質因數的指數都是偶數。要補的，就是指數是奇數的質因數。", "st": ["分解：150 = 2 × 3 × 5²", "完全平方數的每個質因數指數都要是偶數", "2 和 3 的指數是 1（奇數），各補一個：<i>k</i> = 2 × 3 = 6", "檢查：150 × 6 = 900 = 30² ✓"], "tr": [["30", "30 是平方根（30² = 900）；題目問的是乘數 k。"], ["900", "900 是 150k 的值；k 是 6。"]]}, {"id": 56, "g": 9, "lv": 3, "t": "m", "p": "Which of the following is a perfect square?", "a": 1, "kt": "完全平方數", "kb": "質因數分解後，每個質因數的指數都是偶數。要補的，就是指數是奇數的質因數。", "st": ["完全平方數：每個質因數的指數都是偶數", "2<sup>4</sup>×3<sup>2</sup>×5<sup>2</sup>：指數 4、2、2 全部是偶數 ✓", "其餘選項各有一個奇數指數"], "tr": [], "o": ["2<sup>3</sup>×3<sup>2</sup>×5<sup>2</sup>", "2<sup>4</sup>×3<sup>2</sup>×5<sup>2</sup>", "2<sup>2</sup>×3<sup>3</sup>×5<sup>2</sup>", "2<sup>4</sup>×3<sup>2</sup>×5"], "wr": ["2 的指數是 3（奇數），不是完全平方數。", null, "3 的指數是 3（奇數）。", "5 的指數是 1（奇數）。"]}, {"id": 57, "g": 10, "lv": 1, "t": "n", "p": "Calculate <span class=\"fr\"><i>1</i><b>4</b></span> + <span class=\"fr\"><i>2</i><b>3</b></span>.", "a": "11/12", "kt": "分數加減：先通分", "kb": "先找分母的 L.C.M. 通分，再加減分子；不能分子加分子、分母加分母。", "st": ["通分（4 和 3 的 L.C.M. 是 12）", "<span class=\"fr\"><i>1</i><b>4</b></span> = <span class=\"fr\"><i>3</i><b>12</b></span>；<span class=\"fr\"><i>2</i><b>3</b></span> = <span class=\"fr\"><i>8</i><b>12</b></span>", "<span class=\"fr\"><i>3</i><b>12</b></span> + <span class=\"fr\"><i>8</i><b>12</b></span> = <span class=\"fr\"><i>11</i><b>12</b></span>"], "tr": [["3/7", "分數相加要先通分，分子、分母不能各自相加。"]]}, {"id": 58, "g": 10, "lv": 1, "t": "n", "p": "Calculate <span class=\"fr\"><i>3</i><b>5</b></span> − <span class=\"fr\"><i>1</i><b>4</b></span>.", "a": "7/20", "kt": "分數加減：先通分", "kb": "先找分母的 L.C.M. 通分，再加減分子；不能分子加分子、分母加分母。", "st": ["通分（5 和 4 的 L.C.M. 是 20）", "<span class=\"fr\"><i>3</i><b>5</b></span> = <span class=\"fr\"><i>12</i><b>20</b></span>；<span class=\"fr\"><i>1</i><b>4</b></span> = <span class=\"fr\"><i>5</i><b>20</b></span>", "<span class=\"fr\"><i>12</i><b>20</b></span> − <span class=\"fr\"><i>5</i><b>20</b></span> = <span class=\"fr\"><i>7</i><b>20</b></span>"], "tr": [["2", "不能分子減分子、分母減分母。"]]}, {"id": 59, "g": 10, "lv": 2, "t": "n", "p": "Calculate <span class=\"fr\"><i>1</i><b>2</b></span> + <span class=\"fr\"><i>2</i><b>3</b></span> × <span class=\"fr\"><i>3</i><b>4</b></span>.", "a": "1", "kt": "分數運算次序", "kb": "括號 → 乘除（由左至右）→ 加減；除以分數 = 乘它的倒數。", "st": ["先乘後加：<span class=\"fr\"><i>2</i><b>3</b></span> × <span class=\"fr\"><i>3</i><b>4</b></span> = <span class=\"fr\"><i>6</i><b>12</b></span> = <span class=\"fr\"><i>1</i><b>2</b></span>", "<span class=\"fr\"><i>1</i><b>2</b></span> + <span class=\"fr\"><i>1</i><b>2</b></span> = 1"], "tr": [["7/8", "先乘除後加減：不能先做 <span class=\"fr\"><i>1</i><b>2</b></span> + <span class=\"fr\"><i>2</i><b>3</b></span>。"]]}, {"id": 60, "g": 10, "lv": 3, "t": "n", "p": "Calculate (<span class=\"fr\"><i>2</i><b>3</b></span> + <span class=\"fr\"><i>1</i><b>4</b></span>) ÷ (<span class=\"fr\"><i>5</i><b>6</b></span> − <span class=\"fr\"><i>1</i><b>3</b></span>).", "a": "11/6", "kt": "分數運算次序", "kb": "括號 → 乘除（由左至右）→ 加減；除以分數 = 乘它的倒數。", "st": ["括號一：<span class=\"fr\"><i>2</i><b>3</b></span> + <span class=\"fr\"><i>1</i><b>4</b></span> = <span class=\"fr\"><i>8</i><b>12</b></span> + <span class=\"fr\"><i>3</i><b>12</b></span> = <span class=\"fr\"><i>11</i><b>12</b></span>", "括號二：<span class=\"fr\"><i>5</i><b>6</b></span> − <span class=\"fr\"><i>1</i><b>3</b></span> = <span class=\"fr\"><i>5</i><b>6</b></span> − <span class=\"fr\"><i>2</i><b>6</b></span> = <span class=\"fr\"><i>3</i><b>6</b></span> = <span class=\"fr\"><i>1</i><b>2</b></span>", "相除＝乘倒數：<span class=\"fr\"><i>11</i><b>12</b></span> ÷ <span class=\"fr\"><i>1</i><b>2</b></span> = <span class=\"fr\"><i>11</i><b>12</b></span> × 2 = <span class=\"fr\"><i>11</i><b>6</b></span>"], "tr": [["11/24", "÷ <span class=\"fr\"><i>1</i><b>2</b></span> 等於 × 2，不是 × <span class=\"fr\"><i>1</i><b>2</b></span>。"]]}];
+var GS=[{"n": "專練 1　去括號與多項式加減", "f": "模擬卷第 48 題", "tip": "括號前面是「−」時，括號裡每一項都要變號。做完回頭看一次：有沒有哪一項的符號沒改？", "from_": "模擬卷第 48 題"}, {"n": "專練 2　指數定律與單項式", "f": "模擬卷第 50、54 題", "tip": "字母沒寫指數就是 1；相乘指數相加、相除指數相減、冪的乘方指數相乘；係數要另外算（括號外的次方也要作用在係數）。", "from_": "模擬卷第 50、54 題"}, {"n": "專練 3　展開與找某項的係數", "f": "模擬卷第 52、55 題", "tip": "每項乘每項，一個都不能漏；x 的項通常來自兩個以上的積；整個式子相減時，第二組要全部變號。", "from_": "模擬卷第 52、55 題"}, {"n": "專練 4　解一元一次方程（含括號）", "f": "模擬卷第 34、39 題", "tip": "括號前的數要乘括號內每一項（連符號）；移項要變號；解完一定把 x 代回去，左右相等才算對。", "from_": "模擬卷第 34、39 題"}, {"n": "專練 5　含分數的方程", "f": "模擬卷第 35、37 題", "tip": "去分母時，沒有分母的項（包括等號右邊的數）也要乘 L.C.M.；分子有兩項要加括號，−4(x+2) 的 −4 要乘括號內兩項。", "from_": "模擬卷第 35、37 題"}, {"n": "專練 6　列方程解應用題", "f": "模擬卷第 36、40 題", "tip": "先寫「設…」，列式、解方程之後，回頭看題目問的是誰（不一定是 x），最後把答案代回題目檢查。", "from_": "模擬卷第 36、40 題"}, {"n": "專練 7　代數式與代入求值", "f": "模擬卷第 24、29 題", "tip": "負數代入要加括號；(−2)² = +4；正數除以負數得負數；“subtract A from B” 是 B − A。", "from_": "模擬卷第 24、29 題"}, {"n": "專練 8　多項式用語與數列", "f": "模擬卷第 28、30 題", "tip": "係數與常數項要連符號一起看（−x² 的係數是 −1）；求第幾項時解方程，答案先檢查是否合理。", "from_": "模擬卷第 28、30 題"}, {"n": "專練 9　角與立體圖形", "f": "模擬卷第 41、46 題", "tip": "背熟五種角的範圍；棱柱沿長度方向的截面處處相同，棱錐、圓錐、球不是。", "from_": "模擬卷第 41、46 題"}, {"n": "專練 10　H.C.F.、L.C.M. 與完全平方數", "f": "模擬卷第 11、13 題", "tip": "看關鍵詞：「最大、平均分」用 H.C.F.；「再次同時、最少」用 L.C.M.；完全平方數的質因數指數全是偶數。", "from_": "模擬卷第 11、13 題"}, {"n": "專練 11　分數四則", "f": "模擬卷第 1 題", "tip": "分數加減先通分；先乘除後加減；除以分數等於乘倒數。", "from_": "模擬卷第 1 題"}];
+var N=QS.length;
+var i=-1, ans=[], rev=[], skipped=[], overlay=false, confirming=false;
+for(var z=0;z<N;z++){ans.push(null);rev.push(false);skipped.push(false);}
+function $(id){return document.getElementById(id);}
+function plain(h){return elhText(String(h).replace(/<span class="fr"><i>(.*?)<\/i><b>(.*?)<\/b><\/span>/g,"($1)/($2)"));}
+function val(s){
+  s=String(s).replace(/−/g,"-").replace(/\s/g,"");
+  if(s===""||s==="-")return NaN;
+  if(s.indexOf("/")>=0){var p=s.split("/");if(p.length!==2||p[1]===""||p[1]==="-")return NaN;var a=parseFloat(p[0]),b=parseFloat(p[1]);return (isNaN(a)||isNaN(b)||b===0)?NaN:a/b;}
+  return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?parseFloat(s):NaN;
+}
+function answered(k){return ans[k]!=null&&ans[k]!=="";}
+function isRight(k){
+  var q=QS[k],v=ans[k];
+  if(!rev[k]||!answered(k))return false;
+  if(q.t==="m")return v===q.a;
+  var x=val(v),y=val(q.a);
+  return !isNaN(x)&&Math.abs(x-y)<1e-6;
+}
+function fmt(s){return String(s).replace(/-/g,"−");}
+function ansText(q){
+  if(q.t==="m")return q.o[q.a];
+  var y=val(q.a),s=fmt(q.a);
+  if(q.a.indexOf("/")>=0){var d=Math.round(y*1e4)/1e4;if(Math.abs(d*1e4-Math.round(d*1e4))<1e-9&&String(d).length<=8)s+="（＝ "+fmt(String(d))+"）";}
+  return s;
+}
+function pickedText(k){var q=QS[k],v=ans[k];return q.t==="m"?q.o[v]:fmt(v);}
+function stars(n){return "★★★".slice(0,n);}
+function elhState(){
+  if(i<0)return;
+  var r="";for(var k=0;k<N;k++)r+=rev[k]?(skipped[k]?"2":"1"):"0";
+  elhReport({type:"state",data:{i:i,a:ans,r:r}});
+}
+
+function reveal(k,skip){
+  if(rev[k])return;
+  var q=QS[k],has=!skip&&answered(k);
+  if(!skip&&!has)return;
+  rev[k]=true; skipped[k]=!has; if(!has)ans[k]=null;
+  elhReport({type:"answer",q:q.id,choice:has?ans[k]:null,correct:isRight(k),text:plain(q.p),
+    picked:has?plain(pickedText(k)):null,answer:plain(ansText(q))});
+  render();
+}
+function counts(){
+  var d=0,ok=0;for(var k=0;k<N;k++){if(rev[k]){d++;if(isRight(k))ok++;}}
+  return {d:d,ok:ok};
+}
+
+function renderCover(){
+  var L='<h2>中一數學　錯題訓練</h2>'+
+   '<div class="sub">根據第一次考試模擬卷的 20 道錯題，整理成 '+GS.length+' 個專練、共 '+N+' 題。每題先作答、按「提交答案」，馬上就會看到<b>知識點</b>和<b>解題步驟</b>。</div>'+
+   '<table class="sum"><tr><th>怎麼做</th><td>① 看題、作答　② 提交答案　③ 看對錯、知識點、解題步驟　④ 按「下一題」</td></tr>'+
+   '<tr><th>不會做</th><td>按「不會做，看答案」，先看解法，再回頭想想為什麼</td></tr>'+
+   '<tr><th>好習慣</th><td>解方程後把 x 代回去檢查；提交前看一眼答案框，有沒有多按了數字</td></tr>'+
+   '<tr><th>做完之後</th><td>在「題目表」可以只重做答錯的題</td></tr></table>';
+  $("left").innerHTML=L;
+  var R='<button class="btn pri" id="startBtn" type="button" style="width:100%;margin-bottom:1.2vmin">'+(counts().d>0?"繼續練習":"開始練習")+'</button><div class="hint">或直接選一個專練：</div><div class="glist">';
+  for(var g=0;g<GS.length;g++){
+    var f=-1,n=0;for(var k=0;k<N;k++)if(QS[k].g===g){n++;if(f<0)f=k;}
+    R+='<button type="button" class="gbtn" data-go="'+f+'">'+GS[g].n+'<small>'+n+' 題｜'+GS[g].f+'</small></button>';
+  }
+  $("right").innerHTML=R+'</div>';
+}
+function renderOverlay(){
+  var c=counts();
+  var h='<div class="navrow"><button class="btn" data-act="closeov" type="button">'+(i<0?"返回封面":"返回題目")+'</button>';
+  var nw=0;for(var k=0;k<N;k++)if(rev[k]&&!isRight(k))nw++;
+  h+='<button class="btn" data-act="redo" type="button"'+(nw?"":" disabled")+'>重做答錯的題'+(nw?"（"+nw+"）":"")+'</button>';
+  h+='<button class="btn" data-act="reset" type="button">'+(confirming?"再按一次：全部重新開始":"全部重新開始")+'</button></div>';
+  h+='<h2>題目表　已做 '+c.d+' / '+N+'，答對 '+c.ok+'</h2>';
+  if(c.d===N){
+    h+='<table class="sum"><tr><th>專練</th><th>答對</th></tr>';
+    GS.forEach(function(g,gi){var t=0,o=0;QS.forEach(function(q,k){if(q.g===gi){t++;if(isRight(k))o++;}});h+='<tr><td>'+g.n+'</td><td>'+o+' / '+t+(o<t?"　← 再練一練":"　✓")+'</td></tr>';});
+    h+='</table>';
+  }
+  h+='<div class="hint">綠＝答對，紅＝答錯，灰＝看了答案沒作答，橙框＝目前題目。</div>';
+  GS.forEach(function(g,gi){
+    h+='<div class="gt">'+g.n+'</div><div class="grid">';
+    QS.forEach(function(q,k){
+      if(q.g!==gi)return;
+      var cl="cell"+(rev[k]?(skipped[k]?" skip":(isRight(k)?" ok":" bad")):"")+(k===i?" cur":"");
+      h+='<button type="button" class="'+cl+'" data-go="'+k+'">'+(k+1)+'</button>';
+    });
+    h+='</div>';
+  });
+  var ov=$("ov"); if(!ov){ov=document.createElement("div");ov.id="ov";ov.className="overlay";$("stage").appendChild(ov);}
+  ov.innerHTML=h;
+}
+function renderQ(){
+  var q=QS[i],g=GS[q.g],has=answered(i),v=ans[i],rv=rev[i];
+  var L='<div class="meta"><span class="tag">'+g.n.replace("　"," ")+'</span><span>第 '+(i+1)+' / '+N+' 題</span><span class="star">'+stars(q.lv)+'</span></div>';
+  L+='<div class="stem">'+q.p+'</div>';
+  if(rv&&q.t==="m"){
+    q.o.forEach(function(o,n){var c="choice";if(n===q.a)c+=" ok";else if(n===v)c+=" bad";L+='<div class="'+c+'" style="cursor:default"><b>'+"ABCD".charAt(n)+".</b> <span>"+o+'</span></div>';});
+  }
+  var R='<div class="navrow"><button class="btn" data-act="prev" type="button"'+(i===0?" disabled":"")+'>◀ 上一題</button><button class="btn" data-act="grid" type="button">題目表</button>'+
+        '<button class="btn'+(rv?" pri":"")+'" data-act="next" type="button">'+(i===N-1?"看題目表":"下一題 ▶")+'</button></div>';
+  if(!rv){
+    if(q.t==="m"){
+      q.o.forEach(function(o,n){R+='<button type="button" class="choice'+(n===v?" sel":"")+'" data-opt="'+n+'"><b>'+"ABCD".charAt(n)+".</b> <span>"+o+'</span></button>';});
+    }else{
+      R+='<div class="'+("display"+(has?"":" empty"))+'" id="disp">'+(has?fmt(v):"在此輸入答案")+'</div>';
+    }
+    R+='<div class="subrow"><button class="btn pri" id="subBtn" data-act="submit" type="button"'+(has?"":" disabled")+'>提交答案</button><button class="btn" data-act="skip" type="button">不會做，看答案</button></div>';
+    if(q.t!=="m"){
+      R+='<div class="pad">';
+      ["7","8","9","⌫","4","5","6","−","1","2","3","/","0","."].forEach(function(k){R+='<button type="button" class="key" data-key="'+k+'">'+k+'</button>';});
+      R+='<button type="button" class="key w2" data-key="C">清除</button></div><div class="hint">答案可用整數、小數或分數（例如 −3、2.5、7/10）。</div>';
+    }
+  }else{
+    var ok=isRight(i);
+    if(skipped[i])R+='<div class="banner skip">👀 先看解法　正確答案：'+ansText(q)+'</div>';
+    else if(ok)R+='<div class="banner ok">✅ 答對了！　答案：'+ansText(q)+'</div>';
+    else{
+      R+='<div class="banner bad">❌ 答錯了　你的答案：'+pickedText(i)+'</div><div class="sub">正確答案：<b>'+ansText(q)+'</b></div>';
+      var why=null;
+      if(q.t==="m")why=q.wr[v];
+      else{var yv=val(v);for(var t=0;t<q.tr.length;t++){if(Math.abs(val(q.tr[t][0])-yv)<1e-6){why=q.tr[t][1];break;}}}
+      if(why)R+='<div class="box why"><h4>為什麼會選／填這個？</h4>'+why+'</div>';
+    }
+    R+='<div class="box kp"><h4>📘 知識點：'+q.kt+'</h4>'+q.kb+'</div>';
+    R+='<div class="box st"><h4>✏️ 解題步驟</h4><ol>';
+    q.st.forEach(function(s){R+='<li>'+s+'</li>';});
+    R+='</ol></div>';
+    R+='<div class="box tip"><h4>⚠️ 易錯提醒</h4>'+g.tip+'</div>';
+  }
+  $("left").innerHTML=L; $("right").innerHTML=R;
+}
+function render(){
+  var ov=$("ov"); if(!overlay&&ov)ov.remove();
+  if(i<0){renderCover(); if(overlay)renderOverlay(); return;}
+  renderQ();
+  if(overlay)renderOverlay();
+  elhState();
+}
+document.addEventListener("click",function(e){
+  var t=e.target; if(t.closest)t=t.closest("button")||t;
+  if(!t||!t.getAttribute)return;
+  if(t.id==="startBtn"){var f=0;for(var k=0;k<N;k++)if(!rev[k]){f=k;break;}i=f;render();return;}
+  var act=t.getAttribute("data-act"),go=t.getAttribute("data-go"),opt=t.getAttribute("data-opt"),key=t.getAttribute("data-key");
+  if(go!=null){i=+go;overlay=false;confirming=false;render();return;}
+  if(act==="grid"){overlay=true;confirming=false;render();return;}
+  if(act==="closeov"){overlay=false;confirming=false;render();return;}
+  if(act==="prev"&&i>0){i--;render();return;}
+  if(act==="next"){if(i<N-1){i++;render();}else{overlay=true;render();}return;}
+  if(act==="submit"){reveal(i,false);return;}
+  if(act==="skip"){reveal(i,true);return;}
+  if(act==="redo"){
+    var first=-1;
+    for(var k=0;k<N;k++)if(rev[k]&&!isRight(k)){ans[k]=null;rev[k]=false;skipped[k]=false;if(first<0)first=k;}
+    if(first>=0){i=first;overlay=false;confirming=false;render();}
+    return;
+  }
+  if(act==="reset"){
+    if(!confirming){confirming=true;render();return;}
+    for(var z=0;z<N;z++){ans[z]=null;rev[z]=false;skipped[z]=false;}
+    i=-1;overlay=false;confirming=false;render();return;
+  }
+  if(opt!=null&&!rev[i]){ans[i]=(ans[i]===+opt?null:+opt);render();return;}
+  if(key!=null&&!rev[i]){
+    var cur=(typeof ans[i]==="string")?ans[i]:"";
+    if(key==="C")cur="";
+    else if(key==="⌫")cur=cur.slice(0,-1);
+    else if(key==="−"){cur=cur.charAt(0)==="-"?cur.slice(1):"-"+cur;}
+    else if(key==="."){if(cur.split("/").pop().indexOf(".")<0&&cur.length<14)cur+=".";}
+    else if(key==="/"){if(cur.indexOf("/")<0&&cur!==""&&cur!=="-"&&cur.length<14)cur+="/";}
+    else if(cur.length<14)cur+=key;
+    ans[i]=cur===""?null:cur;
+    $("disp").className="display"+(cur===""?" empty":""); $("disp").textContent=cur===""?"在此輸入答案":fmt(cur);
+    var sb=$("subBtn"); if(sb)sb.disabled=isNaN(val(cur));
+    elhState();
+  }
+});
+elhReport({type:"init",total:N});
+render();
+window.addEventListener("message",function(e){
+  var m=e.data;
+  if(!m||m.elh!==1||m.type!=="restore"||e.source!==window.parent)return;
+  var d=m.data||{};
+  if(typeof d.i!=="number"||d.i<0||d.i>=N||!Array.isArray(d.a)||d.a.length!==N||typeof d.r!=="string"||d.r.length!==N)return;
+  ans=d.a.map(function(v,k){var q=QS[k];return (q.t==="m"?(typeof v==="number"?v:null):(typeof v==="string"?v:null));});
+  rev=[];skipped=[];
+  for(var k=0;k<N;k++){var c=d.r.charAt(k);rev.push(c==="1"||c==="2");skipped.push(c==="2");if(c==="2")ans[k]=null;}
+  i=d.i; overlay=false; confirming=false; render();   // 還原時不重報 answer / init
+});
+</script>
+</body>
+</html>
