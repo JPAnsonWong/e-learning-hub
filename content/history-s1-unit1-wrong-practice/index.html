@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>中一中國歷史 導論至單元一 錯題訓練</title>
+<style>
+html,body{height:100%;margin:0}
+body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;touch-action:manipulation;background:#f6f7fb;color:#1a1a1a}
+button{font-family:inherit;touch-action:manipulation}
+.stage{position:relative;height:100%;display:grid;grid-template-columns:55% 45%;min-height:0}
+.pane{min-height:0;overflow:auto;padding:2.2vmin 3vmin;box-sizing:border-box}
+.pane+.pane{border-left:1px solid #d9dde8;background:#fff}
+.meta{font-size:clamp(1rem,2.4vmin,6rem);color:#5a6482;display:flex;gap:1.6vmin;flex-wrap:wrap;align-items:center}
+.tag{border-radius:2vmin;padding:.2em .9em;background:#3a4a6b;color:#fff;font-size:.95em}
+.star{color:#e0971b;letter-spacing:.1em}
+.stem{font-size:clamp(1.2rem,4vmin,8rem);line-height:1.5;margin:1.8vmin 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}
+.fr i{font-style:normal;border-bottom:.08em solid currentColor;padding:0 .2em}.fr b{font-weight:400;padding:0 .2em}
+.box{font-size:clamp(.95rem,2.35vmin,5rem);line-height:1.5;border-radius:1.2vmin;padding:1vmin 1.6vmin;margin-top:1vmin}
+.box h4{margin:0 0 .3vmin;font-size:1em}
+.box.kp{background:#e8f1ff}.box.st{background:#fff8e1}.box.tip{background:#fdeee6}.box.why{background:#fde0e0}
+.box ol{margin:.2vmin 0 0;padding-left:1.6em}.box li{margin:.15vmin 0}
+.banner{font-size:clamp(1.1rem,3vmin,6rem);font-weight:700;margin:.4vmin 0}
+.banner.ok{color:#1f8a3b}.banner.bad{color:#c0392b}.banner.skip{color:#5a6482}
+.sub{font-size:clamp(1rem,2.6vmin,5rem);margin:.4vmin 0}
+.btn{min-height:max(3rem,7vmin);font-size:clamp(1rem,3vmin,6rem);border-radius:1.2vmin;border:2px solid #3a4a6b;background:#fff;color:#1a1a1a;padding:0 2vmin;cursor:pointer}
+.btn.pri{background:#3a4a6b;color:#fff}.btn[disabled]{opacity:.35}
+.navrow{display:flex;gap:1.2vmin;margin-bottom:1.4vmin}.navrow .btn{flex:1}
+.subrow{display:flex;gap:1.2vmin;margin-bottom:1.2vmin}.subrow .btn{flex:1}
+.pool{display:grid;grid-template-columns:1fr 1fr;gap:1vmin;margin-top:.8vmin}
+.pool .choice{margin:0}
+.bins{display:grid;gap:1.4vmin;margin-top:1.2vmin}
+.bin{box-sizing:border-box;border:3px dashed #3a4a6b;border-radius:1.4vmin;background:#f6f9ff;min-height:max(8rem,18vmin);padding:1vmin 1.2vmin}
+.bin.tgt{border-style:solid;background:#eaf2ff;box-shadow:0 0 0 .5vmin #e0971b}
+.bh{font-weight:700;font-size:clamp(1rem,3vmin,6rem);color:#3a4a6b;margin-bottom:.8vmin}
+.chip{box-sizing:border-box;display:inline-block;margin:.4vmin .6vmin .4vmin 0;min-height:max(3rem,6.4vmin);padding:.6vmin 1.6vmin;font-size:clamp(1rem,2.8vmin,6rem);border-radius:1.2vmin;border:2px solid #3a4a6b;background:#fff;color:#1a1a1a;font-family:inherit;line-height:1.5}
+span.chip{display:inline-flex;align-items:center}
+.chip.ok{background:#d6f5dd;border-color:#1f8a3b}.chip.bad{background:#fde0e0;border-color:#c0392b}
+.box ul{margin:.2vmin 0 0;padding-left:1.4em}.box ul li{margin:.15vmin 0}
+.choice{box-sizing:border-box;display:flex;align-items:center;gap:.5em;width:100%;text-align:left;min-height:max(3rem,7vmin);font-size:clamp(1rem,3vmin,6rem);margin:.7vmin 0;padding:1vmin 2vmin;border-radius:1.2vmin;border:2px solid #3a4a6b;background:#fff}
+.choice.sel{background:#dce6ff}.choice.ok{background:#d6f5dd;border-color:#1f8a3b}.choice.bad{background:#fde0e0;border-color:#c0392b}.choice.miss{background:#fff3cd;border-color:#e0971b}.choice small{margin-left:auto;color:#5a6482;white-space:nowrap;font-size:.8em}
+.hint{font-size:clamp(.9rem,2.2vmin,4rem);color:#5a6482;margin:.8vmin 0}
+.overlay{position:absolute;inset:0;background:#fff;overflow:auto;padding:2.4vmin 4vmin;box-sizing:border-box;z-index:5}
+.gt{font-size:clamp(1rem,2.8vmin,5rem);font-weight:700;margin:1.6vmin 0 .4vmin;color:#3a4a6b}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:1vmin;margin:.6vmin 0}
+.cell{min-height:max(3rem,7vmin);font-size:clamp(1rem,3vmin,5rem);border-radius:1vmin;border:2px solid #3a4a6b;background:#fff}
+.cell.ok{background:#d6f5dd;border-color:#1f8a3b}.cell.bad{background:#fde0e0;border-color:#c0392b}.cell.skip{background:#e9ebf2}.cell.cur{outline:4px solid #e0971b}
+table.sum{border-collapse:collapse;font-size:clamp(1rem,2.6vmin,5rem);margin:1vmin 0}.sum td,.sum th{border:1px solid #c9cfe0;padding:.5vmin 1.6vmin;text-align:left;vertical-align:top}
+h2{font-size:clamp(1.3rem,4vmin,7rem);margin:.6vmin 0}
+.glist{display:grid;grid-template-columns:1fr 1fr;gap:1vmin;margin-top:1vmin}
+.gbtn{min-height:max(3rem,7vmin);font-size:clamp(.95rem,2.4vmin,5rem);border-radius:1.2vmin;border:2px solid #3a4a6b;background:#fff;text-align:left;padding:.8vmin 1.6vmin;line-height:1.3}
+.gbtn small{display:block;color:#5a6482;font-size:.8em}
+@media (max-width:900px),(orientation:portrait){.stage{grid-template-columns:1fr;grid-template-rows:auto 1fr}.pool{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid #d9dde8}.grid{grid-template-columns:repeat(6,1fr)}.glist{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <section class="pane" id="left"></section>
+  <section class="pane" id="right"></section>
+</div>
+<script>
+// ---- E_learning Hub 回報（只在被網站 iframe 載入時有效，單獨打開頁面時無任何作用）----
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+var QS=[{"g":0,"lv":1,"t":"m","p":"下列哪一個是戰國七雄之一？","o":["燕","周","夏","商"],"a":0,"wr":[null,"周是天子的王朝，春秋戰國時周室已衰落，不在七雄之列。","夏是中國的<b>第一個朝代<\/b>，比戰國早得多。你之前就是選了「夏」。","商是夏之後的<b>朝代<\/b>，不是戰國時期的諸侯國。"],"kt":"戰國七雄","kb":"戰國七雄：<b>齊、楚、燕、韓、趙、魏、秦<\/b>。夏、商、周是朝代，不是七雄。","st":["「七雄」是七個強大的<b>諸侯國<\/b>，不是朝代。","把夏、商、周這三個朝代排除。","剩下「燕」，屬於齊楚燕韓趙魏秦之一。"],"id":"W01"},{"g":0,"lv":1,"t":"m","p":"戰國七雄中，最後統一了其他六國的是哪一國？","o":["楚","齊","秦","趙"],"a":2,"wr":["楚是被統一的六國之一。","齊是被統一的六國之一。",null,"趙是被統一的六國之一。"],"kt":"秦國強盛，統一六國","kb":"秦孝公任用商鞅變法後，秦國國勢強盛，奠定日後<b>統一六國<\/b>的基礎。六國是齊、楚、燕、韓、趙、魏。","st":["七雄中，因商鞅變法而變強的是秦。","秦後來統一了其餘六國：齊、楚、燕、韓、趙、魏。"],"id":"W02"},{"g":0,"lv":2,"t":"x","p":"下列哪些是戰國七雄？","o":["齊","夏","韓","周"],"a":[0,2],"ex":["齊是七雄之一。","夏是朝代（第一個朝代），不是諸侯國。","韓是七雄之一（韓、趙、魏）。","周是王朝，不屬七雄。"],"kt":"戰國七雄","kb":"七雄：<b>齊、楚、燕、韓、趙、魏、秦<\/b>。夏、周是朝代，不能選。","st":["逐項問：它是不是「齊楚燕韓趙魏秦」之一？","是 → 選；夏、周是朝代 → 不選。","答案：齊、韓。"],"id":"W03"},{"g":0,"lv":2,"t":"m","p":"下列哪一組，全部都屬於戰國七雄？","o":["韓、趙、魏、秦","齊、楚、晉、秦","齊、楚、燕、夏","韓、趙、魏、周"],"a":0,"wr":[null,"晉不在七雄之內；晉國後來被韓、趙、魏三家瓜分。","夏是朝代，不是七雄。","周是王朝，不是七雄。"],"kt":"戰國七雄","kb":"七雄：<b>齊、楚、燕、韓、趙、魏、秦<\/b>。","st":["每組逐一檢查，只要有一個不是七雄就排除。","第1組有夏 ✘；第2組有周 ✘；第3組有晉 ✘。","第4組韓、趙、魏、秦，全是七雄 ✔。"],"id":"W04"},{"g":0,"lv":2,"t":"m","p":"「夏」為甚麼不是戰國七雄之一？","o":["夏是韓、趙、魏三國之一","夏是春秋時期的第一位霸主","夏是周天子分封的第一個諸侯","夏是中國第一個朝代，不是戰國時期的諸侯國"],"a":3,"wr":["韓、趙、魏是三個國名，沒有「夏」。","春秋第一位霸主是<b>齊桓公<\/b>（齊國），不是夏。","夏朝在周朝之前，並不是周天子分封出來的。",null],"kt":"夏是朝代","kb":"禪讓之後，禹的兒子啟繼位，變成世襲，建立<b>夏朝<\/b>——中國第一個朝代。戰國七雄是周朝後期的諸侯國。","st":["夏朝由啟建立，是堯舜禹之後的第一個朝代。","戰國是東周後期，離夏朝已經很遠了。","所以「夏」是朝代，不是七雄。"],"id":"W05"},{"g":0,"lv":1,"t":"m","p":"戰國七雄是哪一個時期的七個強大諸侯國？","o":["西周初年","夏朝初年","戰國時期","商朝末年"],"a":2,"wr":["西周初年周天子剛分封諸侯，七雄是後來的事。","夏朝初年是更早的時期，還未有七雄。",null,"商朝末年也比戰國早很多。"],"kt":"七雄的時代","kb":"周室衰落後，進入春秋戰國。到<b>戰國時期<\/b>，齊、楚、燕、韓、趙、魏、秦七個強國互相爭雄，稱為戰國七雄。","st":["「戰國」七雄，名字已經告訴我們時期：戰國。","夏、商、西周都比戰國早。"],"id":"W06"},{"g":0,"lv":2,"t":"s","p":"把下列各項分入「戰國七雄」或「不是七雄（朝代）」。","bins":["戰國七雄","不是七雄（朝代）"],"c":[["齊",0,"齊是七雄之一。"],["夏",1,"夏是朝代，不是諸侯國。"],["韓",0,"韓是七雄之一。"],["商",1,"商是朝代，不是七雄。"],["趙",0,"趙是七雄之一。"],["周",1,"周是王朝，不是七雄。"]],"kt":"分清「七雄」和「朝代」","kb":"<b>七雄<\/b>：齊、楚、燕、韓、趙、魏、秦。<b>朝代<\/b>：夏、商、周。","st":["先背七雄：齊楚燕韓趙魏秦。","齊、韓、趙在七雄名單內 → 放左邊。","夏、商、周是三個朝代 → 放右邊。"],"id":"W07"},{"g":1,"lv":1,"t":"m","p":"仰韶文化位於哪裡？","o":["長江下游","黃河下游","長江中游","黃河中游"],"a":3,"wr":["長江下游是<b>良渚文化<\/b>的位置。你之前就是選了這一個。","仰韶位於黃河的<b>中游<\/b>，不是下游。","仰韶文化不在長江流域。",null],"kt":"仰韶文化的位置","kb":"<b>仰韶文化＝黃河中游<\/b>；良渚文化＝長江下游。口訣：<b>黃仰、長良<\/b>。","st":["想口訣：黃河→仰韶。","仰韶位於黃河的中游。"],"id":"W08"},{"g":1,"lv":1,"t":"m","p":"仰韶文化因擅製精美的彩色陶器，又稱為？","o":["青銅文化","彩陶文化","水稻文化","玉器文化"],"a":1,"wr":["仰韶是新石器時代的文化，還未進入青銅時代。",null,"種植水稻是<b>良渚文化<\/b>的特點。","玉器作坊是<b>良渚文化<\/b>的特點。"],"kt":"仰韶＝彩陶文化","kb":"仰韶文化擅製<b>精美彩陶<\/b>，所以又稱<b>彩陶文化<\/b>；以農耕為主，聚居成村落。","st":["名稱來自它最擅長製作的器物。","仰韶擅製的是彩陶，所以叫彩陶文化。"],"id":"W09"},{"g":1,"lv":2,"t":"m","p":"仰韶文化位於哪裡，又稱甚麼文化？","o":["黃河中游；玉器文化","長江下游；水稻文化","長江下游；彩陶文化","黃河中游；彩陶文化"],"a":3,"wr":["位置對了，但「玉器」是良渚文化的特點，仰韶稱<b>彩陶文化<\/b>。","位置和名稱都是<b>良渚文化<\/b>的：長江下游、種植水稻。","「彩陶文化」對了，但<b>位置錯了<\/b>：長江下游是良渚文化。你之前就是在位置上出錯。",null],"kt":"仰韶＝黃河中游＋彩陶文化","kb":"兩項都要對：<b>地點<\/b>（黃河中游）和<b>名稱<\/b>（彩陶文化）。","st":["先定地點：仰韶→黃河中游，排除兩個「長江下游」。","再定名稱：仰韶擅製彩陶→彩陶文化。","兩項都對的只有「黃河中游；彩陶文化」。"],"id":"W10"},{"g":1,"lv":1,"t":"m","p":"良渚文化位於哪裡？","o":["長江下游","黃河中游","珠江流域","黃河上游"],"a":0,"wr":[null,"黃河中游是<b>仰韶文化<\/b>的位置。","良渚文化位於長江下游，不在珠江流域。","良渚文化在長江一帶，不在黃河上游。"],"kt":"良渚文化的位置","kb":"<b>良渚文化＝長江下游<\/b>。口訣：長江→良渚（<b>長良<\/b>）。","st":["想口訣：長江→良渚。","良渚位於長江的下游。"],"id":"W11"},{"g":1,"lv":2,"t":"x","p":"關於仰韶文化，哪些敘述正確？","o":["位於黃河中游","以種植水稻、製作玉器聞名","以農耕為主，聚居成村落","擅製精美彩陶"],"a":[0,2,3],"ex":["仰韶文化位於黃河中游。","種植水稻、玉器作坊是良渚文化的特點。","仰韶人以農耕為主，聚居成村落。","仰韶擅製精美彩陶，所以又稱彩陶文化。"],"kt":"認識仰韶文化","kb":"仰韶文化：<b>黃河中游<\/b>、<b>彩陶<\/b>、農耕、聚居成村落。","st":["逐項檢查：屬於仰韶，還是良渚？","水稻、玉器 → 良渚，不選。","其餘三項都是仰韶的特點。"],"id":"W12"},{"g":1,"lv":2,"t":"s","p":"把下列特點分入「仰韶文化」或「良渚文化」。","bins":["仰韶文化","良渚文化"],"c":[["黃河中游",0,"仰韶文化位於黃河中游。"],["長江下游",1,"良渚文化位於長江下游。"],["擅製精美彩陶",0,"彩陶是仰韶的特點。"],["種植水稻",1,"水稻是良渚的特點。"],["又稱「彩陶文化」",0,"仰韶文化又稱彩陶文化。"],["古城與水利系統",1,"古城和水利系統是良渚的發現。"]],"kt":"區分仰韶與良渚","kb":"<b>仰韶<\/b>：黃河中游、彩陶。<b>良渚<\/b>：長江下游、水稻、玉器、古城與水利系統。","st":["先放有地名的：黃河中游→仰韶；長江下游→良渚。","彩陶 → 仰韶。","水稻、古城、水利系統 → 良渚。"],"id":"W13"},{"g":1,"lv":1,"t":"m","p":"新石器時代比舊石器時代多了甚麼技術進步？","o":["使用打製石器","只會採集和漁獵","懂得磨製石器，並製作陶器","懂得用火"],"a":2,"wr":["打製石器是舊石器時代的工具。","採集和漁獵是舊石器時代取得食物的方法；新石器時代發展農耕、畜牧。",null,"舊石器時代已經懂得用火。"],"kt":"舊石器與新石器","kb":"<b>舊石器<\/b>：採集漁獵、打製石器、懂得用火。<b>新石器<\/b>：磨製石器、製作陶器、農耕畜牧、建房屋村落、逐步定居。","st":["先把舊石器的特點排除：採集漁獵、打製石器、用火。","新石器新增：磨製石器和陶器。"],"id":"W14"},{"g":1,"lv":3,"t":"m","p":"考古學家在黃河中游發現一處村落遺址，出土不少精美的彩色陶器，居民以農耕為主。這個遺址最可能屬於？","o":["炎黃聯盟","良渚文化","夏朝","仰韶文化"],"a":3,"wr":["炎黃聯盟是黃帝與炎帝部落結成的聯盟，不是以彩陶命名的文化。","良渚文化在長江下游，以水稻、玉器、古城聞名。","夏朝是朝代，題目描述的是以彩陶聞名的史前文化。",null],"kt":"用線索認出仰韶","kb":"線索：<b>黃河中游<\/b>＋<b>彩陶<\/b>＋農耕村落 ＝ <b>仰韶文化<\/b>。","st":["抓線索：黃河中游、彩色陶器、農耕、村落。","對照：這正是仰韶文化。"],"id":"W15"},{"g":2,"lv":1,"t":"m","p":"「仁」是哪一個學派的主張？","o":["儒家","法家","道家","墨家"],"a":0,"wr":[null,"法家主張以法治國，善用法、術、勢。","道家主張順應自然、無為而治。","墨家主張的是<b>兼愛、非攻<\/b>。你之前曾把「仁」放進墨家。"],"kt":"儒家：仁、禮樂教化","kb":"<b>儒家<\/b>（代表人物孔子）主張<b>仁<\/b>和<b>禮樂教化<\/b>。","st":["「仁」是孔子的核心思想。","孔子是儒家的代表人物 → 儒家。"],"id":"W16"},{"g":2,"lv":1,"t":"m","p":"「非攻」是哪一個學派的主張？","o":["法家","儒家","道家","墨家"],"a":3,"wr":["法家主張以法治國，善用法、術、勢。","儒家主張仁、禮樂教化。你之前曾把「非攻」放進儒家。","道家主張順應自然、無為而治。",null],"kt":"墨家：兼愛、非攻","kb":"<b>墨家<\/b>（代表人物墨子）主張<b>兼愛、非攻<\/b>。「非攻」就是反對侵略別國的戰爭。","st":["「非」＝反對，「攻」＝攻打 → 反對戰爭。","這是墨家的主張。"],"id":"W17"},{"g":2,"lv":1,"t":"m","p":"下列哪一項是儒家的主張？","o":["禮樂教化","以法治國","無為而治","兼愛"],"a":0,"wr":[null,"以法治國是法家的主張。","無為而治是道家的主張。","兼愛是墨家的主張。"],"kt":"儒家：仁、禮樂教化","kb":"儒家：<b>仁、禮樂教化<\/b>。墨家：兼愛、非攻。道家：順應自然、無為而治。法家：以法治國、法術勢。","st":["把每個選項配對學派。","兼愛→墨；無為而治→道；以法治國→法。","只剩「禮樂教化」屬儒家。"],"id":"W18"},{"g":2,"lv":2,"t":"x","p":"下列哪些是墨家的主張？","o":["兼愛","仁","非攻","禮樂教化"],"a":[0,2],"ex":["兼愛是墨家的主張。","仁是儒家的主張。","非攻是墨家的主張。","禮樂教化是儒家的主張。"],"kt":"墨家：兼愛、非攻","kb":"墨家只有兩個主張要記：<b>兼愛<\/b>、<b>非攻<\/b>。仁、禮樂教化屬儒家。","st":["先想墨家的兩個詞：兼愛、非攻。","找出這兩項。"],"id":"W19"},{"g":2,"lv":1,"t":"m","p":"孔子是哪一個學派的代表人物？","o":["法家","道家","墨家","儒家"],"a":3,"wr":["法家的代表人物有韓非等人。","道家的代表人物是老子等人。","墨家的代表人物是墨子。",null],"kt":"學派與代表人物","kb":"<b>儒家<\/b>—孔子；<b>墨家<\/b>—墨子；<b>道家<\/b>—老子；<b>法家<\/b>—韓非。孔子還開創了私學。","st":["孔子主張仁、禮樂教化。","這是儒家。"],"id":"W20"},{"g":2,"lv":2,"t":"s","p":"把下列各項分入「儒家」或「墨家」。","bins":["儒家","墨家"],"c":[["仁",0,"仁是儒家的主張。"],["兼愛",1,"兼愛是墨家的主張。"],["禮樂教化",0,"禮樂教化是儒家的主張。"],["非攻",1,"非攻是墨家的主張。"],["孔子",0,"孔子是儒家的代表人物。"],["墨子",1,"墨子是墨家的代表人物。"]],"kt":"分清儒家和墨家","kb":"<b>儒<\/b>：仁、禮樂教化、孔子。<b>墨<\/b>：兼愛、非攻、墨子。","st":["人名最好認：孔子→儒；墨子→墨。","仁、禮樂教化跟著孔子 → 儒。","兼愛、非攻跟著墨子 → 墨。"],"id":"W21"},{"g":2,"lv":2,"t":"s","p":"把下列各項分入「道家」或「法家」。","bins":["道家","法家"],"c":[["順應自然",0,"順應自然是道家的主張。"],["以法治國",1,"以法治國是法家的主張。"],["無為而治",0,"無為而治是道家的主張。"],["善用法、術、勢",1,"善用法、術、勢是法家的主張。"],["老子",0,"老子是道家的代表人物。"],["韓非",1,"韓非是法家的代表人物。"]],"kt":"分清道家和法家","kb":"<b>道<\/b>：順應自然、無為而治、老子。<b>法<\/b>：以法治國、善用法術勢、韓非。","st":["有「法」字的 → 法家（以法治國、法術勢）。","順應自然、無為而治 → 道家。","老子→道；韓非→法。"],"id":"W22"},{"g":2,"lv":3,"t":"m","p":"一位國君說：「我要訂立清楚嚴明的法律，用法律來治理國家。」他的想法最接近哪一個學派？","o":["墨家","法家","儒家","道家"],"a":1,"wr":["墨家主張兼愛、非攻。",null,"儒家重視仁和禮樂教化。","道家主張順應自然、無為而治。"],"kt":"法家：以法治國","kb":"<b>法家<\/b>主張<b>以法治國<\/b>，善用<b>法、術、勢<\/b>。","st":["抓關鍵詞：「法律」「治理國家」。","對應「以法治國」→ 法家。"],"id":"W23"},{"g":2,"lv":3,"t":"m","p":"「戰爭會帶來災難，我們應該反對侵略，並且愛所有人。」這句話最接近哪一個學派？","o":["儒家","道家","墨家","法家"],"a":2,"wr":["儒家主張仁和禮樂教化；「反對侵略、愛所有人」對應的是兼愛、非攻。","道家主張順應自然、無為而治。",null,"法家主張以法治國，善用法、術、勢。"],"kt":"墨家：兼愛、非攻","kb":"<b>兼愛<\/b>＝愛所有人；<b>非攻<\/b>＝反對侵略戰爭。兩項合起來就是<b>墨家<\/b>。","st":["「愛所有人」→ 兼愛。","「反對侵略」→ 非攻。","兩者都是墨家的主張。"],"id":"W24"},{"g":2,"lv":3,"t":"s","p":"把下列主張分入正確的學派。","bins":["儒家","墨家","道家","法家"],"c":[["仁",0,"仁是儒家的主張。"],["禮樂教化",0,"禮樂教化是儒家的主張。"],["兼愛",1,"兼愛是墨家的主張。"],["非攻",1,"非攻是墨家的主張。"],["順應自然",2,"順應自然是道家的主張。"],["無為而治",2,"無為而治是道家的主張。"],["以法治國",3,"以法治國是法家的主張。"],["善用法、術、勢",3,"善用法、術、勢是法家的主張。"]],"kt":"四大學派總整理","kb":"<b>儒<\/b>：仁、禮樂教化。<b>墨<\/b>：兼愛、非攻。<b>道<\/b>：順應自然、無為而治。<b>法<\/b>：以法治國、善用法術勢。","st":["先放最容易的：以法治國、法術勢 → 法家。","順應自然、無為而治 → 道家。","兼愛、非攻 → 墨家；剩下仁、禮樂教化 → 儒家。"],"id":"W25"},{"g":3,"lv":1,"t":"m","p":"西安在古代叫甚麼名稱？","o":["大都","成周","鎬京／長安","建康"],"a":2,"wr":["大都是<b>北京<\/b>的古名（元朝的首都）。你之前曾把「西安」配上大都。","成周是洛陽的古名。",null,"建康是南京的古名。"],"kt":"西安的古名","kb":"<b>西安＝鎬京／長安<\/b>。西周的都城鎬京就在西安一帶。","st":["先排除別的城市：大都→北京；建康→南京；成周→洛陽。","剩下鎬京／長安 → 西安。"],"id":"W26"},{"g":3,"lv":1,"t":"m","p":"「大都」是現今哪一座城市的古代地名？","o":["南京","洛陽","西安","北京"],"a":3,"wr":["南京的古名是建康。","洛陽的古名是成周。","西安的古名是鎬京、長安。",null],"kt":"北京的古名","kb":"<b>北京＝大都／燕山／順天<\/b>。大都是北京，不是西安！","st":["大都、燕山、順天都是北京的古名。","所以大都 → 北京。"],"id":"W27"},{"g":3,"lv":1,"t":"m","p":"南京的古代地名是？","o":["順天","長安","建康","成周"],"a":2,"wr":["順天是北京的古名。","長安是西安的古名。",null,"成周是洛陽的古名。"],"kt":"南京的古名","kb":"<b>南京＝建康<\/b>。","st":["順天→北京；長安→西安；成周→洛陽。","剩下建康 → 南京。"],"id":"W28"},{"g":3,"lv":2,"t":"x","p":"下列哪些「現今地名－古代地名」配對正確？（選出所有正確答案）","o":["西安－長安","洛陽－成周","南京－大都","北京－順天"],"a":[0,1,3],"ex":["西安－長安 ✔。","洛陽－成周 ✔。","南京的古名是建康；大都是北京的古名。","北京－順天 ✔。"],"kt":"四大古都的古今地名","kb":"西安＝鎬京／長安；洛陽＝成周；南京＝建康；北京＝大都／燕山／順天。","st":["逐項對照古今地名表。","南京配「大都」錯了（南京＝建康）。","其餘三項都對。"],"id":"W29"},{"g":3,"lv":2,"t":"x","p":"下列哪些「現今地名－古代地名」配對正確？（選出所有正確答案）","o":["西安－大都","北京－燕山","南京－建康","洛陽－鎬京"],"a":[1,2],"ex":["大都是北京的古名；西安的古名是鎬京／長安。你之前曾選了這項。","北京－燕山 ✔（北京：大都、燕山、順天）。","南京－建康 ✔。","鎬京是西安一帶；洛陽的古名是成周。"],"kt":"古今地名要一對一","kb":"西安＝鎬京／長安；洛陽＝成周；南京＝建康；北京＝大都／燕山／順天。","st":["「西安－大都」✘：大都是北京。","「洛陽－鎬京」✘：洛陽是成周，鎬京在西安。","北京－燕山、南京－建康正確。"],"id":"W30"},{"g":3,"lv":2,"t":"x","p":"北京在古代曾經有過哪些名稱？","o":["大都","燕山","建康","順天"],"a":[0,1,3],"ex":["大都是北京的古名。","燕山是北京的古名。","建康是南京的古名。","順天是北京的古名。你之前曾漏選這項。"],"kt":"北京有三個古名","kb":"<b>北京＝大都／燕山／順天<\/b>（三個古名都要記住）。","st":["先排除別的城市：建康→南京。","其餘三個都是北京：大都、燕山、順天。"],"id":"W31"},{"g":3,"lv":2,"t":"s","p":"把下列古代地名分入正確的現今城市。","bins":["洛陽","北京","南京","西安"],"c":[["成周",0,"成周是洛陽的古名。"],["大都",1,"大都是北京的古名。"],["建康",2,"建康是南京的古名。"],["長安",3,"長安是西安的古名。"],["順天",1,"順天是北京的古名。"],["鎬京",3,"鎬京是西安一帶（西周都城）。"]],"kt":"古今地名總整理","kb":"洛陽：成周。北京：大都、燕山、順天。南京：建康。西安：鎬京、長安。","st":["先放獨一無二的：成周→洛陽；建康→南京。","大都、順天 → 北京。","長安、鎬京 → 西安。"],"id":"W32"},{"g":3,"lv":3,"t":"m","p":"周平王東遷「洛邑」，洛邑大約在今日哪個城市一帶？","o":["南京","西安","洛陽","北京"],"a":2,"wr":["南京的古名是建康。","西安一帶是鎬京（西周都城），平王正是從鎬京東遷。",null,"北京的古名是大都、燕山、順天。"],"kt":"東遷洛邑＝洛陽","kb":"犬戎攻破鎬京（今西安一帶），西周滅亡；周平王東遷<b>洛邑<\/b>（今洛陽一帶，古稱成周），史稱<b>東周<\/b>。","st":["東遷後的都城是洛邑。","洛邑就在今日洛陽一帶。"],"id":"W33"},{"g":3,"lv":3,"t":"m","p":"周武王滅商後定都鎬京，鎬京大約在今日哪個城市一帶？","o":["北京","洛陽","西安","南京"],"a":2,"wr":["北京的古名是大都、燕山、順天。","洛陽一帶是東遷後的洛邑（成周）。",null,"南京的古名是建康。"],"kt":"鎬京＝西安","kb":"周武王在牧野之戰滅商，定都<b>鎬京<\/b>（今西安一帶）。西安古稱鎬京／長安。","st":["武王的都城是鎬京。","鎬京、長安都是西安的古名。"],"id":"W34"},{"g":4,"lv":1,"t":"m","p":"良渚古城遺址和水利系統的發現，證實了甚麼？","o":["夏朝是中國第一個朝代","中華文明有五千多年歷史","黃帝是人文初祖","仰韶人種植水稻"],"a":1,"wr":["夏朝的建立是另一回事；古城遺址證實的是文明有多悠久。",null,"「人文初祖」是後人對黃帝的尊稱，不是這項考古發現證實的內容。","水稻、古城和水利系統都屬於<b>良渚<\/b>，不是仰韶。你之前就是選了這一項。"],"kt":"良渚古城與五千年文明","kb":"<b>良渚古城遺址<\/b>和多條大壩組成的<b>水利系統<\/b>，證實<b>中華文明有五千多年歷史<\/b>。","st":["古城＋水利系統是良渚的重大發現。","它證明當時已有成熟的文明 → 五千多年歷史。"],"id":"W35"},{"g":4,"lv":1,"t":"m","p":"下列哪一項是良渚文化的特點？","o":["種植水稻，有陶器、玉器作坊","只靠採集和漁獵","擅製彩陶，又稱彩陶文化","位於黃河中游"],"a":0,"wr":[null,"只靠採集漁獵是舊石器時代；良渚人種植水稻。","這是<b>仰韶文化<\/b>的特點。","黃河中游是仰韶文化的位置；良渚在長江下游。"],"kt":"良渚文化的特點","kb":"<b>良渚<\/b>（長江下游）：種植水稻，有陶器、玉器作坊，古城與水利系統。","st":["先排除仰韶的特點：彩陶、黃河中游。","再排除舊石器時代的採集漁獵。","剩下「種植水稻，有陶器、玉器作坊」。"],"id":"W36"},{"g":4,"lv":2,"t":"x","p":"關於良渚文化，哪些敘述正確？","o":["位於長江下游","又稱「彩陶文化」","發現古城遺址和由多條大壩組成的水利系統","有陶器、玉器作坊"],"a":[0,2,3],"ex":["良渚文化位於長江下游。","「彩陶文化」是仰韶文化的別稱。","古城遺址和水利系統是良渚的發現。","良渚有陶器、玉器作坊。"],"kt":"認識良渚文化","kb":"<b>良渚<\/b>：長江下游、種植水稻、陶器和玉器作坊、古城與水利系統。","st":["逐項問：是良渚，還是仰韶？","「彩陶文化」→ 仰韶，不選。","其餘三項都屬良渚。"],"id":"W37"},{"g":4,"lv":2,"t":"m","p":"下列哪一項發現，說明「中華文明有五千多年歷史」？","o":["夏朝建立","仰韶人種植水稻","良渚古城遺址和水利系統","商鞅變法成功"],"a":2,"wr":["夏朝是第一個朝代，但說明五千多年文明的是良渚的考古發現。","種植水稻是良渚的特點，與仰韶無關，也不是這個結論的證據。",null,"商鞅變法是戰國時期的改革，與五千多年文明無關。"],"kt":"良渚古城與五千年文明","kb":"良渚古城遺址和水利系統 → 證實<b>中華文明有五千多年歷史<\/b>。","st":["找「考古發現」類的選項。","古城＋水利系統 → 五千多年文明。"],"id":"W38"},{"g":4,"lv":3,"t":"m","p":"有同學說：「仰韶人種植水稻，良渚古城證實了這件事。」這句話錯在哪裡？","o":["良渚文化其實在黃河中游","古城證實的是夏朝存在","水稻、古城和水利系統屬於長江下游的良渚，不屬黃河中游的仰韶","這句話完全正確"],"a":2,"wr":["良渚文化位於<b>長江下游<\/b>。","古城和水利系統證實的是中華文明有五千多年歷史。",null,"這句話把仰韶和良渚混在一起了。"],"kt":"不要混淆仰韶與良渚","kb":"<b>仰韶<\/b>：黃河中游、彩陶。<b>良渚<\/b>：長江下游、水稻、玉器、古城與水利系統。","st":["找出句子裡的混淆：水稻、古城 → 良渚。","它卻說成仰韶人 → 錯了。"],"id":"W39"},{"g":5,"lv":1,"t":"m","p":"學習中國歷史的三大要素是？","o":["時間、地點、事件","時間、人物、經濟","時間、人物、地點","人物、地點、文化"],"a":2,"wr":["「事件」是歷史的內容，不是三大要素；要素是時間、人物、地點。","「經濟」不是三大要素。",null,"少了<b>時間<\/b>，又多了「文化」。你之前就是選了這一項。"],"kt":"歷史三大要素","kb":"三大要素：<b>時間、人物、地點<\/b>（何時、何人、何地）。","st":["介紹一件事，要說何時、何人、何地。","對應：時間、人物、地點。"],"id":"W40"},{"g":5,"lv":1,"t":"m","p":"介紹歷史事件時，常說「何時、何人、何地」，分別對應哪三個要素？","o":["地點、時間、人物","人物、時間、地點","時間、地點、人物","時間、人物、地點"],"a":3,"wr":["次序錯了：何時＝時間，何人＝人物，何地＝地點。","次序錯了：何時＝時間，何人＝人物，何地＝地點。","次序錯了：何人是人物，何地才是地點。",null],"kt":"何時、何人、何地","kb":"<b>何時＝時間<\/b>；<b>何人＝人物<\/b>；<b>何地＝地點<\/b>。","st":["逐個配對：何時→時間。","何人→人物。","何地→地點。"],"id":"W41"},{"g":5,"lv":2,"t":"x","p":"下列哪些屬於學習中國歷史的三大要素？","o":["時間","人物","文化","地點"],"a":[0,1,3],"ex":["時間是三大要素之一。","人物是三大要素之一。","「文化」不是三大要素。你之前曾把文化當成要素。","地點是三大要素之一。"],"kt":"歷史三大要素","kb":"三大要素只有三個：<b>時間、人物、地點<\/b>。","st":["記住何時、何人、何地。","文化不是要素，不選。"],"id":"W42"},{"g":5,"lv":2,"t":"m","p":"「春秋時期，齊桓公任用管仲，成為第一位霸主。」句中的「春秋時期」屬於三大要素中的哪一個？","o":["文化","時間","人物","地點"],"a":1,"wr":["「文化」不是三大要素之一。",null,"人物是齊桓公、管仲。","地點是指地方（如齊國），「春秋時期」不是地方。"],"kt":"辨認三大要素","kb":"<b>時間<\/b>：春秋時期。<b>人物<\/b>：齊桓公、管仲。<b>地點<\/b>：齊國。","st":["「春秋時期」回答「何時」。","何時 → 時間。"],"id":"W43"},{"g":5,"lv":2,"t":"m","p":"下列哪一項屬於「歷史」？","o":["女媧補天的神話","周武王在牧野之戰滅商","電視劇裡的古代愛情故事","2028年洛杉磯奧運"],"a":1,"wr":["神話傳說不是真實發生、有證據可考的事。",null,"電視劇是虛構改編。","2028年的奧運還未發生。"],"kt":"「歷史」的意思","kb":"歷史＝人類過去<b>真實<\/b>發生過、並有<b>記載或證據<\/b>可考的事情。","st":["逐項問：真實？已發生？有證據？","神話、虛構、未發生都排除。","牧野之戰是真實發生並有記載的事。"],"id":"W44"},{"g":5,"lv":2,"t":"s","p":"把下列詞語分入三大要素：「時間」、「人物」或「地點」。","bins":["時間","人物","地點"],"c":[["周武王",1,"周武王是人物。"],["鎬京",2,"鎬京是地方，屬地點。"],["夏朝",0,"夏朝是一個時代，屬時間。"],["管仲",1,"管仲是人物。"],["黃河中游",2,"黃河中游是地方，屬地點。"],["戰國時期",0,"戰國時期屬時間。"]],"kt":"分辨時間、人物、地點","kb":"<b>時間<\/b>：何時（朝代、時期）。<b>人物<\/b>：何人。<b>地點<\/b>：何地。","st":["朝代、時期 → 時間。","人名 → 人物。","地名 → 地點。"],"id":"W45"},{"g":6,"lv":1,"t":"m","p":"孔丘，字＿＿。","o":["孔子","伯尼","仲丘","仲尼"],"a":3,"wr":["「孔子」是後人對孔丘的尊稱，不是他的字。","是「仲尼」，不是「伯尼」。","「仲丘」把名（丘）又用了一次。你之前就是選了這一項。字是<b>仲尼<\/b>。",null],"kt":"孔丘，字仲尼","kb":"孔丘：姓孔、名<b>丘<\/b>、字<b>仲尼<\/b>。後人尊稱他「孔子」。","st":["「名」是丘；「字」是另外取的稱呼。","字不會再用名：「仲丘」有「丘」，排除。","課本例子：孔丘，字<b>仲尼<\/b>。"],"id":"W46"},{"g":6,"lv":1,"t":"m","p":"周代開始，男子約在幾歲成年後另取「字」？","o":["十歲","十五歲","二十歲","三十歲"],"a":2,"wr":["十歲還是孩子，未到成年取字的年齡。","不是十五歲，男子是二十歲成年後取字。",null,"不是三十歲，男子是二十歲成年後取字。"],"kt":"名與字","kb":"周代開始，人有「名」也有「字」；男子<b>二十歲<\/b>成年後另取「字」。","st":["字是成年後才取的。","男子二十歲成年。"],"id":"W47"},{"g":6,"lv":2,"t":"m","p":"「字」是供誰稱呼的？目的是甚麼？","o":["只在書本上使用","只供皇帝稱呼","平輩或晚輩稱呼，以示尊重","只供父母稱呼"],"a":2,"wr":["字是日常稱呼，不是只在書本上用。","字不是皇帝專用的稱呼。",null,"父母叫的是名；字是供平輩、晚輩使用。"],"kt":"字的用途","kb":"「字」供<b>平輩或晚輩<\/b>稱呼，以示<b>尊重<\/b>（直呼其名不夠尊重）。","st":["直接叫別人的名不夠尊重。","所以另取一個「字」，讓平輩、晚輩使用。"],"id":"W48"},{"g":6,"lv":2,"t":"m","p":"孔丘的「名」是甚麼？","o":["孔子","仲","丘","仲尼"],"a":2,"wr":["孔子是後人的尊稱，不是名。","「仲」只是字（仲尼）的一部分。",null,"仲尼是他的<b>字<\/b>。"],"kt":"分清姓、名、字","kb":"孔丘：<b>姓孔、名丘、字仲尼<\/b>。","st":["「孔丘」＝姓＋名。","姓孔，所以名是丘。","仲尼是字。"],"id":"W49"},{"g":6,"lv":2,"t":"x","p":"關於孔子，哪些敘述正確？","o":["名丘，字仲尼","開創了私學","是儒家的代表人物","是法家的代表人物"],"a":[0,1,2],"ex":["孔丘，字仲尼。","孔子開創私學，令學術知識流入民間。","孔子是儒家的代表人物，主張仁和禮樂教化。","法家的代表人物是韓非等人；孔子屬儒家。"],"kt":"認識孔子","kb":"孔子：名丘，字仲尼；<b>儒家<\/b>代表人物；開創<b>私學<\/b>。","st":["逐項檢查孔子的資料。","是法家 ✘，其餘三項都對。"],"id":"W50"}];
+var GS=[{"n":"戰國七雄","f":"齊楚燕韓趙魏秦","mist":"把「夏」當成戰國七雄之一","tip":"夏、商、周是<b>朝代<\/b>，不是諸侯國。口訣：<b>齊楚燕，韓趙魏，最後是秦<\/b>。"},{"n":"仰韶文化","f":"黃河中游・彩陶","mist":"把仰韶文化放在「長江下游」（先後錯了兩次）","tip":"<b>仰韶＝黃河中游＝彩陶<\/b>；<b>良渚＝長江下游＝水稻、玉器、古城<\/b>。口訣：<b>黃仰、長良<\/b>。"},{"n":"諸子百家學派","f":"儒墨道法的主張","mist":"把「仁」放進墨家、「非攻」放進儒家","tip":"<b>儒<\/b>＝仁、禮樂教化；<b>墨<\/b>＝兼愛、非攻（反對戰爭）；<b>道<\/b>＝順應自然、無為而治；<b>法<\/b>＝以法治國、法術勢。"},{"n":"古今地名","f":"洛陽・北京・南京・西安","mist":"把「西安－大都」當成正確（先後錯了兩次），又漏選「北京－順天」","tip":"成周＝洛陽；建康＝南京；<b>大都、燕山、順天＝北京<\/b>；鎬京、長安＝西安。<b>大都是北京，不是西安！<\/b>"},{"n":"良渚與五千年文明","f":"古城・水利系統","mist":"把良渚古城的發現，說成「仰韶人種植水稻」","tip":"古城和水利系統是<b>良渚<\/b>的發現，證實<b>中華文明有五千多年歷史<\/b>；水稻也是良渚的特點。"},{"n":"歷史三大要素","f":"時間・人物・地點","mist":"把三大要素寫成「人物、地點、文化」","tip":"三大要素＝<b>時間、人物、地點<\/b>（何時、何人、何地）。文化、經濟、事件都不是三大要素。"},{"n":"名與字・孔子","f":"孔丘，字仲尼","mist":"把孔丘的字寫成「仲丘」","tip":"孔丘：<b>名丘，字仲尼<\/b>。「孔子」是後人的尊稱；字不會把名再用一次，所以不是「仲丘」。"}];
+var N=QS.length;
+var i=-1, ans=[], rev=[], skipped=[], overlay=false, confirming=false, sel=null, selQ=-1;
+for(var z=0;z<N;z++){ans.push(null);rev.push(false);skipped.push(false);}
+function $(id){return document.getElementById(id);}
+function plain(h){return elhText(h);}
+function answered(k){
+  var q=QS[k],v=ans[k];
+  if(q.t==="m")return typeof v==="number";
+  if(q.t==="x")return Array.isArray(v)&&v.length>0;
+  if(q.t==="s")return Array.isArray(v)&&v.length===q.c.length&&v.every(function(x){return x!==null;});
+  return false;
+}
+function isRight(k){
+  var q=QS[k],v=ans[k];
+  if(!rev[k]||!answered(k))return false;
+  if(q.t==="m")return v===q.a;
+  if(q.t==="x")return v.slice().sort().join()===q.a.join();
+  return q.c.every(function(c,n){return v[n]===c[1];});
+}
+function ansText(q){
+  if(q.t==="m")return q.o[q.a];
+  if(q.t==="x")return q.a.map(function(j){return q.o[j];}).join("；");
+  return q.bins.map(function(b,bi){return b+"："+q.c.filter(function(c){return c[1]===bi;}).map(function(c){return c[0];}).join("、");}).join("；");
+}
+function pickedText(k){
+  var q=QS[k],v=ans[k];
+  if(q.t==="m")return q.o[v];
+  if(q.t==="x")return v.slice().sort().map(function(j){return q.o[j];}).join("；");
+  return q.c.map(function(c,n){return c[0]+"→"+q.bins[v[n]];}).join("；");
+}
+function choiceVal(k){
+  var q=QS[k],v=ans[k];
+  if(q.t==="m")return v;
+  if(q.t==="x")return v.slice().sort().join("|");
+  return v.join("|");
+}
+function stars(n){return "★★★".slice(0,n);}
+function elhState(){
+  if(i<0)return;
+  var r="";for(var k=0;k<N;k++)r+=rev[k]?(skipped[k]?"2":"1"):"0";
+  elhReport({type:"state",data:{i:i,a:ans,r:r}});
+}
+function reveal(k,skip){
+  if(rev[k])return;
+  var q=QS[k],has=!skip&&answered(k);
+  if(!skip&&!has)return;
+  rev[k]=true; skipped[k]=!has; if(!has)ans[k]=null;
+  elhReport({type:"answer",q:q.id,choice:has?choiceVal(k):null,correct:isRight(k),text:plain(q.p),
+    picked:has?plain(pickedText(k)):null,answer:plain(ansText(q))});
+  render();
+}
+function counts(){
+  var d=0,ok=0;for(var k=0;k<N;k++){if(rev[k]){d++;if(isRight(k))ok++;}}
+  return {d:d,ok:ok};
+}
+function nWrong(){var n=0;for(var k=0;k<N;k++)if(rev[k]&&!isRight(k))n++;return n;}
+
+function renderCover(){
+  var L='<h2>中一中國歷史　錯題訓練</h2>'+
+   '<div class="sub">範圍：中國歷史導論至單元一（課題一至三）。根據之前測驗和溫習中答錯的題目，整理成 '+GS.length+' 個專練、共 '+N+' 題。每題作答後馬上看到<b>知識點</b>和<b>解題步驟</b>。</div>'+
+   '<table class="sum"><tr><th>專練</th><th>你曾經在這裡出錯</th></tr>';
+  GS.forEach(function(g){L+='<tr><td>'+g.n+'</td><td>'+g.mist+'</td></tr>';});
+  L+='</table>';
+  $("left").innerHTML=L;
+  var R='<button class="btn pri" id="startBtn" type="button" style="width:100%;margin-bottom:1.2vmin">'+(counts().d>0?"繼續練習":"開始練習")+'</button>'+
+   '<div class="hint">① 作答　② 提交答案　③ 看對錯、知識點、解題步驟　④ 下一題。不會就按「不會做，看答案」。或直接選一個專練：</div><div class="glist">';
+  for(var g=0;g<GS.length;g++){
+    var f=-1,n=0;for(var k=0;k<N;k++)if(QS[k].g===g){n++;if(f<0)f=k;}
+    R+='<button type="button" class="gbtn" data-go="'+f+'">'+GS[g].n+'<small>'+n+' 題｜'+GS[g].f+'</small></button>';
+  }
+  $("right").innerHTML=R+'</div>';
+}
+function renderOverlay(){
+  var c=counts();
+  var h='<div class="navrow"><button class="btn" data-act="closeov" type="button">'+(i<0?"返回封面":"返回題目")+'</button>';
+  var nw=nWrong();
+  h+='<button class="btn" data-act="redo" type="button"'+(nw?"":" disabled")+'>重做答錯的題'+(nw?"（"+nw+"）":"")+'</button>';
+  h+='<button class="btn" data-act="reset" type="button">'+(confirming?"再按一次：全部重新開始":"全部重新開始")+'</button></div>';
+  h+='<h2>題目表　已做 '+c.d+' / '+N+'，答對 '+c.ok+'</h2>';
+  if(c.d===N){
+    h+='<table class="sum"><tr><th>專練</th><th>答對</th></tr>';
+    GS.forEach(function(g,gi){var t=0,o=0;QS.forEach(function(q,k){if(q.g===gi){t++;if(isRight(k))o++;}});h+='<tr><td>'+g.n+'</td><td>'+o+' / '+t+(o<t?"　← 再練一練":"　✓")+'</td></tr>';});
+    h+='</table>';
+  }
+  h+='<div class="hint">綠＝答對，紅＝答錯，灰＝看了答案沒作答，橙框＝目前題目。</div>';
+  GS.forEach(function(g,gi){
+    h+='<div class="gt">'+g.n+'</div><div class="grid">';
+    QS.forEach(function(q,k){
+      if(q.g!==gi)return;
+      var cl="cell"+(rev[k]?(skipped[k]?" skip":(isRight(k)?" ok":" bad")):"")+(k===i?" cur":"");
+      h+='<button type="button" class="'+cl+'" data-go="'+k+'">'+(k+1)+'</button>';
+    });
+    h+='</div>';
+  });
+  var ov=$("ov"); if(!ov){ov=document.createElement("div");ov.id="ov";ov.className="overlay";$("stage").appendChild(ov);}
+  ov.innerHTML=h;
+}
+function whyText(k){
+  var q=QS[k],v=ans[k],s="";
+  if(q.t==="m")return q.wr[v]||"";
+  if(q.t==="x"){
+    var bad=[];
+    q.o.forEach(function(o,j){
+      var inA=q.a.indexOf(j)>=0,inV=v.indexOf(j)>=0;
+      if(inA&&!inV)bad.push("<li>漏選「"+o+"」：<b>它是對的</b>。"+q.ex[j]+"</li>");
+      if(!inA&&inV)bad.push("<li>多選「"+o+"」：<b>它是錯的</b>。"+q.ex[j]+"</li>");
+    });
+    return "<ul>"+bad.join("")+"</ul>";
+  }
+  var wrong=q.c.filter(function(c,n){return v[n]!==c[1];});
+  if(wrong.length<=2){
+    q.c.forEach(function(c,n){
+      if(v[n]!==c[1])s+="<li>「"+c[0]+"」你放了「"+q.bins[v[n]]+"」，應放「"+q.bins[c[1]]+"」。"+c[2]+"</li>";
+    });
+    return "<ul>"+s+"</ul>";
+  }
+  return "放錯了 "+wrong.length+" 張，正確分類是：<br>"+wrong.map(function(c){return "「"+c[0]+"」→"+q.bins[c[1]];}).join("　");
+}
+function binsHtml(q,rv){
+  var v=ans[i]||[],cols=q.bins.length===3?3:2;
+  var h='<div class="bins" style="grid-template-columns:repeat('+cols+',1fr)">';
+  q.bins.forEach(function(b,bi){
+    h+='<div class="bin'+((!rv&&sel!==null)?" tgt":"")+'" data-bin="'+bi+'"><div class="bh">'+b+'</div>';
+    q.c.forEach(function(c,n){
+      if(v[n]!==bi)return;
+      if(rv)h+='<span class="chip '+(c[1]===bi?"ok":"bad")+'">'+c[0]+(c[1]===bi?" ✔":" ✘")+'</span>';
+      else h+='<button type="button" class="chip" data-unplace="'+n+'">'+c[0]+' ✕</button>';
+    });
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+function renderQ(){
+  var q=QS[i],g=GS[q.g],has=answered(i),v=ans[i],rv=rev[i];
+  if(selQ!==i){sel=null;selQ=i;}
+  var L='<div class="meta"><span class="tag">'+g.n+'</span><span>第 '+(i+1)+' / '+N+' 題</span><span class="star">'+stars(q.lv)+'</span></div>';
+  L+='<div class="stem">'+q.p+(q.t==="x"&&q.p.indexOf("選出所有")<0?"<br><small>（可選多項，要選出所有正確答案）</small>":"")+'</div>';
+  if(q.t==="s"){
+    if(!rv)L+='<div class="hint">先點右邊的卡片，再點它所屬的分類；點分類裡的卡片可以放回去。</div>';
+    L+=binsHtml(q,rv);
+  }
+  if(rv&&q.t==="m"){
+    q.o.forEach(function(o,n){var c="choice";if(n===q.a)c+=" ok";else if(n===v)c+=" bad";L+='<div class="'+c+'" style="cursor:default"><b>'+"ABCD".charAt(n)+".</b> <span>"+o+'</span></div>';});
+  }
+  if(rv&&q.t==="x"){
+    q.o.forEach(function(o,n){
+      var inA=q.a.indexOf(n)>=0,inV=Array.isArray(v)&&v.indexOf(n)>=0,c="choice",m="";
+      if(inA&&inV){c+=" ok";m="✔ 你選對了";}
+      else if(inA){c+=" miss";m="你漏選了";}
+      else if(inV){c+=" bad";m="✘ 你多選了";}
+      L+='<div class="'+c+'" style="cursor:default"><b>'+"ABCD".charAt(n)+".</b> <span>"+o+'</span><small>'+m+'</small></div>';
+    });
+  }
+  var R='<div class="navrow"><button class="btn" data-act="prev" type="button"'+(i===0?" disabled":"")+'>◀ 上一題</button><button class="btn" data-act="grid" type="button">題目表</button>'+
+        '<button class="btn'+(rv?" pri":"")+'" data-act="next" type="button">'+(i===N-1?"看題目表":"下一題 ▶")+'</button></div>';
+  if(!rv){
+    R+='<div class="subrow"><button class="btn pri" id="subBtn" data-act="submit" type="button"'+(has?"":" disabled")+'>提交答案</button><button class="btn" data-act="skip" type="button">不會做，看答案</button></div>';
+    if(q.t==="m"){
+      q.o.forEach(function(o,n){R+='<button type="button" class="choice'+(n===v?" sel":"")+'" data-opt="'+n+'"><b>'+"ABCD".charAt(n)+".</b> <span>"+o+'</span></button>';});
+    }else if(q.t==="x"){
+      q.o.forEach(function(o,n){var on=Array.isArray(v)&&v.indexOf(n)>=0;R+='<button type="button" class="choice'+(on?" sel":"")+'" data-opt="'+n+'"><b>'+(on?"☑":"☐")+"</b> <span>"+o+'</span></button>';});
+      R+='<div class="hint">可以選多項；再點一次取消。</div>';
+    }else{
+      var pv=v||[],left=0;
+      R+='<div class="pool">';
+      q.c.forEach(function(c,n){if(pv[n]===null||pv[n]===undefined){left++;R+='<button type="button" class="choice'+(sel===n?" sel":"")+'" data-card="'+n+'"><span>'+c[0]+'</span></button>';}});
+      R+='</div>';
+      if(!left)R+='<div class="hint">全部放好了，按「提交答案」。</div>';
+    }
+  }else{
+    var ok=isRight(i);
+    if(skipped[i])R+='<div class="banner skip">👀 先看解法　正確答案：'+ansText(q).replace(/；/g,"<br>")+'</div>';
+    else if(ok)R+='<div class="banner ok">✅ 答對了！</div>';
+    else{
+      R+='<div class="banner bad">❌ 答錯了</div>';
+      if(q.t==="m")R+='<div class="sub">你選：'+pickedText(i)+'<br>正確答案：<b>'+ansText(q)+'</b></div>';
+      R+='<div class="box why"><h4>為什麼會'+(q.t==="m"?"選這個":"出錯")+'？</h4>'+whyText(i)+'</div>';
+    }
+    R+='<div class="box kp"><h4>📘 知識點：'+q.kt+'</h4>'+q.kb+'</div>';
+    R+='<div class="box st"><h4>✏️ 解題步驟</h4><ol>';
+    q.st.forEach(function(s){R+='<li>'+s+'</li>';});
+    R+='</ol></div>';
+    R+='<div class="box tip"><h4>⚠️ 易錯提醒</h4>'+g.tip+'</div>';
+  }
+  $("left").innerHTML=L; $("right").innerHTML=R;
+}
+function render(){
+  var ov=$("ov"); if(!overlay&&ov)ov.remove();
+  if(i<0){renderCover(); if(overlay)renderOverlay(); return;}
+  renderQ();
+  if(overlay)renderOverlay();
+  elhState();
+}
+document.addEventListener("click",function(e){
+  var el=e.target; if(!el||!el.closest)return;
+  var un=el.closest("[data-unplace]");
+  if(un){
+    if(i>=0&&!rev[i]){
+      if(sel!==null){   // 已選了卡片：點在分類框內（包括框內的卡片）都算放進該分類
+        var bx=un.closest("[data-bin]");
+        if(bx){ans[i][sel]=+bx.getAttribute("data-bin");sel=null;render();}
+      }else if(Array.isArray(ans[i])){ans[i][+un.getAttribute("data-unplace")]=null;render();}
+    }
+    return;
+  }
+  var t=el.closest("button")||el.closest("[data-bin]")||el;
+  if(!t||!t.getAttribute)return;
+  if(t.id==="startBtn"){var f=0;for(var k=0;k<N;k++)if(!rev[k]){f=k;break;}i=f;render();return;}
+  var act=t.getAttribute("data-act"),go=t.getAttribute("data-go"),opt=t.getAttribute("data-opt"),card=t.getAttribute("data-card"),bin=t.getAttribute("data-bin");
+  if(go!=null){i=+go;overlay=false;confirming=false;render();return;}
+  if(act==="grid"){overlay=true;confirming=false;render();return;}
+  if(act==="closeov"){overlay=false;confirming=false;render();return;}
+  if(act==="prev"&&i>0){i--;render();return;}
+  if(act==="next"){if(i<N-1){i++;render();}else{overlay=true;render();}return;}
+  if(act==="submit"){reveal(i,false);return;}
+  if(act==="skip"){reveal(i,true);return;}
+  if(act==="redo"){
+    var first=-1;
+    for(var k=0;k<N;k++)if(rev[k]&&!isRight(k)){ans[k]=null;rev[k]=false;skipped[k]=false;if(first<0)first=k;}
+    if(first>=0){i=first;overlay=false;confirming=false;render();}
+    return;
+  }
+  if(act==="reset"){
+    if(!confirming){confirming=true;render();return;}
+    for(var z=0;z<N;z++){ans[z]=null;rev[z]=false;skipped[z]=false;}
+    i=-1;overlay=false;confirming=false;render();return;
+  }
+  if(i<0||rev[i])return;
+  var q=QS[i];
+  if(opt!=null){
+    var n=+opt;
+    if(q.t==="m")ans[i]=(ans[i]===n?null:n);
+    else if(q.t==="x"){
+      var s=Array.isArray(ans[i])?ans[i].slice():[],p=s.indexOf(n);
+      if(p>=0)s.splice(p,1);else s.push(n);
+      s.sort(function(a,b){return a-b;});
+      ans[i]=s.length?s:null;
+    }
+    render();return;
+  }
+  if(card!=null&&q.t==="s"){sel=(sel===+card?null:+card);render();return;}
+  if(bin!=null&&q.t==="s"&&sel!==null){
+    if(!Array.isArray(ans[i])){ans[i]=[];for(var c2=0;c2<q.c.length;c2++)ans[i].push(null);}
+    ans[i][sel]=+bin;sel=null;render();return;
+  }
+});
+elhReport({type:"init",total:N});
+render();
+window.addEventListener("message",function(e){
+  var m=e.data;
+  if(!m||m.elh!==1||m.type!=="restore"||e.source!==window.parent)return;
+  var d=m.data||{};
+  if(typeof d.i!=="number"||d.i<0||d.i>=N||!Array.isArray(d.a)||d.a.length!==N||typeof d.r!=="string"||d.r.length!==N)return;
+  ans=d.a.map(function(v,k){
+    var q=QS[k];
+    if(q.t==="m")return (typeof v==="number"&&v>=0&&v<q.o.length)?v:null;
+    if(q.t==="x")return (Array.isArray(v)&&v.every(function(x){return typeof x==="number"&&x>=0&&x<q.o.length;}))?v:null;
+    if(Array.isArray(v)&&v.length===q.c.length&&v.every(function(x){return x===null||(typeof x==="number"&&x>=0&&x<q.bins.length);}))return v;
+    return null;
+  });
+  rev=[];skipped=[];
+  for(var k=0;k<N;k++){var c=d.r.charAt(k);rev.push(c==="1"||c==="2");skipped.push(c==="2");if(c==="2")ans[k]=null;}
+  i=d.i; overlay=false; confirming=false; sel=null; selQ=-1; render();   // 還原時不重報 answer / init
+});
+
+</script>
+</body>
+</html>
