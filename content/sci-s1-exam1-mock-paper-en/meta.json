@@ -1,0 +1,15 @@
+{
+  "id": "sci-s1-exam1-mock-paper-en",
+  "student": "son",
+  "subject": "science",
+  "stage": "s1-1a-term1",
+  "type": "quiz",
+  "title": "S1 Science Term 1 Mock Exam (English)",
+  "unit": "Unit 1, Unit 2.1–2.3, Unit 3.1–3.3",
+  "tags": [],
+  "difficulty": 2,
+  "minutes": 70,
+  "version": 1,
+  "date": "2026-12-29",
+  "description": "全英文中一科學上學期模擬卷：32 題、70 分、限時 70 分鐘，涵蓋是非、選擇、配對、12 個英文術語拼寫、讀圖及結構式問答；交卷後顯示得分、錯題及英文詳解，支援斷點續做。"
+}
