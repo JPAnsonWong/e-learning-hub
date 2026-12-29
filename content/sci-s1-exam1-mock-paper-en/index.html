@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S1 Science Term 1 Mock Exam (English)</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#f3f6fb;color:#17243d;touch-action:manipulation}
+.stage{height:100%;display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);min-height:0}
+.pane{min-width:0;min-height:0;overflow-x:hidden;overflow-y:auto;padding:1.6vmin 2.2vmin}
+.pane+.pane{border-left:2px solid #d0d7e7;background:#fff}
+h1{font-size:clamp(1.25rem,3.6vmin,7rem);line-height:1.3;margin:1vmin 0 1.4vmin;overflow-wrap:break-word}
+h2{font-size:clamp(1.2rem,3.4vmin,6.5rem);margin:.6vmin 0 1vmin;line-height:1.3}
+.meta,.feedback,.txt{font-size:clamp(1rem,2.6vmin,5rem);line-height:1.45;overflow-wrap:break-word}
+.meta{color:#3d4f6e}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:1vmin}
+.timer{font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(1.1rem,3.2vmin,6rem);color:#0f4c81}
+.timer.low{color:#b3261e}
+.prog{height:max(6px,1vmin);background:#d9e1ee;border-radius:1vmin;overflow:hidden;margin:1vmin 0}
+.prog>div{height:100%;background:#1f7a5a}
+button{font:inherit;min-height:max(3rem,7vmin);min-width:max(3rem,7vmin);font-size:clamp(1rem,3vmin,6rem);line-height:1.3;padding:.6vmin 1.4vmin;border:2px solid #536788;border-radius:1.2vmin;background:#fff;color:inherit;white-space:normal;overflow-wrap:break-word;touch-action:manipulation;cursor:pointer}
+button.sm{font-size:clamp(1rem,2.6vmin,5rem)}
+button:focus-visible{outline:4px solid #ad5400;outline-offset:3px}
+button[aria-pressed="true"]{border:4px solid #1b579f;background:#dceaff;font-weight:700}
+button:disabled{opacity:.45}
+button.pri{background:#0f5c8c;border-color:#0f5c8c;color:#fff;font-weight:700}
+button.warn{background:#b3261e;border-color:#b3261e;color:#fff;font-weight:700}
+.options{display:grid;gap:1.1vmin;margin:1vmin 0}
+.options button{text-align:left}
+.options.short{grid-template-columns:repeat(auto-fit,minmax(max(4rem,9vmin),1fr))}
+.options.short button{text-align:center}
+.options.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#visual[data-fig=leaf] svg{max-height:26vh}
+.actions{display:flex;flex-wrap:wrap;gap:1vmin;margin:1vmin 0}
+.part{border:2px solid #d0d7e7;border-radius:1.2vmin;padding:1vmin 1.3vmin;margin:1.2vmin 0}
+.part .lab{font-size:clamp(1rem,2.8vmin,5.4rem);font-weight:700;line-height:1.35;overflow-wrap:break-word}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.1vmin;margin:1vmin 0}
+.mgrid .options{margin:0;align-content:start}
+.mgrid button{font-size:clamp(1rem,2.6vmin,5rem);padding:.6vmin 1vmin}
+button.done{border-color:#1f7a5a;background:#e6f4ee}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(3.4rem,8.5vmin),1fr));gap:1vmin;margin:.8vmin 0 1.6vmin}
+.grid button{padding:.3vmin}
+button.cur{outline:4px solid #e08a00;outline-offset:1px}
+button.ok{background:#dff3e7;border-color:#1f7a5a}
+button.bad{background:#fbe4e2;border-color:#b3261e}
+#visual svg{display:block;width:100%;height:auto;max-height:62vh;border:2px solid #d0d7e7;border-radius:1.2vmin}
+.key{background:#fff;border:2px solid #d0d7e7;border-radius:1.2vmin;padding:1vmin 1.5vmin;margin-top:1.2vmin}
+.box{border-radius:1.2vmin;padding:1.2vmin 1.6vmin;margin:1vmin 0;background:#eef3fa}
+.box.ok{background:#dff3e7;border-left:8px solid #1f7a5a}
+.box.bad{background:#fbe4e2;border-left:8px solid #b3261e}
+.box.ask{background:#fff4dc;border:3px solid #c27a00}
+.score{font-size:clamp(2rem,7vmin,12rem);font-weight:800;color:#0f4c81;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:clamp(1rem,2.6vmin,5rem)}
+td,th{border-bottom:2px solid #d0d7e7;padding:.8vmin .6vmin;text-align:left}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+.row{padding:.8vmin 0;border-bottom:2px solid #e3e8f1}
+.good{color:#146c43;font-weight:700}.wrong{color:#b3261e;font-weight:700}
+.nav{display:flex;flex-wrap:wrap;gap:1vmin}
+#filltop .nav{margin:.6vmin 0 1.4vmin}
+.instr{color:#3d4f6e;font-style:italic;margin:0}
+.blank{font-size:clamp(1.1rem,3.2vmin,6rem);line-height:1.4;background:#fff;border:2px solid #d0d7e7;border-radius:1.2vmin;padding:1.2vmin 1.6vmin;margin:0 0 1.4vmin;overflow-wrap:break-word}
+.frow{display:flex;align-items:center;gap:1.2vmin;margin:0 0 1.2vmin}
+.frow label{font-size:clamp(1.1rem,3.4vmin,6.5rem);font-weight:700}
+input{font:inherit;flex:1;min-width:0;width:100%;max-width:100%;min-height:max(3rem,8vmin);font-size:clamp(1.2rem,4vmin,7rem);padding:.4vmin 1.4vmin;border:3px solid #536788;border-radius:1.2vmin;scroll-margin-top:14vh;touch-action:manipulation}
+input:focus{outline:4px solid #ad5400;outline-offset:2px}
+html{scroll-padding-top:12vh}
+.scroll-area::after{content:"";display:block;height:50vh}
+table.data td,table.data th{text-align:center;white-space:normal;border:2px solid #d0d7e7;background:#fff}
+[hidden]{display:none!important}
+@media(max-width:899px),(orientation:portrait){
+.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,45fr) minmax(0,55fr)}
+.pane+.pane{border-left:0;border-top:2px solid #d0d7e7}
+#visual svg{max-height:none}
+#visual[data-fig=leaf] svg{max-height:26vh}
+.stage.typing{grid-template-rows:minmax(0,27fr) minmax(0,73fr)}
+.stage.typing .blank{font-size:clamp(1rem,2.8vmin,6rem);padding:.6vmin 1.2vmin;margin-bottom:.8vmin}
+.stage.typing #left .prog,.stage.typing #left h1,.stage.typing .instr{display:none}
+.stage.typing #left{padding:1vmin 2vmin}
+}
+@media(max-width:560px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="stage">
+<section class="pane" id="left" aria-label="Question">
+<div class="bar" id="bar">
+<span class="timer" id="timer" role="timer"></span>
+<button type="button" class="sm" id="pause" data-act="pause">Pause</button>
+<div class="nav" id="nav"><button type="button" class="sm" id="prev" data-act="prev">◀ Prev</button>
+<button type="button" class="sm pri" id="next" data-act="next">Next ▶</button></div>
+</div>
+<div class="prog" aria-hidden="true"><div id="progbar"></div></div>
+<div class="meta" id="meta"></div>
+<div id="qarea">
+<h1 id="prompt"></h1>
+<div id="visual"></div>
+<div id="extra"></div>
+</div>
+</section>
+<section class="pane" id="right" aria-label="Answer">
+<div id="filltop"></div>
+<div class="actions" id="topact"></div>
+<div id="ask"></div>
+<div id="body"></div>
+</section>
+</main>
+<script>
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+const QUESTIONS = [{"id":"sci-s1-en-a01","code":"A1","sec":"A","unit":"1.1","marks":1,"kind":"single","tf":true,"prompt":"Scientific knowledge is subject to change and may be disproved by new evidence.","options":["True","False"],"answer":0,"explain":"True. Scientific knowledge is subject to change. When scientists find new evidence, an old idea may be changed or disproved."},{"id":"sci-s1-en-a02","code":"A2","sec":"A","unit":"1.3","marks":1,"kind":"single","tf":true,"prompt":"If a fire breaks out in the laboratory, students should try to put it out on their own immediately.","options":["True","False"],"answer":1,"explain":"False. Students should NOT try to put out the fire on their own immediately. They should inform the teacher at once."},{"id":"sci-s1-en-a03","code":"A3","sec":"A","unit":"2.1","marks":1,"kind":"single","tf":true,"prompt":"Liquid water can change into water vapour only when it is boiling.","options":["True","False"],"answer":1,"explain":"False. Liquid water can change into water vapour at any temperature, not only when it is boiling. For example, a wet towel dries in the air at room temperature."},{"id":"sci-s1-en-a04","code":"A4","sec":"A","unit":"2.2","marks":1,"kind":"single","tf":true,"prompt":"Stirring a solution increases the rate of dissolving, but it does not increase the solubility of the solute.","options":["True","False"],"answer":0,"explain":"True. Stirring makes the solute dissolve faster, so the rate of dissolving increases. Solubility is the maximum amount of solute that can dissolve in a fixed amount of liquid at a given temperature, and stirring does not change it."},{"id":"sci-s1-en-a05","code":"A5","sec":"A","unit":"3.2","marks":1,"kind":"single","tf":true,"prompt":"A whale is a fish because it lives in the sea.","options":["True","False"],"answer":1,"explain":"False. A whale is a mammal. It uses lungs for breathing, and female whales have mammary glands to feed their young with milk. Scientists classify animals by their key features, not by where they live."},{"id":"sci-s1-en-a06","code":"A6","sec":"A","unit":"3.2","marks":1,"kind":"single","tf":true,"prompt":"Ferns are vascular plants, but they do not produce seeds.","options":["True","False"],"answer":0,"explain":"True. Ferns have vascular tissues, so they are vascular plants. They are seedless plants and produce spores instead of seeds."},{"id":"sci-s1-en-b01","code":"B1","sec":"B","unit":"1.1","marks":2,"kind":"single","prompt":"Which branch of science is the study of the structure of the Earth?","options":["Astronomy","Biology","Geology","Physics"],"answer":2,"explain":"The answer is C: Geology. Geology is the study of the structure of the Earth. Astronomy studies the Sun, the Moon, the stars and the Universe. Biology studies living things. Physics studies matter, energy and forces."},{"id":"sci-s1-en-b02","code":"B2","sec":"B","unit":"1.3","marks":2,"kind":"single","prompt":"Which of the following shows the three conditions that make up the fire triangle?","options":["Fuel, oxygen and a high temperature","Fuel, water and a high temperature","Oxygen, smoke and a high temperature","Fuel, oxygen and smoke"],"answer":0,"explain":"The answer is A: Fuel, oxygen and a high temperature. A fuel, oxygen and a high temperature are needed for a fire to start. Water and smoke are not conditions of the fire triangle."},{"id":"sci-s1-en-b03","code":"B3","sec":"B","unit":"1.5","marks":2,"kind":"single","prompt":"A measuring cylinder contains 40 cm³ of water. A small stone is put in and is completely under the water. Now the reading is 55 cm³. What is the volume of the stone?","options":["40 cm³","55 cm³","95 cm³","15 cm³"],"answer":3,"explain":"The answer is D: 15 cm³. The volume of a small irregular object is the rise in the water level: 55 cm³ − 40 cm³ = 15 cm³."},{"id":"sci-s1-en-b04","code":"B4","sec":"B","unit":"1.6","marks":2,"kind":"single","prompt":"While a student is using a Bunsen burner, she sees a green flame and hears a hissing sound. What should she do?","options":["Open the air hole fully and carry on heating.","Turn off the gas tap immediately and inform the teacher.","Blow on the flame to put it out.","Touch the chimney to check whether it is hot."],"answer":1,"explain":"The answer is B: Turn off the gas tap immediately and inform the teacher. A green flame and a hissing sound show that strike back has occurred. Turn off the gas tap immediately and inform the teacher. Do not touch the chimney because it is very hot."},{"id":"sci-s1-en-b05","code":"B5","sec":"B","unit":"2.1","marks":2,"kind":"single","prompt":"During which of the following changes is energy released?","options":["Water changes into ice.","Ice changes into water.","Water changes into steam.","Snow melts in the sunshine."],"answer":0,"explain":"The answer is A: Water changes into ice. Freezing happens on cooling, and energy is released when water changes into ice. Melting and boiling happen on heating, and energy is absorbed."},{"id":"sci-s1-en-b06","code":"B6","sec":"B","unit":"2.2","marks":2,"kind":"single","prompt":"In which case will 5 g of sugar dissolve fastest in 200 cm³ of water?","options":["A sugar cube in water at 60 °C, with stirring","Sugar powder in water at 20 °C, with stirring","Sugar powder in water at 60 °C, with stirring","A sugar cube in water at 20 °C, without stirring"],"answer":2,"explain":"The answer is C: Sugar powder in water at 60 °C, with stirring. The rate of dissolving increases when the solution is stirred, the temperature of the water is higher and the surface area of the solute is larger. Sugar powder has a larger surface area than a sugar cube of the same mass."},{"id":"sci-s1-en-b07","code":"B7","sec":"B","unit":"2.3","marks":2,"kind":"single","prompt":"Which method can remove the dissolved salt from sea water to obtain pure water?","options":["Sedimentation","Filtration","Adding alum","Distillation"],"answer":3,"explain":"The answer is D: Distillation. In distillation, impure water boils to form steam, and the steam then condenses into distilled water. The dissolved salt is left behind. Sedimentation, filtration and adding alum only help to remove insoluble impurities."},{"id":"sci-s1-en-b08","code":"B8","sec":"B","unit":"3.1","marks":2,"kind":"single","prompt":"A cat turns its head when it hears a sudden noise. Which vital function does this show?","options":["Nutrition","Sensitivity","Growth","Respiration"],"answer":1,"explain":"The answer is B: Sensitivity. Sensitivity is the ability to detect and react to stimuli. The sudden noise is the stimulus, and turning its head is the cat's reaction."},{"id":"sci-s1-en-b09","code":"B9","sec":"B","unit":"3.2","marks":2,"kind":"single","prompt":"Which of the following correctly describes a pine tree?","options":["It is a vascular, seed and non-flowering plant.","It is a non-vascular and seedless plant.","It is a vascular and seedless plant.","It is a vascular, seed and flowering plant."],"answer":0,"explain":"The answer is A: It is a vascular, seed and non-flowering plant. A pine tree has vascular tissues. It produces cones which contain seeds, but it does not produce flowers. So it is a vascular plant, a seed plant and a non-flowering plant."},{"id":"sci-s1-en-b10","code":"B10","sec":"B","unit":"3.3","marks":2,"kind":"single","prompt":"A cactus lives in the desert. Which feature helps it lose less water?","options":["Extensive roots","Broad, thin leaves","Needle-like leaves","Soft, moist leaves"],"answer":2,"explain":"The answer is C: Needle-like leaves. The needle-like leaves of a cactus have a very small surface area, so less water is lost. Extensive roots help it absorb water from the soil surface. Broad, thin leaves or soft, moist leaves would lose more water."},{"id":"sci-s1-en-c01","code":"C1","sec":"C","unit":"1.4","marks":4,"kind":"match","prompt":"Match each piece of laboratory apparatus with its function.","parts":[{"label":"Spatula","options":["To stir liquids","To fix the position of apparatus","To transfer a small amount of powder","To support the wire gauze"],"answer":2},{"label":"Tripod","options":["To stir liquids","To fix the position of apparatus","To transfer a small amount of powder","To support the wire gauze"],"answer":3},{"label":"Glass rod","options":["To stir liquids","To fix the position of apparatus","To transfer a small amount of powder","To support the wire gauze"],"answer":0},{"label":"Stand and clamp","options":["To stir liquids","To fix the position of apparatus","To transfer a small amount of powder","To support the wire gauze"],"answer":1}],"explain":"A spatula transfers a small amount of powder. A tripod supports the wire gauze during heating. A glass rod is used to stir liquids. A stand and clamp fixes the position of apparatus."},{"id":"sci-s1-en-c02","code":"C2","sec":"C","unit":"2.3","marks":4,"kind":"match","prompt":"Match each water purification term with its description.","parts":[{"label":"Sedimentation","options":["Makes small impurities clump together and sink faster","Cools steam so that it changes into water","Has tiny pores that stop insoluble impurities","Heavy insoluble impurities sink to the bottom"],"answer":3},{"label":"Alum","options":["Makes small impurities clump together and sink faster","Cools steam so that it changes into water","Has tiny pores that stop insoluble impurities","Heavy insoluble impurities sink to the bottom"],"answer":0},{"label":"Filter paper","options":["Makes small impurities clump together and sink faster","Cools steam so that it changes into water","Has tiny pores that stop insoluble impurities","Heavy insoluble impurities sink to the bottom"],"answer":2},{"label":"Condenser","options":["Makes small impurities clump together and sink faster","Cools steam so that it changes into water","Has tiny pores that stop insoluble impurities","Heavy insoluble impurities sink to the bottom"],"answer":1}],"explain":"In sedimentation, heavy insoluble impurities sink to the bottom and form a layer of sediment. Alum helps small insoluble impurities clump together so that they sink faster. The tiny pores in filter paper stop insoluble impurities. In distillation, the condenser cools steam so that it changes into distilled water."},{"id":"sci-s1-en-c03","code":"C3","sec":"C","unit":"3.2–3.3","marks":4,"kind":"match","prompt":"Match each animal with the description of its group, habitat and special body feature.","parts":[{"label":"Polar bear","options":["Fish; ocean; gills for breathing in water","Mammal; polar region; thick layer of fat to keep warm","Amphibian; freshwater pond; webbed feet for swimming","Bird; wetland; long legs to walk in water"],"answer":1},{"label":"Egret","options":["Fish; ocean; gills for breathing in water","Mammal; polar region; thick layer of fat to keep warm","Amphibian; freshwater pond; webbed feet for swimming","Bird; wetland; long legs to walk in water"],"answer":3},{"label":"Shark","options":["Fish; ocean; gills for breathing in water","Mammal; polar region; thick layer of fat to keep warm","Amphibian; freshwater pond; webbed feet for swimming","Bird; wetland; long legs to walk in water"],"answer":0},{"label":"Frog","options":["Fish; ocean; gills for breathing in water","Mammal; polar region; thick layer of fat to keep warm","Amphibian; freshwater pond; webbed feet for swimming","Bird; wetland; long legs to walk in water"],"answer":2}],"explain":"A polar bear is a mammal of the polar region; its thick layer of fat keeps it warm. An egret is a bird that lives in the wetland; its long legs help it walk in water. A shark is a fish of the ocean; it breathes with gills. A frog is an amphibian that lives in or near a freshwater pond; its webbed feet help it swim."},{"id":"sci-s1-en-d01","code":"D1","sec":"D","unit":"1.1–1.2","marks":2,"kind":"fill","prompt":"Fill in each blank with ONE key term in science. Spell each word correctly.","parts":[{"label":"(a) In a scientific investigation, scientists observe, ask questions and then form a ______ (h…), which is a possible answer that can be tested.","answer":"hypothesis","alt":[]},{"label":"(b) Natural resources that can be replenished continuously, such as plants and water, are ______ (r…) resources.","answer":"renewable","alt":[]}],"explain":"(a) A hypothesis is a possible explanation or answer to a question. It must be a statement that can be tested by experiments. (b) Renewable resources can be replenished continuously. Fossil fuels and metal ores are non-renewable resources."},{"id":"sci-s1-en-d02","code":"D2","sec":"D","unit":"1.3, 1.5","marks":2,"kind":"fill","prompt":"Fill in each blank with ONE key term in science. Spell each word correctly.","parts":[{"label":"(a) Alcohol catches fire easily, so it must be kept away from flames. Alcohol is a ______ (f…) chemical.","answer":"flammable","alt":[]},{"label":"(b) The curved surface of the water in a measuring cylinder is called the ______ (m…). We take the reading at its bottom.","answer":"meniscus","alt":[]}],"explain":"(a) A flammable chemical catches fire easily. Check the hazard warning symbol on the container before an experiment. (b) The meniscus is the curved surface of a liquid. Read the bottom of the meniscus with your eyes at the same level."},{"id":"sci-s1-en-d03","code":"D3","sec":"D","unit":"2.1","marks":2,"kind":"fill","prompt":"Fill in each blank with ONE key term in science. Spell each word correctly.","parts":[{"label":"(a) The process in which water changes into water vapour at any temperature, for example when wet clothes dry, is called ______ (e…).","answer":"evaporation","alt":[]},{"label":"(b) The process in which water vapour cools and changes into liquid water is called ______ (c…).","answer":"condensation","alt":[]}],"explain":"(a) Evaporation can take place at any temperature. In the water cycle, water in seas and rivers absorbs energy from the Sun and evaporates. (b) Condensation is the change from water vapour to liquid water on cooling. This is how clouds form."},{"id":"sci-s1-en-d04","code":"D4","sec":"D","unit":"2.2–2.3","marks":2,"kind":"fill","prompt":"Fill in each blank with ONE key term in science. Spell each word correctly.","parts":[{"label":"(a) Sugar dissolves in water to form sugar solution. Sugar is the solute and water is the ______ (s…).","answer":"solvent","alt":[]},{"label":"(b) In filtration, the impurities left on the filter paper are the residue. The liquid that passes through the filter paper is the ______ (f…).","answer":"filtrate","alt":[]}],"explain":"(a) A solute dissolves in a solvent to form a solution. Water is a good solvent. (b) In filtration, the liquid that passes through the filter paper is called the filtrate, and the impurities that remain on the filter paper are called the residue."},{"id":"sci-s1-en-d05","code":"D5","sec":"D","unit":"3.1","marks":2,"kind":"fill","prompt":"Fill in each blank with ONE key term in science. Spell each word correctly.","parts":[{"label":"(a) The vital function of getting rid of waste produced in the body is called ______ (e…).","answer":"excretion","alt":[]},{"label":"(b) The vital function of producing young is called ______ (r…). It is necessary to ensure the continuous survival of living things.","answer":"reproduction","alt":[]}],"explain":"(a) Excretion is getting rid of waste produced in the body. (b) Reproduction produces young and is necessary to ensure the continuous survival of living things. The seven vital functions are nutrition, movement, growth, respiration, sensitivity, excretion and reproduction."},{"id":"sci-s1-en-d06","code":"D6","sec":"D","unit":"3.2–3.3","marks":2,"kind":"fill","prompt":"Fill in each blank with ONE key term in science. Spell each word correctly.","parts":[{"label":"(a) Animals can be classified into two groups. Animals that have a backbone are called ______ (v…).","answer":"vertebrates","alt":[]},{"label":"(b) Living things have special body features that help them survive in their habitats. This is called ______ (a…).","answer":"adaptation","alt":[]}],"explain":"(a) Vertebrates have a backbone and invertebrates do not. (b) Adaptation means that living things have special body features that help them survive in their habitats. A habitat is the natural environment where a living thing lives."},{"id":"sci-s1-en-e01","code":"E1","sec":"E","unit":"1.5","marks":2,"kind":"single","fig":"cyl","prompt":"The diagram shows part of a measuring cylinder containing water. What is the volume of the water?","options":["34 cm³","35 cm³","36 cm³","38 cm³"],"answer":2,"explain":"The answer is C: 36 cm³. Each small division is 1 cm³. The bottom of the curved water surface (the meniscus) is at 36 cm³. 38 cm³ is the reading at the top edges, which is wrong. Your eyes should be at the same level as the bottom of the meniscus."},{"id":"sci-s1-en-e02","code":"E2","sec":"E","unit":"1.6","marks":2,"kind":"multi","fig":"bunsen","prompt":"The diagram shows a Bunsen burner. Choose the letter for each part (0.4 mark each).","parts":[{"label":"(a) collar","options":["A","B","C","D","E"],"answer":1},{"label":"(b) base","options":["A","B","C","D","E"],"answer":4},{"label":"(c) chimney","options":["A","B","C","D","E"],"answer":0},{"label":"(d) rubber tubing","options":["A","B","C","D","E"],"answer":3},{"label":"(e) air hole","options":["A","B","C","D","E"],"answer":2}],"explain":"A is the chimney, which directs air and gas to the flame. B is the collar, which controls the size of the air hole. C is the air hole, which lets air in. D is the rubber tubing, which connects the Bunsen burner to the gas tap. E is the base, which holds the chimney upright."},{"id":"sci-s1-en-e03","code":"E3","sec":"E","unit":"2.2","marks":2,"kind":"multi","fig":"sol","prompt":"The graph shows the solubility of substances P and Q in water at different temperatures.","parts":[{"label":"(a) How many grams of Q can be dissolved in 100 cm³ of water at 60 °C?","options":["30 g","40 g","50 g","60 g"],"answer":1},{"label":"(b) 90 g of P is added to 100 cm³ of water at 60 °C. How many grams of P will remain undissolved?","options":["20 g","50 g","60 g","30 g"],"answer":3}],"explain":"(a) At 60 °C, the curve for Q is at 40 g. (b) At 60 °C, the curve for P is at 60 g, so at most 60 g of P can dissolve in 100 cm³ of water. Undissolved P = 90 g − 60 g = 30 g."},{"id":"sci-s1-en-e04","code":"E4","sec":"E","unit":"2.3","marks":2,"kind":"single","fig":"dist","prompt":"A student sets up the apparatus below to obtain pure water from sea water. There is ONE mistake. How should it be corrected?","options":["The thermometer bulb should be moved down into the sea water.","The cooling water should enter the condenser at the lower end and leave at the upper end.","The wire gauze under the flask should be removed.","The condenser should slope upwards from the flask to the beaker."],"answer":1,"explain":"The answer is B: the cooling water should enter the condenser at the lower end and leave at the upper end. In the diagram, the water flows the wrong way. Entering at the lower end fills the condenser with cold water, so the steam is cooled well and condenses into distilled water. The thermometer bulb is correctly placed level with the side arm, the wire gauze is needed, and the condenser correctly slopes downwards so that the distilled water flows into the beaker."},{"id":"sci-s1-en-f01","code":"F1","sec":"F","unit":"1.2","marks":4,"kind":"multi","prompt":"Mia wants to find out whether the temperature of water affects how fast a vitamin tablet dissolves. She puts one identical tablet into each of three beakers, A, B and C.","table":[["Beaker","Water temperature","Volume of water","Time taken"],["A","20 °C","200 cm³","95 s"],["B","40 °C","200 cm³","60 s"],["C","60 °C","200 cm³","35 s"]],"parts":[{"label":"(a) What is the independent variable?","options":["Time taken for the tablet to dissolve","Temperature of the water","Volume of the water"],"answer":1},{"label":"(b) What is the dependent variable?","options":["Volume of the water","Temperature of the water","Time taken for the tablet to dissolve"],"answer":2},{"label":"(c) Which is a control variable?","options":["Volume of the water","Temperature of the water","Time taken for the tablet to dissolve"],"answer":0},{"label":"(d) Tom repeats the test but uses 100 cm³ of water in beaker A and 300 cm³ in beaker C. Is his test fair?","options":["Yes, because he changes the water temperature.","Yes, because the same kind of tablet is used.","No, because he changes two variables at the same time."],"answer":2}],"short":["Water temperature","Time taken","Volume of water","No, two variables changed"],"explain":"(a) The independent variable is the one changed on purpose: the temperature of the water. (b) The dependent variable is the one measured: the time taken for the tablet to dissolve. (c) The volume of the water is kept the same, so it is a control variable. (d) Tom's test is not fair because he changes both the temperature and the volume of the water. In a fair test, only one variable is changed."},{"id":"sci-s1-en-f02","code":"F2","sec":"F","unit":"1.6","marks":4,"kind":"order","prompt":"Arrange the five steps for lighting a Bunsen burner in the correct order.","options":["Place a gas lighter just above the top of the chimney.","Open the air hole slowly.","Put the Bunsen burner on a heat-proof mat.","Press the button of the gas lighter and turn on the gas tap.","Close the air hole."],"answer":[2,4,0,3,1],"short":["Gas lighter above chimney","Open air hole","Put on heat-proof mat","Press lighter and turn on gas","Close air hole"],"explain":"The correct order is: (1) put the Bunsen burner on a heat-proof mat; (2) close the air hole; (3) place a gas lighter just above the top of the chimney; (4) press the button of the gas lighter and turn on the gas tap; (5) open the air hole slowly. Strike back may occur if the air hole is fully open when lighting a Bunsen burner."},{"id":"sci-s1-en-f03","code":"F3","sec":"F","unit":"3.1–3.3","marks":4,"kind":"multi","fig":"leaf","prompt":"Use the key to identify the plants that Leaf P and Leaf Q come from. Then answer (c) and (d).","key":["1a  Leaf has a toothed edge → Plant W","1b  Leaf has a smooth edge → go to 2","2a  Leaf has parallel veins → Plant X","2b  Leaf has branched veins → go to 3","3a  Leaf is long and narrow → Plant Y","3b  Leaf is broad and round → Plant Z"],"parts":[{"label":"(a) Leaf P comes from","options":["Plant W","Plant X","Plant Y","Plant Z"],"answer":3},{"label":"(b) Leaf Q comes from","options":["Plant W","Plant X","Plant Y","Plant Z"],"answer":0},{"label":"(c) Plant Z makes its own food using light. Which vital function is this?","options":["Movement","Growth","Nutrition","Respiration"],"answer":2},{"label":"(d) A camel lives in the desert. Which feature prevents it from sinking into the sand?","options":["Bushy eyelashes","Large feet","A large hump","Thick fur"],"answer":1}],"explain":"(a) Leaf P has a smooth edge (1b), branched veins (2b) and a broad, round shape (3b), so it comes from Plant Z. (b) Leaf Q has a toothed edge (1a), so it comes from Plant W. (c) Making or taking in food is nutrition. (d) The large feet of a camel spread its weight and prevent it from sinking into the sand. Bushy eyelashes protect its eyes from sandstorms."}];
+const FIGS = {"cyl":"\u003csvg viewBox=\"0 0 800 520\" role=\"img\" aria-label=\"Part of a measuring cylinder containing water\" font-family=\"PingFang TC, Microsoft JhengHei, sans-serif\" fill=\"#1d2b44\">\u003crect width=\"800\" height=\"520\" rx=\"12\" fill=\"#fff\"/>\u003cpath d=\"M300 310 Q430 390 560 310 V500 H300 Z\" fill=\"#bfe0fb\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cline x1=\"300\" y1=\"470\" x2=\"560\" y2=\"470\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"470\" x2=\"390\" y2=\"470\" stroke=\"#1d2b44\" stroke-width=\"4\"/>\u003ctext x=\"282\" y=\"481\" font-size=\"32\" text-anchor=\"end\" font-weight=\"700\" fill=\"#1d2b44\">30\u003c/text>\u003cline x1=\"300\" y1=\"450\" x2=\"560\" y2=\"450\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"450\" x2=\"342\" y2=\"450\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"430\" x2=\"560\" y2=\"430\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"430\" x2=\"342\" y2=\"430\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"410\" x2=\"560\" y2=\"410\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"410\" x2=\"342\" y2=\"410\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"390\" x2=\"560\" y2=\"390\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"390\" x2=\"342\" y2=\"390\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"370\" x2=\"560\" y2=\"370\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"370\" x2=\"365\" y2=\"370\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"350\" x2=\"560\" y2=\"350\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"350\" x2=\"342\" y2=\"350\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"330\" x2=\"560\" y2=\"330\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"330\" x2=\"342\" y2=\"330\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"310\" x2=\"560\" y2=\"310\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"310\" x2=\"342\" y2=\"310\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"290\" x2=\"560\" y2=\"290\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"290\" x2=\"342\" y2=\"290\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"270\" x2=\"560\" y2=\"270\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"270\" x2=\"390\" y2=\"270\" stroke=\"#1d2b44\" stroke-width=\"4\"/>\u003ctext x=\"282\" y=\"281\" font-size=\"32\" text-anchor=\"end\" font-weight=\"700\" fill=\"#1d2b44\">40\u003c/text>\u003cline x1=\"300\" y1=\"250\" x2=\"560\" y2=\"250\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"250\" x2=\"342\" y2=\"250\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"230\" x2=\"560\" y2=\"230\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"230\" x2=\"342\" y2=\"230\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"210\" x2=\"560\" y2=\"210\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"210\" x2=\"342\" y2=\"210\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"190\" x2=\"560\" y2=\"190\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"190\" x2=\"342\" y2=\"190\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"170\" x2=\"560\" y2=\"170\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"170\" x2=\"365\" y2=\"170\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"150\" x2=\"342\" y2=\"150\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"130\" x2=\"560\" y2=\"130\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"130\" x2=\"342\" y2=\"130\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"110\" x2=\"560\" y2=\"110\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"110\" x2=\"342\" y2=\"110\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"90\" x2=\"560\" y2=\"90\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"90\" x2=\"342\" y2=\"90\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"70\" x2=\"560\" y2=\"70\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"70\" x2=\"390\" y2=\"70\" stroke=\"#1d2b44\" stroke-width=\"4\"/>\u003ctext x=\"282\" y=\"81\" font-size=\"32\" text-anchor=\"end\" font-weight=\"700\" fill=\"#1d2b44\">50\u003c/text>\u003cpath d=\"M300 310 Q430 390 560 310\" fill=\"none\" stroke=\"#0b57b0\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cline x1=\"300\" y1=\"45\" x2=\"300\" y2=\"500\" stroke=\"#1d2b44\" stroke-width=\"5\"/>\u003cline x1=\"560\" y1=\"45\" x2=\"560\" y2=\"500\" stroke=\"#1d2b44\" stroke-width=\"5\"/>\u003ctext x=\"578\" y=\"80\" font-size=\"28\" text-anchor=\"start\" font-weight=\"600\" fill=\"#1d2b44\">cm³\u003c/text>\u003ctext x=\"470\" y=\"440\" font-size=\"30\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0b57b0\">water\u003c/text>\u003ctext x=\"400\" y=\"24\" font-size=\"24\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">Measuring cylinder (enlarged)\u003c/text>\u003c/svg>","bunsen":"\u003csvg viewBox=\"0 0 800 500\" role=\"img\" aria-label=\"Diagram of a Bunsen burner with parts labelled A to E\" font-family=\"PingFang TC, Microsoft JhengHei, sans-serif\" fill=\"#1d2b44\">\u003crect width=\"800\" height=\"500\" rx=\"12\" fill=\"#fff\"/>\u003cpath d=\"M430 400 H500 C600 400 600 440 700 440 H760\" fill=\"none\" stroke=\"#8a4b1f\" stroke-width=\"22\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cpath d=\"M430 400 H500 C600 400 600 440 700 440 H760\" fill=\"none\" stroke=\"#d98b4a\" stroke-width=\"15\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cpath d=\"M290 470 L340 420 H460 L510 470 Z\" fill=\"#8d99ab\" stroke=\"#1d2b44\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003crect x=\"372\" y=\"60\" width=\"56\" height=\"365\" fill=\"#d5dbe5\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003crect x=\"362\" y=\"320\" width=\"76\" height=\"70\" rx=\"4\" fill=\"#aab6c8\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003ccircle cx=\"400\" cy=\"355\" r=\"17\" fill=\"#1d2b44\"/>\u003cline x1=\"220\" y1=\"160\" x2=\"372\" y2=\"160\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"372\" cy=\"160\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"220\" cy=\"160\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"220\" y=\"170\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">A\u003c/text>\u003cline x1=\"220\" y1=\"300\" x2=\"366\" y2=\"328\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"366\" cy=\"328\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"220\" cy=\"300\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"220\" y=\"310\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">B\u003c/text>\u003cline x1=\"560\" y1=\"300\" x2=\"408\" y2=\"352\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"408\" cy=\"352\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"560\" cy=\"300\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"560\" y=\"310\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">C\u003c/text>\u003cline x1=\"640\" y1=\"340\" x2=\"640\" y2=\"432\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"640\" cy=\"432\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"640\" cy=\"340\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"640\" y=\"350\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">D\u003c/text>\u003cline x1=\"180\" y1=\"445\" x2=\"320\" y2=\"450\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"320\" cy=\"450\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"180\" cy=\"445\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"180\" y=\"455\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">E\u003c/text>\u003c/svg>","sol":"\u003csvg viewBox=\"0 0 800 520\" role=\"img\" aria-label=\"Solubility curves of substances P and Q\" font-family=\"PingFang TC, Microsoft JhengHei, sans-serif\" fill=\"#1d2b44\">\u003crect width=\"800\" height=\"520\" rx=\"12\" fill=\"#fff\"/>\u003cline x1=\"120\" y1=\"440\" x2=\"120\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"195\" y1=\"440\" x2=\"195\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"270\" y1=\"440\" x2=\"270\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"345\" y1=\"440\" x2=\"345\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"420\" y1=\"440\" x2=\"420\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"495\" y1=\"440\" x2=\"495\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"570\" y1=\"440\" x2=\"570\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"645\" y1=\"440\" x2=\"645\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"720\" y1=\"440\" x2=\"720\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"440\" x2=\"720\" y2=\"440\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"402\" x2=\"720\" y2=\"402\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"364\" x2=\"720\" y2=\"364\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"326\" x2=\"720\" y2=\"326\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"288\" x2=\"720\" y2=\"288\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"250\" x2=\"720\" y2=\"250\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"212\" x2=\"720\" y2=\"212\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"174\" x2=\"720\" y2=\"174\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"136\" x2=\"720\" y2=\"136\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"98\" x2=\"720\" y2=\"98\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"60\" x2=\"720\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"440\" x2=\"735\" y2=\"440\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003cline x1=\"120\" y1=\"440\" x2=\"120\" y2=\"48.60000000000002\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003ctext x=\"120\" y=\"472\" font-size=\"24\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">0\u003c/text>\u003ctext x=\"270\" y=\"472\" font-size=\"24\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">20\u003c/text>\u003ctext x=\"420\" y=\"472\" font-size=\"24\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">40\u003c/text>\u003ctext x=\"570\" y=\"472\" font-size=\"24\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">60\u003c/text>\u003ctext x=\"720\" y=\"472\" font-size=\"24\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">80\u003c/text>\u003ctext x=\"108\" y=\"448\" font-size=\"24\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">0\u003c/text>\u003ctext x=\"108\" y=\"372\" font-size=\"24\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">20\u003c/text>\u003ctext x=\"108\" y=\"296\" font-size=\"24\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">40\u003c/text>\u003ctext x=\"108\" y=\"220\" font-size=\"24\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">60\u003c/text>\u003ctext x=\"108\" y=\"144\" font-size=\"24\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">80\u003c/text>\u003ctext x=\"108\" y=\"68\" font-size=\"24\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">100\u003c/text>\u003ctext x=\"420\" y=\"505\" font-size=\"25\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">Temperature (°C)\u003c/text>\u003ctext x=\"400\" y=\"34\" font-size=\"24\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">Amount of substance that dissolves in 100 cm³ of water (g)\u003c/text>\u003cpath d=\"M120 402 C170 389.3333333333333 220 383 270 364 C320 345 370 313.3333333333333 420 288 C470 262.6666666666667 520 243.66666666666669 570 212 C620 180.33333333333337 670 136 720 98\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"5\"/>\u003ccircle cx=\"120\" cy=\"402\" r=\"7\" fill=\"#c0392b\"/>\u003ccircle cx=\"270\" cy=\"364\" r=\"7\" fill=\"#c0392b\"/>\u003ccircle cx=\"420\" cy=\"288\" r=\"7\" fill=\"#c0392b\"/>\u003ccircle cx=\"570\" cy=\"212\" r=\"7\" fill=\"#c0392b\"/>\u003ccircle cx=\"720\" cy=\"98\" r=\"7\" fill=\"#c0392b\"/>\u003cpath d=\"M120 326 C170 319.6666666666667 220 312.06666666666666 270 307 C320 301.93333333333334 370 298.76666666666665 420 295.6 C470 292.43333333333334 520 292.43333333333334 570 288 C620 283.5666666666667 670 275.33333333333337 720 269\" fill=\"none\" stroke=\"#0b57b0\" stroke-width=\"5\" stroke-dasharray=\"14 8\"/>\u003ccircle cx=\"120\" cy=\"326\" r=\"7\" fill=\"#0b57b0\"/>\u003ccircle cx=\"270\" cy=\"307\" r=\"7\" fill=\"#0b57b0\"/>\u003ccircle cx=\"420\" cy=\"295.6\" r=\"7\" fill=\"#0b57b0\"/>\u003ccircle cx=\"570\" cy=\"288\" r=\"7\" fill=\"#0b57b0\"/>\u003ccircle cx=\"720\" cy=\"269\" r=\"7\" fill=\"#0b57b0\"/>\u003ctext x=\"734\" y=\"107\" font-size=\"32\" text-anchor=\"start\" font-weight=\"700\" fill=\"#c0392b\">P\u003c/text>\u003ctext x=\"734\" y=\"278\" font-size=\"32\" text-anchor=\"start\" font-weight=\"700\" fill=\"#0b57b0\">Q\u003c/text>\u003c/svg>","dist":"\u003csvg viewBox=\"0 0 880 550\" role=\"img\" aria-label=\"Distillation set-up prepared by a student\" font-family=\"PingFang TC, Microsoft JhengHei, sans-serif\" fill=\"#1d2b44\">\u003crect width=\"880\" height=\"550\" rx=\"12\" fill=\"#fff\"/>\u003cline x1=\"150\" y1=\"400\" x2=\"330\" y2=\"400\" stroke=\"#1d2b44\" stroke-width=\"7\"/>\u003cline x1=\"165\" y1=\"400\" x2=\"140\" y2=\"530\" stroke=\"#1d2b44\" stroke-width=\"5\"/>\u003cline x1=\"315\" y1=\"400\" x2=\"340\" y2=\"530\" stroke=\"#1d2b44\" stroke-width=\"5\"/>\u003crect x=\"228\" y=\"455\" width=\"24\" height=\"65\" fill=\"#c5cdd9\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003crect x=\"205\" y=\"518\" width=\"70\" height=\"12\" fill=\"#8d99ab\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003cpath d=\"M240 404 C262 430 256 452 240 452 C224 452 218 430 240 404 Z\" fill=\"#7fb3f0\" stroke=\"#0b57b0\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cpath d=\"M222 110 V262 A70 70 0 1 0 258 262 V110\" fill=\"#fff\" stroke=\"#1d2b44\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cpath d=\"M172 345 A70 70 0 0 0 308 345 Z\" fill=\"#bfe0fb\" stroke=\"#0b57b0\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cline x1=\"200\" y1=\"365\" x2=\"135\" y2=\"345\" stroke=\"#1d2b44\" stroke-width=\"2\"/>\u003ctext x=\"130\" y=\"350\" font-size=\"23\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">sea water\u003c/text>\u003cg transform=\"translate(258 165) rotate(22)\">\u003crect x=\"90\" y=\"-30\" width=\"280\" height=\"60\" rx=\"14\" fill=\"#d6ecff\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003crect x=\"112\" y=\"-62\" width=\"18\" height=\"33\" fill=\"#d6ecff\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003crect x=\"330\" y=\"29\" width=\"18\" height=\"33\" fill=\"#d6ecff\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003crect x=\"-2\" y=\"-9\" width=\"440\" height=\"18\" fill=\"#fff\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003c/g>\u003cline x1=\"415\" y1=\"91\" x2=\"396\" y2=\"145\" stroke=\"#0b57b0\" stroke-width=\"5\"/>\u003cpolygon points=\"396,145 407.9,134.3 393.4,129.2\" fill=\"#0b57b0\"/>\u003ctext x=\"433\" y=\"103\" font-size=\"25\" text-anchor=\"start\" font-weight=\"600\" fill=\"#0b57b0\">water in\u003c/text>\u003cline x1=\"546\" y1=\"357\" x2=\"527\" y2=\"411\" stroke=\"#0b57b0\" stroke-width=\"5\"/>\u003cpolygon points=\"527,411 538.9,400.3 524.4,395.2\" fill=\"#0b57b0\"/>\u003ctext x=\"529\" y=\"444\" font-size=\"25\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0b57b0\">water out\u003c/text>\u003cline x1=\"492\" y1=\"227\" x2=\"532\" y2=\"187\" stroke=\"#1d2b44\" stroke-width=\"2\"/>\u003ctext x=\"538\" y=\"187\" font-size=\"25\" text-anchor=\"start\" font-weight=\"600\" fill=\"#1d2b44\">condenser\u003c/text>\u003cpath d=\"M660 327 Q689 339 689 400\" fill=\"none\" stroke=\"#1d2b44\" stroke-width=\"20\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cpath d=\"M658 326 Q689 339 689 402\" fill=\"none\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003crect x=\"634\" y=\"490\" width=\"120\" height=\"38\" fill=\"#bfe0fb\"/>\u003cpath d=\"M634 370 V530 H754 V370\" fill=\"none\" stroke=\"#1d2b44\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003crect x=\"218\" y=\"100\" width=\"44\" height=\"24\" fill=\"#6b7280\"/>\u003cline x1=\"240\" y1=\"30\" x2=\"240\" y2=\"165\" stroke=\"#c0392b\" stroke-width=\"6\"/>\u003ccircle cx=\"240\" cy=\"167\" r=\"8\" fill=\"#c0392b\"/>\u003cline x1=\"236\" y1=\"60\" x2=\"190\" y2=\"60\" stroke=\"#1d2b44\" stroke-width=\"2\"/>\u003ctext x=\"184\" y=\"68\" font-size=\"25\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">thermometer\u003c/text>\u003cline x1=\"150\" y1=\"400\" x2=\"135\" y2=\"400\" stroke=\"#1d2b44\" stroke-width=\"2\"/>\u003ctext x=\"130\" y=\"408\" font-size=\"23\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">wire gauze\u003c/text>\u003cline x1=\"226\" y1=\"490\" x2=\"135\" y2=\"490\" stroke=\"#1d2b44\" stroke-width=\"2\"/>\u003ctext x=\"130\" y=\"485\" font-size=\"23\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">Bunsen\u003c/text>\u003ctext x=\"130\" y=\"510\" font-size=\"23\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">burner\u003c/text>\u003ctext x=\"694\" y=\"470\" font-size=\"23\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">beaker\u003c/text>\u003c/svg>","leaf":"\u003csvg viewBox=\"0 0 800 390\" role=\"img\" aria-label=\"Leaf P and Leaf Q\" font-family=\"PingFang TC, Microsoft JhengHei, sans-serif\" fill=\"#1d2b44\">\u003crect width=\"800\" height=\"390\" rx=\"12\" fill=\"#fff\"/>\u003cpath d=\"M220 40 C330 40 370 110 370 170 C370 240 310 290 220 290 C130 290 70 240 70 170 C70 110 110 40 220 40 Z\" fill=\"#cdebc4\" stroke=\"#2e6b2a\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cline x1=\"220\" y1=\"55\" x2=\"220\" y2=\"330\" stroke=\"#2e6b2a\" stroke-width=\"5\"/>\u003cline x1=\"220\" y1=\"140\" x2=\"290\" y2=\"90\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"140\" x2=\"150\" y2=\"90\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"190\" x2=\"330\" y2=\"140\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"190\" x2=\"110\" y2=\"140\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"240\" x2=\"325\" y2=\"190\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"240\" x2=\"115\" y2=\"190\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"280\" x2=\"290\" y2=\"230\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"280\" x2=\"150\" y2=\"230\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cpath d=\"M580.0 40.0 L589.2 50.4 L603.3 60.8 L606.9 71.3 L625.0 81.7 L622.7 92.1 L643.6 102.5 L635.7 112.9 L657.9 123.3 L644.9 133.8 L666.9 144.2 L649.6 154.6 L670.0 165.0 L649.6 175.4 L666.9 185.8 L644.9 196.3 L657.9 206.7 L635.7 217.1 L643.6 227.5 L622.7 237.9 L625.0 248.3 L606.9 258.8 L603.3 269.2 L589.2 279.6 L580.0 290.0 L580.0 290.0 L570.8 279.6 L556.7 269.2 L553.1 258.8 L535.0 248.3 L537.3 237.9 L516.4 227.5 L524.3 217.1 L502.1 206.7 L515.1 196.3 L493.1 185.8 L510.4 175.4 L490.0 165.0 L510.4 154.6 L493.1 144.2 L515.1 133.8 L502.1 123.3 L524.3 112.9 L516.4 102.5 L537.3 92.1 L535.0 81.7 L553.1 71.3 L556.7 60.8 L570.8 50.4 L580.0 40.0 Z\" fill=\"#cdebc4\" stroke=\"#2e6b2a\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cline x1=\"580\" y1=\"55\" x2=\"580\" y2=\"330\" stroke=\"#2e6b2a\" stroke-width=\"5\"/>\u003cline x1=\"580\" y1=\"145\" x2=\"615\" y2=\"105\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"580\" y1=\"145\" x2=\"545\" y2=\"105\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"580\" y1=\"195\" x2=\"630\" y2=\"155\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"580\" y1=\"195\" x2=\"530\" y2=\"155\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"580\" y1=\"245\" x2=\"625\" y2=\"205\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"580\" y1=\"245\" x2=\"535\" y2=\"205\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003ctext x=\"220\" y=\"372\" font-size=\"34\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#1d2b44\">Leaf P\u003c/text>\u003ctext x=\"580\" y=\"372\" font-size=\"34\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#1d2b44\">Leaf Q\u003c/text>\u003c/svg>"};
+const TOTAL = QUESTIONS.length;
+const FULL = QUESTIONS.reduce((s,q)=>s+q.marks,0);
+const LIMIT = 70*60;
+const MAXLEN = 40;
+const SECS = {A:"True or False",B:"Multiple-choice Questions",C:"Matching",D:"Key Terms Spelling — Fill in the Blanks",E:"Diagrams & Drawing Concepts",F:"Structured Questions"};
+const INSTR = {A:"Decide whether the statement is true or false.",B:"Choose the best answer.",C:"Tap a numbered item, then tap the matching lettered description.",D:"Type your answers in boxes (a) and (b). The first letter of each word is given. 1 mark for each blank.",E:"Study the diagram and answer the question.",F:"Answer every part of the question."};
+const VIEWS = ["q","list","result"];
+
+function okIdx(n,len){return Number.isInteger(n)&&n>=0&&n<len;}
+if(!TOTAL||new Set(QUESTIONS.map(q=>q.id)).size!==TOTAL)throw new Error("Invalid question bank");
+QUESTIONS.forEach(function(q){
+  let good=true;
+  if(q.kind==="single")good=okIdx(q.answer,q.options.length);
+  else if(q.kind==="order")good=q.answer.length===q.options.length&&new Set(q.answer).size===q.options.length&&q.answer.every(n=>okIdx(n,q.options.length));
+  else if(q.kind==="fill")good=q.parts.every(p=>typeof p.answer==="string"&&p.answer.length>0);
+  else good=q.parts.every(p=>okIdx(p.answer,p.options.length));
+  if(!good||(q.fig&&!FIGS[q.fig]))throw new Error("Invalid question: "+q.id);
+});
+
+let i=0, ans=Array(TOTAL).fill(null), submitted=false, rem=LIMIT, paused=false, view="q", wrongOnly=false;
+let asking=false, active=0, started=false, lastTick=Date.now(), acc=0, sinceSave=0;
+const MQ=window.matchMedia("(max-width:899px),(orientation:portrait)");
+const $=id=>document.getElementById(id);
+
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function btn(text,act,val,cls){const b=el("button",cls,text);b.type="button";b.dataset.act=act;if(val!=null)b.dataset.v=String(val);return b;}
+function letter(n){return String.fromCharCode(65+n);}
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function num(x){return String(Math.round(x*10)/10);}
+function norm(s){return String(s).trim().toLowerCase().replace(/\s+/g," ");}
+function clean(s){const v=String(s).replace(/\|/g,"").slice(0,MAXLEN);return v.trim()===""?null:v;}
+function partOk(q,j,x){if(x===null)return false;const p=q.parts[j];
+  if(q.kind==="fill"){const n=norm(x);return n===p.answer||p.alt.indexOf(n)>=0;}
+  return x===p.answer;}
+function partAns(q,j){const p=q.parts[j];return q.kind==="fill"?p.answer:p.options[p.answer];}
+function partMine(q,j,x){return q.kind==="fill"?x.trim():q.parts[j].options[x];}
+
+function isFull(k){const q=QUESTIONS[k],a=ans[k];if(a===null)return false;
+  if(q.kind==="single")return true;
+  if(q.kind==="order")return a.length===q.options.length;
+  return a.every(x=>x!==null);}
+function hits(k){const q=QUESTIONS[k],a=ans[k];if(a===null)return 0;
+  if(q.kind==="single")return a===q.answer?1:0;
+  if(q.kind==="order")return (a.length===q.answer.length&&a.every((x,j)=>x===q.answer[j]))?1:0;
+  return q.parts.filter((p,j)=>partOk(q,j,a[j])).length;}
+function units(q){return q.parts?q.parts.length:1;}
+function isRight(k){return hits(k)===units(QUESTIONS[k]);}
+function score(k){const q=QUESTIONS[k];return q.marks*hits(k)/units(q);}
+function totalScore(){return QUESTIONS.reduce((s,q,k)=>s+score(k),0);}
+
+function elhState(){
+  if(!okIdx(i,TOTAL))return;
+  const data={i:i,ans:ans.map(a=>Array.isArray(a)?a.slice():a),submitted:submitted,rem:rem,paused:paused,view:view,wrongOnly:wrongOnly};
+  if(JSON.stringify(data).length>8000){console.error("Snapshot exceeds 8000 characters");return;}
+  sinceSave=0;
+  elhReport({type:"state",data:data});
+}
+function save(){started=true;elhState();}
+
+function report(k){
+  const q=QUESTIONS[k],a=ans[k];let choice=null,picked=null,answer,text=q.prompt;
+  if(q.kind==="single"){answer=q.options[q.answer];if(a!==null){choice=a;picked=q.options[a];}}
+  else if(q.kind==="order"){const o=q.short||q.options;answer=q.answer.map(n=>o[n]).join(" → ");if(a!==null){choice=a.join("|");picked=a.map(n=>o[n]).join(" → ");}}
+  else{
+    const sh=(j,x)=>(q.short&&x===q.parts[j].answer)?q.short[j]:partMine(q,j,x);
+    answer=q.parts.map((p,j)=>q.short?q.short[j]:partAns(q,j)).join(" / ");
+    if(a!==null){choice=a.map(x=>x===null?"":(q.kind==="fill"?x.trim():x)).join("|");picked=a.map((x,j)=>x===null?"(blank)":sh(j,x)).join(" / ");}
+    if(q.kind==="fill")text=q.code+" Key terms spelling: "+q.parts.map(p=>p.label.replace(/ \(.…\)/,"")).join(" ");
+  }
+  elhReport({type:"answer",q:q.id,choice:choice,correct:a!==null&&isRight(k),text:elhText(text),picked:picked===null?null:elhText(picked),answer:elhText(answer)});
+}
+function submitExam(){
+  if(submitted)return;
+  submitted=true;asking=false;paused=false;view="result";wrongOnly=false;
+  for(let k=0;k<TOTAL;k++)report(k);
+  render(true);save();
+}
+
+function visible(){const r=[];for(let k=0;k<TOTAL;k++)if(!(submitted&&wrongOnly)||!isRight(k))r.push(k);return r;}
+function step(d){const v=visible();if(d>0){const n=v.find(k=>k>i);return n===undefined?-1:n;}const p=v.filter(k=>k<i);return p.length?p[p.length-1]:-1;}
+function firstOpen(){const q=QUESTIONS[i],a=ans[i];if(!q.parts||a===null)return 0;const j=a.indexOf(null);return j<0?0:j;}
+function go(k){if(!okIdx(k,TOTAL))return;i=k;view="q";asking=false;active=firstOpen();render(true);save();}
+
+function drawTimer(){
+  const t=$("timer"),p=$("pause");
+  if(submitted){t.textContent="Score "+num(totalScore())+" / "+FULL;t.classList.remove("low");p.hidden=true;return;}
+  p.hidden=false;t.textContent="⏱ "+fmt(rem)+(paused?" (paused)":"");t.classList.toggle("low",rem<=300);
+  p.textContent=paused?"Resume":"Pause";
+}
+function tick(){
+  const now=Date.now(),dt=now-lastTick;lastTick=now;
+  if(submitted||paused)return;
+  acc+=Math.max(0,dt);const s=Math.floor(acc/1000);if(!s)return;
+  acc-=s*1000;rem=Math.max(0,rem-s);sinceSave+=s;
+  if(rem===0){submitExam();return;}
+  drawTimer();
+  if(started&&sinceSave>=30)elhState();
+}
+function drawProgress(){
+  const q=QUESTIONS[i],done=QUESTIONS.filter((_,k)=>isFull(k)).length;
+  $("progbar").style.width=(done/TOTAL*100)+"%";
+  $("meta").textContent=view==="result"?"S1 Science | Submitted":"Q"+(i+1)+" of "+TOTAL+" | Section "+q.sec+": "+SECS[q.sec]+" | Unit "+q.unit+" | "+q.marks+(q.marks===1?" mark":" marks")+" | "+(submitted?"Submitted":done+" answered");
+  return done;
+}
+
+function render(top){
+  const q=QUESTIONS[i];
+  drawTimer();
+  $("prev").disabled=step(-1)<0;$("next").disabled=step(1)<0;
+  const done=drawProgress();
+  const typing=q.kind==="fill"&&view==="q"&&!submitted&&!asking;
+  const nav=$("nav"),ft=$("filltop"),right=$("right");
+  $("left").prepend($("bar"));$("bar").appendChild(nav);ft.replaceChildren();
+  right.classList.toggle("scroll-area",typing);
+  document.querySelector(".stage").classList.toggle("typing",typing);
+  const vis=$("visual"),ex=$("extra");
+  ex.replaceChildren();
+  if(view==="result"){
+    $("prompt").textContent="S1 Science Term 1 Mock Exam: Results";
+    vis.replaceChildren();vis.dataset.fig="";
+    const n=QUESTIONS.filter((_,k)=>isRight(k)).length;
+    ex.appendChild(el("div","score",num(totalScore())+" / "+FULL));
+    ex.appendChild(el("p","txt",n+" fully correct, "+(TOTAL-n)+" to review. Time used: "+fmt(LIMIT-rem)+"."));
+    const tb=el("table");const h=el("tr");h.append(el("th","","Section"),el("th","","Marks"));tb.appendChild(h);
+    Object.keys(SECS).forEach(function(s){let g=0,m=0;QUESTIONS.forEach((x,k)=>{if(x.sec===s){g+=score(k);m+=x.marks;}});
+      const r=el("tr");r.append(el("td","",s+". "+SECS[s]),el("td","",num(g)+" / "+m));tb.appendChild(r);});
+    ex.appendChild(tb);
+    ex.appendChild(el("p","txt","This is your score on this paper. Questions with several parts give marks for each correct part. The ordering question gives 4 marks only when all five steps are in the correct order."));
+  }else{
+    $("prompt").textContent=q.code+". "+q.prompt;
+    const f=q.fig||"";
+    if(vis.dataset.fig!==f){vis.innerHTML=f?FIGS[f]:"";vis.dataset.fig=f;}
+    if(q.kind==="fill")q.parts.forEach(p=>ex.appendChild(el("div","blank",p.label)));
+    if(q.table){const tb=el("table","data");q.table.forEach((row,r)=>{const tr=el("tr");row.forEach(c=>tr.appendChild(el(r?"td":"th","",c)));tb.appendChild(tr);});ex.appendChild(tb);}
+    if(q.key){const d=el("div","key txt");d.appendChild(el("b","","Key to Plants W to Z"));q.key.forEach(s=>d.appendChild(el("div","",s)));ex.appendChild(d);}
+    if(!submitted)ex.appendChild(el("p","txt instr",q.kind==="order"?"Tap the steps one by one in the correct order. All five must be correct to get 4 marks.":INSTR[q.sec]));
+    if(!submitted&&i===0)ex.appendChild(el("div","box txt","S1 Science Term 1 Mock Exam (a practice paper, not an actual school paper). Scope: Unit 1, Unit 2.1–2.3 and Unit 3.1–3.3. 32 questions, 70 marks, 70 minutes. You will see your score and the explanations after you submit. The paper is submitted automatically when time is up."));
+  }
+
+  const ta=$("topact");ta.replaceChildren();
+  if(view!=="q")ta.appendChild(btn("Back to Q"+(i+1),"back",null,"sm"));
+  if(view!=="list")ta.appendChild(btn("Overview","list",null,"sm"));
+  if(!submitted){if(!asking)ta.appendChild(btn("Submit Paper","ask",null,"sm warn"));}
+  else{
+    if(view!=="result")ta.appendChild(btn("Results","result",null,"sm"));
+    const w=btn((wrongOnly?"✓ ":"")+"Wrong Only","wrong",null,"sm");w.setAttribute("aria-pressed",String(wrongOnly));
+    if(QUESTIONS.every((_,k)=>isRight(k)))w.disabled=true;
+    const al=btn((wrongOnly?"":"✓ ")+"All","all",null,"sm");al.setAttribute("aria-pressed",String(!wrongOnly));
+    ta.append(w,al);
+  }
+  const ask=$("ask");ask.replaceChildren();
+  if(asking&&!submitted){
+    const d=el("div","box ask txt");const left=TOTAL-done;
+    d.appendChild(el("div","",(left?left+(left===1?" question is":" questions are")+" not finished. ":"All questions are answered. ")+"Submit your paper now? You cannot change your answers afterwards."));
+    const r=el("div","actions");r.append(btn("Yes, submit","confirm",null,"warn"),btn("Keep working","cancel"));d.appendChild(r);ask.appendChild(d);
+  }
+  const body=$("body");body.replaceChildren();
+  if(typing){drawFill(ft,q);ft.appendChild(nav);if(MQ.matches){$("topact").after($("bar"));body.appendChild(el("p","txt instr",INSTR.D));}}
+  else if(view==="list")drawList(body);
+  else if(view==="result")drawResult(body);
+  else if(submitted)drawReview(body,q);
+  else if(q.kind!=="fill")drawAnswer(body,q);
+  if(top){$("left").scrollTop=0;right.scrollTop=0;}
+}
+
+function drawFill(box,q){
+  const a=ans[i];
+  q.parts.forEach(function(p,j){
+    const row=el("div","frow"),lab=el("label","","("+"ab"[j]+")"),inp=document.createElement("input");
+    inp.id="fill"+j;lab.htmlFor=inp.id;
+    inp.setAttribute("type","text");inp.setAttribute("spellcheck","false");inp.setAttribute("autocomplete","off");
+    inp.setAttribute("autocapitalize","off");inp.setAttribute("autocorrect","off");inp.setAttribute("inputmode","text");
+    inp.setAttribute("maxlength",String(MAXLEN));inp.setAttribute("aria-label",p.label);
+    inp.dataset.fill=String(j);inp.value=(a&&a[j]!==null)?a[j]:"";
+    row.append(lab,inp);box.appendChild(row);
+  });
+}
+document.addEventListener("input",function(e){
+  const inp=e.target;if(!(inp instanceof HTMLInputElement)||inp.dataset.fill===undefined||submitted)return;
+  const q=QUESTIONS[i],j=Number(inp.dataset.fill);if(q.kind!=="fill"||!okIdx(j,q.parts.length))return;
+  if(inp.value.indexOf("|")>=0)inp.value=inp.value.replace(/\|/g,"");
+  const a=ans[i]===null?q.parts.map(()=>null):ans[i].slice();
+  a[j]=clean(inp.value);ans[i]=a.every(x=>x===null)?null:a;
+  drawProgress();save();
+});
+document.addEventListener("focusin",function(e){
+  const t=e.target;
+  if(t instanceof HTMLElement&&t.matches("input,textarea")&&!t.readOnly){
+    setTimeout(function(){t.scrollIntoView({block:"start",behavior:"smooth"});},150);
+  }
+});
+
+function drawList(body){
+  body.appendChild(el("p","txt",submitted?"✓ Fully correct    ✗ To review":"✓ Answered    … Partly answered    No mark = not answered"));
+  const v=visible();
+  Object.keys(SECS).forEach(function(s){
+    const ks=v.filter(k=>QUESTIONS[k].sec===s);if(!ks.length)return;
+    body.appendChild(el("div","txt",s+". "+SECS[s]));
+    const g=el("div","grid");
+    ks.forEach(function(k){
+      let t=QUESTIONS[k].code,c="sm";
+      if(submitted){if(isRight(k)){t+="✓";c+=" ok";}else{t+="✗";c+=" bad";}}
+      else if(isFull(k)){t+="✓";c+=" done";}else if(ans[k]!==null)t+="…";
+      if(k===i)c+=" cur";
+      g.appendChild(btn(t,"go",k,c));
+    });
+    body.appendChild(g);
+  });
+}
+function drawResult(body){
+  const wrong=[];for(let k=0;k<TOTAL;k++)if(!isRight(k))wrong.push(k);
+  const r=el("div","actions");
+  if(wrong.length)r.appendChild(btn("Review wrong answers ("+wrong.length+")","reviewWrong",null,"pri"));
+  r.appendChild(btn("Review from Q1","reviewAll"));
+  body.appendChild(r);
+  if(!wrong.length){body.appendChild(el("div","box ok txt","Full marks. Well done!"));return;}
+  body.appendChild(el("h2","","Questions to review"));
+  const g=el("div","grid");wrong.forEach(k=>g.appendChild(btn(QUESTIONS[k].code+"✗","go",k,"sm bad")));body.appendChild(g);
+}
+
+function optText(q,o,n){return (q.kind==="single"&&!q.tf)?letter(n)+". "+o:o;}
+function drawAnswer(body,q){
+  const a=ans[i];
+  if(q.kind==="single"){
+    const o=el("div","options");
+    q.options.forEach(function(t,n){const on=a===n;const b=btn((on?"✓ ":"")+optText(q,t,n),"pick",n);b.setAttribute("aria-pressed",String(on));o.appendChild(b);});
+    body.appendChild(o);
+  }else if(q.kind==="match"){
+    const L=el("div","options"),R=el("div","options");
+    q.parts.forEach(function(p,j){const v=a===null?null:a[j];
+      const b=btn((active===j?"▶ ":"")+(j+1)+". "+p.label+(v===null?"":" → "+letter(v)),"sel",j,v===null?"":"done");b.setAttribute("aria-pressed",String(active===j));L.appendChild(b);});
+    q.parts[0].options.forEach(function(t,n){const who=a===null?-1:a.indexOf(n);
+      const b=btn(letter(n)+". "+t+(who<0?"":" [item "+(who+1)+"]"),"set",active+":"+n,who<0?"":"done");b.setAttribute("aria-pressed",String(who===active));R.appendChild(b);});
+    $("extra").appendChild(L);body.appendChild(el("div","txt","Choose the match for item "+(active+1)+": "+q.parts[active].label));body.appendChild(R);
+  }else if(q.kind==="multi"){
+    q.parts.forEach(function(p,j){const v=a===null?null:a[j];const d=el("div","part");d.appendChild(el("div","lab",p.label));
+      const o=el("div","options"+(p.options.every(t=>t.length<=1)?" short":p.options.every(t=>t.length<=11)?" two":""));
+      p.options.forEach(function(t,n){const on=v===n;const b=btn((on?"✓ ":"")+t,"set",j+":"+n);b.setAttribute("aria-pressed",String(on));o.appendChild(b);});
+      d.appendChild(o);body.appendChild(d);});
+  }else if(q.kind==="order"){
+    const seq=a||[];
+    const r=el("div","actions");const u=btn("Undo","undo",null,"sm"),c=btn("Reset","clear",null,"sm");u.disabled=c.disabled=!seq.length;r.append(u,c);body.appendChild(r);
+    body.appendChild(el("div","txt",seq.length<q.options.length?"Tap step "+(seq.length+1)+":":"All five steps are in place."));
+    const o=el("div","options");
+    q.options.forEach(function(t,n){const at=seq.indexOf(n);const b=btn((at<0?"":"Step "+(at+1)+": ")+t,"ord",n);b.setAttribute("aria-pressed",String(at>=0));o.appendChild(b);});
+    body.appendChild(o);
+    return;
+  }
+  if(a!==null){const r=el("div","actions");r.appendChild(btn("Clear answer","clear",null,"sm"));body.appendChild(r);}
+}
+
+function drawReview(body,q){
+  const a=ans[i],ok=isRight(i);
+  body.appendChild(el("div","box txt "+(ok?"ok":"bad"),(ok?"✓ Correct":a===null?"✗ Not answered":"✗ To review")+" — "+num(score(i))+" / "+q.marks));
+  const row=function(label,mine,right,good){const d=el("div","row feedback");
+    if(label)d.appendChild(el("b","",label));
+    d.appendChild(el("div",good?"good":"wrong",(good?"✓ ":"✗ ")+"Your answer: "+mine));
+    if(!good||q.kind==="fill")d.appendChild(el("div","good","Correct answer: "+right));body.appendChild(d);};
+  if(q.kind==="single")row("",a===null?"(not answered)":optText(q,q.options[a],a),optText(q,q.options[q.answer],q.answer),ok);
+  else if(q.kind==="order")row("",a===null?"(not answered)":a.map((n,j)=>(j+1)+") "+q.options[n]).join(" "),q.answer.map((n,j)=>(j+1)+") "+q.options[n]).join(" "),ok);
+  else q.parts.forEach((p,j)=>{const x=a===null?null:a[j];row(q.kind==="fill"?p.label.slice(0,3):p.label,x===null?"(not answered)":partMine(q,j,x),partAns(q,j),partOk(q,j,x));});
+  const e=el("div","box feedback");e.appendChild(el("b","","Explanation: "));e.appendChild(document.createTextNode(q.explain));body.appendChild(e);
+}
+
+document.addEventListener("click",function(e){
+  if(!(e.target instanceof Element))return;
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  const act=b.dataset.act,v=b.dataset.v,q=QUESTIONS[i];
+  if(act==="prev"||act==="next"){go(step(act==="next"?1:-1));return;}
+  if(act==="go"){go(Number(v));return;}
+  if(act==="list"||act==="back"){view=act==="list"?"list":"q";asking=false;render(true);save();return;}
+  if(submitted){
+    if(act==="result"){view="result";render(true);save();}
+    else if(act==="reviewWrong"||act==="reviewAll"){wrongOnly=act==="reviewWrong";go(visible()[0]);}
+    else if(act==="wrong"||act==="all"){wrongOnly=act==="wrong";if(wrongOnly&&isRight(i))i=visible()[0];if(view==="result"){go(visible()[0]);return;}render(true);save();}
+    return;
+  }
+  if(act==="pause"){paused=!paused;lastTick=Date.now();drawTimer();save();return;}
+  if(act==="ask"){asking=true;render();$("right").scrollTop=0;return;}
+  if(act==="cancel"){asking=false;render();return;}
+  if(act==="confirm"){if(asking)submitExam();return;}
+  if(act==="pick"&&q.kind==="single"){const n=Number(v);if(!okIdx(n,q.options.length))return;ans[i]=n;}
+  else if(act==="sel"&&q.kind==="match"){active=Number(v);render();return;}
+  else if(act==="set"&&(q.kind==="match"||q.kind==="multi")){const [j,n]=v.split(":").map(Number);
+    if(!okIdx(j,q.parts.length)||!okIdx(n,q.parts[j].options.length))return;
+    const a=ans[i]===null?q.parts.map(()=>null):ans[i].slice();
+    if(q.kind==="match"){const o=a.indexOf(n);if(o>=0)a[o]=null;}
+    a[j]=n;ans[i]=a;
+    if(q.kind==="match"){const nx=a.indexOf(null);if(nx>=0)active=nx;}}
+  else if(act==="ord"&&q.kind==="order"){const n=Number(v),s=ans[i]===null?[]:ans[i].slice();
+    if(!okIdx(n,q.options.length)||s.indexOf(n)>=0)return;s.push(n);ans[i]=s;}
+  else if(act==="undo"&&q.kind==="order"&&ans[i]){const s=ans[i].slice(0,-1);ans[i]=s.length?s:null;}
+  else if(act==="clear"){ans[i]=null;active=0;}
+  else return;
+  render();save();
+});
+
+function validAns(q,a){
+  if(a===null)return true;
+  if(q.kind==="single")return okIdx(a,q.options.length);
+  if(!Array.isArray(a))return false;
+  if(q.kind==="order"){if(a.length<1||a.length>q.options.length||new Set(a).size!==a.length)return false;
+    for(let j=0;j<a.length;j++)if(!okIdx(a[j],q.options.length))return false;return true;}
+  if(a.length!==q.parts.length)return false;
+  const seen=new Set();let n=0;
+  for(let j=0;j<a.length;j++){const x=a[j];if(x===null)continue;n++;
+    if(q.kind==="fill"){if(typeof x!=="string"||clean(x)!==x)return false;continue;}
+    if(!okIdx(x,q.parts[j].options.length))return false;
+    if(q.kind==="match"&&seen.has(x))return false;seen.add(x);}
+  return n>0;
+}
+function validSnap(d){
+  if(!d||typeof d!=="object"||Array.isArray(d))return false;
+  if(!okIdx(d.i,TOTAL)||!Array.isArray(d.ans)||d.ans.length!==TOTAL)return false;
+  if(typeof d.submitted!=="boolean"||typeof d.paused!=="boolean"||typeof d.wrongOnly!=="boolean")return false;
+  if(!Number.isInteger(d.rem)||d.rem<0||d.rem>LIMIT)return false;
+  if(VIEWS.indexOf(d.view)<0)return false;
+  if(!d.submitted&&(d.rem===0||d.view==="result"||d.wrongOnly))return false;
+  for(let k=0;k<TOTAL;k++)if(!validAns(QUESTIONS[k],d.ans[k]))return false;
+  return true;
+}
+window.addEventListener("message",function(e){
+  try{
+    const m=e.data;
+    if(window.parent===window||e.source!==window.parent||e.origin!==location.origin||!m||m.elh!==1||m.type!=="restore")return;
+    if(submitted)return;
+    const d=m.data;if(!validSnap(d))return;
+    i=d.i;ans=d.ans.map(a=>Array.isArray(a)?a.slice():a);submitted=d.submitted;rem=d.rem;paused=d.paused;view=d.view;
+    wrongOnly=d.wrongOnly&&QUESTIONS.some((_,k)=>!isRight(k));
+    asking=false;acc=0;sinceSave=0;lastTick=Date.now();started=true;active=firstOpen();
+    render(true);
+  }catch(err){}
+});
+
+MQ.addEventListener("change",()=>render());
+render(true);
+setInterval(tick,250);
+elhReport({type:"init",total:TOTAL});
+
+</script>
+</body>
+</html>
