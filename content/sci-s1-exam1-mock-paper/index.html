@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中一科學上學期考試模擬卷</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#f3f6fb;color:#17243d;touch-action:manipulation}
+.stage{height:100%;display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);min-height:0}
+.pane{min-width:0;min-height:0;overflow-x:hidden;overflow-y:auto;padding:1.6vmin 2.2vmin}
+.pane+.pane{border-left:2px solid #d0d7e7;background:#fff}
+h1{font-size:clamp(1.25rem,3.6vmin,7rem);line-height:1.35;margin:1vmin 0 1.4vmin;overflow-wrap:anywhere}
+h2{font-size:clamp(1.2rem,3.4vmin,6.5rem);margin:.6vmin 0 1vmin;line-height:1.3}
+.meta,.feedback,.txt{font-size:clamp(1rem,2.6vmin,5rem);line-height:1.45;overflow-wrap:anywhere}
+.meta{color:#3d4f6e}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:1vmin}
+.timer{font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(1.1rem,3.2vmin,6rem);color:#0f4c81}
+.timer.low{color:#b3261e}
+.prog{height:max(6px,1vmin);background:#d9e1ee;border-radius:1vmin;overflow:hidden;margin:1vmin 0}
+.prog>div{height:100%;background:#1f7a5a}
+button{font:inherit;min-height:max(3rem,7vmin);min-width:max(3rem,7vmin);font-size:clamp(1rem,3vmin,6rem);line-height:1.3;padding:.6vmin 1.4vmin;border:2px solid #536788;border-radius:1.2vmin;background:#fff;color:inherit;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation;cursor:pointer}
+button.sm{font-size:clamp(1rem,2.6vmin,5rem)}
+button:focus-visible{outline:4px solid #ad5400;outline-offset:3px}
+button[aria-pressed="true"]{border:4px solid #1b579f;background:#dceaff;font-weight:700}
+button:disabled{opacity:.45}
+button.pri{background:#0f5c8c;border-color:#0f5c8c;color:#fff;font-weight:700}
+button.warn{background:#b3261e;border-color:#b3261e;color:#fff;font-weight:700}
+.options{display:grid;gap:1.1vmin;margin:1vmin 0}
+.options button{text-align:left}
+.options.short{grid-template-columns:repeat(auto-fit,minmax(max(4rem,9vmin),1fr))}
+.options.short button{text-align:center}
+.options.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#visual[data-fig=leaf] svg{max-height:30vh}
+.actions{display:flex;flex-wrap:wrap;gap:1vmin;margin:1vmin 0}
+.part{border:2px solid #d0d7e7;border-radius:1.2vmin;padding:1vmin 1.3vmin;margin:1.2vmin 0}
+.part .lab{font-size:clamp(1rem,2.8vmin,5.4rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.1vmin;margin:1vmin 0}
+.mgrid .options{margin:0;align-content:start}
+.mgrid button{font-size:clamp(1rem,2.6vmin,5rem);padding:.6vmin 1vmin}
+button.done{border-color:#1f7a5a;background:#e6f4ee}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(3.4rem,8.5vmin),1fr));gap:1vmin;margin:.8vmin 0 1.6vmin}
+.grid button{padding:.3vmin}
+button.cur{outline:4px solid #e08a00;outline-offset:1px}
+button.ok{background:#dff3e7;border-color:#1f7a5a}
+button.bad{background:#fbe4e2;border-color:#b3261e}
+#visual svg{display:block;width:100%;height:auto;max-height:62vh;border:2px solid #d0d7e7;border-radius:1.2vmin}
+.key{background:#fff;border:2px solid #d0d7e7;border-radius:1.2vmin;padding:1vmin 1.5vmin;margin-top:1.2vmin}
+.box{border-radius:1.2vmin;padding:1.2vmin 1.6vmin;margin:1vmin 0;background:#eef3fa}
+.box.ok{background:#dff3e7;border-left:8px solid #1f7a5a}
+.box.bad{background:#fbe4e2;border-left:8px solid #b3261e}
+.box.ask{background:#fff4dc;border:3px solid #c27a00}
+.score{font-size:clamp(2rem,7vmin,12rem);font-weight:800;color:#0f4c81;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:clamp(1rem,2.6vmin,5rem)}
+td,th{border-bottom:2px solid #d0d7e7;padding:.8vmin .6vmin;text-align:left}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+.row{padding:.8vmin 0;border-bottom:2px solid #e3e8f1}
+.good{color:#146c43;font-weight:700}.wrong{color:#b3261e;font-weight:700}
+[hidden]{display:none!important}
+@media(max-width:899px),(orientation:portrait){
+.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,45fr) minmax(0,55fr)}
+.pane+.pane{border-left:0;border-top:2px solid #d0d7e7}
+#visual svg{max-height:none}
+#visual[data-fig=leaf] svg{max-height:30vh}
+}
+@media(max-width:560px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="stage">
+<section class="pane" id="left" aria-label="題目">
+<div class="bar">
+<span class="timer" id="timer" role="timer"></span>
+<button type="button" class="sm" id="pause" data-act="pause">暫停</button>
+<button type="button" class="sm" id="prev" data-act="prev">◀ 上一題</button>
+<button type="button" class="sm pri" id="next" data-act="next">下一題 ▶</button>
+</div>
+<div class="prog" aria-hidden="true"><div id="progbar"></div></div>
+<div class="meta" id="meta"></div>
+<div id="qarea">
+<h1 id="prompt"></h1>
+<div id="visual"></div>
+<div id="extra"></div>
+</div>
+</section>
+<section class="pane" id="right" aria-label="作答">
+<div class="actions" id="topact"></div>
+<div id="ask"></div>
+<div id="body" aria-live="polite"></div>
+</section>
+</main>
+<script>
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+
+const QUESTIONS = [{"id":"sci-s1-mock-a01","sec":"A","unit":"1.1","marks":1,"kind":"single","tf":true,"prompt":"科學知識一經確立，便永遠不會改變，也不會被新證據（evidence）推翻。","options":["正確（True）","錯誤（False）"],"answer":1,"explain":"這是科學的局限（limitation of science）之一：科學知識會隨新證據而改變，甚至被推翻。"},{"id":"sci-s1-mock-a02","sec":"A","unit":"1.3","marks":1,"kind":"single","tf":true,"prompt":"在實驗室（laboratory）發生火警時，應立即通知老師，不應自行嘗試撲滅。","options":["正確（True）","錯誤（False）"],"answer":0,"explain":"遇到火警要先通知老師，由老師處理。"},{"id":"sci-s1-mock-a03","sec":"A","unit":"2.1","marks":1,"kind":"single","tf":true,"prompt":"水只有在達到沸點時，才會蒸發（evaporation）。","options":["正確（True）","錯誤（False）"],"answer":1,"explain":"蒸發在任何溫度下都可以發生；只有沸騰（boiling）才在固定的沸點發生。"},{"id":"sci-s1-mock-a04","sec":"A","unit":"2.2","marks":1,"kind":"single","tf":true,"prompt":"在其他條件相同下，把方糖磨成糖粉，可以加快糖在水中的溶解速率（rate of dissolving）。","options":["正確（True）","錯誤（False）"],"answer":0,"explain":"糖粉的表面積（surface area）較大，所以溶質溶解得較快。"},{"id":"sci-s1-mock-a05","sec":"A","unit":"3.2","marks":1,"kind":"single","tf":true,"prompt":"龜既能在水中生活，也能在陸上生活，所以龜屬於兩棲類（amphibians）。","options":["正確（True）","錯誤（False）"],"answer":1,"explain":"分類要看主要特徵（key features）。龜的身體有鱗片和硬殼，屬於爬行類（reptiles）。"},{"id":"sci-s1-mock-a06","sec":"A","unit":"3.3","marks":1,"kind":"single","tf":true,"prompt":"駱駝寬大的腳掌可防止牠陷入沙中，這是對沙漠生境的適應（adaptation）。","options":["正確（True）","錯誤（False）"],"answer":0,"explain":"生物有特別的身體特徵，幫助牠們在生境（habitat）中生存，這稱為適應。"},{"id":"sci-s1-mock-b01","sec":"B","unit":"1.1","marks":2,"kind":"single","prompt":"以下哪一項是不可再生資源（non-renewable resource）？","options":["水","空氣","金屬礦石（metal ores）","植物"],"answer":2,"explain":"金屬礦石和化石燃料（fossil fuels）不能在短時間內補充，供應有限。水、空氣和植物是可再生資源（renewable resources）。"},{"id":"sci-s1-mock-b02","sec":"B","unit":"1.2","marks":2,"kind":"single","prompt":"在科學探究（scientific investigation）中，對問題提出一個可以驗證的可能解釋，這稱為甚麼？","options":["假說（hypothesis）","結論（conclusion）","控制變項（control variable）","證據（evidence）"],"answer":0,"explain":"假說是對問題的可能答案，必須可以用實驗驗證。結論是分析結果後才作出的。"},{"id":"sci-s1-mock-b03","sec":"B","unit":"1.3","marks":2,"kind":"single","prompt":"以下哪一項不是火三角（fire triangle）的條件？","options":["燃料（fuel）","氧氣（oxygen）","高溫（high temperature）","二氧化碳（carbon dioxide）"],"answer":3,"explain":"燃燒需要燃料、氧氣和高溫三個條件，移去其中一項，火便會熄滅。"},{"id":"sci-s1-mock-b04","sec":"B","unit":"1.5","marks":2,"kind":"single","prompt":"小明把一塊小石放進盛有 40 cm³ 水的量筒（measuring cylinder），小石完全浸沒後讀數是 52 cm³。小石的體積（volume）是多少？","options":["92 cm³","12 cm³","52 cm³","1.2 cm³"],"answer":1,"explain":"用排水法：體積 = 52 − 40 = 12 cm³。1 cm³ = 1 mL。"},{"id":"sci-s1-mock-b05","sec":"B","unit":"2.1","marks":2,"kind":"single","prompt":"在水循環（water cycle）中，高空的水蒸氣（water vapour）冷卻後形成雲。這是哪個過程？","options":["凝結（condensation）","蒸發（evaporation）","熔化（melting）","沸騰（boiling）"],"answer":0,"explain":"太陽的能量令水蒸發成水蒸氣；水蒸氣上升冷卻後凝結成小水滴，形成雲。"},{"id":"sci-s1-mock-b06","sec":"B","unit":"2.2","marks":2,"kind":"single","prompt":"把食鹽溶於水中，得到鹽水。在這個例子中，水是甚麼？","options":["溶質（solute）","溶液（solution）","溶劑（solvent）","殘留物（residue）"],"answer":2,"explain":"溶質溶於溶劑，形成溶液。這裏食鹽是溶質，水是溶劑，鹽水是溶液。"},{"id":"sci-s1-mock-b07","sec":"B","unit":"2.3","marks":2,"kind":"single","prompt":"在沉澱法（sedimentation）中加入明礬（alum），有甚麼作用？","options":["把不可溶性雜質溶解","令雜質黏在一起，較快沉到底部","殺死所有微生物","把可溶性雜質除去"],"answer":1,"explain":"明礬令細小的雜質黏結成較大的顆粒，較快沉到容器底部，形成沉澱物（sediment）。"},{"id":"sci-s1-mock-b08","sec":"B","unit":"3.1","marks":2,"kind":"single","prompt":"一部機械狗會走動，也能對聲音作出反應。為甚麼它不是生物（living thing）？","options":["它不會移動","它不需要能量","它由電力推動，所以一定不是動物","它不會生長（growth），也不能生殖（reproduction）"],"answer":3,"explain":"非生物也可能有部分類似生命功能的表現。機械狗不會生長，也不能生殖，所以不是生物。"},{"id":"sci-s1-mock-b09","sec":"B","unit":"3.2","marks":2,"kind":"single","prompt":"以下哪一組分類全部正確？","options":["鯨：魚類；企鵝：鳥類","鯨：哺乳類；企鵝：鳥類","鯨：哺乳類；企鵝：哺乳類","鯨：魚類；企鵝：兩棲類"],"answer":1,"explain":"鯨（whale）用肺呼吸並餵哺幼鯨，是哺乳類（mammals）。企鵝（penguin）有羽毛和喙，雖然不會飛，仍是鳥類（birds）。"},{"id":"sci-s1-mock-b10","sec":"B","unit":"3.2","marks":2,"kind":"single","prompt":"蕨（fern）和松（pine）有甚麼相同之處？","options":["兩者都產生種子（seeds）","兩者都會開花","兩者都是維管植物（vascular plants）","兩者都是非維管植物（non-vascular plants）"],"answer":2,"explain":"蕨和松都有維管組織（vascular tissues）。蕨是無種子植物（seedless plant），以孢子繁殖；松是不開花的種子植物（non-flowering seed plant），以球果內的種子繁殖。"},{"id":"sci-s1-mock-c01","sec":"C","unit":"1.4","marks":4,"kind":"match","prompt":"把實驗室儀器（laboratory apparatus）與其用途配對。","parts":[{"label":"刮勺（spatula）","options":["承托鐵絲網（wire gauze）","夾取熱的物體","轉移少量液體","轉移少量粉末"],"answer":3},{"label":"滴管（dropper）","options":["承托鐵絲網（wire gauze）","夾取熱的物體","轉移少量液體","轉移少量粉末"],"answer":2},{"label":"三腳架（tripod）","options":["承托鐵絲網（wire gauze）","夾取熱的物體","轉移少量液體","轉移少量粉末"],"answer":0},{"label":"鉗（tongs）","options":["承托鐵絲網（wire gauze）","夾取熱的物體","轉移少量液體","轉移少量粉末"],"answer":1}],"explain":"刮勺用來轉移少量粉末，攪拌液體通常用玻璃棒（glass rod）。滴管轉移少量液體；三腳架承托鐵絲網；鉗用來夾取熱的物體。"},{"id":"sci-s1-mock-c02","sec":"C","unit":"2.3","marks":4,"kind":"match","prompt":"把淨水（water purification）的方法或概念與其描述配對。","parts":[{"label":"沉澱法（sedimentation）","options":["冷卻蒸汽，使它凝結成水","較重的不可溶性雜質沉到容器底部","可除去可溶性、不可溶性雜質和微生物","用濾紙隔去不可溶性雜質"],"answer":1},{"label":"過濾法（filtration）","options":["冷卻蒸汽，使它凝結成水","較重的不可溶性雜質沉到容器底部","可除去可溶性、不可溶性雜質和微生物","用濾紙隔去不可溶性雜質"],"answer":3},{"label":"蒸餾法（distillation）","options":["冷卻蒸汽，使它凝結成水","較重的不可溶性雜質沉到容器底部","可除去可溶性、不可溶性雜質和微生物","用濾紙隔去不可溶性雜質"],"answer":2},{"label":"冷凝管（condenser）","options":["冷卻蒸汽，使它凝結成水","較重的不可溶性雜質沉到容器底部","可除去可溶性、不可溶性雜質和微生物","用濾紙隔去不可溶性雜質"],"answer":0}],"explain":"沉澱法和過濾法都不能除去可溶性雜質（soluble impurities）。蒸餾法經沸騰和凝結得到蒸餾水（distilled water），三類雜質都能除去。"},{"id":"sci-s1-mock-c03","sec":"C","unit":"3.2–3.3","marks":4,"kind":"match","prompt":"把動物與其脊椎動物（vertebrates）類別及生境（habitat）配對。","parts":[{"label":"駱駝","options":["魚類（fish）；海洋（ocean）","鳥類（birds）；濕地（wetland）","哺乳類（mammals）；沙漠（desert）","兩棲類（amphibians）；淡水池塘（freshwater pond）"],"answer":2},{"label":"小丑魚","options":["魚類（fish）；海洋（ocean）","鳥類（birds）；濕地（wetland）","哺乳類（mammals）；沙漠（desert）","兩棲類（amphibians）；淡水池塘（freshwater pond）"],"answer":0},{"label":"青蛙","options":["魚類（fish）；海洋（ocean）","鳥類（birds）；濕地（wetland）","哺乳類（mammals）；沙漠（desert）","兩棲類（amphibians）；淡水池塘（freshwater pond）"],"answer":3},{"label":"白鷺","options":["魚類（fish）；海洋（ocean）","鳥類（birds）；濕地（wetland）","哺乳類（mammals）；沙漠（desert）","兩棲類（amphibians）；淡水池塘（freshwater pond）"],"answer":1}],"explain":"駱駝有毛並餵哺幼獸，是哺乳類；小丑魚用鰓呼吸，是魚類；青蛙皮膚濕潤，是兩棲類；白鷺有羽毛，是鳥類。"},{"id":"sci-s1-mock-d01","sec":"D","unit":"1.5","marks":2,"kind":"single","prompt":"下圖是量筒（measuring cylinder）的一部分，每小格代表 1 cm³。水的體積是多少？","options":["35 cm³","36 cm³","38 cm³","40 cm³"],"answer":1,"explain":"讀數時眼睛要與液面同高，並讀取彎液面（meniscus）的底部。底部在 30 以上第 6 小格，即 36 cm³；不要讀邊緣的 38 cm³。","fig":"cyl"},{"id":"sci-s1-mock-d02","sec":"D","unit":"1.6","marks":2,"kind":"multi","prompt":"下圖是本生燈（Bunsen burner）。選出各部分對應的字母。","parts":[{"label":"(a) 調節環（collar）：控制氣孔的大小","options":["A","B","C","D","E"],"answer":1},{"label":"(b) 橡膠管（rubber tubing）：連接煤氣掣","options":["A","B","C","D","E"],"answer":3},{"label":"(c) 燈管（chimney）：把空氣和煤氣引向火焰","options":["A","B","C","D","E"],"answer":0},{"label":"(d) 燈座（base）：使燈管保持直立","options":["A","B","C","D","E"],"answer":4}],"explain":"A 是燈管，B 是調節環，C 是氣孔（air hole，讓空氣進入），D 是橡膠管，E 是燈座。","fig":"bunsen"},{"id":"sci-s1-mock-d03","sec":"D","unit":"1.4","marks":2,"kind":"single","prompt":"下圖是一位同學用削尖的 HB 鉛筆和間尺畫的縱切面圖（vertical section diagram），比例恰當，大小也足夠。這幅圖有甚麼錯誤？","options":["圖中沒有任何標示","直線畫得彎彎曲曲","燒杯比三腳架大很多倍","圖中塗上了陰影"],"answer":3,"explain":"縱切面圖不應塗陰影。正確做法：用削尖的 HB 鉛筆、用間尺畫直線、保持比例、圖要夠大，並標示每件儀器。","fig":"vsec"},{"id":"sci-s1-mock-d04","sec":"D","unit":"2.2","marks":2,"kind":"multi","prompt":"下圖顯示物質 P 和 Q 在不同溫度下的溶解度（solubility）。把 90 g 物質 P 加入 60 °C、100 cm³ 的水中，充分攪拌。","parts":[{"label":"(a) 60 °C 時，P 最多可溶解多少？","options":["40 g","30 g","60 g","90 g"],"answer":2},{"label":"(b) 有多少 P 仍未溶解？","options":["30 g","50 g","60 g","0 g"],"answer":0}],"explain":"60 °C 時 P 的曲線在 60 g（Q 在 40 g）。未溶解的質量 = 90 − 60 = 30 g。攪拌只會加快溶解速率，不會增加溶解度。","fig":"sol"},{"id":"sci-s1-mock-d05","sec":"D","unit":"2.3","marks":2,"kind":"single","prompt":"下圖的蒸餾（distillation）裝置有一處錯誤。哪一項正確指出錯誤位置及改正方法？","options":["W 處：溫度計球部應浸在海水中","X 處：應拿走鐵絲網（wire gauze）","Y 處：冷卻水應由下方流入、上方流出","Z 處：燒杯應放在冷凝管上方"],"answer":2,"explain":"冷凝管（condenser）的冷卻水要「下入上出」，外管才能注滿冷水，有效冷卻蒸汽。圖中水流方向相反。","fig":"dist"},{"id":"sci-s1-mock-e01","sec":"E","unit":"1.2","marks":2,"kind":"multi","prompt":"公平測試（fair test）：小欣把相同質量的同款砂糖分別放進 20 °C、40 °C 和 60 °C 的 100 cm³ 水中，都不攪拌，記錄糖完全溶解所需的時間。","parts":[{"label":"(a) 獨立變項（independent variable）","options":["水的溫度","糖完全溶解所需的時間","糖的質量"],"answer":0},{"label":"(b) 因變項（dependent variable）","options":["水的溫度","糖完全溶解所需的時間","糖的質量"],"answer":1},{"label":"(c) 控制變項（control variable）","options":["水的溫度","糖完全溶解所需的時間","糖的質量"],"answer":2},{"label":"(d) 若她在 60 °C 的杯中多加了 50 cm³ 水，這個測試會怎樣？","options":["仍然公平，因為水溫不同","不再公平，因為改變了多於一個變項","更公平，因為熱水較多"],"answer":1}],"explain":"獨立變項是刻意改變的因素；因變項是量度的結果；控制變項要保持不變。公平測試每次只改變一個變項。"},{"id":"sci-s1-mock-e02","sec":"E","unit":"1.6","marks":2,"kind":"order","prompt":"按正確次序依次點選點燃本生燈（Bunsen burner）的步驟。","options":["按下點火器，並慢慢打開煤氣掣","慢慢打開氣孔（air hole）","把本生燈放在隔熱墊（heat-proof mat）上","把點火器放在燈管（chimney）頂的上方","轉動調節環（collar），關閉氣孔"],"answer":[2,4,3,0,1],"explain":"點火前要先關閉氣孔。點着後慢慢打開氣孔，便得到溫度較高、藍色而形狀規則的無光焰（non-luminous flame），一般用來加熱。若發生回擊（strike back，綠色火焰和嘶嘶聲），要立即關閉煤氣掣並通知老師。"},{"id":"sci-s1-mock-e03","sec":"E","unit":"2.1","marks":2,"kind":"multi","prompt":"水的狀態變化（change in states of water）：選出過程名稱及能量的變化。","parts":[{"label":"(a) 冰塊放在室溫下變成水，這過程是","options":["熔化（melting）","凝固（freezing）","凝結（condensation）","沸騰（boiling）"],"answer":0},{"label":"(b) 在 (a) 的過程中，冰會","options":["吸收能量（absorb energy）","釋放能量（release energy）"],"answer":0},{"label":"(c) 冰凍飲品杯外壁出現水珠，這過程是","options":["熔化（melting）","凝固（freezing）","凝結（condensation）","沸騰（boiling）"],"answer":2},{"label":"(d) 在 (c) 的過程中，水蒸氣會","options":["吸收能量（absorb energy）","釋放能量（release energy）"],"answer":1}],"explain":"熔化、蒸發和沸騰會吸收能量；凝固和凝結會釋放能量。杯外的水珠是空氣中的水蒸氣遇冷凝結而成。"},{"id":"sci-s1-mock-e04","sec":"E","unit":"2.3","marks":2,"kind":"multi","prompt":"小傑用過濾法（filtration）處理含有泥沙和已溶解食鹽的水。","parts":[{"label":"(a) 把水倒進漏斗時，應怎樣做？","options":["從高處快速倒進漏斗","讓水沿玻璃棒（glass rod）流入漏斗","先在濾紙底部刺一個小孔"],"answer":1},{"label":"(b) 留在濾紙上的泥沙稱為","options":["殘留物（residue）","濾液（filtrate）","蒸餾水（distilled water）"],"answer":0},{"label":"(c) 穿過濾紙、收集到的液體稱為","options":["殘留物（residue）","濾液（filtrate）","蒸餾水（distilled water）"],"answer":1},{"label":"(d) 食鹽最後在哪裏？","options":["留在濾紙上","被濾紙分解了","在穿過濾紙的液體中"],"answer":2}],"explain":"用玻璃棒引流可避免液體濺出。不可溶性的泥沙太大，不能穿過濾紙的小孔，成為殘留物；可溶的食鹽隨水穿過，留在濾液中。"},{"id":"sci-s1-mock-e05","sec":"E","unit":"3.2","marks":2,"kind":"multi","prompt":"觀察兩片葉，利用以下分類檢索表（key）辨認它們屬於哪種植物。","parts":[{"label":"(a) 葉 P 屬於","options":["植物甲","植物乙","植物丙","植物丁"],"answer":2},{"label":"(b) 葉 Q 屬於","options":["植物甲","植物乙","植物丙","植物丁"],"answer":1}],"explain":"葉 P：邊緣平滑 → 葉脈分枝 → 植物丙。葉 Q：邊緣有鋸齒 → 葉形細長 → 植物乙。使用檢索表時要由第 1 步開始，逐步按特徵選擇。","fig":"leaf","key":["1a　葉的邊緣平滑（smooth edge）→ 到第 2 步","1b　葉的邊緣有鋸齒（toothed edge）→ 到第 3 步","2a　平行脈（parallel veins）→ 植物甲","2b　分枝的葉脈（branched veins）→ 植物丙","3a　葉形細長 → 植物乙","3b　葉形闊圓 → 植物丁"]},{"id":"sci-s1-mock-e06","sec":"E","unit":"3.1、3.3","marks":2,"kind":"multi","prompt":"適應（adaptation）與生命功能（vital functions）：為每一項選出答案。","parts":[{"label":"(a) 北極熊皮下有厚厚的脂肪層，作用是","options":["方便在沙上行走","減少水分散失","在寒冷天氣中保暖"],"answer":2},{"label":"(b) 白鷺（egret）有長長的腳，作用是","options":["方便在濕地的淺水中行走","在寒冷天氣中保暖","減少水分散失"],"answer":0},{"label":"(c) 小狗聽到巨響，立即躲起來。這顯示","options":["感應性（sensitivity）","排泄（excretion）","營養（nutrition）","生殖（reproduction）"],"answer":0},{"label":"(d) 人體排出尿液，除去體內廢物。這顯示","options":["感應性（sensitivity）","排泄（excretion）","營養（nutrition）","生殖（reproduction）"],"answer":1}],"explain":"厚脂肪層幫助北極熊適應極地；長腳幫助白鷺適應濕地。對刺激作出反應是感應性；排出體內廢物是排泄。七大生命功能還有運動（movement）、生長（growth）和呼吸作用（respiration）。"}];
+const FIGS = {"cyl":"\u003csvg viewBox=\"0 0 800 520\" role=\"img\" aria-label=\"量筒刻度與彎液面\" font-family=\"PingFang TC, Microsoft JhengHei, sans-serif\" fill=\"#1d2b44\">\u003crect width=\"800\" height=\"520\" rx=\"12\" fill=\"#fff\"/>\u003cpath d=\"M300 310 Q430 390 560 310 V500 H300 Z\" fill=\"#bfe0fb\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cline x1=\"300\" y1=\"470\" x2=\"560\" y2=\"470\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"470\" x2=\"390\" y2=\"470\" stroke=\"#1d2b44\" stroke-width=\"4\"/>\u003ctext x=\"282\" y=\"481\" font-size=\"32\" text-anchor=\"end\" font-weight=\"700\" fill=\"#1d2b44\">30\u003c/text>\u003cline x1=\"300\" y1=\"450\" x2=\"560\" y2=\"450\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"450\" x2=\"342\" y2=\"450\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"430\" x2=\"560\" y2=\"430\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"430\" x2=\"342\" y2=\"430\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"410\" x2=\"560\" y2=\"410\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"410\" x2=\"342\" y2=\"410\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"390\" x2=\"560\" y2=\"390\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"390\" x2=\"342\" y2=\"390\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"370\" x2=\"560\" y2=\"370\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"370\" x2=\"365\" y2=\"370\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"350\" x2=\"560\" y2=\"350\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"350\" x2=\"342\" y2=\"350\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"330\" x2=\"560\" y2=\"330\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"330\" x2=\"342\" y2=\"330\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"310\" x2=\"560\" y2=\"310\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"310\" x2=\"342\" y2=\"310\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"290\" x2=\"560\" y2=\"290\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"290\" x2=\"342\" y2=\"290\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"270\" x2=\"560\" y2=\"270\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"270\" x2=\"390\" y2=\"270\" stroke=\"#1d2b44\" stroke-width=\"4\"/>\u003ctext x=\"282\" y=\"281\" font-size=\"32\" text-anchor=\"end\" font-weight=\"700\" fill=\"#1d2b44\">40\u003c/text>\u003cline x1=\"300\" y1=\"250\" x2=\"560\" y2=\"250\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"250\" x2=\"342\" y2=\"250\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"230\" x2=\"560\" y2=\"230\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"230\" x2=\"342\" y2=\"230\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"210\" x2=\"560\" y2=\"210\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"210\" x2=\"342\" y2=\"210\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"190\" x2=\"560\" y2=\"190\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"190\" x2=\"342\" y2=\"190\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"170\" x2=\"560\" y2=\"170\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"170\" x2=\"365\" y2=\"170\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"150\" x2=\"342\" y2=\"150\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"130\" x2=\"560\" y2=\"130\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"130\" x2=\"342\" y2=\"130\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"110\" x2=\"560\" y2=\"110\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"110\" x2=\"342\" y2=\"110\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"90\" x2=\"560\" y2=\"90\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"90\" x2=\"342\" y2=\"90\" stroke=\"#1d2b44\" stroke-width=\"2.5\"/>\u003cline x1=\"300\" y1=\"70\" x2=\"560\" y2=\"70\" stroke=\"#7f93b0\" stroke-width=\"1\" stroke-dasharray=\"4 6\"/>\u003cline x1=\"300\" y1=\"70\" x2=\"390\" y2=\"70\" stroke=\"#1d2b44\" stroke-width=\"4\"/>\u003ctext x=\"282\" y=\"81\" font-size=\"32\" text-anchor=\"end\" font-weight=\"700\" fill=\"#1d2b44\">50\u003c/text>\u003cpath d=\"M300 310 Q430 390 560 310\" fill=\"none\" stroke=\"#0b57b0\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cline x1=\"300\" y1=\"30\" x2=\"300\" y2=\"500\" stroke=\"#1d2b44\" stroke-width=\"5\"/>\u003cline x1=\"560\" y1=\"30\" x2=\"560\" y2=\"500\" stroke=\"#1d2b44\" stroke-width=\"5\"/>\u003ctext x=\"282\" y=\"40\" font-size=\"28\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">cm³\u003c/text>\u003c/svg>","bunsen":"\u003csvg viewBox=\"0 0 800 500\" role=\"img\" aria-label=\"本生燈結構圖，標示 A 至 E\" font-family=\"PingFang TC, Microsoft JhengHei, sans-serif\" fill=\"#1d2b44\">\u003crect width=\"800\" height=\"500\" rx=\"12\" fill=\"#fff\"/>\u003cpath d=\"M430 400 H500 C600 400 600 440 700 440 H760\" fill=\"none\" stroke=\"#8a4b1f\" stroke-width=\"22\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cpath d=\"M430 400 H500 C600 400 600 440 700 440 H760\" fill=\"none\" stroke=\"#d98b4a\" stroke-width=\"15\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cpath d=\"M290 470 L340 420 H460 L510 470 Z\" fill=\"#8d99ab\" stroke=\"#1d2b44\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003crect x=\"372\" y=\"60\" width=\"56\" height=\"365\" fill=\"#d5dbe5\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003crect x=\"362\" y=\"320\" width=\"76\" height=\"70\" rx=\"4\" fill=\"#aab6c8\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003ccircle cx=\"400\" cy=\"355\" r=\"17\" fill=\"#1d2b44\"/>\u003cline x1=\"220\" y1=\"160\" x2=\"372\" y2=\"160\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"372\" cy=\"160\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"220\" cy=\"160\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"220\" y=\"170\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">A\u003c/text>\u003cline x1=\"220\" y1=\"300\" x2=\"366\" y2=\"328\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"366\" cy=\"328\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"220\" cy=\"300\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"220\" y=\"310\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">B\u003c/text>\u003cline x1=\"560\" y1=\"300\" x2=\"408\" y2=\"352\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"408\" cy=\"352\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"560\" cy=\"300\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"560\" y=\"310\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">C\u003c/text>\u003cline x1=\"640\" y1=\"340\" x2=\"640\" y2=\"432\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"640\" cy=\"432\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"640\" cy=\"340\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"640\" y=\"350\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">D\u003c/text>\u003cline x1=\"180\" y1=\"445\" x2=\"320\" y2=\"450\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"320\" cy=\"450\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"180\" cy=\"445\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"180\" y=\"455\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">E\u003c/text>\u003c/svg>","vsec":"\u003csvg viewBox=\"0 0 820 480\" role=\"img\" aria-label=\"一位同學畫的縱切面圖\" font-family=\"PingFang TC, Microsoft JhengHei, sans-serif\" fill=\"#1d2b44\">\u003crect width=\"820\" height=\"480\" rx=\"12\" fill=\"#fff\"/>\u003cdefs>\u003cpattern id=\"hatch\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\">\u003cline x1=\"0\" y1=\"0\" x2=\"0\" y2=\"12\" stroke=\"#555\" stroke-width=\"5\"/>\u003c/pattern>\u003c/defs>\u003crect x=\"230\" y=\"130\" width=\"180\" height=\"110\" fill=\"url(#hatch)\"/>\u003cpath d=\"M220 60 H230 V240 H410 V60 H420\" fill=\"none\" stroke=\"#1d2b44\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cline x1=\"230\" y1=\"130\" x2=\"410\" y2=\"130\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003cline x1=\"190\" y1=\"244\" x2=\"450\" y2=\"244\" stroke=\"#1d2b44\" stroke-width=\"6\"/>\u003cline x1=\"200\" y1=\"250\" x2=\"440\" y2=\"250\" stroke=\"#1d2b44\" stroke-width=\"6\"/>\u003cline x1=\"220\" y1=\"250\" x2=\"190\" y2=\"420\" stroke=\"#1d2b44\" stroke-width=\"5\"/>\u003cline x1=\"420\" y1=\"250\" x2=\"450\" y2=\"420\" stroke=\"#1d2b44\" stroke-width=\"5\"/>\u003crect x=\"150\" y=\"420\" width=\"340\" height=\"22\" fill=\"url(#hatch)\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003cline x1=\"410\" y1=\"90\" x2=\"520\" y2=\"90\" stroke=\"#1d2b44\" stroke-width=\"2\"/>\u003ctext x=\"530\" y=\"99\" font-size=\"26\" text-anchor=\"start\" font-weight=\"600\" fill=\"#1d2b44\">beaker\u003c/text>\u003cline x1=\"380\" y1=\"170\" x2=\"520\" y2=\"170\" stroke=\"#1d2b44\" stroke-width=\"2\"/>\u003ctext x=\"530\" y=\"179\" font-size=\"26\" text-anchor=\"start\" font-weight=\"600\" fill=\"#1d2b44\">water\u003c/text>\u003cline x1=\"450\" y1=\"244\" x2=\"520\" y2=\"240\" stroke=\"#1d2b44\" stroke-width=\"2\"/>\u003ctext x=\"530\" y=\"249\" font-size=\"26\" text-anchor=\"start\" font-weight=\"600\" fill=\"#1d2b44\">wire gauze\u003c/text>\u003cline x1=\"436\" y1=\"330\" x2=\"520\" y2=\"330\" stroke=\"#1d2b44\" stroke-width=\"2\"/>\u003ctext x=\"530\" y=\"339\" font-size=\"26\" text-anchor=\"start\" font-weight=\"600\" fill=\"#1d2b44\">tripod\u003c/text>\u003cline x1=\"490\" y1=\"431\" x2=\"520\" y2=\"430\" stroke=\"#1d2b44\" stroke-width=\"2\"/>\u003ctext x=\"530\" y=\"439\" font-size=\"26\" text-anchor=\"start\" font-weight=\"600\" fill=\"#1d2b44\">heat-proof mat\u003c/text>\u003c/svg>","sol":"\u003csvg viewBox=\"0 0 800 520\" role=\"img\" aria-label=\"物質 P 和 Q 的溶解度曲線圖\" font-family=\"PingFang TC, Microsoft JhengHei, sans-serif\" fill=\"#1d2b44\">\u003crect width=\"800\" height=\"520\" rx=\"12\" fill=\"#fff\"/>\u003cline x1=\"120\" y1=\"440\" x2=\"120\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"195\" y1=\"440\" x2=\"195\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"270\" y1=\"440\" x2=\"270\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"345\" y1=\"440\" x2=\"345\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"420\" y1=\"440\" x2=\"420\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"495\" y1=\"440\" x2=\"495\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"570\" y1=\"440\" x2=\"570\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"645\" y1=\"440\" x2=\"645\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"720\" y1=\"440\" x2=\"720\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"440\" x2=\"720\" y2=\"440\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"402\" x2=\"720\" y2=\"402\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"364\" x2=\"720\" y2=\"364\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"326\" x2=\"720\" y2=\"326\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"288\" x2=\"720\" y2=\"288\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"250\" x2=\"720\" y2=\"250\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"212\" x2=\"720\" y2=\"212\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"174\" x2=\"720\" y2=\"174\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"136\" x2=\"720\" y2=\"136\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"98\" x2=\"720\" y2=\"98\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"60\" x2=\"720\" y2=\"60\" stroke=\"#c9d3e2\" stroke-width=\"1.5\"/>\u003cline x1=\"120\" y1=\"440\" x2=\"735\" y2=\"440\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003cline x1=\"120\" y1=\"440\" x2=\"120\" y2=\"48.60000000000002\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003ctext x=\"120\" y=\"472\" font-size=\"24\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">0\u003c/text>\u003ctext x=\"270\" y=\"472\" font-size=\"24\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">20\u003c/text>\u003ctext x=\"420\" y=\"472\" font-size=\"24\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">40\u003c/text>\u003ctext x=\"570\" y=\"472\" font-size=\"24\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">60\u003c/text>\u003ctext x=\"720\" y=\"472\" font-size=\"24\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">80\u003c/text>\u003ctext x=\"108\" y=\"448\" font-size=\"24\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">0\u003c/text>\u003ctext x=\"108\" y=\"372\" font-size=\"24\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">20\u003c/text>\u003ctext x=\"108\" y=\"296\" font-size=\"24\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">40\u003c/text>\u003ctext x=\"108\" y=\"220\" font-size=\"24\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">60\u003c/text>\u003ctext x=\"108\" y=\"144\" font-size=\"24\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">80\u003c/text>\u003ctext x=\"108\" y=\"68\" font-size=\"24\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">100\u003c/text>\u003ctext x=\"420\" y=\"505\" font-size=\"25\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">溫度 Temperature (°C)\u003c/text>\u003ctext x=\"130\" y=\"36\" font-size=\"24\" text-anchor=\"start\" font-weight=\"600\" fill=\"#1d2b44\">每 100 cm³ 水最多可溶解的質量 (g)\u003c/text>\u003cpath d=\"M120 402 C170 389.3333333333333 220 383 270 364 C320 345 370 313.3333333333333 420 288 C470 262.6666666666667 520 243.66666666666669 570 212 C620 180.33333333333337 670 136 720 98\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"5\"/>\u003ccircle cx=\"120\" cy=\"402\" r=\"7\" fill=\"#c0392b\"/>\u003ccircle cx=\"270\" cy=\"364\" r=\"7\" fill=\"#c0392b\"/>\u003ccircle cx=\"420\" cy=\"288\" r=\"7\" fill=\"#c0392b\"/>\u003ccircle cx=\"570\" cy=\"212\" r=\"7\" fill=\"#c0392b\"/>\u003ccircle cx=\"720\" cy=\"98\" r=\"7\" fill=\"#c0392b\"/>\u003cpath d=\"M120 326 C170 319.6666666666667 220 312.06666666666666 270 307 C320 301.93333333333334 370 298.76666666666665 420 295.6 C470 292.43333333333334 520 292.43333333333334 570 288 C620 283.5666666666667 670 275.33333333333337 720 269\" fill=\"none\" stroke=\"#0b57b0\" stroke-width=\"5\" stroke-dasharray=\"14 8\"/>\u003ccircle cx=\"120\" cy=\"326\" r=\"7\" fill=\"#0b57b0\"/>\u003ccircle cx=\"270\" cy=\"307\" r=\"7\" fill=\"#0b57b0\"/>\u003ccircle cx=\"420\" cy=\"295.6\" r=\"7\" fill=\"#0b57b0\"/>\u003ccircle cx=\"570\" cy=\"288\" r=\"7\" fill=\"#0b57b0\"/>\u003ccircle cx=\"720\" cy=\"269\" r=\"7\" fill=\"#0b57b0\"/>\u003ctext x=\"734\" y=\"107\" font-size=\"32\" text-anchor=\"start\" font-weight=\"700\" fill=\"#c0392b\">P\u003c/text>\u003ctext x=\"734\" y=\"278\" font-size=\"32\" text-anchor=\"start\" font-weight=\"700\" fill=\"#0b57b0\">Q\u003c/text>\u003c/svg>","dist":"\u003csvg viewBox=\"0 0 880 550\" role=\"img\" aria-label=\"蒸餾裝置圖\" font-family=\"PingFang TC, Microsoft JhengHei, sans-serif\" fill=\"#1d2b44\">\u003crect width=\"880\" height=\"550\" rx=\"12\" fill=\"#fff\"/>\u003cline x1=\"150\" y1=\"400\" x2=\"330\" y2=\"400\" stroke=\"#1d2b44\" stroke-width=\"7\"/>\u003cline x1=\"165\" y1=\"400\" x2=\"140\" y2=\"530\" stroke=\"#1d2b44\" stroke-width=\"5\"/>\u003cline x1=\"315\" y1=\"400\" x2=\"340\" y2=\"530\" stroke=\"#1d2b44\" stroke-width=\"5\"/>\u003crect x=\"228\" y=\"455\" width=\"24\" height=\"65\" fill=\"#c5cdd9\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003crect x=\"205\" y=\"518\" width=\"70\" height=\"12\" fill=\"#8d99ab\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003cpath d=\"M240 404 C262 430 256 452 240 452 C224 452 218 430 240 404 Z\" fill=\"#7fb3f0\" stroke=\"#0b57b0\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cpath d=\"M222 110 V262 A70 70 0 1 0 258 262 V110\" fill=\"#fff\" stroke=\"#1d2b44\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cpath d=\"M172 345 A70 70 0 0 0 308 345 Z\" fill=\"#bfe0fb\" stroke=\"#0b57b0\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ctext x=\"240\" y=\"378\" font-size=\"22\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#1d2b44\">海水\u003c/text>\u003cg transform=\"translate(258 165) rotate(22)\">\u003crect x=\"90\" y=\"-30\" width=\"280\" height=\"60\" rx=\"14\" fill=\"#d6ecff\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003crect x=\"112\" y=\"-62\" width=\"18\" height=\"33\" fill=\"#d6ecff\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003crect x=\"330\" y=\"29\" width=\"18\" height=\"33\" fill=\"#d6ecff\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003crect x=\"-2\" y=\"-9\" width=\"440\" height=\"18\" fill=\"#fff\" stroke=\"#1d2b44\" stroke-width=\"3\"/>\u003c/g>\u003cline x1=\"415\" y1=\"91\" x2=\"396\" y2=\"145\" stroke=\"#0b57b0\" stroke-width=\"5\"/>\u003cpolygon points=\"396,145 407.9,134.3 393.4,129.2\" fill=\"#0b57b0\"/>\u003ctext x=\"433\" y=\"103\" font-size=\"25\" text-anchor=\"start\" font-weight=\"600\" fill=\"#0b57b0\">水流入 water in\u003c/text>\u003cline x1=\"546\" y1=\"357\" x2=\"527\" y2=\"411\" stroke=\"#0b57b0\" stroke-width=\"5\"/>\u003cpolygon points=\"527,411 538.9,400.3 524.4,395.2\" fill=\"#0b57b0\"/>\u003ctext x=\"529\" y=\"444\" font-size=\"25\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0b57b0\">水流出\u003c/text>\u003ctext x=\"529\" y=\"473\" font-size=\"23\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0b57b0\">water out\u003c/text>\u003cline x1=\"492\" y1=\"227\" x2=\"532\" y2=\"187\" stroke=\"#1d2b44\" stroke-width=\"2\"/>\u003ctext x=\"538\" y=\"187\" font-size=\"25\" text-anchor=\"start\" font-weight=\"600\" fill=\"#1d2b44\">冷凝管 condenser\u003c/text>\u003cpath d=\"M660 327 Q689 339 689 400\" fill=\"none\" stroke=\"#1d2b44\" stroke-width=\"20\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cpath d=\"M658 326 Q689 339 689 402\" fill=\"none\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cline x1=\"150\" y1=\"150\" x2=\"232\" y2=\"160\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"232\" cy=\"160\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"150\" cy=\"150\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"150\" y=\"160\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">W\u003c/text>\u003cline x1=\"90\" y1=\"300\" x2=\"160\" y2=\"398\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"160\" cy=\"398\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"90\" cy=\"300\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"90\" y=\"310\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">X\u003c/text>\u003cline x1=\"383\" y1=\"48\" x2=\"389\" y2=\"165\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"389\" cy=\"165\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"383\" cy=\"48\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"383\" y=\"58\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">Y\u003c/text>\u003cline x1=\"784\" y1=\"300\" x2=\"744\" y2=\"380\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ccircle cx=\"744\" cy=\"380\" r=\"5\" fill=\"#b3261e\"/>\u003ccircle cx=\"784\" cy=\"300\" r=\"24\" fill=\"#fff\" stroke=\"#b3261e\" stroke-width=\"3\"/>\u003ctext x=\"784\" y=\"310\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#b3261e\">Z\u003c/text>\u003crect x=\"634\" y=\"490\" width=\"120\" height=\"38\" fill=\"#bfe0fb\"/>\u003cpath d=\"M634 370 V530 H754 V370\" fill=\"none\" stroke=\"#1d2b44\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003crect x=\"218\" y=\"100\" width=\"44\" height=\"24\" fill=\"#6b7280\"/>\u003cline x1=\"240\" y1=\"30\" x2=\"240\" y2=\"165\" stroke=\"#c0392b\" stroke-width=\"6\"/>\u003ccircle cx=\"240\" cy=\"167\" r=\"8\" fill=\"#c0392b\"/>\u003cline x1=\"236\" y1=\"60\" x2=\"180\" y2=\"60\" stroke=\"#1d2b44\" stroke-width=\"2\"/>\u003ctext x=\"172\" y=\"68\" font-size=\"25\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">溫度計\u003c/text>\u003cline x1=\"150\" y1=\"400\" x2=\"130\" y2=\"400\" stroke=\"#1d2b44\" stroke-width=\"2\"/>\u003ctext x=\"124\" y=\"408\" font-size=\"25\" text-anchor=\"end\" font-weight=\"600\" fill=\"#1d2b44\">鐵絲網\u003c/text>\u003c/svg>","leaf":"\u003csvg viewBox=\"0 0 800 425\" role=\"img\" aria-label=\"葉 P 和葉 Q\" font-family=\"PingFang TC, Microsoft JhengHei, sans-serif\" fill=\"#1d2b44\">\u003crect width=\"800\" height=\"425\" rx=\"12\" fill=\"#fff\"/>\u003cpath d=\"M220.0 60.0 L227.5 66.5 L234.9 73.0 L242.2 79.5 L249.4 86.0 L256.4 92.5 L263.1 99.0 L269.6 105.5 L275.8 112.0 L281.7 118.5 L287.2 125.0 L292.2 131.5 L296.9 138.0 L301.0 144.5 L304.6 151.0 L307.8 157.5 L310.4 164.0 L312.4 170.5 L313.8 177.0 L314.7 183.5 L315.0 190.0 L314.7 196.5 L313.8 203.0 L312.4 209.5 L310.4 216.0 L307.8 222.5 L304.6 229.0 L301.0 235.5 L296.9 242.0 L292.2 248.5 L287.2 255.0 L281.7 261.5 L275.8 268.0 L269.6 274.5 L263.1 281.0 L256.4 287.5 L249.4 294.0 L242.2 300.5 L234.9 307.0 L227.5 313.5 L220.0 320.0 L220.0 320.0 L212.5 313.5 L205.1 307.0 L197.8 300.5 L190.6 294.0 L183.6 287.5 L176.9 281.0 L170.4 274.5 L164.2 268.0 L158.3 261.5 L152.8 255.0 L147.8 248.5 L143.1 242.0 L139.0 235.5 L135.4 229.0 L132.2 222.5 L129.6 216.0 L127.6 209.5 L126.2 203.0 L125.3 196.5 L125.0 190.0 L125.3 183.5 L126.2 177.0 L127.6 170.5 L129.6 164.0 L132.2 157.5 L135.4 151.0 L139.0 144.5 L143.1 138.0 L147.8 131.5 L152.8 125.0 L158.3 118.5 L164.2 112.0 L170.4 105.5 L176.9 99.0 L183.6 92.5 L190.6 86.0 L197.8 79.5 L205.1 73.0 L212.5 66.5 L220.0 60.0 Z\" fill=\"#cdebc4\" stroke=\"#2e6b2a\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cline x1=\"220\" y1=\"70\" x2=\"220\" y2=\"360\" stroke=\"#2e6b2a\" stroke-width=\"5\"/>\u003cline x1=\"220\" y1=\"170\" x2=\"260\" y2=\"130\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"170\" x2=\"180\" y2=\"130\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"215\" x2=\"280\" y2=\"175\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"215\" x2=\"160\" y2=\"175\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"260\" x2=\"278\" y2=\"220\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"260\" x2=\"162\" y2=\"220\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"300\" x2=\"256\" y2=\"260\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cline x1=\"220\" y1=\"300\" x2=\"184\" y2=\"260\" stroke=\"#2e6b2a\" stroke-width=\"3\"/>\u003cpath d=\"M580.0 60.0 L583.4 69.6 L588.5 79.3 L590.0 88.9 L596.5 98.6 L596.2 108.2 L603.7 117.9 L601.5 127.5 L609.7 137.1 L605.7 146.8 L614.2 156.4 L608.7 166.1 L617.0 175.7 L610.2 185.4 L618.0 195.0 L610.2 204.6 L617.0 214.3 L608.7 223.9 L614.2 233.6 L605.7 243.2 L609.7 252.9 L601.5 262.5 L603.7 272.1 L596.2 281.8 L596.5 291.4 L590.0 301.1 L588.5 310.7 L583.4 320.4 L580.0 330.0 L580.0 330.0 L576.6 320.4 L571.5 310.7 L570.0 301.1 L563.5 291.4 L563.8 281.8 L556.3 272.1 L558.5 262.5 L550.3 252.9 L554.3 243.2 L545.8 233.6 L551.3 223.9 L543.0 214.3 L549.8 204.6 L542.0 195.0 L549.8 185.4 L543.0 175.7 L551.3 166.1 L545.8 156.4 L554.3 146.8 L550.3 137.1 L558.5 127.5 L556.3 117.9 L563.8 108.2 L563.5 98.6 L570.0 88.9 L571.5 79.3 L576.6 69.6 L580.0 60.0 Z\" fill=\"#cdebc4\" stroke=\"#2e6b2a\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003cline x1=\"580\" y1=\"70\" x2=\"580\" y2=\"360\" stroke=\"#2e6b2a\" stroke-width=\"5\"/>\u003ctext x=\"220\" y=\"405\" font-size=\"34\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#1d2b44\">葉 P\u003c/text>\u003ctext x=\"580\" y=\"405\" font-size=\"34\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#1d2b44\">葉 Q\u003c/text>\u003c/svg>"};
+const TOTAL = QUESTIONS.length;
+const LIMIT = 70*60;
+const SECS = {A:"是非題 True-False",B:"選擇題 Multiple-choice",C:"配對題 Matching",D:"讀圖與繪圖 Drawing",E:"結構式問答 Structured"};
+const VIEWS = ["q","list","result"];
+
+function okIdx(n,len){return Number.isInteger(n)&&n>=0&&n<len;}
+if(!TOTAL||new Set(QUESTIONS.map(q=>q.id)).size!==TOTAL)throw new Error("題庫錯誤");
+QUESTIONS.forEach(function(q){
+  let good=true;
+  if(q.kind==="single")good=okIdx(q.answer,q.options.length);
+  else if(q.kind==="order")good=q.answer.length===q.options.length&&new Set(q.answer).size===q.options.length&&q.answer.every(n=>okIdx(n,q.options.length));
+  else good=q.parts.every(p=>okIdx(p.answer,p.options.length));
+  if(!good||(q.fig&&!FIGS[q.fig]))throw new Error("題目錯誤："+q.id);
+});
+
+let i=0, ans=Array(TOTAL).fill(null), submitted=false, rem=LIMIT, paused=false, view="q", wrongOnly=false;
+let asking=false, active=0, started=false, lastTick=Date.now(), acc=0, sinceSave=0;
+const $=id=>document.getElementById(id);
+
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function btn(text,act,val,cls){const b=el("button",cls,text);b.type="button";b.dataset.act=act;if(val!=null)b.dataset.v=String(val);return b;}
+function letter(n){return String.fromCharCode(65+n);}
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function num(x){return String(Math.round(x*10)/10);}
+
+function hasAny(a){return a!==null;}
+function isFull(k){const q=QUESTIONS[k],a=ans[k];if(a===null)return false;
+  if(q.kind==="single")return true;
+  if(q.kind==="order")return a.length===q.options.length;
+  return a.every(x=>x!==null);}
+function hits(k){const q=QUESTIONS[k],a=ans[k];if(a===null)return 0;
+  if(q.kind==="single")return a===q.answer?1:0;
+  if(q.kind==="order")return (a.length===q.answer.length&&a.every((x,j)=>x===q.answer[j]))?1:0;
+  return q.parts.filter((p,j)=>a[j]===p.answer).length;}
+function units(q){return q.parts?q.parts.length:1;}
+function isRight(k){return hits(k)===units(QUESTIONS[k]);}
+function score(k){const q=QUESTIONS[k];return q.marks*hits(k)/units(q);}
+function totalScore(){return QUESTIONS.reduce((s,q,k)=>s+score(k),0);}
+
+function elhState(){
+  if(!okIdx(i,TOTAL))return;
+  const data={i:i,ans:ans.map(a=>Array.isArray(a)?a.slice():a),submitted:submitted,rem:rem,paused:paused,view:view,wrongOnly:wrongOnly};
+  if(JSON.stringify(data).length>8000){console.error("進度快照超過 8000 字元");return;}
+  sinceSave=0;
+  elhReport({type:"state",data:data});
+}
+function save(){started=true;elhState();}
+
+function report(k){
+  const q=QUESTIONS[k],a=ans[k];let choice=null,picked=null,answer;
+  if(q.kind==="single"){answer=q.options[q.answer];if(a!==null){choice=a;picked=q.options[a];}}
+  else if(q.kind==="order"){answer=q.answer.map(n=>q.options[n]).join(" → ");if(a!==null){choice=a.join("|");picked=a.map(n=>q.options[n]).join(" → ");}}
+  else{answer=q.parts.map(p=>p.options[p.answer]).join(" / ");if(a!==null){choice=a.map(x=>x===null?"":x).join("|");picked=a.map((x,j)=>x===null?"（未答）":q.parts[j].options[x]).join(" / ");}}
+  elhReport({type:"answer",q:q.id,choice:choice,correct:a!==null&&isRight(k),text:elhText(q.prompt),picked:picked===null?null:elhText(picked),answer:elhText(answer)});
+}
+function submitExam(){
+  if(submitted)return;
+  submitted=true;asking=false;paused=false;view="result";wrongOnly=false;
+  for(let k=0;k<TOTAL;k++)report(k);
+  render(true);save();
+}
+
+function visible(){const r=[];for(let k=0;k<TOTAL;k++)if(!(submitted&&wrongOnly)||!isRight(k))r.push(k);return r;}
+function step(d){const v=visible();if(d>0){const n=v.find(k=>k>i);return n===undefined?-1:n;}const p=v.filter(k=>k<i);return p.length?p[p.length-1]:-1;}
+function firstOpen(){const q=QUESTIONS[i],a=ans[i];if(!q.parts||a===null)return 0;const j=a.indexOf(null);return j<0?0:j;}
+function go(k){if(!okIdx(k,TOTAL))return;i=k;view="q";asking=false;active=firstOpen();render(true);save();}
+
+function drawTimer(){
+  const t=$("timer"),p=$("pause");
+  if(submitted){t.textContent="總分 "+num(totalScore())+" / 60";t.classList.remove("low");p.hidden=true;return;}
+  p.hidden=false;t.textContent="⏱ "+fmt(rem)+(paused?"（已暫停）":"");t.classList.toggle("low",rem<=300);
+  p.textContent=paused?"繼續計時":"暫停";
+}
+function tick(){
+  const now=Date.now(),dt=now-lastTick;lastTick=now;
+  if(submitted||paused)return;
+  acc+=Math.max(0,dt);const s=Math.floor(acc/1000);if(!s)return;
+  acc-=s*1000;rem=Math.max(0,rem-s);sinceSave+=s;
+  if(rem===0){submitExam();return;}
+  drawTimer();
+  if(started&&sinceSave>=30)elhState();
+}
+
+function render(top){
+  const q=QUESTIONS[i];
+  drawTimer();
+  $("prev").disabled=step(-1)<0;$("next").disabled=step(1)<0;
+  const done=QUESTIONS.filter((_,k)=>isFull(k)).length;
+  $("progbar").style.width=(done/TOTAL*100)+"%";
+  $("meta").textContent="第 "+(i+1)+" / "+TOTAL+" 題｜"+q.sec+" 部 "+SECS[q.sec]+"｜Unit "+q.unit+"｜"+q.marks+" 分｜"+(submitted?"已交卷":"已答 "+done+" 題");
+  const showRes=view==="result";
+  const vis=$("visual"),ex=$("extra");
+  ex.replaceChildren();
+  if(showRes){
+    $("prompt").textContent="中一科學上學期考試模擬卷：成績";
+    vis.replaceChildren();vis.dataset.fig="";
+    const n=QUESTIONS.filter((_,k)=>isRight(k)).length;
+    ex.appendChild(el("div","score",num(totalScore())+" / 60"));
+    ex.appendChild(el("p","txt","全對 "+n+" 題，需重溫 "+(TOTAL-n)+" 題。用時 "+fmt(LIMIT-rem)+"。"));
+    ex.appendChild(el("p","txt","這是卷面分數。配對題和多空題按答對的部分給分；排序題須全部次序正確才得分。"));
+    const tb=el("table");const h=el("tr");h.append(el("th","","分部"),el("th","","得分"));tb.appendChild(h);
+    Object.keys(SECS).forEach(function(s){let g=0,m=0;QUESTIONS.forEach((x,k)=>{if(x.sec===s){g+=score(k);m+=x.marks;}});
+      const r=el("tr");r.append(el("td","",s+"　"+SECS[s]),el("td","",num(g)+" / "+m));tb.appendChild(r);});
+    ex.appendChild(tb);
+  }else{
+    $("prompt").textContent=(i+1)+". "+q.prompt;
+    const f=q.fig||"";
+    if(vis.dataset.fig!==f){vis.innerHTML=f?FIGS[f]:"";vis.dataset.fig=f;}
+    if(q.key){const d=el("div","key txt");d.appendChild(el("b","","分類檢索表（key）"));q.key.forEach(s=>d.appendChild(el("div","",s)));ex.appendChild(d);}
+    if(!submitted&&i===0)ex.appendChild(el("div","box txt","中一科學自擬模擬卷（非學校原卷）。範圍：Unit 1、Unit 2.1–2.3、Unit 3.1–3.3，共 30 題、60 分，限時 70 分鐘。作答時不會顯示對錯，交卷後才可查看分數和詳解。時間到會自動交卷。"));
+  }
+
+  const ta=$("topact");ta.replaceChildren();
+  if(view!=="q")ta.appendChild(btn("返回第 "+(i+1)+" 題","back",null,"sm"));
+  if(view!=="list")ta.appendChild(btn("題目總覽","list",null,"sm"));
+  if(!submitted){if(!asking)ta.appendChild(btn("交卷","ask",null,"sm warn"));}
+  else{
+    if(view!=="result")ta.appendChild(btn("成績總表","result",null,"sm"));
+    const w=btn(wrongOnly?"✓ 只看錯題":"只看錯題","wrong",null,"sm");w.setAttribute("aria-pressed",String(wrongOnly));
+    if(QUESTIONS.every((_,k)=>isRight(k)))w.disabled=true;
+    ta.appendChild(w);
+  }
+  const ask=$("ask");ask.replaceChildren();
+  if(asking&&!submitted){
+    const d=el("div","box ask txt");const left=TOTAL-done;
+    d.appendChild(el("div","",left?"還有 "+left+" 題未答完。確定要交卷嗎？交卷後不能再修改。":"全部題目已作答。確定要交卷嗎？交卷後不能再修改。"));
+    const r=el("div","actions");r.append(btn("確定交卷","confirm",null,"warn"),btn("繼續作答","cancel"));d.appendChild(r);ask.appendChild(d);
+  }
+  const body=$("body");body.replaceChildren();
+  if(view==="list")drawList(body);
+  else if(view==="result")drawResult(body);
+  else if(submitted)drawReview(body,q);
+  else drawAnswer(body,q);
+  if(top){$("left").scrollTop=0;$("right").scrollTop=0;}
+}
+
+function drawList(body){
+  body.appendChild(el("p","txt",submitted?"✓ 全對　✗ 需重溫":"✓ 已答　… 未答完　沒有符號＝未答"));
+  const v=visible();
+  Object.keys(SECS).forEach(function(s){
+    const ks=v.filter(k=>QUESTIONS[k].sec===s);if(!ks.length)return;
+    body.appendChild(el("div","txt",s+"　"+SECS[s]));
+    const g=el("div","grid");
+    ks.forEach(function(k){
+      let t=String(k+1),c="sm";
+      if(submitted){if(isRight(k)){t+="✓";c+=" ok";}else{t+="✗";c+=" bad";}}
+      else if(isFull(k)){t+="✓";c+=" done";}else if(hasAny(ans[k]))t+="…";
+      if(k===i)c+=" cur";
+      g.appendChild(btn(t,"go",k,c));
+    });
+    body.appendChild(g);
+  });
+}
+function drawResult(body){
+  const wrong=[];for(let k=0;k<TOTAL;k++)if(!isRight(k))wrong.push(k);
+  const r=el("div","actions");
+  if(wrong.length)r.appendChild(btn("查看錯題（"+wrong.length+"）","reviewWrong",null,"pri"));
+  r.appendChild(btn("由第 1 題看詳解","reviewAll"));
+  body.appendChild(r);
+  if(!wrong.length){body.appendChild(el("div","box ok txt","全部答對，做得好！"));return;}
+  body.appendChild(el("h2","","需重溫的題目"));
+  const g=el("div","grid");wrong.forEach(k=>g.appendChild(btn((k+1)+"✗","go",k,"sm bad")));body.appendChild(g);
+}
+
+function optText(q,o,n){return (q.kind==="single"&&!q.tf)?letter(n)+"．"+o:o;}
+function drawAnswer(body,q){
+  const a=ans[i];
+  if(q.kind==="single"){
+    const o=el("div","options");
+    q.options.forEach(function(t,n){const on=a===n;const b=btn((on?"✓ ":"")+optText(q,t,n),"pick",n);b.setAttribute("aria-pressed",String(on));o.appendChild(b);});
+    body.appendChild(o);
+  }else if(q.kind==="match"){
+    body.appendChild(el("div","txt","先點選左邊的項目，再點選右邊對應的描述。"));
+    const g=el("div","mgrid"),L=el("div","options"),R=el("div","options");
+    q.parts.forEach(function(p,j){const v=a===null?null:a[j];
+      const b=btn((j+1)+". "+p.label+(v===null?"":"　→ "+letter(v)),"sel",j,v===null?"":"done");b.setAttribute("aria-pressed",String(active===j));L.appendChild(b);});
+    q.parts[0].options.forEach(function(t,n){const who=a===null?-1:a.indexOf(n);
+      const b=btn(letter(n)+"．"+t+(who<0?"":"（已配 "+(who+1)+"）"),"set",active+":"+n,who<0?"":"done");b.setAttribute("aria-pressed",String(who===active));R.appendChild(b);});
+    g.append(L,R);body.appendChild(g);
+  }else if(q.kind==="multi"){
+    q.parts.forEach(function(p,j){const v=a===null?null:a[j];const d=el("div","part");d.appendChild(el("div","lab",p.label));
+      const o=el("div","options"+(p.options.every(t=>t.length<=1)?" short":p.options.every(t=>t.length<=6)?" two":""));
+      p.options.forEach(function(t,n){const on=v===n;const b=btn((on?"✓ ":"")+t,"set",j+":"+n,"sm");b.setAttribute("aria-pressed",String(on));o.appendChild(b);});
+      d.appendChild(o);body.appendChild(d);});
+  }else if(q.kind==="order"){
+    const seq=a||[];
+    body.appendChild(el("div","txt",seq.length<q.options.length?"請點選第 "+(seq.length+1)+" 步：":"已排好全部步驟。"));
+    const o=el("div","options");
+    q.options.forEach(function(t,n){const at=seq.indexOf(n);const b=btn((at<0?"":"第 "+(at+1)+" 步｜")+t,"ord",n,"sm");b.setAttribute("aria-pressed",String(at>=0));o.appendChild(b);});
+    body.appendChild(o);
+  }
+  if(a!==null){const r=el("div","actions");
+    if(q.kind==="order")r.appendChild(btn("撤回上一步","undo",null,"sm"));
+    r.appendChild(btn(q.kind==="order"?"重設次序":"清除本題答案","clear",null,"sm"));body.appendChild(r);}
+}
+
+function drawReview(body,q){
+  const a=ans[i],ok=isRight(i);
+  body.appendChild(el("div","box txt "+(ok?"ok":"bad"),(ok?"✓ 答對":a===null?"✗ 未作答":"✗ 需重溫")+"　得分 "+num(score(i))+" / "+q.marks));
+  const row=function(label,mine,right,good){const d=el("div","row feedback");
+    if(label)d.appendChild(el("b","",label));
+    d.appendChild(el("div",good?"good":"wrong",(good?"✓ ":"✗ ")+"你的答案："+mine));
+    if(!good)d.appendChild(el("div","good","正確答案："+right));body.appendChild(d);};
+  if(q.kind==="single")row("",a===null?"未作答":optText(q,q.options[a],a),optText(q,q.options[q.answer],q.answer),ok);
+  else if(q.kind==="order")row("",a===null?"未作答":a.map((n,j)=>(j+1)+". "+q.options[n]).join("；"),q.answer.map((n,j)=>(j+1)+". "+q.options[n]).join("；"),ok);
+  else q.parts.forEach((p,j)=>row(p.label,(a===null||a[j]===null)?"未作答":p.options[a[j]],p.options[p.answer],a!==null&&a[j]===p.answer));
+  const e=el("div","box feedback");e.appendChild(el("b","","詳解："));e.appendChild(document.createTextNode(q.explain));body.appendChild(e);
+}
+
+document.addEventListener("click",function(e){
+  if(!(e.target instanceof Element))return;
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  const act=b.dataset.act,v=b.dataset.v,q=QUESTIONS[i];
+  if(act==="prev"||act==="next"){go(step(act==="next"?1:-1));return;}
+  if(act==="go"){go(Number(v));return;}
+  if(act==="list"||act==="back"){view=act==="list"?"list":"q";asking=false;render(true);save();return;}
+  if(submitted){
+    if(act==="result"){view="result";render(true);save();}
+    else if(act==="reviewWrong"||act==="reviewAll"){wrongOnly=act==="reviewWrong";go(visible()[0]);}
+    else if(act==="wrong"){wrongOnly=!wrongOnly;if(wrongOnly&&isRight(i))i=visible()[0];render(true);save();}
+    return;
+  }
+  if(act==="pause"){paused=!paused;lastTick=Date.now();drawTimer();save();return;}
+  if(act==="ask"){asking=true;render();$("right").scrollTop=0;return;}
+  if(act==="cancel"){asking=false;render();return;}
+  if(act==="confirm"){if(asking)submitExam();return;}
+  if(act==="pick"&&q.kind==="single"){const n=Number(v);if(!okIdx(n,q.options.length))return;ans[i]=n;}
+  else if(act==="sel"&&q.kind==="match"){active=Number(v);render();return;}
+  else if(act==="set"&&q.parts){const [j,n]=v.split(":").map(Number);
+    if(!okIdx(j,q.parts.length)||!okIdx(n,q.parts[j].options.length))return;
+    const a=ans[i]===null?q.parts.map(()=>null):ans[i].slice();
+    if(q.kind==="match"){const o=a.indexOf(n);if(o>=0)a[o]=null;}
+    a[j]=n;ans[i]=a;
+    if(q.kind==="match"){const nx=a.indexOf(null);if(nx>=0)active=nx;}}
+  else if(act==="ord"&&q.kind==="order"){const n=Number(v),s=ans[i]===null?[]:ans[i].slice();
+    if(!okIdx(n,q.options.length)||s.indexOf(n)>=0)return;s.push(n);ans[i]=s;}
+  else if(act==="undo"&&q.kind==="order"&&ans[i]){const s=ans[i].slice(0,-1);ans[i]=s.length?s:null;}
+  else if(act==="clear"){ans[i]=null;active=0;}
+  else return;
+  render();save();
+});
+
+function validAns(q,a){
+  if(a===null)return true;
+  if(q.kind==="single")return okIdx(a,q.options.length);
+  if(!Array.isArray(a))return false;
+  if(q.kind==="order"){if(a.length<1||a.length>q.options.length||new Set(a).size!==a.length)return false;
+    for(let j=0;j<a.length;j++)if(!okIdx(a[j],q.options.length))return false;return true;}
+  if(a.length!==q.parts.length)return false;
+  const seen=new Set();
+  for(let j=0;j<a.length;j++){const x=a[j];if(x===null)continue;if(!okIdx(x,q.parts[j].options.length))return false;
+    if(q.kind==="match"&&seen.has(x))return false;seen.add(x);}
+  return seen.size>0;
+}
+function validSnap(d){
+  if(!d||typeof d!=="object"||Array.isArray(d))return false;
+  if(!okIdx(d.i,TOTAL)||!Array.isArray(d.ans)||d.ans.length!==TOTAL)return false;
+  if(typeof d.submitted!=="boolean"||typeof d.paused!=="boolean"||typeof d.wrongOnly!=="boolean")return false;
+  if(!Number.isInteger(d.rem)||d.rem<0||d.rem>LIMIT)return false;
+  if(VIEWS.indexOf(d.view)<0)return false;
+  if(!d.submitted&&(d.rem===0||d.view==="result"||d.wrongOnly))return false;
+  for(let k=0;k<TOTAL;k++)if(!validAns(QUESTIONS[k],d.ans[k]))return false;
+  return true;
+}
+window.addEventListener("message",function(e){
+  try{
+    const m=e.data;
+    if(window.parent===window||e.source!==window.parent||e.origin!==location.origin||!m||m.elh!==1||m.type!=="restore")return;
+    if(submitted)return;
+    const d=m.data;if(!validSnap(d))return;
+    i=d.i;ans=d.ans.map(a=>Array.isArray(a)?a.slice():a);submitted=d.submitted;rem=d.rem;paused=d.paused;view=d.view;
+    wrongOnly=d.wrongOnly&&QUESTIONS.some((_,k)=>!isRight(k));
+    asking=false;acc=0;sinceSave=0;lastTick=Date.now();started=true;active=firstOpen();
+    render(true);
+  }catch(err){}
+});
+
+render(true);
+setInterval(tick,250);
+elhReport({type:"init",total:TOTAL});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "id": "sci-s1-exam1-mock-paper",
+  "student": "son",
+  "subject": "science",
+  "stage": "s1-1a-term1",
+  "type": "quiz",
+  "title": "中一科學上學期考試模擬卷",
+  "unit": "Unit 1、Unit 2.1–2.3、Unit 3.1–3.3 綜合",
+  "tags": [],
+  "difficulty": 2,
+  "minutes": 70,
+  "version": 1,
+  "date": "2026-12-29",
+  "description": "30 題、全卷 60 分的中一科學上學期考試模擬卷，限時 70 分鐘；涵蓋是非、選擇、配對、讀圖與繪圖概念及結構式問答，交卷後顯示分部得分、錯題篩選與逐題詳解，支援斷點續做。"
+}
