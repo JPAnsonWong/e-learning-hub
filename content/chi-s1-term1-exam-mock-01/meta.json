@@ -1,0 +1,17 @@
+{
+  "id": "chi-s1-term1-exam-mock-01",
+  "student": "son",
+  "subject": "chinese",
+  "stage": "s1-1a-term1",
+  "type": "quiz",
+  "title": "中一中文｜上學期考試全套模擬卷（卷二＋卷一）",
+  "unit": "上學期總結性評估範圍",
+  "tags": [
+    "key"
+  ],
+  "difficulty": 3,
+  "minutes": 150,
+  "version": 3,
+  "date": "2026-12-31",
+  "description": "按學校兩卷結構的家庭全套模擬：卷二寫作知識、實用文與命題寫作；卷一記敍知識、單元一讀本、語文運用、自擬語體文閱讀與文言。客觀題交卷後自動批改；寫作題僅提供自評清單。缺原文課文已在卷內註明。"
+}
