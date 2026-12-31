@@ -1,0 +1,17 @@
+{
+  "id": "geo-s1-exam-weak-practice-01",
+  "student": "son",
+  "subject": "geography",
+  "stage": "s1-1a-term1",
+  "type": "practice",
+  "title": "中一地理考試弱項專項練習",
+  "unit": "C1城市空間／C2能源／MAP技巧",
+  "tags": [
+    "key"
+  ],
+  "difficulty": 2,
+  "minutes": 25,
+  "version": 1,
+  "date": "2026-12-31",
+  "description": "針對選擇題判斷、格網座標、比例尺距離、能源分類與城市空間因果解釋的練習，含作答回報及斷點續做。"
+}
