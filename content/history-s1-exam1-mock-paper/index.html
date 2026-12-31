@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中一中國歷史 上學期考試模擬卷（30分鐘）</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#f5f7fc;color:#17243d;touch-action:manipulation}
+button,input,textarea{font:inherit}
+button{min-height:max(3rem,7vmin);min-width:max(3rem,7vmin);font-size:clamp(1rem,3vmin,5rem);padding:.5vmin 1.4vmin;border:2px solid #536788;border-radius:1vmin;background:#fff;color:inherit;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation;cursor:pointer}
+button:focus-visible{outline:4px solid #ad5400;outline-offset:3px}
+button[aria-pressed="true"],button.sel{border:4px solid #1b579f;background:#dceaff}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:#1b579f;color:#fff;border-color:#1b579f}
+button.warn{background:#b3261e;color:#fff;border-color:#b3261e}
+.stage{height:100%;display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);min-height:0}
+.pane{min-width:0;min-height:0;overflow:auto;padding:1.6vmin 2.2vmin}
+.pane+.pane{border-left:2px solid #d0d7e7}
+.meta{font-size:clamp(.95rem,2.3vmin,4rem);line-height:1.4;margin:.4vmin 0}
+h1{font-size:clamp(1.3rem,3.8vmin,6rem);line-height:1.25;margin:.6vmin 0 1.2vmin}
+h2{font-size:clamp(1.1rem,3vmin,5rem);line-height:1.3;margin:.6vmin 0}
+.prompt{font-size:clamp(1.1rem,3.1vmin,5.2rem);line-height:1.45;margin:.6vmin 0 1vmin}
+.small{font-size:clamp(.9rem,2.2vmin,3.8rem);line-height:1.45}
+.note{background:#fff6df;border:2px solid #e0b85a;border-radius:1vmin;padding:1vmin 1.4vmin;font-size:clamp(.95rem,2.3vmin,4rem);line-height:1.45}
+.src{border-left:6px solid #8aa0c8;background:#eef2fb;padding:1vmin 1.4vmin;margin:1vmin 0;font-size:clamp(1rem,2.6vmin,4.4rem);line-height:1.5}
+.timer{display:inline-block;font-weight:bold;font-variant-numeric:tabular-nums;padding:.2vmin 1vmin;border-radius:.8vmin;background:#e6ecf8}
+.timer.low{background:#f9d6d3;color:#8c1d18}
+.actions{display:flex;flex-wrap:wrap;gap:1vmin;margin:1vmin 0}
+.options{display:grid;gap:1vmin;margin-bottom:1vmin}
+.options button{text-align:left;justify-content:flex-start}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.8vmin;margin:1vmin 0}
+.grid button{min-width:0;padding:.3vmin;font-size:clamp(.9rem,2.4vmin,4rem)}
+.grid button.done{background:#e3f3e6;border-color:#3b7d4f}
+.grid button.cur{outline:4px solid #ad5400}
+.blank{display:flex;align-items:center;gap:1vmin;margin:.8vmin 0;font-size:clamp(1rem,2.8vmin,4.8rem);flex-wrap:wrap}
+.blank label{min-width:3em}
+input[type=text]{flex:1;min-width:8em;min-height:max(3rem,7vmin);font-size:clamp(1.1rem,3vmin,5rem);padding:.4vmin 1vmin;border:2px solid #536788;border-radius:.8vmin}
+textarea{width:100%;min-height:16vmin;font-size:clamp(1rem,2.6vmin,4.4rem);padding:.6vmin 1vmin;border:2px solid #536788;border-radius:.8vmin}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1vmin}
+.match .col{display:grid;gap:.8vmin;align-content:start}
+.match button{text-align:left;font-size:clamp(.95rem,2.5vmin,4.2rem)}
+.mrow{display:flex;gap:.8vmin;align-items:stretch}
+.mrow .pick{flex:1}
+.mrow .clr{min-width:max(3rem,7vmin)}
+.tag{display:inline-block;padding:0 .6em;border-radius:.5em;background:#e6ecf8;font-weight:bold}
+.ok{color:#1d6b34;font-weight:bold}
+.bad{color:#b3261e;font-weight:bold}
+.self{color:#8a5a00;font-weight:bold}
+.fb{margin-top:1vmin;font-size:clamp(1rem,2.5vmin,4.2rem);line-height:1.5;border-top:2px dashed #c3cde0;padding-top:1vmin}
+.fb p{margin:.4vmin 0}
+svg{max-width:100%;height:auto;display:block}
+.mapbox svg{max-height:58vh}
+.ml{font-size:30px;font-weight:bold;font-family:sans-serif}
+.rv{font-size:20px;fill:#1d4f91}.sea{font-size:22px;fill:#1d4f91}.cap{font-size:20px}.al{font-size:20px;fill:#b3261e}
+table.score{border-collapse:collapse;width:100%;font-size:clamp(.9rem,2.2vmin,3.8rem)}
+table.score td,table.score th{border:1px solid #b8c3d9;padding:.4vmin .8vmin;text-align:left}
+.scroll-area::after{content:"";display:block;height:50vh}
+[hidden]{display:none!important}
+@media(max-width:899px),(orientation:portrait){
+ .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,46fr) minmax(0,54fr)}
+ .pane+.pane{border-left:0;border-top:2px solid #d0d7e7}
+ .grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+ <section class="pane scroll-area" id="left" aria-label="題目"></section>
+ <section class="pane scroll-area" id="right" aria-label="作答"></section>
+</main>
+<script>
+"use strict";
+function elhReport(m){
+  try{
+    if(location.search.indexOf("elhdebug")>=0)console.log("ELH",JSON.stringify(m));
+    if(window.parent!==window)window.parent.postMessage(Object.assign({elh:1},m),location.origin);
+  }catch(e){}
+}
+function elhText(h){return String(h==null?"":h).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,200);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+// Shared schematic maps. Simplified outlines drawn for this paper; not copied from any textbook.
+function cultureMapSVG(reveal) {
+  const lab = (x, y, t, dx, dy) => '<circle cx="' + x + '" cy="' + y + '" r="7" fill="#b3261e"/>' +
+    '<text x="' + (x + dx) + '" y="' + (y + dy) + '" class="ml">' + t + '</text>';
+  return '<svg viewBox="0 0 640 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="新石器時代文化分布示意簡圖">' +
+  '<rect x="1" y="1" width="638" height="498" fill="#fbfdff" stroke="#9fb0cc"/>' +
+  '<path d="M150,95 L215,70 L300,62 L380,70 L440,62 L470,95 L520,120 L545,165 L520,200 L545,240 L530,290 L500,330 L470,380 L420,420 L370,445 L320,430 L280,445 L230,420 L190,380 L150,350 L110,320 L80,280 L95,240 L70,200 L100,160 L120,120 Z" fill="#f3efe3" stroke="#6b6b6b" stroke-width="2"/>' +
+  '<path d="M120,250 C170,240 200,215 230,225 C250,232 245,180 275,170 C300,162 300,215 330,225 C370,238 400,215 440,205 C470,198 500,215 530,225" fill="none" stroke="#3b7dd8" stroke-width="4"/>' +
+  '<path d="M95,300 C150,315 200,300 250,315 C300,330 340,305 390,315 C440,325 480,305 525,300" fill="none" stroke="#3b7dd8" stroke-width="4"/>' +
+  '<text x="150" y="232" class="rv">黃河</text><text x="140" y="335" class="rv">長江</text>' +
+  '<text x="556" y="250" class="sea">海</text>' +
+  '<text x="20" y="30" class="cap">北 ↑</text>' +
+  lab(225, 215, "甲", -26, -10) +
+  lab(500, 318, "乙", 14, 6) +
+  lab(300, 395, "丙", 14, 6) +
+  lab(440, 112, "丁", 14, 6) +
+  (reveal ? '<g class="ans"><text x="20" y="470" class="al">甲：仰韶文化　乙：良渚文化　丙：幾何印紋陶文化　丁：紅山文化</text></g>' : '') +
+  '</svg>';
+}
+function capitalMapSVG(reveal) {
+  const city = (x, y, t, dx, dy) => '<rect x="' + (x - 8) + '" y="' + (y - 8) + '" width="16" height="16" fill="#1b579f"/>' +
+    '<text x="' + (x + dx) + '" y="' + (y + dy) + '" class="ml">' + t + '</text>';
+  return '<svg viewBox="0 0 640 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四大古都位置示意簡圖">' +
+  '<rect x="1" y="1" width="638" height="498" fill="#fbfdff" stroke="#9fb0cc"/>' +
+  '<path d="M150,95 L215,70 L300,62 L380,70 L440,62 L470,95 L520,120 L545,165 L520,200 L545,240 L530,290 L500,330 L470,380 L420,420 L370,445 L320,430 L280,445 L230,420 L190,380 L150,350 L110,320 L80,280 L95,240 L70,200 L100,160 L120,120 Z" fill="#f3efe3" stroke="#6b6b6b" stroke-width="2"/>' +
+  '<path d="M120,250 C170,240 200,215 230,225 C250,232 245,180 275,170 C300,162 300,215 330,225 C370,238 400,215 440,205 C470,198 500,215 530,225" fill="none" stroke="#3b7dd8" stroke-width="4"/>' +
+  '<path d="M95,300 C150,315 200,300 250,315 C300,330 340,305 390,315 C440,325 480,305 525,300" fill="none" stroke="#3b7dd8" stroke-width="4"/>' +
+  '<text x="150" y="232" class="rv">黃河</text><text x="140" y="335" class="rv">長江</text>' +
+  '<text x="556" y="250" class="sea">海</text>' +
+  '<text x="20" y="30" class="cap">北 ↑</text>' +
+  city(470, 128, "①", 14, -6) +
+  city(262, 236, "②", -30, 6) +
+  city(345, 232, "③", 12, 22) +
+  city(492, 296, "④", 14, 6) +
+  (reveal ? '<g class="ans"><text x="20" y="470" class="al">① 北京　② 西安　③ 洛陽　④ 南京</text></g>' : '') +
+  '</svg>';
+}
+
+const LIMIT_MS = 30*60*1000;
+const SECTIONS = {fill:"甲部　填充題", mc:"乙部　多項選擇題", map:"丙部　地圖題", match:"丁部　配對題", data:"戊部　資料回應題"};
+const QS = [
+ {id:"hxm-01", type:"fill", marks:2, sec:"fill",
+  prompt:"學習中國歷史有三大要素。除了「時間」之外，另外兩個要素是（a）＿＿＿＿和（b）＿＿＿＿。",
+  blanks:[{k:"a",label:"(a)"},{k:"b",label:"(b)"}],
+  ref:"（a）人物　（b）地點（兩者次序可互換）",
+  explain:"三大要素是時間、人物、地點。易錯：不要寫成「文化」；「文化」不是三大要素之一。"},
+ {id:"hxm-02", type:"fill", marks:4, sec:"fill",
+  prompt:"周代開始，人不但有「名」，而且還有「（a）＿＿＿＿」。男子二十歲成年時，另取一字供（b）＿＿＿＿或（c）＿＿＿＿稱呼，以示尊重。例如孔丘，字（d）＿＿＿＿。",
+  blanks:[{k:"a",label:"(a)"},{k:"b",label:"(b)"},{k:"c",label:"(c)"},{k:"d",label:"(d)"}],
+  ref:"（a）字　（b）平輩　（c）晚輩（b、c 次序可互換）　（d）仲尼",
+  explain:"「字」是供平輩或晚輩稱呼的。易錯：孔丘的字是「仲尼」，不是「仲丘」。"},
+ {id:"hxm-03", type:"fill", marks:3, sec:"fill",
+  prompt:"寫出下列古代地名所對應的現今城市：（a）大都、順天：＿＿＿＿；（b）鎬京、長安：＿＿＿＿；（c）建康：＿＿＿＿。",
+  blanks:[{k:"a",label:"(a)"},{k:"b",label:"(b)"},{k:"c",label:"(c)"}],
+  ref:"（a）北京　（b）西安　（c）南京",
+  explain:"大都、燕山、順天是北京；鎬京、長安、西京是西安；建康是南京；成周是洛陽。易錯：大都不是西安。"},
+ {id:"hxm-04", type:"mc", marks:2, sec:"mc",
+  prompt:"下列哪一組全部都是戰國七雄？",
+  options:["齊、楚、燕、夏","韓、趙、魏、秦","齊、楚、晉、周","韓、趙、商、秦"], answer:1,
+  explain:"戰國七雄是齊、楚、燕、韓、趙、魏、秦。易錯：夏、商、周是朝代，不是戰國七雄；晉國後來被韓、趙、魏三家瓜分，也不在七雄之列。"},
+ {id:"hxm-05", type:"mc", marks:2, sec:"mc",
+  prompt:"關於仰韶文化，下列哪一項正確？",
+  options:["主要分布在長江下游，以種植水稻為主","主要分布在黃河中游，擅製精美彩陶","發現了古城遺蹟和大型水利系統","居民居於干欄式房屋以防潮濕"], answer:1,
+  explain:"仰韶文化主要分布在黃河中游，擅製精美彩陶，又稱彩陶文化。易錯：長江下游、水稻、干欄式房屋、古城和水利系統都是良渚文化的特點。"},
+ {id:"hxm-06", type:"mc", marks:2, sec:"mc",
+  prompt:"考古學家發現良渚古城遺蹟和由多條大壩組成的水利系統。這項發現說明了甚麼？",
+  options:["證明仰韶人種植水稻","證明良渚人擅製彩陶","反映良渚的統治階層有高度的規劃和動員能力，並證實中華文明有五千年歷史","證明新石器時代的人仍居於洞穴"], answer:2,
+  explain:"良渚古城遺蹟和水利系統反映良渚統治階層有高度的規劃和動員能力，也證實中華文明具有五千年歷史。易錯：這些發現屬於良渚文化，不是仰韶文化。"},
+ {id:"hxm-07", type:"mc", marks:2, sec:"mc",
+  prompt:"下列哪一項把學派和主張配對正確？",
+  options:["墨家——主張「仁」","儒家——主張「非攻」","墨家——互相愛護，反對戰爭","道家——君主應善用法治和權術"], answer:2,
+  explain:"墨家墨子提倡互相愛護、反對戰爭（兼愛、非攻）；儒家孔子強調禮樂教化，「仁」是儒家的主張。易錯：不要把「仁」放進墨家，也不要把「非攻」放進儒家。"},
+ {id:"hxm-08", type:"mc", marks:2, sec:"mc",
+  prompt:"下列哪一項不屬於歷史？",
+  options:["商湯建立商朝","后羿射日的神話故事","周平王東遷洛邑","商鞅在秦國推行變法"], answer:1,
+  explain:"歷史是過去真實發生過的事。神話故事不是真實發生的史事，所以不屬於歷史。"},
+ {id:"hxm-09", type:"map", marks:4, sec:"map", map:"culture",
+  prompt:"下圖是新石器時代文化分布示意簡圖。選出圖中甲、乙、丙、丁所代表的文化。",
+  slots:[{k:"甲",answer:0},{k:"乙",answer:1},{k:"丙",answer:2},{k:"丁",answer:3}],
+  choices:["仰韶文化","良渚文化","幾何印紋陶文化","紅山文化","龍山文化"],
+  explain:"甲在黃河中游，是仰韶文化；乙在長江下游、近海，是良渚文化；丙在南方，是幾何印紋陶文化；丁在東北，是紅山文化。易錯：仰韶在黃河中游，良渚在長江下游，兩者不要對調。"},
+ {id:"hxm-10", type:"map", marks:4, sec:"map", map:"capital",
+  prompt:"下圖是四大古都位置示意簡圖。選出圖中①、②、③、④所代表的現今城市。",
+  slots:[{k:"①",answer:0},{k:"②",answer:1},{k:"③",answer:2},{k:"④",answer:3}],
+  choices:["北京","西安","洛陽","南京"],
+  explain:"①在北方，是北京（古稱大都、順天）；②在黃河中游西面，是西安（古稱鎬京、長安）；③在②以東，是洛陽（古稱成周，東周都城洛邑一帶）；④在長江下游，是南京（古稱建康）。易錯：大都是北京，不是西安。"},
+ {id:"hxm-11", type:"match", marks:6, sec:"match",
+  prompt:"把左欄的項目與右欄的描述配對。先點左欄一項，再點右欄一個描述。每個描述只可使用一次，其中一項描述不會用到。",
+  left:["儒家","墨家","道家","法家","宗法制度","井田制度"],
+  right:["A. 主張順應自然，無為而治","B. 互相愛護，反對戰爭","C. 君主應善用法治和權術","D. 強調禮樂教化","E. 按貴族地位規定禮儀，例如肉食種類、舞者人數","F. 只有嫡長子可以繼承天子和各級貴族的權位","G. 田地劃為「井」字形，中間一區由八家合力耕種"],
+  answer:[3,1,0,2,5,6],
+  explain:"儒家強調禮樂教化；墨家互相愛護、反對戰爭；道家順應自然、無為而治；法家主張君主善用法治和權術。宗法制度以嫡長子繼承；井田制度把田地劃為「井」字形。E 是禮樂制度，本題沒有對應項目。易錯：「仁」屬儒家，「非攻」屬墨家。"},
+ {id:"hxm-12", type:"data", marks:6, sec:"data",
+  prompt:"細閱以下資料，然後回答問題。",
+  source:"資料一：西周初年，周天子把土地連同人民分封給親族和功臣，讓他們建立諸侯國。周朝建立之初，商朝仍有龐大的殘餘勢力，周朝為了鞏固統治而推行這種制度。",
+  subs:[
+   {k:"a", q:"（a）資料一描述的是哪一種制度？這種制度又稱為甚麼？（2分）", lines:2, ref:"封建制度；又稱「封土建國」。"},
+   {k:"b", q:"（b）西周初年，周朝推行這種制度的主要原因是甚麼？（2分）", lines:2, ref:"周朝建立之初，商朝仍有龐大的殘餘勢力，周朝為了鞏固統治。"},
+   {k:"c", q:"（c）舉出這種制度的作用一項。（2分）", lines:2, ref:"鞏固周室統治／拓展統治區域／壯大華夏民族（答任何一項即可）。"}
+  ],
+  explain:"評分要點：（a）寫出「封建制度」1分，「封土建國」1分；（b）提到「商朝殘餘勢力」1分，「鞏固統治」1分；（c）三項作用答對一項即得2分。"},
+ {id:"hxm-13", type:"data", marks:6, sec:"data",
+  prompt:"細閱以下資料，然後回答問題。",
+  source:"資料二：戰國時期，秦孝公任用商鞅推行變法。商鞅承認土地私有，准許土地自由買賣；又推行軍功爵制，按作戰功勞賞賜爵位。",
+  subs:[
+   {k:"a", q:"（a）資料二提到的兩項措施，分別屬於政治、經濟還是軍事方面？（2分）", lines:2, ref:"承認土地私有：經濟方面；推行軍功爵制：軍事方面。"},
+   {k:"b", q:"（b）商鞅變法成功後，對秦國日後的發展有甚麼影響？（2分）", lines:2, ref:"秦國國勢變得強盛，奠定日後統一天下的基礎。"},
+   {k:"c", q:"（c）商鞅變法對秦國的舊貴族有甚麼影響？（2分）", lines:3, ref:"軍功爵制按軍功授予爵位，舊貴族不能再單憑出身享有特權，地位和利益受到削弱。"}
+  ],
+  explain:"評分要點：（a）每項1分；（b）「國勢強盛」1分，「奠定統一基礎」1分；（c）指出「按軍功而非出身」1分，「舊貴族特權或地位被削弱」1分。"}
+];
+const TOTAL = QS.length;
+const FULL = QS.reduce(function(s,q){return s+q.marks;},0);
+if (new Set(QS.map(function(q){return q.id;})).size !== TOTAL) throw new Error("題目 ID 重複");
+
+// state
+let view = -1;            // -1 cover, 0..TOTAL-1 questions, TOTAL result
+let started = false;
+let submitted = false;
+let submitReason = "";
+let deadline = 0;
+let confirmSubmit = false;
+let answers = QS.map(function(q){
+  if (q.type==="fill") return q.blanks.map(function(){return "";});
+  if (q.type==="mc") return null;
+  if (q.type==="map") return q.slots.map(function(){return null;});
+  if (q.type==="match") return q.left.map(function(){return null;});
+  return q.subs.map(function(){return "";});
+});
+let selfMark = QS.map(function(q){return (q.type==="fill"||q.type==="data") ? null : null;});
+let matchSel = null;
+let reported = false;
+const L = document.getElementById("left"), R = document.getElementById("right");
+
+function isAnswered(k){
+  const q=QS[k], a=answers[k];
+  if (q.type==="fill"||q.type==="data") return a.some(function(s){return String(s).trim()!=="";});
+  if (q.type==="mc") return a!==null;
+  return a.some(function(x){return x!==null;});
+}
+function grade(k){
+  const q=QS[k], a=answers[k];
+  if (q.type==="mc") return {auto:true, score:(a!==null && a===q.answer)?q.marks:0, correct:a!==null && a===q.answer};
+  if (q.type==="map"){ let n=0; q.slots.forEach(function(s,j){ if(a[j]===s.answer) n++; }); return {auto:true, score:n*(q.marks/q.slots.length), correct:n===q.slots.length}; }
+  if (q.type==="match"){ let n=0; q.answer.forEach(function(x,j){ if(a[j]===x) n++; }); return {auto:true, score:n*(q.marks/q.answer.length), correct:n===q.answer.length}; }
+  return {auto:false, score:null, correct:null};
+}
+function pickedText(k){
+  const q=QS[k], a=answers[k];
+  if (!isAnswered(k)) return null;
+  if (q.type==="mc") return q.options[a];
+  if (q.type==="fill") return a.map(function(s,j){return q.blanks[j].k+"："+(String(s).trim()||"（空白）");}).join(" / ");
+  if (q.type==="data") return a.map(function(s,j){return q.subs[j].k+"："+(String(s).trim()||"（空白）");}).join(" / ");
+  if (q.type==="map") return a.map(function(x,j){return q.slots[j].k+"："+(x===null?"（未選）":q.choices[x]);}).join(" / ");
+  return a.map(function(x,j){return q.left[j]+"："+(x===null?"（未配對）":String.fromCharCode(65+x));}).join(" / ");
+}
+function answerText(k){
+  const q=QS[k];
+  if (q.type==="mc") return q.options[q.answer];
+  if (q.type==="fill") return q.ref;
+  if (q.type==="data") return q.subs.map(function(s){return s.k+"："+s.ref;}).join(" / ");
+  if (q.type==="map") return q.slots.map(function(s){return s.k+"："+q.choices[s.answer];}).join(" / ");
+  return q.left.map(function(t,j){return t+"："+String.fromCharCode(65+q.answer[j]);}).join(" / ");
+}
+function choiceValue(k){
+  const q=QS[k], a=answers[k];
+  if (!isAnswered(k)) return null;
+  if (q.type==="mc") return a;
+  if (q.type==="map"||q.type==="match") return a.map(function(x){return x===null?"-":String(x);}).join("|");
+  return pickedText(k);
+}
+
+function snapshot(){
+  return {v:1, i:view, st:started?1:0, sb:submitted?1:0, dl:deadline, rs:submitReason,
+    a:answers.map(function(a){return Array.isArray(a)?a.slice():a;}),
+    m:selfMark.slice()};
+}
+function saveState(){
+  if (!started) return;
+  const data = snapshot();
+  if (JSON.stringify(data).length > 8000){ console.error("進度快照超過 8000 字元"); return; }
+  elhReport({type:"state", data:data});
+}
+
+function fmt(ms){ ms=Math.max(0,ms); const s=Math.ceil(ms/1000); const m=Math.floor(s/60); const r=s%60; return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0"); }
+function remaining(){ return started && !submitted ? deadline - Date.now() : (submitted ? 0 : LIMIT_MS); }
+function timerHTML(){
+  if (!started) return "";
+  if (submitted) return '';
+  const r = remaining();
+  return '<span class="timer'+(r<=5*60*1000?' low':'')+'" id="timer">餘下時間 '+fmt(r)+'</span>';
+}
+setInterval(function(){
+  if (started && !submitted){
+    if (Date.now() >= deadline){ submitPaper("time"); return; }
+    const t=document.getElementById("timer");
+    if (t){ const r=remaining(); t.textContent="餘下時間 "+fmt(r); t.classList.toggle("low", r<=5*60*1000); }
+  }
+}, 500);
+
+function navHTML(){
+  let h='<div class="grid" aria-label="題號">';
+  QS.forEach(function(q,k){
+    h+='<button type="button" data-go="'+k+'" class="'+(isAnswered(k)?'done ':'')+(view===k?'cur':'')+'">'+(k+1)+'</button>';
+  });
+  h+='</div>';
+  return h;
+}
+function headHTML(k){
+  const q=QS[k];
+  return '<p class="meta">'+timerHTML()+'　第 '+(k+1)+' / '+TOTAL+' 題　'+esc(SECTIONS[q.sec])+'（'+q.marks+'分）</p>';
+}
+
+function renderCover(){
+  L.innerHTML = '<p class="meta">中一　中國歷史　上學期考試模擬卷</p>'+
+    '<h1>中國歷史模擬卷</h1>'+
+    '<p class="prompt">考試時間：30 分鐘　　滿分：'+FULL+' 分　　共 '+TOTAL+' 題</p>'+
+    '<div class="note"><b>範圍說明：</b>學校考試範圍包括中國歷史導論、單元一和單元二（秦漢）。單元二因教材未提供，本卷只涵蓋導論及單元一，並未按課本擬定單元二題目。</div>'+
+    '<p class="small">題型：填充題、多項選擇題、地圖題、配對題、資料回應題。</p>'+
+    '<p class="small">作答期間不會顯示正誤。按「交卷」或時間到了，才會批改並逐題顯示答案和講解。填充題和資料回應題由系統顯示參考答案，請自行核對。</p>';
+  R.innerHTML = '<h2>開始之前</h2>'+
+    '<p class="small">準備好後按「開始作答」，計時便會開始。作答期間可以隨時按題號轉換題目和修改答案。</p>'+
+    '<div class="actions"><button type="button" class="primary" id="start">開始作答</button></div>'+
+    '<table class="score"><tr><th>部分</th><th>題號</th><th>分數</th></tr>'+
+    '<tr><td>甲部　填充題</td><td>1–3</td><td>9</td></tr>'+
+    '<tr><td>乙部　多項選擇題</td><td>4–8</td><td>10</td></tr>'+
+    '<tr><td>丙部　地圖題</td><td>9–10</td><td>8</td></tr>'+
+    '<tr><td>丁部　配對題</td><td>11</td><td>6</td></tr>'+
+    '<tr><td>戊部　資料回應題</td><td>12–13</td><td>12</td></tr>'+
+    '<tr><td><b>合計</b></td><td>'+TOTAL+' 題</td><td><b>'+FULL+'</b></td></tr></table>';
+}
+
+function questionLeft(k){
+  const q=QS[k];
+  let h = headHTML(k)+'<div class="prompt">'+esc(q.prompt)+'</div>';
+  if (q.source) h += '<div class="src">'+esc(q.source)+'</div>';
+  if (q.type==="data") q.subs.forEach(function(s){ h += '<p class="small">'+esc(s.q)+'</p>'; });
+  if (q.type==="map") h += '<div class="mapbox">'+ (q.map==="culture"? cultureMapSVG(false) : capitalMapSVG(false)) +'</div><p class="small">簡圖只顯示相對位置，並非按比例繪畫。</p>';
+  h += '<div class="actions"><button type="button" id="prev"'+(k===0?' disabled':'')+'>上一題</button><button type="button" id="next"'+(k===TOTAL-1?' disabled':'')+'>下一題</button></div>';
+  h += navHTML();
+  return h;
+}
+
+function questionRight(k){
+  const q=QS[k], a=answers[k];
+  let h = '';
+  if (submitted) return reviewRight(k);
+  if (q.type==="mc"){
+    h += '<div class="options">';
+    q.options.forEach(function(o,j){ h += '<button type="button" data-mc="'+j+'" aria-pressed="'+(a===j)+'">'+String.fromCharCode(65+j)+'．'+esc(o)+'</button>'; });
+    h += '</div>';
+  } else if (q.type==="fill"){
+    h += '<p class="small">請在空格內輸入答案。</p>';
+    q.blanks.forEach(function(b,j){ h += '<div class="blank"><label for="f'+j+'">'+esc(b.label)+'</label><input type="text" id="f'+j+'" data-fill="'+j+'" maxlength="20" autocomplete="off" value="'+esc(a[j])+'"></div>'; });
+  } else if (q.type==="map"){
+    q.slots.forEach(function(s,j){
+      h += '<div class="blank"><label>'+esc(s.k)+'：</label><div class="actions" style="margin:0">';
+      q.choices.forEach(function(c,ci){ h += '<button type="button" data-map="'+j+'" data-choice="'+ci+'" aria-pressed="'+(a[j]===ci)+'">'+esc(c)+'</button>'; });
+      h += '</div></div>';
+    });
+  } else if (q.type==="match"){
+    h += '<p class="small">先點左欄一項，再點右欄描述。'+(matchSel!==null?'　<span class="tag">已選：'+esc(q.left[matchSel])+'</span>':'')+'</p><div class="match"><div class="col">';
+    q.left.forEach(function(t,j){
+      const paired = a[j]!==null ? '　→ '+String.fromCharCode(65+a[j]) : '';
+      h += '<div class="mrow"><button type="button" class="pick'+(matchSel===j?' sel':'')+'" data-ml="'+j+'" aria-pressed="'+(matchSel===j)+'">'+esc(t)+esc(paired)+'</button>'+(a[j]!==null?'<button type="button" class="clr" data-mclr="'+j+'" aria-label="清除配對">✕</button>':'')+'</div>';
+    });
+    h += '</div><div class="col">';
+    q.right.forEach(function(t,j){
+      const used = a.indexOf(j)>=0;
+      h += '<button type="button" data-mr="'+j+'"'+(used?' disabled':'')+'>'+esc(t)+(used?'（已配對）':'')+'</button>';
+    });
+    h += '</div></div>';
+  } else if (q.type==="data"){
+    q.subs.forEach(function(s,j){
+      h += '<p class="small"><b>'+esc(s.q)+'</b></p><textarea data-data="'+j+'" maxlength="300" rows="'+s.lines+'">'+esc(a[j])+'</textarea>';
+    });
+  }
+  h += '<div class="actions">';
+  if (!confirmSubmit) h += '<button type="button" class="warn" id="submit">交卷</button>';
+  else {
+    const un = QS.filter(function(_,j){return !isAnswered(j);}).length;
+    h += '<span class="small">'+(un? '尚有 '+un+' 題未作答。':'全部題目都已作答。')+'確定交卷嗎？</span><button type="button" class="warn" id="submitYes">確定交卷</button><button type="button" id="submitNo">繼續作答</button>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function reviewRight(k){
+  const q=QS[k], a=answers[k], g=grade(k);
+  let h = '<p class="meta">第 '+(k+1)+' 題　批改結果</p>';
+  const mine = pickedText(k);
+  h += '<p><b>你的答案：</b>'+(mine===null?'<span class="bad">未作答</span>':esc(mine))+'</p>';
+  if (g.auto){
+    h += '<p>'+(g.correct?'<span class="ok">✔ 正確</span>':(g.score>0?'<span class="self">△ 部分正確</span>':'<span class="bad">✘ 不正確</span>'))+'　得分：'+g.score+' / '+q.marks+'</p>';
+    h += '<p><b>正確答案：</b>'+esc(answerText(k))+'</p>';
+  } else {
+    h += '<p><b>參考答案：</b>'+esc(answerText(k))+'</p>';
+    h += '<p class="self">此題為文字作答，系統沒有自動批改。請對照參考答案和評分要點自行核對。</p>';
+    if (mine!==null){
+      h += '<div class="actions"><span class="small">自行核對後記錄：</span>'+
+        '<button type="button" data-self="full" aria-pressed="'+(selfMark[k]==="full")+'">全對（'+q.marks+'分）</button>'+
+        '<button type="button" data-self="half" aria-pressed="'+(selfMark[k]==="half")+'">部分對</button>'+
+        '<button type="button" data-self="none" aria-pressed="'+(selfMark[k]==="none")+'">未答對（0分）</button></div>';
+      if (selfMark[k]==="half"){
+        h += '<div class="actions"><span class="small">部分對的分數：</span>';
+        for (let s=1;s<q.marks;s++) h += '<button type="button" data-half="'+s+'" aria-pressed="'+(selfMark[k+"s"]===s)+'">'+s+'</button>';
+        h += '</div>';
+      }
+    }
+  }
+  h += '<div class="fb"><p><b>講解：</b>'+esc(q.explain)+'</p></div>';
+  h += '<div class="actions"><button type="button" id="toResult">返回成績</button><button type="button" id="prev"'+(k===0?' disabled':'')+'>上一題</button><button type="button" id="next"'+(k===TOTAL-1?' disabled':'')+'>下一題</button></div>';
+  return h;
+}
+
+function renderResult(){
+  let auto=0, autoFull=0, selfFull=0, selfGot=0, selfPending=0;
+  QS.forEach(function(q,k){
+    const g=grade(k);
+    if (g.auto){ auto+=g.score; autoFull+=q.marks; }
+    else { selfFull+=q.marks; if (selfMark[k]==="full") selfGot+=q.marks; else if (selfMark[k]==="none" || !isAnswered(k)) selfGot+=0; else if (typeof selfMark[k]==="number") selfGot+=selfMark[k]; else selfPending++; }
+  });
+  L.innerHTML = '<p class="meta">'+(submitReason==="time"?'時間到，已自動交卷':'已交卷')+'</p><h1>成績</h1>'+
+    '<p class="prompt">自動批改部分：<b>'+auto+'</b> / '+autoFull+' 分</p>'+
+    '<p class="small">自動批改包括多項選擇題、地圖題和配對題。</p>'+
+    '<p class="prompt">自行核對部分（填充題、資料回應題）：'+ (selfPending? '<span class="self">尚有 '+selfPending+' 題未記錄自評</span>' : '<b>'+selfGot+'</b> / '+selfFull+' 分（按自評）') +'</p>'+
+    '<p class="small">填充題和資料回應題的文字答案由系統顯示參考答案，並沒有自動批改。請按題號查看參考答案，自行核對後記錄得分。</p>'+
+    '<div class="note">單元二（秦漢）因教材未提供，本卷只涵蓋導論及單元一。</div>';
+  let h = '<h2>逐題結果</h2><table class="score"><tr><th>題號</th><th>題型</th><th>結果</th><th>得分</th></tr>';
+  QS.forEach(function(q,k){
+    const g=grade(k); let res, sc;
+    if (g.auto){ res = g.correct?'<span class="ok">正確</span>':(g.score>0?'<span class="self">部分正確</span>':'<span class="bad">'+(isAnswered(k)?'不正確':'未作答')+'</span>'); sc = g.score+' / '+q.marks; }
+    else { res = '<span class="self">需自行核對</span>'; sc = !isAnswered(k)?'0 / '+q.marks:(selfMark[k]===null?'待自評 / '+q.marks:(selfMark[k]==="full"?q.marks+' / '+q.marks:selfMark[k]==="none"?'0 / '+q.marks:typeof selfMark[k]==="number"?selfMark[k]+' / '+q.marks:'— / '+q.marks)); }
+    h += '<tr><td><button type="button" data-go="'+k+'">'+(k+1)+'</button></td><td>'+esc(SECTIONS[q.sec].slice(3))+'</td><td>'+res+'</td><td>'+sc+'</td></tr>';
+  });
+  h += '</table>';
+  R.innerHTML = h;
+}
+
+function render(){
+  confirmSubmit = confirmSubmit && !submitted;
+  if (!started){ renderCover(); return; }
+  if (view===TOTAL || (submitted && view>=TOTAL)){ view=TOTAL; renderResult(); return; }
+  if (view<0) view=0;
+  L.innerHTML = questionLeft(view);
+  R.innerHTML = questionRight(view);
+}
+
+function submitPaper(reason){
+  if (submitted || !started) return;
+  submitted = true;
+  submitReason = reason;
+  confirmSubmit = false;
+  if (!reported){
+    reported = true;
+    QS.forEach(function(q,k){
+      const g = grade(k);
+      const answered = isAnswered(k);
+      let correct = false;
+      if (g.auto) correct = g.correct;
+      elhReport({type:"answer", q:q.id, choice: answered ? choiceValue(k) : null, correct: correct,
+        text: elhText(q.prompt + (q.source? " "+q.source : "")),
+        picked: answered ? elhText(pickedText(k)) : null,
+        answer: elhText(answerText(k) + (g.auto? "" : "（文字作答，需自行核對）"))});
+    });
+  }
+  view = TOTAL;
+  render();
+  saveState();
+}
+
+document.addEventListener("click", function(e){
+  if (!(e.target instanceof Element)) return;
+  const b = e.target.closest("button");
+  if (!b || b.disabled) return;
+  if (b.id==="start"){ started=true; deadline=Date.now()+LIMIT_MS; view=0; render(); saveState(); return; }
+  if (b.hasAttribute("data-go")){ const k=Number(b.getAttribute("data-go")); if (Number.isInteger(k)&&k>=0&&k<TOTAL){ view=k; matchSel=null; confirmSubmit=false; render(); saveState(); } return; }
+  if (b.id==="toResult"){ view=TOTAL; render(); saveState(); return; }
+  if (b.id==="prev" && view>0){ view--; matchSel=null; render(); saveState(); return; }
+  if (b.id==="next" && view<TOTAL-1){ view++; matchSel=null; render(); saveState(); return; }
+  if (b.id==="submit"){ confirmSubmit=true; render(); return; }
+  if (b.id==="submitNo"){ confirmSubmit=false; render(); return; }
+  if (b.id==="submitYes"){ submitPaper("manual"); return; }
+  if (submitted){
+    const q=QS[view];
+    if (b.hasAttribute("data-self") && q && (q.type==="fill"||q.type==="data")){
+      const v=b.getAttribute("data-self");
+      selfMark[view]=v; render(); saveState(); return;
+    }
+    if (b.hasAttribute("data-half") && q && (q.type==="fill"||q.type==="data")){
+      const s=Number(b.getAttribute("data-half")); if (s>0 && s<q.marks){ selfMark[view]=s; render(); saveState(); } return;
+    }
+    return;
+  }
+  if (view<0 || view>=TOTAL) return;
+  const q=QS[view];
+  if (b.hasAttribute("data-mc") && q.type==="mc"){
+    const j=Number(b.getAttribute("data-mc"));
+    answers[view] = (answers[view]===j) ? null : j;
+    render(); saveState(); return;
+  }
+  if (b.hasAttribute("data-map") && q.type==="map"){
+    const j=Number(b.getAttribute("data-map")), c=Number(b.getAttribute("data-choice"));
+    answers[view][j] = (answers[view][j]===c) ? null : c;
+    render(); saveState(); return;
+  }
+  if (b.hasAttribute("data-ml") && q.type==="match"){
+    const j=Number(b.getAttribute("data-ml"));
+    matchSel = (matchSel===j) ? null : j;
+    render(); return;
+  }
+  if (b.hasAttribute("data-mclr") && q.type==="match"){
+    const j=Number(b.getAttribute("data-mclr"));
+    answers[view][j]=null; render(); saveState(); return;
+  }
+  if (b.hasAttribute("data-mr") && q.type==="match"){
+    const j=Number(b.getAttribute("data-mr"));
+    if (matchSel===null) return;
+    answers[view][matchSel]=j; matchSel=null;
+    render(); saveState(); return;
+  }
+});
+document.addEventListener("input", function(e){
+  const el=e.target;
+  if (!(el instanceof HTMLElement) || submitted || view<0 || view>=TOTAL) return;
+  if (el.hasAttribute("data-fill")){ answers[view][Number(el.getAttribute("data-fill"))] = el.value; updateNav(); saveState(); }
+  if (el.hasAttribute("data-data")){ answers[view][Number(el.getAttribute("data-data"))] = el.value; updateNav(); saveState(); }
+});
+function updateNav(){
+  const btns=document.querySelectorAll(".grid button[data-go]");
+  btns.forEach(function(b){ const k=Number(b.getAttribute("data-go")); b.classList.toggle("done", isAnswered(k)); });
+}
+document.addEventListener("focusin", function(e){
+  const el = e.target;
+  if (el instanceof HTMLElement && el.matches("input,textarea") && !el.readOnly) {
+    setTimeout(function(){el.scrollIntoView({block:"start",behavior:"smooth"});},150);
+  }
+});
+
+// restore
+function validAnswer(k, a){
+  const q=QS[k];
+  if (q.type==="mc") return a===null || (Number.isInteger(a) && a>=0 && a<q.options.length);
+  if (!Array.isArray(a)) return false;
+  if (q.type==="fill") return a.length===q.blanks.length && a.every(function(s){return typeof s==="string" && s.length<=20;});
+  if (q.type==="data") return a.length===q.subs.length && a.every(function(s){return typeof s==="string" && s.length<=300;});
+  if (q.type==="map") return a.length===q.slots.length && a.every(function(x){return x===null || (Number.isInteger(x)&&x>=0&&x<q.choices.length);});
+  if (q.type==="match") return a.length===q.left.length && a.every(function(x){return x===null || (Number.isInteger(x)&&x>=0&&x<q.right.length);});
+  return false;
+}
+window.addEventListener("message", function(e){
+  const m=e.data;
+  if (window.parent===window || e.source!==window.parent || e.origin!==location.origin || !m || m.elh!==1 || m.type!=="restore") return;
+  const d=m.data;
+  if (!d || d.v!==1 || !Number.isInteger(d.i) || d.i<-1 || d.i>TOTAL) return;
+  if ((d.st!==0 && d.st!==1) || (d.sb!==0 && d.sb!==1)) return;
+  if (typeof d.dl!=="number" || !isFinite(d.dl)) return;
+  if (!Array.isArray(d.a) || d.a.length!==TOTAL || !Array.isArray(d.m) || d.m.length!==TOTAL) return;
+  for (let k=0;k<TOTAL;k++){
+    if (!validAnswer(k,d.a[k])) return;
+    const s=d.m[k], q=QS[k];
+    if (!(s===null || s==="full" || s==="half" || s==="none" || (Number.isInteger(s)&&s>0&&s<q.marks))) return;
+  }
+  started = d.st===1; submitted = d.sb===1; deadline = d.dl;
+  submitReason = (d.rs==="time"||d.rs==="manual") ? d.rs : "";
+  answers = d.a.map(function(a){return Array.isArray(a)?a.slice():a;});
+  selfMark = d.m.slice();
+  view = d.i;
+  if (!started) view = -1;
+  matchSel=null; confirmSubmit=false;
+  if (started && !submitted && Date.now()>=deadline){ submitPaper("time"); return; }
+  if (submitted) reported = true; // already reported before; do not report again on restore
+  render();
+});
+
+render();
+elhReport({type:"init", total:TOTAL});
+</script>
+</body>
+</html>
