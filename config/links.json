@@ -3,6 +3,9 @@
   "links": [
     { "name": "拔河遊戲", "url": "https://timhing.github.io/SnakeGame/tug-of-war/" },
     { "name": "貪食蛇遊戲", "url": "https://timhing.github.io/SnakeGame/" },
-    { "name": "Vocabulary Practice", "url": "https://timhing.github.io/Vocabulary/" }
+    { "name": "Vocabulary Practice", "url": "https://timhing.github.io/Vocabulary/" },
+    { "name": "健身站", "url": "https://jpansonwong.github.io/fithub/" },
+    { "name": "階梯閱讀", "url": "https://cread.cp-edu.com/index.php/" },
+    { "name": "Highlight Library", "url": "https://library.highlights.com/member/login" }
   ]
 }
